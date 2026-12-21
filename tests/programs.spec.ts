@@ -43,6 +43,12 @@ for (const width of [390, 1360])
     await expect(page).toHaveURL(project);
     await button(/Etik beyanı gönder/).click();
     await expect(page.getByText(/Etik kurul kararı/)).toBeVisible();
+    const guide = page.locator(".coach");
+    const toggle = guide.locator(".coach-toggle");
+    if ((await toggle.getAttribute("aria-expanded")) === "false") await toggle.click();
+    await expect(guide.getByRole("heading", { name: "Gönderim bekliyor" })).toBeVisible();
+    await expect(guide.getByText(/Fon için etik kurul kararı/)).toBeVisible();
+    await expect(guide.locator(".btn-primary")).toHaveText("Sıradaki sonuca kadar ilerle");
     await page.goto("/#/career");
     await management.click();
     await expect(button(/Yönetimi devret/)).toBeVisible();

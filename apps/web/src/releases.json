@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.62.2",
+    "name": [
+      "Dr. Bilge bekleme sırasında zamanı ilerletir",
+      "Dr. Sage advances time while waiting"
+    ],
+    "releasedAt": "2026-12-22T00:54:32+03:00",
+    "changes": [
+      [
+        "Dr. Bilge, etik kurul incelemesi veya ortak merkez teslimi beklenirken zamanı ilerletmeyi, fon için ölçüm eksikse sıradaki sonuca kadar ilerlemeyi önerir. Ortak merkez rezervasyonu gerekiyorsa Kararlar sekmesine yönlendirir.",
+        "Dr. Sage suggests advancing time during ethics review or while awaiting a facility delivery, and advancing to the next result when funding requires more readings. The advisor opens Decisions when a facility booking is needed."
+      ]
+    ]
+  },
+  {
     "version": "1.62.1",
     "name": [
       "Yeni oyuncu kendi dalını seçer",

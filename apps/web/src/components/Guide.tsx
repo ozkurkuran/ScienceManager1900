@@ -11,7 +11,9 @@ import { Compass, ChevronDown } from "lucide-react";
 import {
   budgetPreview,
   burn,
+  callRequirements,
   reviewCriteria,
+  submissionBlocks,
 } from "../../../../packages/engine";
 import { b } from "../../../../packages/content";
 import {
@@ -205,12 +207,6 @@ export function Guide({
             run: () => g.send(declaration),
           },
         };
-      if (p.status === "active" && (p.reservedUntil || l.call?.q === p.q))
-        return {
-          title: x("Gönderim bekliyor|Submission on hold"),
-          body: researchAdvice.submission(p).slice(0, 2).join(" "),
-          action: panel("decisions", "Araştırma kararlarını aç|Open research decisions"),
-        };
       if (p.status === "active" && l.devices[p.d]?.broken) {
         const repair = acts.find((c) => c.type === "repair" && c.d === p.d);
         const price = money(serviceFee(l.devices[p.d], v.t));
@@ -222,6 +218,20 @@ export function Guide({
           action: repair
             ? { label: x("Cihazı onar|Repair device") + " · " + price, run: () => g.send(repair) }
             : go("Fonları incele|Review grants", "/finance/funds"),
+        };
+      }
+      const { call, facilityDue } = submissionBlocks(l, p);
+      if (p.status === "active" && (call || facilityDue !== undefined)) {
+        const requirements = call && callRequirements(call.type, p);
+        const needsBooking = requirements?.missingFacility && facilityDue === undefined;
+        return {
+          title: x("Gönderim bekliyor|Submission on hold"),
+          body: researchAdvice.submission(p).slice(0, 2).join(" "),
+          action: needsBooking
+            ? panel("decisions", "Ortak merkez rezervasyonunu incele|Review facility booking")
+            : requirements?.missingReadings
+              ? advance("reading")
+              : week(),
         };
       }
       const readiness = submitReady(p.data, target);

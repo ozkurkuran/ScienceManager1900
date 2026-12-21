@@ -4,6 +4,19 @@
 
 <!-- apps/web/src/releases.json üzerinden npm run changelog ile üretilir. -->
 
+## v1.62.2 · Dr. Bilge bekleme sırasında zamanı ilerletir
+
+2026-12-22 00:54:32+03:00
+
+- Dr. Bilge, etik kurul incelemesi veya ortak merkez teslimi beklenirken zamanı ilerletmeyi, fon için ölçüm eksikse sıradaki sonuca kadar ilerlemeyi önerir. Ortak merkez rezervasyonu gerekiyorsa Kararlar sekmesine yönlendirir.
+
+<details>
+<summary>English · Dr. Sage advances time while waiting</summary>
+
+- Dr. Sage suggests advancing time during ethics review or while awaiting a facility delivery, and advancing to the next result when funding requires more readings. The advisor opens Decisions when a facility booking is needed.
+
+</details>
+
 ## v1.62.1 · Yeni oyuncu kendi dalını seçer
 
 2026-12-22 00:43:36+03:00
