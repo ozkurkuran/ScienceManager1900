@@ -4,6 +4,19 @@
 
 <!-- apps/web/src/releases.json üzerinden npm run changelog ile üretilir. -->
 
+## v1.59.2 · Grafik kariyer testi
+
+2026-12-21 17:57:04+03:00
+
+- İkinci el pazarının tarayıcı testi grafik kariyer kurulumundan da devam edebiliyor.
+
+<details>
+<summary>English · Graphical career test</summary>
+
+- The second-hand market browser test now runs through graphical career setup.
+
+</details>
+
 ## v1.59.1 · Arayüz testi düzeltmesi
 
 2026-12-21 17:54:26+03:00

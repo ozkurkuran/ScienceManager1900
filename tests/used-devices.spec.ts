@@ -9,7 +9,7 @@ async function start(page: Page) {
   await page.getByRole("button", { name: "İleri", exact: true }).click();
   await page.getByLabel("Dünya tohumu").fill("1903");
   await page.getByRole("button", { name: "İleri", exact: true }).click();
-  await page.getByRole("button", { name: /Kariyeri başlat/ }).click();
+  await page.getByRole("button", { name: /Kariyeri başlat/i }).click();
   await expect(page).not.toHaveURL(/#\/new/);
   await page.goto("/#/devices/market");
 }
