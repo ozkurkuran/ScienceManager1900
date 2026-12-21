@@ -218,8 +218,8 @@ export const enManual: ManualContent = {
             "cap: 0.92 (up to 0.95 with difficulty scaling)",
           effects: [
             "Base grant amounts are 42500 and 64500, scaled by institute size and inflation.",
-            "Cooldowns last 32–48 weeks between applications.",
-            "A rejection leaves you waiting until the next call, so boost standing and partnerships before applying.",
+            "An approved application starts a 32–48 week cooldown; a refused fund reopens after 8 weeks.",
+            "A refusal still costs some weeks, so boost standing and partnerships before applying.",
           ],
         },
         {

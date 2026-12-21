@@ -132,6 +132,21 @@ kbd {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+.fund-blocked {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--danger);
+  border-left-width: 5px;
+  border-radius: 8px;
+  background: var(--danger-tint);
+  color: var(--danger);
+  font-weight: 600;
+}
+.fund-blocked ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-weight: 500;
+}
 .tone-danger {
   color: var(--danger);
 }

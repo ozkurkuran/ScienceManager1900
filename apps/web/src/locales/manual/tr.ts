@@ -218,8 +218,8 @@ export const trManual: ManualContent = {
             "üst sınır: 0.92 (zorluk çarpanıyla en fazla 0.95)",
           effects: [
             "Fon tutarları taban olarak 42500 ve 64500 düzeyindedir; kurum büyüklüğü ve enflasyonla ölçeklenir.",
-            "Başvuru sonrası bekleme süresi (cooldown) vardır: 32–48 hafta.",
-            "Aynı anda ret gelirse sonraki çağrıyı beklemek zorunda kalırsın; bu yüzden başvurmadan önce itibar ve ortaklıklarını artırmak mantıklıdır.",
+            "Kabul edilen başvurudan sonra 32–48 hafta beklenir; reddedilen fona 8 hafta sonra yeniden başvurulabilir.",
+            "Ret alırsan yine birkaç hafta beklersin; bu yüzden başvurmadan önce itibar ve ortaklıklarını artırmak mantıklıdır.",
           ],
         },
         {

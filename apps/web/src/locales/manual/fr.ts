@@ -98,7 +98,7 @@ export const frManual: ManualContent = {
             "inactif : appareil +165/sem | personnel +75/sem | projet : +420/sem\n" +
             "prélèvement annuel = floor(max(0, trésorerie - 300000×facteurRevenu) / 5)",
           effects: [
-            "Subvention : base 0.81 (1re : 1.00), compétitive 0.44 + réputation + partenariats×0.035 - crise×0.14 (plafond 0.92 ; délai 32–48 sem).",
+            "Subvention : base 0.81 (1re : 1.00), compétitive 0.44 + réputation + partenariats×0.035 - crise×0.14 (plafond 0.92 ; délai 32–48 sem, 8 après un refus).",
             "Une trésorerie négative entraîne la fermeture de l'institut.",
           ],
         },

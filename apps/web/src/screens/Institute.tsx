@@ -4,7 +4,7 @@ import { StaffDesk, skill } from "../ui/grafik/StaffDesk";
 import { FinanceDesk } from "../ui/grafik/FinanceDesk";
 import { CompactRow, useListLayout } from "../components/CompactRow";
 import { rating } from "../game/ratings";
-import { specialties, researchScale } from "../../../../packages/engine";
+import { specialties, researchScale, grantRetryWeeks } from "../../../../packages/engine";
 import { Recruitment } from "../components/Development";
 import { researchParts, PersonProfile } from "./Profiles";
 import {
@@ -476,10 +476,27 @@ export function Funds() {
         </Card>
       )}
       {v.edition === 2 && v.lab.institute && <EraConditions />}
+      {v.campaign && (
+        <p className="hint">
+          {pick("Reddedilen fona {n} hafta sonra yeniden başvurabilirsin. Tablodaki başvuru aralığı kabul edilen başvurular içindir.|A refused fund reopens after {n} weeks. The application interval applies to approved requests.")
+            .replace("{n}", String(grantRetryWeeks))}
+        </p>
+      )}
       <div className="grid-cards">
         {demo.funds.map((n, i) => {
           const c = acts.find((x) => x.type === "grant" && x.i === i);
           const waiting = v.lab.grants[i] > v.t;
+          const blocks = [
+            i > 0 && v.lab.rep < 2 &&
+              pick("İtibarın yetersiz: en az 2 gerekiyor, şu an {n}.|Not enough reputation: at least 2 required, you have {n}.")
+                .replace("{n}", String(v.lab.rep)),
+            waiting &&
+              pick("Bekleme süresi dolmadı: {date} tarihinde yeniden başvurabilirsin ({n} hafta sonra).|Still waiting: you can apply again on {date} (in {n} weeks).")
+                .replace("{date}", day(v.lab.grants[i]))
+                .replace("{n}", String(v.lab.grants[i] - v.t)),
+          ].filter((reason): reason is string => !!reason);
+          if (!c && !blocks.length)
+            blocks.push(t("funds.notEligible"));
           return (
             <Card key={n} title={pick(n)}>
               <KeyValue
@@ -509,11 +526,23 @@ export function Funds() {
                   ],
                 ]}
               />
-              <ConsequenceLine likelihood={likelihood(grantChance(v, i))} />
+              {c ? (
+                <ConsequenceLine likelihood={likelihood(grantChance(v, i))} />
+              ) : (
+                <div className="fund-blocked" id={"fund-blocked-" + i}>
+                  <strong>{pick("Başvuru yapılamaz|You cannot apply")}</strong>
+                  <ul>
+                    {blocks.map((reason) => (
+                      <li key={reason}>{reason}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <button
                 type="button"
                 className="btn btn-primary"
                 disabled={disabled || !c}
+                aria-describedby={c ? undefined : "fund-blocked-" + i}
                 onClick={() => c && g.send(c)}
               >
                 {t("funds.apply")}

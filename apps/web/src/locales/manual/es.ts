@@ -90,7 +90,7 @@ export const esManual: ManualContent = {
             "ocioso: equipo +165/sem | personal +75/sem | proyecto: +420/sem\n" +
             "tasa anual = floor(max(0, caja - 300000×factorIngreso) / 5)",
           effects: [
-            "Subvención: base 0.81 (1.ª: 1.00), competitiva 0.44 + prestigio + alianzas×0.035 - crisis×0.14 (máx 0.92; espera 32–48 sem).",
+            "Subvención: base 0.81 (1.ª: 1.00), competitiva 0.44 + prestigio + alianzas×0.035 - crisis×0.14 (máx 0.92; espera 32–48 sem, tras rechazo 8).",
           ],
         },
       ],

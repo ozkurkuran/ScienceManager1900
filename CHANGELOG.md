@@ -4,6 +4,23 @@
 
 <!-- apps/web/src/releases.json üzerinden npm run changelog ile üretilir. -->
 
+## v1.62.3 · Reddedilen fon erken yeniden açılır
+
+2026-12-22 01:40:20+03:00
+
+- Reddedilen öncü deneyler veya akademi desteği artık 8 hafta sonra yeniden istenebilir; 32 ve 48 haftalık bekleme yalnız kabul edilen başvurularda geçerli. Eski kayıtlardaki geçmiş başvurular değişmez.
+- Koşulları sağlamayan fonda başvuru kapalıdır ve nedeni kartta kırmızı kutuda gösterilir: eksik itibar ya da dolmamış bekleme süresi.
+- Yüklenirken eski bir komutu atlanan kariyer kaydı artık yeniden kaydedildikten sonra da açılır.
+
+<details>
+<summary>English · Refused grants reopen sooner</summary>
+
+- A refused pioneer or academy grant can now be requested again after 8 weeks; the 32 and 48 week waits apply only to approved requests. Past requests in older saves are unchanged.
+- A fund you do not qualify for cannot be requested, and its card states why in a red box: missing reputation or an unfinished wait.
+- A career save that drops an outdated command on load now still opens after it is saved again.
+
+</details>
+
 ## v1.62.2 · Dr. Bilge bekleme sırasında zamanı ilerletir
 
 2026-12-22 00:54:32+03:00

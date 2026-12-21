@@ -6,6 +6,10 @@ import type { Lang } from "../../i18n";
  */
 export const remaining2Phrases: Partial<Record<Lang, Record<string, string>>> = {
   de: {
+    "You cannot apply": "Antrag nicht möglich",
+    "Not enough reputation: at least 2 required, you have {n}.": "Nicht genug Ansehen: mindestens 2 erforderlich, du hast {n}.",
+    "Still waiting: you can apply again on {date} (in {n} weeks).": "Die Wartezeit läuft noch: Am {date} kannst du erneut beantragen (in {n} Wochen).",
+    "A refused fund reopens after {n} weeks. The application interval applies to approved requests.": "Ein abgelehnter Fonds öffnet nach {n} Wochen wieder. Das Antragsintervall gilt für bewilligte Anträge.",
     "Measurement uncertainty": "Messunsicherheit",
     "Meets the journal's target ({t}).": "Erfüllt das Ziel der Zeitschrift ({t}).",
     "More papers": "Weitere Artikel",
@@ -73,6 +77,10 @@ export const remaining2Phrases: Partial<Record<Lang, Record<string, string>>> = 
     "Your contributions": "Ihre Beiträge",
   },
   fr: {
+    "You cannot apply": "Demande impossible",
+    "Not enough reputation: at least 2 required, you have {n}.": "Réputation insuffisante : 2 minimum, vous avez {n}.",
+    "Still waiting: you can apply again on {date} (in {n} weeks).": "Délai en cours : nouvelle demande possible le {date} (dans {n} semaines).",
+    "A refused fund reopens after {n} weeks. The application interval applies to approved requests.": "Un fonds refusé rouvre après {n} semaines. L'intervalle de demande s'applique aux demandes acceptées.",
     "Measurement uncertainty": "Incertitude de mesure",
     "Meets the journal's target ({t}).": "Atteint l'objectif de la revue ({t}).",
     "More papers": "Plus d'articles",
@@ -140,6 +148,10 @@ export const remaining2Phrases: Partial<Record<Lang, Record<string, string>>> = 
     "Your contributions": "Vos contributions",
   },
   es: {
+    "You cannot apply": "No puedes solicitar",
+    "Not enough reputation: at least 2 required, you have {n}.": "Reputación insuficiente: se requieren al menos 2 y tienes {n}.",
+    "Still waiting: you can apply again on {date} (in {n} weeks).": "Aún en espera: podrás solicitar de nuevo el {date} (en {n} semanas).",
+    "A refused fund reopens after {n} weeks. The application interval applies to approved requests.": "Un fondo denegado se reabre tras {n} semanas. El intervalo de solicitud se aplica a las solicitudes aprobadas.",
     "Measurement uncertainty": "Incertidumbre de medición",
     "Meets the journal's target ({t}).": "Cumple el objetivo de la revista ({t}).",
     "More papers": "Más artículos",
@@ -207,6 +219,10 @@ export const remaining2Phrases: Partial<Record<Lang, Record<string, string>>> = 
     "Your contributions": "Tus contribuciones",
   },
   nl: {
+    "You cannot apply": "Aanvragen niet mogelijk",
+    "Not enough reputation: at least 2 required, you have {n}.": "Niet genoeg reputatie: minimaal 2 nodig, je hebt {n}.",
+    "Still waiting: you can apply again on {date} (in {n} weeks).": "Wachttijd loopt nog: op {date} kun je opnieuw aanvragen (over {n} weken).",
+    "A refused fund reopens after {n} weeks. The application interval applies to approved requests.": "Een afgewezen fonds gaat na {n} weken weer open. Het aanvraaginterval geldt voor goedgekeurde aanvragen.",
     "Measurement uncertainty": "Meetonzekerheid",
     "Meets the journal's target ({t}).": "Voldoet aan het doel van het tijdschrift ({t}).",
     "More papers": "Meer artikelen",
@@ -274,6 +290,10 @@ export const remaining2Phrases: Partial<Record<Lang, Record<string, string>>> = 
     "Your contributions": "Jouw bijdragen",
   },
   it: {
+    "You cannot apply": "Non puoi fare domanda",
+    "Not enough reputation: at least 2 required, you have {n}.": "Reputazione insufficiente: ne servono almeno 2, ne hai {n}.",
+    "Still waiting: you can apply again on {date} (in {n} weeks).": "Attesa in corso: potrai ripresentare domanda il {date} (tra {n} settimane).",
+    "A refused fund reopens after {n} weeks. The application interval applies to approved requests.": "Un fondo rifiutato riapre dopo {n} settimane. L'intervallo vale per le domande approvate.",
     "Measurement uncertainty": "Incertezza di misura",
     "Meets the journal's target ({t}).": "Soddisfa l'obiettivo della rivista ({t}).",
     "More papers": "Altri articoli",

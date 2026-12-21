@@ -948,7 +948,10 @@ function apply(w: World, l: Lab, c: Command) {
         (w.campaign
           ? scaledAcceptance(w, l.id, acceptance(l, i, w.t))
           : b.approval[i]);
-      l.grants[i] = w.t + b.cooldown[i];
+      // A refusal reopens sooner; commands logged before this rule keep the full wait.
+      const retry = !win && w.campaign && l.id === 0 &&
+        w.log.length >= (w.grantRetryStart ?? 0);
+      l.grants[i] = w.t + (retry ? grantRetryWeeks : b.cooldown[i]);
       const amount = win ? grantAmount(l, i, yearAt(w.t)) : 0;
       if (win) book(w, l, k, amount);
       if (w.campaign) (l.applications ??= []).push([w.t, i, amount]);
@@ -1937,6 +1940,8 @@ export function step(w: World, c: Command = { type: "week" }, a = 0) {
   w.log.push([a, c]);
   return w;
 }
+/** Weeks before a refused grant can be requested again. */
+export const grantRetryWeeks = 8;
 export const pack = [version, demo.version, b.version, digest].join("/");
 const worldPack = (s: World, edition = editionKey) =>
   (s.science
@@ -1974,6 +1979,7 @@ export function serialize(w: World) {
       technology: w.labs[0].technology,
       institution: w.labs[0].institution ? 1 : undefined,
       environmentStart: w.environmentStart ?? 0,
+      grantRetryStart: w.grantRetryStart ?? 0,
       commands: w.log,
     });
   const { timeline: ignored, ...snapshot } = w;
@@ -2009,9 +2015,14 @@ export function restore(input: string): World {
     const start = obj.environmentStart ?? log.length;
     if (!Number.isInteger(start) || start < 0 || start > log.length) throw Error("Invalid save");
     if (start) w.environmentStart = start;
-    if (obj.environmentStart === undefined) {
-      const { commands, ...header } = obj;
-      obj = { ...header, environmentStart: start, commands };
+    const retryStart = obj.grantRetryStart ?? log.length;
+    if (!Number.isInteger(retryStart) || retryStart < 0 || retryStart > log.length)
+      throw Error("Invalid save");
+    if (retryStart) w.grantRetryStart = retryStart;
+    // Add the markers an older save lacks, in the order serialize() writes them.
+    if (obj.environmentStart === undefined || obj.grantRetryStart === undefined) {
+      const { commands, environmentStart, grantRetryStart, ...header } = obj;
+      obj = { ...header, environmentStart: start, grantRetryStart: retryStart, commands };
     }
     if (serialize(w) !== JSON.stringify({ ...obj, commands: [] }))
       throw Error("Unsupported career rules");
@@ -2027,9 +2038,19 @@ export function restore(input: string): World {
       // step() rejects before changing the world, so nothing is half applied.
       if (!campaign || (e as Error).message !== "Invalid action") throw e;
       skipped++;
+      // The markers are log indexes: move them with the commands that follow.
+      if (w.log.length < (w.environmentStart ?? 0)) w.environmentStart!--;
+      if (w.log.length < (w.grantRetryStart ?? 0)) w.grantRetryStart!--;
     }
   }
-  const replayed = skipped ? { ...obj, commands: w.log } : obj;
+  const replayed = skipped
+    ? {
+        ...obj,
+        environmentStart: w.environmentStart ?? 0,
+        grantRetryStart: w.grantRetryStart ?? 0,
+        commands: w.log,
+      }
+    : obj;
   if (serialize(w) !== JSON.stringify(replayed)) throw Error("Invalid save");
   replaySkips.set(w, skipped);
   return w;

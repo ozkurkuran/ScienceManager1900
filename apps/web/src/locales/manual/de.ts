@@ -109,7 +109,7 @@ export const deManual: ManualContent = {
           effects: [
             "Fällt das Barvermögen unter null, wird das Institut geschlossen.",
             "Reserveabgabe am Jahresende: floor(max(0, Geld - 300000×Einkommensfaktor) / 5).",
-            "Förderung: Basis 0.81 (erstmalig 1.00), kompetitiv 0.44 + Ruf + Partnerschaft×0.035 - Krise×0.14 (max 0.92; Cooldown 32–48 Wochen).",
+            "Förderung: Basis 0.81 (erstmalig 1.00), kompetitiv 0.44 + Ruf + Partnerschaft×0.035 - Krise×0.14 (max 0.92; Cooldown 32–48 Wochen, nach Ablehnung 8).",
           ],
         },
       ],

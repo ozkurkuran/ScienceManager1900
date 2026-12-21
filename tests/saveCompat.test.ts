@@ -59,3 +59,16 @@ test("a career keeps loading when a rule update makes an old command illegal", (
   expect(skippedOnRestore(restore(resaved))).toBe(0);
 });
 
+test("an older save that drops a command still loads after it is saved again", () => {
+  const saved = JSON.parse(career());
+  // Saved before the log-index markers existed.
+  delete saved.environmentStart;
+  delete saved.grantRetryStart;
+  saved.commands.splice(3, 0, [0, { type: "open", q: 99999, d: -1, m: 0 }]);
+  const w = restore(JSON.stringify(saved));
+  expect(skippedOnRestore(w)).toBe(1);
+  expect(w.environmentStart).toBe(w.log.length);
+  expect(w.grantRetryStart).toBe(w.log.length);
+  expect(restore(serialize(w))).toEqual(w);
+});
+

@@ -293,6 +293,8 @@ export type Identity = { lab: string; founder: string };
 export type World = {
   nextVisit?: number;
   environmentStart?: number;
+  /** First log index where a refused grant reopens early. */
+  grantRetryStart?: number;
   /** Operations rules: project pause, proposal shelving, device wear, staff morale and contracts. */
   operations?: 1;
   /** Career difficulty: 0 easy, 2 hard; absent means normal. */
