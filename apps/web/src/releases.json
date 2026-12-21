@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.58.3",
+    "name": [
+      "GitHub tanıtımı",
+      "GitHub project overview"
+    ],
+    "releasedAt": "2026-12-21T21:54:10+03:00",
+    "changes": [
+      [
+        "GitHub deposuna Türkçe ve İngilizce oyun tanıtımı, ekran görüntüleri ve geliştirici notları eklendi.",
+        "The GitHub repository now includes English and Turkish game overviews, screenshots and developer notes."
+      ]
+    ]
+  },
+  {
     "version": "1.58.2",
     "name": [
       "Yeni kariyer levhası",

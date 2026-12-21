@@ -1,8 +1,21 @@
 # Değişiklik günlüğü
 
-[Planlanan çalışmalar](PLANNING.md) · [Sürüm yayınlama](README.md#sürüm-ve-değişiklik-günlüğü)
+[Planlanan çalışmalar](PLANNING.md) · [Sürüm yayınlama](docs/DEVELOPMENT.md#sürüm-ve-değişiklik-günlüğü)
 
 <!-- apps/web/src/releases.json üzerinden npm run changelog ile üretilir. -->
+
+## v1.58.3 · GitHub tanıtımı
+
+2026-12-21 21:54:10+03:00
+
+- GitHub deposuna Türkçe ve İngilizce oyun tanıtımı, ekran görüntüleri ve geliştirici notları eklendi.
+
+<details>
+<summary>English · GitHub project overview</summary>
+
+- The GitHub repository now includes English and Turkish game overviews, screenshots and developer notes.
+
+</details>
 
 ## v1.58.2 · Yeni kariyer levhası
 

@@ -9,7 +9,7 @@ const releases = JSON.parse(
 const lines = [
   "# Değişiklik günlüğü",
   "",
-  "[Planlanan çalışmalar](PLANNING.md) · [Sürüm yayınlama](README.md#sürüm-ve-değişiklik-günlüğü)",
+  "[Planlanan çalışmalar](PLANNING.md) · [Sürüm yayınlama](docs/DEVELOPMENT.md#sürüm-ve-değişiklik-günlüğü)",
   "",
   "<!-- apps/web/src/releases.json üzerinden npm run changelog ile üretilir. -->",
 ];
