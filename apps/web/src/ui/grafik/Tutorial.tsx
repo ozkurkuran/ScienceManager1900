@@ -7,6 +7,7 @@ import { useView } from "../../game/client";
 import { goalRecord } from "../../game/goals";
 import { LESSON_STEPS } from "../../game/lessonStep";
 import { questionsOf } from "../../game/selectors";
+import { useStages } from "../../game/stages";
 import { format, useI18n } from "../../i18n";
 import { navigate } from "../../router";
 import { useMedia } from "../../settings";
@@ -240,6 +241,7 @@ export function GrafikTutorial({ route }: { route: string }) {
     total: LESSON_STEPS,
   });
   const advisor = x("Dr. Bilge|Dr. Sage");
+  const { openAll } = useStages();
   const finish = () => navigate("/");
   const week = useWeekLine();
   const goal = goalRecord(view).current;
@@ -407,7 +409,10 @@ export function GrafikTutorial({ route }: { route: string }) {
             )}
             <footer className="g-tour-foot">
               {plan.step < 7 && (
-                <button type="button" onClick={finish}>
+                <button type="button" onClick={() => {
+                  openAll();
+                  finish();
+                }}>
                   {x("Serbest oyuna geç|Switch to free play")}
                 </button>
               )}

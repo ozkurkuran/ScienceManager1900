@@ -1,5 +1,23 @@
 [
   {
+    "version": "1.62.0",
+    "name": [
+      "Adım adım açılan kurum",
+      "An institute that opens step by step"
+    ],
+    "releasedAt": "2026-12-22T00:21:58+03:00",
+    "changes": [
+      [
+        "Öğreticili oyunda menüler sade başlar: araştırma, fon ve yayın. Personel ve cihaz bölümleri ilk yayınla, bina, kongre ve yazışma üçüncü yayınla, araştırma kurulu ve kurum yönetimi beşinci yayınla açılır. Yayın gecikirse bölümler zamanla da açılır.",
+        "Tutorial careers start with simple menus: research, funding and publishing. Staff and device sections open with the first paper, the building, congress and correspondence with the third, and the research council and management with the fifth. If papers are slow, sections also open with time."
+      ],
+      [
+        "Yeni bölüm açılınca oyun bir kez haber verir. Menüdeki Tümünü şimdi aç düğmesi beklemeden her şeyi açar. Serbest oyun ve mevcut kayıtlar bütün menülerle sürer.",
+        "The game tells you once when new sections open. Open everything now in the menu skips the wait. Free play and existing saves keep every menu."
+      ]
+    ]
+  },
+  {
     "version": "1.61.0",
     "name": [
       "Devam et",

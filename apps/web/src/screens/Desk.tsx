@@ -1,3 +1,5 @@
+import { LAST_STAGE } from "../game/stageRules";
+import { useStages } from "../game/stages";
 import { FilterIcon, NewsCard, NewsDocument, type NewsFace, type JournalPage } from "../ui/grafik/NewsDocs";
 import { paperBrief } from "./Reports";
 import {useInterface} from "../components/Interface";
@@ -124,6 +126,7 @@ export function Overview({
   const g = useView();
   const { view: v, acts } = g;
   const { t, money, day, pick } = useI18n();
+  const { stage } = useStages();
   const names = useNames();
   const weekly = burn(v.lab);
   const weeks = runway(v.lab.cash, weekly);
@@ -208,7 +211,7 @@ export function Overview({
           }
         />
       </div>
-      <InstitutionProfile />
+      {stage > 0 && <InstitutionProfile />}
       <div className="split split-lab">
         <section className="card card-dark" aria-labelledby="lab-title">
           <div className="card-head">
@@ -370,9 +373,13 @@ export function Overview({
         </div>
       </div>
       <WatchList alerts />
-      <CouncilLink />
-      <ProgramOffice />
-      <CampaignCard />
+      {stage === LAST_STAGE && (
+        <>
+          <CouncilLink />
+          <ProgramOffice />
+          <CampaignCard />
+        </>
+      )}
     </>
   );
 }
@@ -389,6 +396,7 @@ export function MobileDesk({
   const g = useView();
   const { view: v, acts } = g;
   const { t } = useI18n();
+  const { stage } = useStages();
   const names = useNames();
   const running = runningProjects(v);
   const firstOffer = v.available.find(
@@ -434,7 +442,7 @@ export function MobileDesk({
           )}
         </div>
         <DecisionList decisions={decisions} onOpen={onDecisions} />
-        <InstitutionProfile />
+        {stage > 0 && <InstitutionProfile />}
       </div>
       <div className="desk-group">
         <h2 className="m-h2">{t("desk.running")}</h2>
@@ -459,9 +467,13 @@ export function MobileDesk({
         <UpcomingCard limit={3} />
         <Bulletin />
         <WatchList alerts />
-      <CouncilLink />
-      <ProgramOffice />
-      <CampaignCard />
+      {stage === LAST_STAGE && (
+        <>
+          <CouncilLink />
+          <ProgramOffice />
+          <CampaignCard />
+        </>
+      )}
       </div>
       <MobileWeekBar />
     </div>

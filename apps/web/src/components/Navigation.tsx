@@ -6,6 +6,8 @@ import { Link } from "../router";
 import { ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { PageHeader } from "./ui";
+import { useStages } from "../game/stages";
+import { StageHint } from "./StageNotice";
 import { MARK_ALL_THRESHOLD, type MenuCount } from "../game/notifications";
 
 type NavItem = { to: string; key: MessageKey };
@@ -158,12 +160,13 @@ export function SideNav({
   count: MenuCount;
 }) {
   const { t } = useI18n();
+  const { shows } = useStages();
   return (
     <nav
       className={"sidenav" + (open ? " open" : "")}
       aria-label={t("nav.main")}
     >
-      {groups.map(([group, items]) => (
+      {groups.map(([group, all]) => [group, all.filter((item) => shows(item.to) || route === item.to)] as const).map(([group, items]) => (
         <div key={group} className="nav-group" data-group={group}>
           <p className="nav-label">{t(group)}</p>
           <ul>
@@ -183,6 +186,7 @@ export function SideNav({
         </div>
       ))}
       <MarkAllRead count={count} />
+      <StageHint />
     </nav>
   );
 }
@@ -196,6 +200,7 @@ export function MoreHub({
 }) {
   const { t } = useI18n();
   const [section, select] = useState(0);
+  const { shows } = useStages();
   const rows = (index: number) => {
     const [group, items] = groups[index];
     return (
@@ -205,7 +210,7 @@ export function MoreHub({
         className="m-list menu-list"
         aria-label={t(group)}
       >
-        {items.map((item) => (
+        {items.filter((item) => shows(item.to)).map((item) => (
           <li key={item.to}>
             <MenuLink mobile item={item} count={count} />
           </li>
@@ -230,6 +235,7 @@ export function MoreHub({
           ))}
         </nav>
         {rows(section)}
+        <StageHint />
       </div>
     );
   return (
@@ -245,6 +251,7 @@ export function MoreHub({
           {rows(index)}
         </section>
       ))}
+      <StageHint />
     </>
   );
 }

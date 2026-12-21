@@ -44,6 +44,8 @@ import { boardFor } from "./ui/grafik/routes";
 import { FirstPaper } from "./components/FirstPaper";
 import { GrafikTutorial } from "./ui/grafik/Tutorial";
 import { Guide } from "./components/Guide";
+import { StageNotice } from "./components/StageNotice";
+import { useStages } from "./game/stages";
 import { Main } from "./ui/grafik/Main";
 import { Workspace } from "./ui/grafik/Workspace";
 import "./styles/scene.css";
@@ -227,7 +229,8 @@ function Layout({ settings, update }: { settings: Settings; update: Update }) {
     g.setSpeed(0);
     setQueue(index);
   };
-  const count = useMenuCount(g.view, route, g.acts);
+  const stages = useStages();
+  const count = useMenuCount(g.view, route, g.acts, stages.shows, stages.stage);
   const decisions = useMemo(
     () => (g.view ? pendingDecisions(g.view, g.acts) : []),
     [g.view, g.acts],
@@ -339,6 +342,7 @@ function Layout({ settings, update }: { settings: Settings; update: Update }) {
         >
           <SystemStatusBanner />
           {!setup && over && <GameOverNotice route={route} />}
+          {!setup && !over && !tutorial && <StageNotice />}
           {!setup && !graphic && <WeekReport key={g.sessionRevision} />}
           {!graphic && !setup && (
             <TextPanels

@@ -715,7 +715,7 @@ export function NewCareer({
                   <span className="hint">
                     {withGuide
                       ? pick(
-                          "İlk makaleni adım adım yayımla. İstediğin an çıkabilirsin.|Publish your first paper step by step. Leave the tutorial at any time.",
+                          "İlk makaleni adım adım yayımla. Bölümler yayın yaptıkça açılır. İstediğin an çıkabilirsin.|Publish your first paper step by step. Sections open as you publish. Leave the tutorial at any time.",
                         )
                       : pick(
                           "Rehber kapalı başlar. Tüm menülere hemen erişirsin.|Start with the guide closed and all menus available.",

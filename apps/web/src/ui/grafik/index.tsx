@@ -13,6 +13,8 @@ import type { MenuCount } from "../../game/notifications";
 import { boardFor, boards } from "./routes";
 import { burn } from "../../../../../packages/engine";
 import { runway } from "../../game/selectors";
+import { useStages } from "../../game/stages";
+import { StageHint } from "../../components/StageNotice";
 import { runwayTone } from "../../game/runwayTone";
 import releases from "../../releases.json";
 import { WeekSummaryButton } from "./WeekSummary";
@@ -196,7 +198,8 @@ export function DeskBar({ count, ...extras }: { count: MenuCount } & Partial<She
     document.addEventListener("pointerdown", close);
     return () => document.removeEventListener("pointerdown", close);
   }, [open]);
-  const slots: Slot[] = [
+  const { shows } = useStages();
+  const all: Slot[] = [
     { id: "lab", to: "/", label: pick("Laboratuvar|Laboratory"), short: pick("Lab|Lab"), group: "nav.general" },
     {
       id: "inbox",
@@ -211,6 +214,9 @@ export function DeskBar({ count, ...extras }: { count: MenuCount } & Partial<She
     { id: "world", to: "/publications", label: t("nav.world"), group: "nav.world", menu: WORLD, wide: true },
     { id: "career", to: "/career", label: t("nav.career"), group: "nav.career", wide: true },
   ];
+  const slots = all
+    .map((s) => (s.menu ? { ...s, menu: s.menu.filter((to) => shows(to) || to === route) } : s))
+    .filter((s) => !s.menu || s.menu.length > 0);
   const board = boardFor(route);
   const label = (to: string) => {
     const item = items.find((x) => x.to === to);
@@ -303,6 +309,7 @@ export function DeskBar({ count, ...extras }: { count: MenuCount } & Partial<She
             if ((e.target as Element).closest("a")) setOpen(null);
           }}
         >
+          <StageHint />
           {/* Only what the dock itself does not show: slots hidden on narrow screens, then system pages. */}
           {[
             ...slots.filter((s) => s.wide).map((s) => ({ ...s, narrow: true, paths: s.menu ?? slotPaths(s) })),
@@ -316,7 +323,7 @@ export function DeskBar({ count, ...extras }: { count: MenuCount } & Partial<She
             >
               <h2 id={`graphic-${s.id}`}>{s.label}</h2>
               <div className="g-index-links">
-                {s.paths.map((to) => link(to, label(to), s.group, to === route))}
+                {s.paths.filter((to) => shows(to) || to === route).map((to) => link(to, label(to), s.group, to === route))}
               </div>
             </section>
           ))}

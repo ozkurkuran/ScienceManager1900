@@ -11,6 +11,8 @@ import { grid, yearAt } from "../../../../../packages/engine";
 import { useView } from "../../game/client";
 import { labName } from "../../game/identity";
 import { projectLevel, runningProjects } from "../../game/selectors";
+import { LAST_STAGE } from "../../game/stageRules";
+import { useStages } from "../../game/stages";
 import { useI18n } from "../../i18n";
 import { Link } from "../../router";
 import { DioramaLab } from "./v4/DioramaLab";
@@ -37,6 +39,7 @@ export function Main({
   const { lab } = v;
   const { t, pick } = useI18n();
   const names = useNames();
+  const { stage, shows } = useStages();
 
   const size = grid(lab);
   const running = runningProjects(v);
@@ -59,9 +62,11 @@ export function Main({
               {lab.devices.length} · {t("lab.staff")} {lab.staff.length}
             </span>
           </div>
-          <Link className="link-brass" to="/devices/market">
-            {t("nav.market")}
-          </Link>
+          {shows("/devices/market") && (
+            <Link className="link-brass" to="/devices/market">
+              {t("nav.market")}
+            </Link>
+          )}
         </header>
         <Guide route="/" hidden={hideGuide} toggle={dismiss} tip />
         <DioramaLab
@@ -159,11 +164,15 @@ export function Main({
           </details>
         )}
         <UpcomingCard limit={3} />
-        <InstitutionProfile />
+        {stage > 0 && <InstitutionProfile />}
         <WatchList alerts />
-        <CouncilLink />
-        <ProgramOffice />
-        <CampaignCard />
+        {stage === LAST_STAGE && (
+          <>
+            <CouncilLink />
+            <ProgramOffice />
+            <CampaignCard />
+          </>
+        )}
       </div>
     </div>
   );

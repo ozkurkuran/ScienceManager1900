@@ -6,12 +6,14 @@ import { useView } from "../game/client";
 import { useI18n } from "../i18n";
 import { navigate } from "../router";
 import { ownPapers } from "../game/selectors";
+import { useStages } from "../game/stages";
 import { useResearchAdvice } from "./ResearchAdvice";
 import "./FirstPaper.css";
 
 export function FirstPaper({ route }: { route: string }) {
   const { view, isBusy, acts } = useView();
   const { pick: x, num, money } = useI18n();
+  const { openAll } = useStages();
   const advice = useResearchAdvice();
   const ref = useRef<HTMLElement>(null);
   const [instruction, setInstruction] = useState("");
@@ -218,7 +220,10 @@ export function FirstPaper({ route }: { route: string }) {
   return (
     <aside className="first-paper" ref={ref} aria-live="polite">
       <strong>{x("İlk makalem|My first paper")}</strong>
-      <button className="link" onClick={() => navigate("/")}>
+      <button className="link" onClick={() => {
+        if (!done) openAll();
+        navigate("/");
+      }}>
         {done
           ? x("Öğreticiyi bitir|Finish tutorial")
           : x("Serbest oyuna geç|Switch to free play")}

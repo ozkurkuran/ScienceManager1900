@@ -1,3 +1,4 @@
+import { setStaged } from "./stages";
 import { useEffect, useState } from "react";
 import { starts, type Start } from "../../../../packages/contracts";
 import { cleanName } from "../../../../packages/engine";
@@ -130,6 +131,7 @@ export function useNewCareer(onStart: (guided: boolean) => void) {
     drop();
     g.setSpeed(0);
     onStart(d.guided);
+    if (options.type === "new" && options.seed) setStaged(options.seed, options.identity, d.guided && !!options.science);
     g.send(options);
     navigate(d.guided ? "/first-paper" : "/");
   };

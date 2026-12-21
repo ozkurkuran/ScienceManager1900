@@ -73,6 +73,8 @@ export function useMenuCount(
   view: View | undefined | null,
   route: string,
   acts: Command[],
+  shows: (path: string) => boolean = () => true,
+  stage = 0,
 ): MenuCount {
   const [state, setState] = useState(readState);
   useEffect(() => {
@@ -84,6 +86,8 @@ export function useMenuCount(
     const updates = new Map<string, string[]>();
     const seen = new Set(state.seen);
     function add(path: string, id: string) {
+      // Sections that are not in the menu yet do not ask for attention.
+      if (!shows(path)) return;
       if (path !== "/inbox") {
         if (route === path) seen.add(id);
         if (seen.has(id)) return;
@@ -126,7 +130,7 @@ export function useMenuCount(
         }
     }
     return { updates, seen };
-  }, [view, route, acts, state]);
+  }, [view, route, acts, state, stage]);
   useEffect(() => {
     if (!view) return;
     const version =

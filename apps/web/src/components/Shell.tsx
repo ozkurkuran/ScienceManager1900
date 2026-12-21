@@ -1,4 +1,5 @@
 import { NextStep } from "./NextStep";
+import { useStages } from "../game/stages";
 import { ContinueButton, PauseButton, TimeMenu } from "./TimeControls";
 import { labName } from "../game/identity";
 import { useEffect, useState } from "react";
@@ -340,7 +341,8 @@ export function MobileTabBar({
     pick: x,
     preferences: { mobile: m },
   } = useI18n();
-  const pins = m.pins.slice(0, m.tabs - 1);
+  const { shows } = useStages();
+  const pins = m.pins.filter(shows).slice(0, m.tabs - 1);
   const active =
     pins.find(
       (path) =>

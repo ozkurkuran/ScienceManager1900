@@ -10,6 +10,7 @@ import { groups } from "../../components/Navigation";
 import { menuIcon } from "../../components/menuIcons";
 import { ResearchBoard } from "./ResearchBoard";
 import { useView } from "../../game/client";
+import { useStages } from "../../game/stages";
 import { useMedia, MOBILE_QUERY } from "../../settings";
 import { yearAt } from "../../../../../packages/engine";
 import { v4BackdropForBoard, v4IsLightBackdrop } from "./v4/assets";
@@ -62,6 +63,7 @@ export function Workspace({
   const { pick, t } = useI18n();
   const { view: v } = useView();
   const isMobile = useMedia(MOBILE_QUERY);
+  const { shows } = useStages();
   const board = boardFor(route);
   const panel = graphic && board === "Panel";
   const sections = isDeviceSection(route);
@@ -132,7 +134,7 @@ export function Workspace({
       )}
       {row && (
         <nav className="g-tabs" aria-label={groupLabel || here}>
-          {paths.filter((path) => path !== "/finance/budget" || path === route).map((path) => {
+          {paths.filter((path) => path === route || (path !== "/finance/budget" && shows(path))).map((path) => {
             const Icon = menuIcon(path);
             const n = count?.([path]) ?? 0;
             return (
