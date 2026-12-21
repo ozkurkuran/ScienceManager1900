@@ -1,5 +1,23 @@
 [
   {
+    "version": "1.59.0",
+    "name": [
+      "Dr. Bilge ve grafik açılış",
+      "Dr. Sage and graphical startup"
+    ],
+    "releasedAt": "2026-12-21T17:50:50+03:00",
+    "changes": [
+      [
+        "Danışman, tanıtımda Dr. Ece Bilge ve oyun içinde Dr. Bilge adıyla görünür. İngilizcede Dr. Ece Sage ve Dr. Sage kullanılır. Soyadı diğer oyun dillerinde de yerelleştirildi.",
+        "The advisor is introduced as Dr. Ece Sage and appears as Dr. Sage during play. Her surname is localized in all game languages."
+      ],
+      [
+        "Oyun varsayılan olarak grafik görünümde açılır. Metin görünümüne Ayarlar’dan geçilir ve seçiminiz kaydedilir.",
+        "The game opens in graphical view by default. Switch to text view in Settings to save your preference."
+      ]
+    ]
+  },
+  {
     "version": "1.58.4",
     "name": [
       "Oyun bağlantıları",

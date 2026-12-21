@@ -145,11 +145,6 @@
   font: 500 13px var(--font-sans);
   cursor: pointer;
 }
-.gc-top .mode-choice button {
-  min-height: 32px;
-  padding: 0 10px;
-  font-size: 13px;
-}
 
 /* Stage: scene left, panel right */
 .gc-stage {
@@ -871,11 +866,6 @@
   color: #f4efe4;
   font-size: 18px;
   cursor: pointer;
-}
-.gc-mtop .mode-choice button {
-  min-height: 40px;
-  padding: 0 10px;
-  font-size: 14px;
 }
 .gc-progress {
   display: flex;

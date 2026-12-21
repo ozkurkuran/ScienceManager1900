@@ -1,4 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { startInText } from "./interface-mode";
+
+test.beforeEach(async ({ page }) => startInText(page));
 import { readFileSync } from "node:fs";
 const releases = JSON.parse(readFileSync("apps/web/src/releases.json", "utf8"));
 

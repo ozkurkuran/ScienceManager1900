@@ -1,4 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
+import { startInText } from "./interface-mode";
+
+test.beforeEach(async ({ page }) => startInText(page));
 const click = (p: Page, name: string | RegExp) =>
   p
     .getByRole("button", { name, exact: typeof name === "string" })

@@ -1,4 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
+import { startInText } from "./interface-mode";
+
+test.beforeEach(async ({ page }) => startInText(page));
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 

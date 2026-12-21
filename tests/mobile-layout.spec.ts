@@ -1,4 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { startInText } from "./interface-mode";
+
+test.beforeEach(async ({ page }) => startInText(page));
 test("career setup previews and saves mobile text density", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("/#/new");

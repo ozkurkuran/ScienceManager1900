@@ -73,7 +73,7 @@ export function StepStart({ c, mobile }: Props) {
               <span>
                 {withGuide
                   ? pick(
-                      "İlk makaleni Dr. Ece Bilge ile adım adım yayımla. İstediğin an serbest oyuna geçebilirsin.|Publish your first paper step by step with Dr. Ece Bilge. Switch to free play at any time.",
+                      "İlk makaleni Dr. Bilge ile adım adım yayımla. İstediğin an serbest oyuna geçebilirsin.|Publish your first paper step by step with Dr. Sage. Switch to free play at any time.",
                     )
                   : pick("Rehber kapalı başlar. Tüm menüler hemen açık.|The guide starts closed. All menus are open at once.")}
               </span>
@@ -426,7 +426,7 @@ export function StepSeal({ c, go, mobile }: Props) {
         <>
           <p className="gc-lead">
             {pick(
-              "Öğreticili oyunda ilk iş olarak Dr. Ece Bilge seni karşılar ve ilk araştırmanı başlatmana yardım eder. Yedi adımda ilk makaleni yayımlarsın.|In the tutorial, Dr. Ece Bilge welcomes you first and helps you start your first research. You publish your first paper in seven steps.",
+              "Öğreticili oyunda ilk iş olarak Dr. Ece Bilge seni karşılar ve ilk araştırmanı başlatmana yardım eder. Yedi adımda ilk makaleni yayımlarsın.|In the tutorial, Dr. Ece Sage welcomes you first and helps you start your first research. You publish your first paper in seven steps.",
             )}
           </p>
           <div className="gc-next">

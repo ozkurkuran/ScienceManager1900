@@ -4,7 +4,6 @@ import { cleanName } from "../../../../packages/engine";
 import { fields, names as fieldNames } from "../../../../packages/content";
 import { useI18n } from "../i18n";
 import { navigate } from "../router";
-import { useInterface } from "../components/Interface";
 import { useGame } from "./client";
 import { NAME_MAX, suggestedCareerNames } from "./careerNames";
 
@@ -105,7 +104,6 @@ const randomScenario = () => starts[Math.floor(Math.random() * starts.length)];
 
 /** Shared state, validation and start logic of the new-career wizard (Metin and Grafik). */
 export function useNewCareer(onStart: (guided: boolean) => void) {
-  const { mode, choose } = useInterface();
   const g = useGame();
   const { lang, pick } = useI18n();
   const [d, setDraft] = useState<Draft>(() => keep(load()));
@@ -131,7 +129,6 @@ export function useNewCareer(onStart: (guided: boolean) => void) {
   const launch = (options: Parameters<typeof g.send>[0]) => {
     drop();
     g.setSpeed(0);
-    choose(mode);
     onStart(d.guided);
     g.send(options);
     navigate(d.guided ? "/first-paper" : "/");

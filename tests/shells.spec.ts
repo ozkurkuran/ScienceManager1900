@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { chooseInterface, startInText } from "./interface-mode";
 import { boards } from "../apps/web/src/ui/grafik/routes";
 import records from "../packages/content/dossiers.json" with { type: "json" };
 const physics = new Set(records.physics.map((x) => x.title.split("|")[0]));
@@ -19,8 +20,8 @@ for (const width of [1440, 390])
       page.on("pageerror", (e) => failures.push(e.message));
       await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
       await page.emulateMedia({ reducedMotion: "reduce" });
+      await startInText(page);
       await page.goto("/#/new");
-      await page.locator(".mode-prompt button").first().click();
       await page.getByRole("radio", { name: "Serbest oyun" }).check();
       await page.getByRole("radio", { name: "Fizik", exact: true }).check();
       for (let n = 0; n < 2; n++)
@@ -56,7 +57,8 @@ for (const width of [1440, 390])
         const before = await labels("main > .shared-outlet");
         inventory[path] = before;
         const url = page.url();
-        await page.keyboard.press("Alt+g");
+        await chooseInterface(page, "Grafik");
+        await page.goto(url);
         const graphic = page.locator(".graphic");
         await expect(graphic).toBeVisible();
         await expect(
@@ -161,7 +163,8 @@ for (const width of [1440, 390])
           () => document.documentElement.scrollWidth - innerWidth,
         );
         if (overflow > 0) failures.push(path + " overflow " + overflow);
-        await page.keyboard.press("Alt+g");
+        await chooseInterface(page, "Metin");
+        await page.goto(url);
         await expect(graphic).toHaveCount(0);
         await expect(page).toHaveURL(url);
       }
@@ -180,19 +183,17 @@ for (const width of [1440, 390])
   );
 for (const mode of ["text", "graphic"])
   test("publish and reopen the same career in " + mode, async ({ page }) => {
+    if (mode === "text") await startInText(page);
     await page.goto("/#/research/proposals");
-    await page
-      .locator(".mode-prompt button")
-      .nth(mode === "graphic" ? 1 : 0)
-      .click();
     await page.getByRole("button", { name: "Projeyi başlat" }).first().click();
     await expect(page).toHaveURL(/#\/research\/\d+/);
     const detail = page.url();
-    await page.keyboard.press("Alt+g");
+    await chooseInterface(page, mode === "text" ? "Grafik" : "Metin");
+    await page.goto(detail);
     await expect(page).toHaveURL(detail);
     if (mode === "text")
       await expect(page.locator('[data-board="Proje"]')).toBeVisible();
-    await page.keyboard.press("Alt+g");
+    await chooseInterface(page, mode === "text" ? "Metin" : "Grafik");
     const week = async () => {
       await page.goto("/#/");
       const date = page.locator(".clock-date,.g-date").first();
@@ -228,32 +229,7 @@ for (const mode of ["text", "graphic"])
     await expect(page.getByRole("link", { name: /^Sıradaki konu/ })).toBeVisible();
     await page.reload();
     await expect(page.getByText(/Nova Acta/).first()).toBeVisible();
-    await page.keyboard.press("Alt+g");
+    await chooseInterface(page, mode === "text" ? "Grafik" : "Metin");
+    await page.goto("/#/publications");
     await expect(page.getByText(/Nova Acta/).first()).toBeVisible();
   });
-
-test("keyboard switch preserves form and focused instrument", async ({
-  page,
-}) => {
-  await page.goto("/#/new");
-  await page.locator(".mode-prompt button").last().click();
-  const field = page.getByRole("radio", { name: "Fizik", exact: true });
-  await field.check();
-  await page.keyboard.press("Alt+g");
-  await expect(field).toBeChecked();
-  await page.keyboard.press("Alt+g");
-  await expect(field).toBeChecked();
-  await page.goto("/#/labs");
-  const pin = page.locator(".cell[aria-pressed]").last();
-  await pin.press("Enter");
-  const name = await pin.getAttribute("aria-label");
-  await page.keyboard.press("Alt+g");
-  await expect(page.locator('.cell[aria-pressed="true"]')).toHaveAttribute(
-    "aria-label",
-    name!,
-  );
-  await page.goto("/#/system/settings");
-  await page.locator(".mode-prompt button").last().click();
-  await page.reload();
-  await expect(page.locator(".graphic")).toBeVisible();
-});

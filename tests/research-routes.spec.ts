@@ -4,7 +4,6 @@ test("a specialist unlocks a radio project with shared access", async ({
 }) => {
   await page.setViewportSize({ width: 1400, height: 900 });
   await page.goto("/#/new");
-  await page.locator(".mode-prompt button").nth(1).click();
   await page.getByRole("radio", { name: "Serbest oyun" }).check();
   await page.getByRole("radio", { name: "Fizik", exact: true }).check();
   for (let n = 0; n < 2; n++)

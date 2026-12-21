@@ -1,9 +1,11 @@
 import { test, expect } from "@playwright/test";
 import { execFileSync } from "node:child_process";
+import { startInText } from "./interface-mode";
 
 test("the lab upgrades an idle instrument and persists its generation", async ({
   page,
 }) => {
+  await startInText(page);
   await page.setViewportSize({ width: 1440, height: 900 });
   const save = execFileSync(process.execPath, [
     "--import",

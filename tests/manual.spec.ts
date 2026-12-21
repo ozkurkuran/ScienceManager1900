@@ -1,4 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { startInText } from "./interface-mode";
+
+test.beforeEach(async ({ page }) => startInText(page));
 
 test("manual has its own system tab and follows the chosen language", async ({
   page,

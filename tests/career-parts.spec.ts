@@ -1,4 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { startInText } from "./interface-mode";
+
+test.beforeEach(async ({ page }) => startInText(page));
 import { execFileSync } from "node:child_process";
 
 for (const width of [1360, 390])

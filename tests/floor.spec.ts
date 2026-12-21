@@ -3,7 +3,6 @@ test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
 test("tablet crew orders and desk persistence", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#/");
-  await page.locator(".mode-prompt button").nth(1).click();
   // Since v1.40.0 the Grafik home shows the 3D diorama; the crew lives on the lab page.
   await page.goto("/#/labs");
   const room = page.locator(".split-lab .card-scene");
@@ -27,7 +26,6 @@ test("tablet crew orders and desk persistence", async ({ page }) => {
 });
 test("idle visits, speech and animated tile orders", async ({ page }) => {
   await page.goto("/#/");
-  await page.locator(".mode-prompt button").nth(1).click();
   // Since v1.40.0 the Grafik home shows the 3D diorama; the crew lives on the lab page.
   await page.goto("/#/labs");
   const room = page.locator(".split-lab .card-scene");

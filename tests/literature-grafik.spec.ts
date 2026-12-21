@@ -1,7 +1,9 @@
 import { test, expect, type Page } from "@playwright/test";
+import { chooseInterface, startInText } from "./interface-mode";
 
 /** A Fizik career with one followed topic and some weeks of world papers, shown in Grafik. */
 async function literature(page: Page) {
+  await startInText(page);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#/new");
   await page.getByRole("radio", { name: "Serbest oyun" }).check();
@@ -21,9 +23,8 @@ async function literature(page: Page) {
   const delegate = page.getByRole("button", { name: /Yönetimi devret · 10/ });
   for (let i = 0; i < 4; i++) await delegate.click();
   await expect(delegate).toBeEnabled();
-  await page.evaluate(() => localStorage.setItem("sm1900.interface", "graphic"));
+  await chooseInterface(page, "Grafik");
   await page.goto("/#/literature");
-  await page.reload();
   await page.locator(".g-lit").waitFor();
 }
 

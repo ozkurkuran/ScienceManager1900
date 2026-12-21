@@ -44,11 +44,8 @@ test("K1–K5 institutional governance: permissions, why-not rationale, rooms, g
 
   // Switch to English and check mobile 375px viewport
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/#/settings");
-  const langSelect = page.locator("select").first();
-  if (await langSelect.isVisible()) {
-    await langSelect.selectOption("en");
-  }
+  await page.goto("/#/system/settings");
+  await page.getByRole("button", { name: "English", exact: true }).click();
   await page.goto("/#/career");
   await expect(
     page.getByText("Institutional governance and decision rationale"),

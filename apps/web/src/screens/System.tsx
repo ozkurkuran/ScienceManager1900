@@ -366,7 +366,7 @@ function Saves({ onNew }: { onNew: () => void }) {
   );
 }
 
-import {useInterface,ModePrompt} from "../components/Interface";
+import {useInterface,InterfaceSettings} from "../components/Interface";
 import { InstallApp } from "../components/InstallApp";
 import { PortraitCredits } from "../components/PortraitCredits";
 import { AppearancePanel, DensityPreview } from "../components/Appearance";
@@ -609,7 +609,7 @@ export function System({
       {section === "saves" && <Saves onNew={() => navigate("/new")} />}
       {section === "settings" && (
         <>
-          <ModePrompt settings/>
+          <InterfaceSettings />
           <InstallApp />
           <AppearancePanel
             value={settings.mobile}
@@ -1028,7 +1028,6 @@ export function NewCareer({
             </button>
           )}
         </div>
-        {step === 0 && <ModePrompt />}
         {step === 0 && mobile && (
           <DensityPreview value={mobile} change={changeMobile} />
         )}

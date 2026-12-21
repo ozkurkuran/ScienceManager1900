@@ -2,7 +2,7 @@
   display: contents;
 }
 .mode-choice,
-.mode-prompt {
+.interface-settings {
   display: flex;
   align-items: center;
   gap: 3px;
@@ -25,43 +25,18 @@
   padding: 0 10px;
   font-size: 13px;
 }
-.mode-choice.mini button {
-  min-height: 29px;
-  padding: 0 6px;
-  font-size: 12px;
-}
 .mode-choice button[aria-pressed="true"],
 .g-top button[aria-pressed="true"] {
   background: var(--brass);
   color: var(--dark-top);
 }
-.mode-prompt {
+.interface-settings {
   justify-content: center;
   flex-wrap: wrap;
   gap: 10px;
   padding: 10px;
   background: var(--paper);
   color: var(--text);
-}
-.setup-toggle {
-  position: sticky;
-  top: 0;
-  background: var(--dark-top);
-  padding: 6px 12px;
-  z-index: 10;
-}
-.setup-toggle .mode-choice {
-  margin-left: auto;
-}
-.topbar .mode-choice {
-  order: 8;
-}
-.app-desktop .topbar:has(.mode-choice) {
-  gap: clamp(4px, 1vw, 16px);
-}
-.m-header > .mode-choice,
-.wide-status > .mode-choice {
-  margin-left: auto;
 }
 .graphic {
   --rail: 76px;
@@ -404,10 +379,6 @@
   .g-date {
     font-size: 11px;
   }
-  .g-top .mode-choice.mini button {
-    padding: 0 4px;
-    font-size: 11px;
-  }
   .g-desk {
     padding-inline: 3px;
   }
@@ -444,7 +415,7 @@
   }
 }
 @media (max-width: 365px) {
-  .g-top button[aria-pressed]:not(.mode-choice button) {
+  .g-top button[aria-pressed] {
     display: none;
   }
 }
@@ -810,18 +781,8 @@
   }
 }
 @media (max-width: 480px) {
-  .m-header-row .mode-choice.mini button {
-    font-size: 10px;
-    padding: 0 3px;
-  }
-  .m-header-row > .mode-choice {
-    flex: none;
-  }
   .m-header-row {
     gap: 2px;
-  }
-  .m-header-row > .mode-choice + .m-brand-row {
-    margin-left: 0;
   }
 }
 @media (max-width: 360px) {
@@ -875,9 +836,6 @@
 @media (max-width: 880px) {
   .g-top button span {
     display: none;
-  }
-  .g-top .mode-choice button {
-    flex: none;
   }
 }
 .g-index a:focus-visible,

@@ -150,7 +150,7 @@ function Advisor({ book }: { book: RecordBook }) {
     <div className="mentor">
       <strong>
         <GraduationCap size={18} />
-        {x("Dr. Ece Bilge|Dr. Alex Sage")} ·{" "}
+        {x("Dr. Bilge|Dr. Sage")} ·{" "}
         {x("Bilimsel danışman|Scientific advisor")}
       </strong>
       {a ? (

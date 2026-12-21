@@ -4,7 +4,6 @@ import { LangSelect } from "../../components/LangSelect";
 import { useState, useEffect, useRef } from "react";
 import { Pause, ChevronsRight, StepForward, Menu, X, Globe, Landmark } from "lucide-react";
 import { type Lang, useI18n } from "../../i18n";
-import { ModeChoice } from "../../components/Interface";
 import { useView } from "../../game/client";
 import { groups, MarkAllRead } from "../../components/Navigation";
 import { menuIcon } from "../../components/menuIcons";
@@ -146,7 +145,6 @@ export function GraphicHeader({
       <span className="g-lang">
         <LangSelect onChange={lang} />
       </span>
-      <ModeChoice compact />
     </header>
   );
 }

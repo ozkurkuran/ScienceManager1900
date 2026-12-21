@@ -2,7 +2,6 @@ import { test, expect } from "@playwright/test";
 
 async function graphicCareer(page: import("@playwright/test").Page) {
   await page.goto("/#/new");
-  await page.locator(".mode-prompt").getByRole("button", { name: "Grafik" }).click();
   await page.getByRole("radio", { name: "Serbest oyun" }).check();
   await page.getByRole("radio", { name: "Fizik", exact: true }).check();
   for (let n = 0; n < 2; n++) await page.getByRole("button", { name: "İleri" }).click();

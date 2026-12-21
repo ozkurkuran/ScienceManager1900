@@ -3,8 +3,6 @@ for (const width of [390, 1440])
   test("historical agenda and contracts " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 850 });
     await page.goto("/#/new");
-    if (width === 1440)
-      await page.locator(".mode-prompt button").nth(1).click();
     await page.getByRole("radio", { name: "Serbest oyun" }).check();
     await page.getByRole("radio", { name: "Kimya", exact: true }).check();
     const next = page

@@ -1,4 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { chooseInterface, startInText } from "./interface-mode";
+
+test.beforeEach(async ({ page }) => startInText(page));
 test("research planning, revision, further collection and finance", async ({
   page,
 }) => {
@@ -24,11 +27,12 @@ test("research planning, revision, further collection and finance", async ({
   await expect(page.locator(".week-report")).toContainText("3 yeni ölçüm alındı");
   await expect(guide.getByText(/Sıradaki ölçüm için yaklaşık \d+ hafta/)).toBeVisible();
   await expect(timing.getByText(/Sıradaki ölçüm için yaklaşık \d+ hafta/)).toBeVisible();
-  await page.keyboard.press("Alt+g");
+  await chooseInterface(page, "Grafik");
+  await page.goto(detail);
   await expect(page.locator(".graphic .week-report")).toHaveCount(0);
   await page.locator(".g-week-button").click();
   await expect(page.locator("#g-week-summary")).toContainText("3 yeni ölçüm alındı");
-  await page.keyboard.press("Alt+g");
+  await chooseInterface(page, "Metin");
   await page.goto(detail);
   const nova = page.getByRole("article", { name: "Nova Acta" });
   const annales = page.getByRole("article", { name: "Annales Polaris" });
@@ -46,7 +50,7 @@ test("research planning, revision, further collection and finance", async ({
   await expect(report.getByText("Eksik", { exact: true })).toHaveCount(3);
   const strength = report.locator("details").filter({ hasText: "Kanıt gücü" });
   const summary = strength.locator("summary");
-  const advisor = strength.getByText("Dr. Ece Bilge", { exact: true });
+  const advisor = strength.getByText("Dr. Bilge", { exact: true });
   await expect(advisor).toBeHidden();
   await summary.focus();
   await page.keyboard.press("Enter");

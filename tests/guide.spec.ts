@@ -1,4 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { startInText } from "./interface-mode";
+
+test.beforeEach(async ({ page }) => startInText(page));
 for (const width of [375, 1360]) {
   test(
     "guide alone leads from start through publication " + width,

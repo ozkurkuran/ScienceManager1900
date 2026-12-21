@@ -1,4 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { startInText } from "./interface-mode";
+
+test.beforeEach(async ({ page }) => startInText(page));
 for (const width of [375, 1360])
   test("career journal and advisor " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 860 });
@@ -25,12 +28,12 @@ for (const width of [375, 1360])
     await expect(page.locator(".chapter .chip-success")).toHaveCount(2);
     await page.reload();
     await expect(page.locator(".chapter .chip-success")).toHaveCount(2);
-    await expect(page.locator(".mentor")).toContainText("Dr. Ece Bilge");
+    await expect(page.locator(".mentor")).toContainText("Dr. Bilge");
     await page.locator(".mentor a").click();
     await expect(page.locator(".goal-summary")).toContainText("2/8");
     await page.goto("/#/goals");
     await page.getByRole("combobox", { name: "Dil" }).first().selectOption("en");
-    await expect(page.locator(".mentor")).toContainText("Dr. Alex Sage");
+    await expect(page.locator(".mentor")).toContainText("Dr. Sage");
     await expect(
       page.getByRole("heading", { name: "Goals and achievements" }),
     ).toBeVisible();

@@ -80,12 +80,12 @@ export function RefereeReport({ p, children }: { p: Project; children: ReactNode
                     <span className="referee-advice-heading">
                       <strong>{title}</strong>
                       {status}
-                      <span className="referee-advice-label">{pick("Ece’ye sor|Ask Alex")}</span>
+                      <span className="referee-advice-label">{pick("Dr. Bilge’ye sor|Ask Dr. Sage")}</span>
                     </span>
                     <span className="referee-advice-description">{text}</span>
                   </summary>
                   <div className="referee-advisor">
-                    <strong>{pick("Dr. Ece Bilge|Dr. Alex Sage")}</strong>
+                    <strong>{pick("Dr. Bilge|Dr. Sage")}</strong>
                     <p>{assessment.result}</p>
                     <AdviceList reasons={[...assessment.conditions, ...assessment.factorsText]} />
                     {canResume && (

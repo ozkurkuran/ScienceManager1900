@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { startInText } from "./interface-mode";
 
 // World seed 1903 (physics) opens with two second-hand offers in the first season.
 async function start(page: Page) {
@@ -14,6 +15,7 @@ async function start(page: Page) {
 }
 
 test("text market lists second-hand offers and buys one", async ({ page }) => {
+  await startInText(page);
   await page.setViewportSize({ width: 1440, height: 900 });
   await start(page);
   const used = page.locator(".market-used");
@@ -35,7 +37,6 @@ test("graphic market offers second-hand as a supplier source on desktop and phon
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await start(page);
-  await page.getByRole("button", { name: "Grafik", exact: true }).first().click();
   const market = page.locator(".gm-page");
   const card = market.locator(".gm-card", { hasText: "İkinci el" }).first();
   await card.click();

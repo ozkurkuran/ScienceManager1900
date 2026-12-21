@@ -45,7 +45,7 @@ const overlap = (a: Box, b: Box) =>
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n));
 
 /**
- * Grafik guide for "İlk makalem": one panel (Ece Bilge, step n/7, checklist)
+ * Grafik guide for "İlk makalem": one panel (Dr. Bilge, step n/7, checklist)
  * plus a spotlight with a gold ring and a callout on exactly one target.
  */
 export function GrafikTutorial({ route }: { route: string }) {
@@ -239,7 +239,7 @@ export function GrafikTutorial({ route }: { route: string }) {
     n: plan.step,
     total: LESSON_STEPS,
   });
-  const advisor = x("Dr. Ece Bilge|Dr. Alex Sage");
+  const advisor = x("Dr. Bilge|Dr. Sage");
   const finish = () => navigate("/");
   const week = useWeekLine();
   const goal = goalRecord(view).current;

@@ -2,7 +2,7 @@
 
 ## Hedefler ve başarılar
 
-**Hedefler ve başarılar** sayfası masaüstünde ana menüde, telefonda Diğer bölümünde ve oyun rehberinde bulunur. Kurgusal bilimsel danışman Dr. Ece Bilge, bir sonraki hedefi önerir. Cihaz arızası ve 12 haftalık tahminde görünen ödeme açığı önceliklidir. İstediğiniz hedefte Nasıl tamamlarım bölümünü açarak farklı bir sırayla ilerleyebilirsiniz.
+**Hedefler ve başarılar** sayfası masaüstünde ana menüde, telefonda Diğer bölümünde ve oyun rehberinde bulunur. Kurgusal bilimsel danışman Dr. Bilge, bir sonraki hedefi önerir. Cihaz arızası ve 12 haftalık tahminde görünen ödeme açığı önceliklidir. İstediğiniz hedefte Nasıl tamamlarım bölümünü açarak farklı bir sırayla ilerleyebilirsiniz.
 
 Sekiz rozet ilk yayın, kazanılan fon, işe alım, bağımsız doğrulama, konferansa katılım, kabul edilen iş birliği, tamamlanmış kanat ve ödül için verilir. Süresi dolan bir ortaklık ve kurumdan ayrılan çalışan kazanılmış rozeti silmez. Başarıların tarihi o kariyerin görünür kayıtlarından hesaplanır. Geri alma ve yuva yükleme ilgili kariyerin başarılarını da geri getirir.
 

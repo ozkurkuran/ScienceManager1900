@@ -1,4 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { startInText } from "./interface-mode";
+
+test.beforeEach(async ({ page }) => startInText(page));
 for (const width of [390, 1360])
   test("research decisions survive reload " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });

@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import { startInText } from "./interface-mode";
 import { expect, test } from "@playwright/test";
 import type { Lang } from "../apps/web/src/i18n";
 
@@ -14,6 +15,7 @@ const firstNames = {
 
 for (const [lang, [lab, founder]] of Object.entries(firstNames)) {
   test(`new career uses localized names in ${lang}`, async ({ page }) => {
+    await startInText(page);
     await page.addInitScript((language) => {
       localStorage.lang = language;
       Math.random = () => 0;

@@ -2,7 +2,6 @@ import "./career.css";
 import { useEffect, useRef, type ReactNode } from "react";
 import { fields, names as fieldNames } from "../../../../../../packages/content";
 import { LangSelect } from "../../../components/LangSelect";
-import { ModeChoice } from "../../../components/Interface";
 import { SystemStatusBanner } from "../../../components/Shell";
 import { useGame } from "../../../game/client";
 import { useNewCareer, type NewCareerState } from "../../../game/useNewCareer";
@@ -111,7 +110,6 @@ function Top({ c, go, changeLang }: { c: NewCareerState; go: Go; changeLang: (la
       <span className="gc-lang">
         <LangSelect onChange={changeLang} />
       </span>
-      <ModeChoice compact />
       <button type="button" className="gc-topbtn" onClick={() => navigate("/start")}>
         {pick("Ana menü|Main menu")}
       </button>
@@ -135,7 +133,6 @@ function MobileTop({ c, go }: { c: NewCareerState; go: Go }) {
         <b>
           {t("newGame.title")} · {c.step + 1}/3
         </b>
-        <ModeChoice compact />
       </div>
       <ol className="gc-progress" aria-label={t("wizard.step", { i: c.step + 1, n: 3 })}>
         {[0, 1, 2].map((i) => (

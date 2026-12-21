@@ -1,4 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { chooseInterface, startInText } from "./interface-mode";
+
+test.beforeEach(async ({ page }) => startInText(page));
 
 test("Phase A: paper evidence history and annual science report work in Grafik and Metin", async ({
   page,
@@ -38,9 +41,8 @@ test("Phase A: paper evidence history and annual science report work in Grafik a
   await expect(page.getByText("Açılış kasası")).toBeVisible();
 
   // Open Grafik Literature and verify PaperRecord shows Evidence & Reputation History.
-  await page.evaluate(() => localStorage.setItem("sm1900.interface", "graphic"));
+  await chooseInterface(page, "Grafik");
   await page.goto("/#/literature");
-  await page.reload();
   await page.locator(".g-lit").waitFor();
   const papers = page.locator(".g-lit-paper");
   expect(await papers.count()).toBeGreaterThan(0);

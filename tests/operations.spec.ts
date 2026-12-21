@@ -1,4 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
+import { startInText } from "./interface-mode";
+
+test.beforeEach(async ({ page }) => startInText(page));
 
 async function fresh(p: Page) {
   await p.goto("/#/new");

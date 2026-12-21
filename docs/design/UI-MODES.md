@@ -1,6 +1,6 @@
 # Metin ve Grafik arayüzleri
 
-İlk açılışta ve yeni kariyerin ilk adımında oyuncuya iki seçenek sunulur. Her iki üst çubuktan, Ayarlar'dan veya **Alt+G** ile arayüz değiştirilebilir. Seçim yapılana kadar Metin görünür. `sm1900.interface` tarayıcıdaki tercihi tutar. Tercih, oyun kaydına veya çok oyunculu oda komutlarına eklenmez.
+Oyun, tarayıcıda kayıtlı bir tercih yoksa Grafik görünümde açılır. Oyuncu Ayarlar’daki **Oyun arayüzü** bölümünden Grafik veya Metin görünümünü seçebilir. `sm1900.interface` tarayıcıdaki tercihi tutar. Tercih, oyun kaydına veya çok oyunculu oda komutlarına eklenmez.
 
 ## Ortak durum
 
@@ -10,7 +10,7 @@
 
 | Grafik ekranı | Ortak işlemler |
 | --- | --- |
-| Üst çubuk ve masa | Zamanı durdurma, hız seçme, sonraki olaya geçme, haftayı bitirme, odada yenileme ve hazır olma, kararları açma, dil ve arayüz seçme |
+| Üst çubuk ve masa | Zamanı durdurma, hız seçme, sonraki olaya geçme, haftayı bitirme, odada yenileme ve hazır olma, kararları açma ve dil seçme |
 | Main | Projeye başlama, teklif erteleme ve reddetme, cihaz seçme, boş kareye taşıma, kalibrasyon, onarım, satış, kurum programları, izleme, yönetimi devretme ve geri alma |
 | GelenKutusu | Yıl ve kategori seçme, bildirim okuma, aboneliği değiştirme, haberdeki projeyi açma |
 | Arastirma | Teklifleri inceleme, kurul kararları, konu, ekip, cihaz ve yöntem seçme, taslak saklama ve silme, proje başlatma |

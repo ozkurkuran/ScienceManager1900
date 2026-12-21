@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { chooseInterface, startInText } from "./interface-mode";
 
 for (const [width, headings, links] of [
   [1239, ["Sistem"], 7],
@@ -8,7 +9,6 @@ for (const [width, headings, links] of [
   test(`graphic menu lists only what the dock hides at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/#/");
-    await page.locator(".mode-prompt").getByRole("button", { name: "Grafik" }).click();
 
     const desk = page.getByRole("navigation", { name: "Çalışma masası" });
     const toggle = desk.getByRole("button", { name: "Menü" });
@@ -43,15 +43,6 @@ for (const [width, headings, links] of [
 test("career setup starts below the header and fills a tall viewport", async ({ page }) => {
   await page.setViewportSize({ width: 1239, height: 1260 });
   await page.goto("/#/new");
-  const setup = page.locator(".setup");
-  const panel = setup.locator(".setup-panel");
-  await expect(panel).toBeVisible();
-  expect((await panel.boundingBox())!.y).toBeLessThan(80);
-  const textStage = (await setup.boundingBox())!;
-  expect(textStage.y + textStage.height).toBeGreaterThanOrEqual(1260);
-
-  await panel.getByRole("button", { name: "Grafik" }).click();
-  // Grafik draws its own full-screen flow: no game dock, the step panel fills the height.
   const flow = page.locator(".graphic.g-career");
   await expect(flow).toBeVisible();
   await expect(page.locator(".g-desk")).toHaveCount(0);
@@ -93,7 +84,6 @@ test("career setup starts below the header and fills a tall viewport", async ({ 
 test("clicking the device sprite and holding the week button give visible feedback", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#/");
-  await page.locator(".mode-prompt").getByRole("button", { name: "Grafik" }).click();
   const room = page.locator(".observatory");
   const pin = room.locator('.v4-pin[data-kind="device"]').first();
   await pin.click();
@@ -110,39 +100,38 @@ test("clicking the device sprite and holding the week button give visible feedba
   await expect(date).not.toHaveText(before!);
 });
 
-for (const width of [1360, 390])
-  test(
-    "switch interfaces and keep device layout " + width,
-    async ({ page }) => {
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto("/#/new");
-      await page.getByRole("radio", { name: "Serbest oyun" }).check();
-      await page.getByRole("radio", { name: "Fizik", exact: true }).check();
-      for (let i = 0; i < 2; i++)
-        await page.getByRole("button", { name: "İleri" }).click();
-      await page.getByRole("button", { name: "Kariyeri başlat" }).click();
-      const choice = page.locator(".interface-choice.mini").first();
-      await expect(choice.getByText("Metin")).toHaveAttribute(
-        "aria-pressed",
-        "true",
-      );
-      await choice.getByText("Grafik").click();
-      const desk = page.locator(".scene-desk");
-      await expect(desk.locator(".legend-keys")).toContainText("Çevresel etki alanı · Manyetik alan");
-      const pin = desk.locator('.v4-pin[data-kind="device"]').first();
-      await pin.press("Enter");
-      await expect(desk.locator(".device-panel")).toBeVisible();
-      await expect(pin).toHaveAttribute("aria-pressed", "true");
-      await expect
-        .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
-        .toBeLessThanOrEqual(width);
-      await choice.getByText("Metin").click();
-      await expect(desk).toHaveCount(0);
-      await choice.getByText("Grafik").click();
-      await expect(desk.locator('.v4-pin[data-kind="device"]').first()).toHaveAttribute("aria-pressed", "true");
-      await page.reload();
-      await expect(desk.locator('.v4-pin[data-kind="device"]').first()).toBeVisible();
-      await page.locator('.g-desk > a[href="#/research"]').click();
-      await expect(page).toHaveURL(/#\/research$/);
-    },
-  );
+for (const width of [1360, 390]) {
+  test("graphics are the default and only Settings changes the interface at " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/play");
+    await expect(page.locator(".observatory")).toBeVisible();
+    await expect(page.locator(".interface-choice")).toHaveCount(0);
+    await page.keyboard.press("Alt+g");
+    await expect(page.locator(".observatory")).toBeVisible();
+
+    await page.goto("/#/new");
+    await expect(page.locator(".g-career")).toBeVisible();
+    await expect(page.locator(".interface-choice")).toHaveCount(0);
+
+    await chooseInterface(page, "Metin");
+    const choice = page.locator(".interface-choice");
+    await expect(choice.getByRole("button", { name: "Metin" })).toHaveAttribute("aria-pressed", "true");
+    await page.goto("/#/new");
+    await expect(page.locator(".setup-panel")).toBeVisible();
+    await expect(page.locator(".interface-choice")).toHaveCount(0);
+    await page.reload();
+    await expect(page.locator(".setup-panel")).toBeVisible();
+
+    await chooseInterface(page, "Grafik");
+    await page.goto("/play#/");
+    await expect(page.locator(".observatory")).toBeVisible();
+    await page.reload();
+    await expect(page.locator(".observatory")).toBeVisible();
+  });
+}
+
+test("returning text players keep their saved preference", async ({ page }) => {
+  await startInText(page);
+  await page.goto("/play");
+  await expect(page.locator(".app-desktop")).toBeVisible();
+});

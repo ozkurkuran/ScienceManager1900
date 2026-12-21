@@ -4,7 +4,6 @@ for (const width of [390, 1440]) {
   test("graphic advisor and journal comparison " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 850 });
     await page.goto("/#/new");
-    await page.locator(".mode-prompt button").nth(1).click();
     await page.getByRole("radio", { name: "Serbest oyun" }).check();
     await page.getByRole("radio", { name: "Fizik", exact: true }).check();
     for (const name of ["İleri", "İleri"])
@@ -14,7 +13,7 @@ for (const width of [390, 1440]) {
     const advisor = page.locator(".g-advisor");
     const toggle = advisor.locator(".g-advisor-toggle");
     await toggle.click();
-    await expect(toggle).toContainText("Dr. Ece Bilge");
+    await expect(toggle).toContainText("Dr. Bilge");
     await toggle.click();
     await page.reload();
     await expect(toggle).toContainText("Ne yapmalıyım?");
@@ -88,7 +87,7 @@ for (const width of [390, 1440]) {
     await expect(explanation).toContainText("Önce revizyon gerekir");
     await explanation.focus();
     await page.keyboard.press("Enter");
-    await expect(annales.getByText("Dr. Ece Bilge", { exact: true })).toBeVisible();
+    await expect(annales.getByText("Dr. Bilge", { exact: true })).toBeVisible();
     await expect(annales.getByText(/ilk inceleme revizyonla sonuçlanır/)).toBeVisible();
     await expect(annales.getByText(/Bütün ölçümler aynı gruptan/)).toBeVisible();
     await explanation.click();
@@ -106,7 +105,6 @@ for (const width of [390, 1440]) {
 test("plant community review explains why five readings still carry higher risk", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#/new");
-  await page.locator(".mode-prompt button").nth(1).click();
   const click = (name: string | RegExp) => page.getByRole("button", { name, exact: typeof name === "string" }).first().click();
   await page.getByRole("radio", { name: "Serbest oyun" }).check();
   await page.getByRole("radio", { name: "Biyoloji", exact: true }).check();
@@ -137,4 +135,26 @@ test("plant community review explains why five readings still carry higher risk"
   await publish.click();
   await expect(nova.getByText("Ret riski düşük", { exact: true })).toBeVisible();
   await expect(nova.getByText(/2 bağımsız gruba/)).toBeVisible();
+});
+
+test("the advisor has a full introduction and a short localized name during play", async ({ page }) => {
+  await page.goto("/#/new");
+  await page.getByRole("radio", { name: "Fizik", exact: true }).check();
+  for (let step = 0; step < 2; step++)
+    await page.getByRole("button", { name: "İleri", exact: true }).click();
+  await expect(page.locator(".gc-lead")).toContainText("Dr. Ece Bilge");
+  await page.getByRole("combobox", { name: "Dil" }).first().selectOption("en");
+  await expect(page.locator(".gc-lead")).toContainText("Dr. Ece Sage");
+
+  await page.goto("/#/goals");
+  const mentor = page.locator(".mentor");
+  await expect(mentor).toContainText("Dr. Sage");
+  const languages = page.locator(".g-lang select");
+  for (const [language, name] of [
+    ["de", "Dr. Weise"], ["fr", "Dre Sage"], ["es", "Dra. Sabia"],
+    ["nl", "dr. Wijze"], ["it", "Dott.ssa Saggia"], ["tr", "Dr. Bilge"],
+  ]) {
+    await languages.selectOption(language);
+    await expect(mentor).toContainText(name);
+  }
 });

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { startInText } from "./interface-mode";
 
 test.use({ baseURL: "http://127.0.0.1:4173" });
 const settings = "/play#/system/settings";
@@ -82,6 +83,7 @@ for (const [width, path] of [
 ] as const) {
   test(`play options at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 720 });
+    await startInText(page);
     await page.goto(path);
     const install = page.getByRole("button", { name: "Uygulama olarak yükle" });
     await expect(install).toBeInViewport();

@@ -1,8 +1,8 @@
 import { test, expect } from "@playwright/test";
+import { chooseInterface } from "./interface-mode";
 test.use({ viewport: { width: 1200, height: 850 } });
 test("a hired historical scientist shows an archive card, not a portrait, in graphics mode", async ({ page }) => {
   await page.goto("/#/new");
-  await page.locator(".mode-prompt button").nth(1).click();
   await page.getByRole("radio", { name: "Serbest oyun" }).check();
   await page.getByRole("radio", { name: "Fizik", exact: true }).check();
   for (let n = 0; n < 2; n++) await page.getByRole("button", { name: "İleri", exact: true }).click();
@@ -21,7 +21,6 @@ test("a hired historical scientist shows an archive card, not a portrait, in gra
 });
 test("the lab scene roster shows a monogram and the text-mode staff table keeps the sketch", async ({ page }) => {
   await page.goto("/#/new");
-  await page.locator(".mode-prompt button").nth(1).click();
   await page.getByRole("radio", { name: "Serbest oyun" }).check();
   await page.getByRole("radio", { name: "Fizik", exact: true }).check();
   for (let n = 0; n < 2; n++) await page.getByRole("button", { name: "İleri", exact: true }).click();
@@ -34,7 +33,7 @@ test("the lab scene roster shows a monogram and the text-mode staff table keeps 
   await page.goto("/#/labs");
   await expect(page.locator(".lab-roster .g-medallion-small").filter({ hasText: "AE" })).toBeVisible();
   await expect(page.locator(".lab-roster .sketch-small")).toHaveCount(0);
-  await page.keyboard.press("Alt+g");
+  await chooseInterface(page, "Metin");
   await page.goto("/#/staff");
   await expect(page.locator('table .sketch-small img[alt="Albert Einstein"]')).toBeVisible();
 });

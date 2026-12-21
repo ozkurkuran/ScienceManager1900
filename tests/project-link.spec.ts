@@ -1,9 +1,9 @@
 import { test, expect } from "@playwright/test";
+import { startInText } from "./interface-mode";
 
 async function startProject(page: import("@playwright/test").Page, width: number) {
   await page.setViewportSize({ width, height: 850 });
   await page.goto("/#/new");
-  await page.locator(".mode-prompt button").nth(1).click();
   await page.getByRole("radio", { name: "Serbest oyun" }).check();
   await page.getByRole("radio", { name: "Fizik", exact: true }).check();
   for (const name of ["İleri", "İleri"]) await page.getByRole("button", { name, exact: true }).click();
@@ -61,6 +61,7 @@ test("single-page sections show the sub-tab row with a breadcrumb", async ({ pag
 });
 
 test("text interface scrolls a project deep link to its section", async ({ page }) => {
+  await startInText(page);
   await page.goto("/#/research/proposals");
   await page.getByRole("button", { name: /Projeyi başlat/ }).first().click();
   await expect(page).toHaveURL(/#\/research\/\d+$/);

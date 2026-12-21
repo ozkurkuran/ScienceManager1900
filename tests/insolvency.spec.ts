@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { chooseInterface } from "./interface-mode";
 import { execFileSync } from "node:child_process";
 
 for (const [mode, width] of [
@@ -21,11 +22,8 @@ for (const [mode, width] of [
       `,
       ]);
       await page.setViewportSize({ width, height: 850 });
+      if (mode === "Metin") await chooseInterface(page, mode);
       await page.goto("/#/system");
-      await page
-        .getByRole("button", { name: mode, exact: true })
-        .first()
-        .click();
       await page.locator("input[type=file]").setInputFiles({
         name: "last-week.json",
         mimeType: "application/json",

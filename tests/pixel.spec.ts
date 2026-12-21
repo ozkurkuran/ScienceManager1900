@@ -1,4 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
+import { startInText } from "./interface-mode";
+
+test.beforeEach(async ({ page }) => startInText(page));
 
 /** Pixel art must only ever be shown at a whole-number scale of its art size. */
 async function integerScale(page: Page) {

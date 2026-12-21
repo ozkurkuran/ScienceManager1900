@@ -3,7 +3,6 @@ test.use({ viewport: { width: 1200, height: 850 }, hasTouch: true });
 
 async function graphicCareer(page: Page) {
   await page.goto("/#/new");
-  await page.locator(".mode-prompt button").nth(1).click();
   await page.getByRole("radio", { name: "Serbest oyun" }).check();
   await page.getByRole("radio", { name: "Fizik", exact: true }).check();
   for (let n = 0; n < 2; n++)

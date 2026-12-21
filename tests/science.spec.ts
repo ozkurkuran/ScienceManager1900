@@ -1,4 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
+import { chooseInterface, startInText } from "./interface-mode";
+
+test.beforeEach(async ({ page }) => startInText(page));
 
 const newCareer = async (page: Page, field = "Fizik") => {
   await page.goto("/#/new");
@@ -104,9 +107,8 @@ test("new research on a started topic explains what to do instead of setup block
   await expect(page).toHaveURL(/#\/research\/\d+/);
   const q = page.url().match(/research\/(\d+)/)![1];
   for (const mode of ["Metin", "Grafik"]) {
+    await chooseInterface(page, mode);
     await page.goto("/#/research/new/" + q);
-    const toggle = page.getByRole("button", { name: mode, exact: true }).first();
-    if (await toggle.isVisible()) await toggle.click();
     await expect(page.locator("#new-q optgroup[label='Başlatıldı'] option")).toHaveCount(1);
     const guide = page.locator("[data-started-topic]");
     await expect(guide).toContainText("Bu konuda projen zaten var.");
@@ -123,8 +125,9 @@ test("the next-step button leads to new research, then advances time in one clic
   await page.setViewportSize({ width: 1440, height: 900 });
   await newCareer(page, "Matematik");
   for (const mode of ["Metin", "Grafik"]) {
-    const toggle = page.getByRole("button", { name: mode, exact: true }).first();
-    if (await toggle.isVisible()) await toggle.click();
+    const route = page.url();
+    await chooseInterface(page, mode);
+    await page.goto(route);
     const date = page.locator(mode === "Metin" ? ".clock-date" : ".g-date").first();
     const next = page.locator("[data-next-step]").first();
     if (mode === "Metin") {

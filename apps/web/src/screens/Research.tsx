@@ -177,7 +177,7 @@ export function ProposalCard({ q }: { q: number }) {
       </div>
       {issues.length > 0 && (
         <details className="evidence-advice">
-          <summary>{pick("Ece’ye sor · Başlangıç koşulları|Ask Alex · Start requirements")}</summary>
+          <summary>{pick("Dr. Bilge’ye sor · Başlangıç koşulları|Ask Dr. Sage · Start requirements")}</summary>
           <BlockerList issues={issues} />
         </details>
       )}
@@ -968,11 +968,11 @@ export function ResearchDetail({
                             : t(high ? "research.risky" : "research.safer")}
                         </Chip>
                       )}
-                      <span>{pick("Ece’ye sor|Ask Alex")}</span>
+                      <span>{pick("Dr. Bilge’ye sor|Ask Dr. Sage")}</span>
                     </span>
                   </summary>
                   <div className="referee-advisor journal-advice-body">
-                    <strong>{pick("Dr. Ece Bilge|Dr. Alex Sage")}</strong>
+                    <strong>{pick("Dr. Bilge|Dr. Sage")}</strong>
                     <p>{assessment.result}</p>
                     {assessment.expectedRevision && (
                       <p>{pick("Bu dosyayı şimdi gönderirsen ilk inceleme revizyonla sonuçlanır.|If you submit this file now, the first review will request a revision.")}</p>
@@ -1082,7 +1082,7 @@ export function ResearchDetail({
       <p className="label">{t("evidence.title")}</p>
       <EvidenceLadder level={level} compact={graphic} />
       <details className="evidence-advice">
-        <summary>{pick("Ece’ye sor · Ölçümleri yorumla|Ask Alex · Interpret the readings")}</summary>
+        <summary>{pick("Dr. Bilge’ye sor · Ölçümleri yorumla|Ask Dr. Sage · Interpret the readings")}</summary>
         <p>{evidenceAdvice.result} {evidenceAdvice.groupReason}</p>
         {active(p) && evidenceAdvice.strengthen.map((step) => <p key={step}>{step}</p>)}
       </details>

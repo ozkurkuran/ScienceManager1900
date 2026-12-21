@@ -35,8 +35,6 @@ import {
 } from "./ui/metin";
 import {
   InterfaceProvider,
-  ModeChoice,
-  ModePrompt,
   useInterface,
 } from "./components/Interface";
 import { Events } from "./ui/grafik/Events";
@@ -201,7 +199,7 @@ function Layout({ settings, update }: { settings: Settings; update: Update }) {
   const g = useGame();
   const { t } = useI18n();
   const route = useRoute();
-  const { mode, ask } = useInterface();
+  const { mode } = useInterface();
   const graphic = mode === "graphic";
   const tutorial = useTutorial() && !g.room && !g.view?.over;
   const board = boardFor(route);
@@ -319,11 +317,7 @@ function Layout({ settings, update }: { settings: Settings; update: Update }) {
           total={decisions.length}
           lang={changeLang}
         />
-      ) : setup ? (
-        <div className="setup-toggle">
-          <ModeChoice compact />
-        </div>
-      ) : (
+      ) : !setup && (
         <TextHeader
           mobile={isMobile}
           landscape={landscape}
@@ -346,7 +340,6 @@ function Layout({ settings, update }: { settings: Settings; update: Update }) {
           <SystemStatusBanner />
           {!setup && over && <GameOverNotice route={route} />}
           {!setup && !graphic && <WeekReport key={g.sessionRevision} />}
-          {!tutorial && ask && route !== "/system/settings" && <ModePrompt />}
           {!graphic && !setup && (
             <TextPanels
               route={route}

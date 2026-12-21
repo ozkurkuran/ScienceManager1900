@@ -1,14 +1,11 @@
 import { test, expect } from "@playwright/test";
+import { chooseInterface, startInText } from "./interface-mode";
 
 test("graphical market compares equipment and confirms a stock purchase", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#/devices/market");
-  await page
-    .getByRole("button", { name: "Grafik", exact: true })
-    .first()
-    .click();
   const market = page.locator(".gm-page");
   const inventory = market.locator(".gm-shelf .gm-unit");
   await expect(inventory.first()).toBeVisible();
@@ -62,7 +59,7 @@ test("graphical market compares equipment and confirms a stock purchase", async 
     .click();
   await expect(inventory).toHaveCount(count + 1);
 
-  await page.getByRole("button", { name: "Metin", exact: true }).click();
+  await chooseInterface(page, "Metin");
   await page.goto("/#/research/new");
   await page.locator(".compare > summary").click();
   await expect(page.locator(".compare")).toContainText(
@@ -77,10 +74,6 @@ test("mobile market moves between catalogue, device, purchase and inventory", as
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/#/devices/market");
-  await page
-    .getByRole("button", { name: "Grafik", exact: true })
-    .first()
-    .click();
   const market = page.locator(".gm-page");
   await market
     .getByRole("button", { name: "Bende olmayan", exact: true })
@@ -127,6 +120,7 @@ test("mobile market moves between catalogue, device, purchase and inventory", as
 test("market focuses the comparison on a selected medical topic", async ({
   page,
 }) => {
+  await startInText(page);
   await page.goto("/#/new");
   await page.getByRole("radio", { name: "Serbest oyun" }).check();
   await page.getByRole("radio", { name: "Tıp", exact: true }).check();

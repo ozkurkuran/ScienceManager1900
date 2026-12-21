@@ -349,13 +349,13 @@ function HeaderLinks({ p, openFile }: { p: Project; openFile: (s: FileSectionId)
   );
 }
 
-/** Dr. Ece Bilge's note with her portrait; collapses to the guide's one-line button. */
+/** Dr. Bilge's note with her portrait; collapses to the guide's one-line button. */
 function Advisor({ children }: { children: ReactNode }) {
   const { pick } = useI18n();
   if (!children) return null;
   return (
     <div className="pj-advisor">
-      <img src={ece} alt={pick("Danışman Dr. Ece Bilge|Advisor Dr. Alex Sage")} width={48} height={64} />
+      <img src={ece} alt={pick("Danışman Dr. Bilge|Advisor Dr. Sage")} width={48} height={64} />
       {children}
     </div>
   );
@@ -525,7 +525,7 @@ export function ProjectWorkspace({ p, advisor }: { p: Project; advisor: ReactNod
   const staircase = (
     <Staircase level={level} previous={previous} vertical={mobile}>
       <details className="evidence-advice pj-ask-details">
-        <summary>{pick("Ece’ye sor · Ölçümleri yorumla|Ask Alex · Interpret the readings")}</summary>
+        <summary>{pick("Dr. Bilge’ye sor · Ölçümleri yorumla|Ask Dr. Sage · Interpret the readings")}</summary>
         <p>
           {evidenceAdvice.result} {evidenceAdvice.groupReason}
         </p>

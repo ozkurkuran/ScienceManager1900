@@ -413,7 +413,7 @@ export function Guide({
   };
   const hint = show ? next() : null;
   const lesson = !guided && !papers.length && route === "/" && <Link to="/first-paper">{x("İlk makalem · Adım adım|My first paper · Step by step")}</Link>;
-  const advisor = x("Dr. Ece Bilge|Dr. Alex Sage");
+  const advisor = x("Dr. Bilge|Dr. Sage");
   const journals = p && (!detail || p === viewed) && acts.some((c) => c.type === "submit" && c.q === p.q) && (
     <JournalButton q={p.q} />
   );

@@ -1,4 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { startInText } from "./interface-mode";
+
+test.beforeEach(async ({ page }) => startInText(page));
 test("landscape status, grouped menu, split views and rotation", async ({
   page,
 }) => {

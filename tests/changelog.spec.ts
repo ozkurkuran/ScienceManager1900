@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { chooseInterface, startInText } from "./interface-mode";
 import { readFileSync } from "node:fs";
 import type releasesData from "../apps/web/src/releases.json";
 
@@ -13,7 +14,6 @@ for (const width of [375, 1360]) {
   test(`shows the running version in both views at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 820 });
     await page.goto("/#/research");
-    await page.locator(".mode-prompt").getByRole("button", { name: "Grafik" }).click();
 
     const version = `v${releases[0].version}`;
     const graphicVersion = page.locator(".g-top").getByRole("link", {
@@ -24,13 +24,15 @@ for (const width of [375, 1360]) {
     await graphicVersion.click();
     await expect(page).toHaveURL(/#\/changelog$/);
 
-    await page.keyboard.press("Alt+g");
+    await chooseInterface(page, "Metin");
+    await page.goto("/#/changelog");
     const textHeader = page.locator(width < 600 ? ".m-header" : ".topbar");
     await expect(textHeader.getByText(version, { exact: false }).first()).toBeInViewport();
   });
 
   test(`localized release history at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 820 });
+    await startInText(page);
     await page.goto("/#/start");
     await expect(page.locator(".start-panel .eyebrow")).toContainText(
       `v${releases[0].version} · ${releases[0].name[0]}`,
@@ -75,6 +77,7 @@ for (const width of [375, 1360]) {
 test("version stays visible during setup, play, scrolling and rotation", async ({
   page,
 }) => {
+  await startInText(page);
   const version = "v" + releases[0].version;
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/#/new");

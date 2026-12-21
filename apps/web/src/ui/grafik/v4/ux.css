@@ -495,9 +495,6 @@
   .graphic .g-top .g-end {
     padding-inline: 10px;
   }
-  .graphic .g-top .mode-choice.mini button {
-    padding: 0 6px;
-  }
   /* Dock: all slots stay, labels shrink instead of wrapping. */
   .graphic :is(.g-desk > .g-desk-link, .g-desk-slot > .g-desk-link, .g-desk > .g-desk-menu) {
     font-size: 11.5px;

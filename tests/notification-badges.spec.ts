@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { startInText } from "./interface-mode";
 import { readFileSync } from "node:fs";
 const releases: { version: string }[] = JSON.parse(
   readFileSync("apps/web/src/releases.json", "utf8"),
@@ -22,6 +23,7 @@ test("graphic sub-tabs count unread updates until the tab is opened", async ({ p
 });
 
 test("more than 20 updates offer one button that marks them all read", async ({ page }) => {
+  await startInText(page);
   await page.setViewportSize({ width: 1360, height: 850 });
   await page.goto("/#/");
   // An old "last seen" release leaves many release notes unread.

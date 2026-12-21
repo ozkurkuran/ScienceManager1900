@@ -1,9 +1,11 @@
 import { test, expect } from "@playwright/test";
+import { startInText } from "./interface-mode";
 test("local room", async ({ browser }) => {
   const contexts = await Promise.all([1, 2, 3].map(() => browser.newContext()));
   const [a, b, c] = await Promise.all(contexts.map((x) => x.newPage()));
   const room = "local" + Date.now(),
     url = "/?room=" + room;
+  await Promise.all([startInText(a), startInText(b)]);
   await a.goto(url);
   await a.getByText("Projeyi başlat").first().waitFor();
   await b.goto(url);

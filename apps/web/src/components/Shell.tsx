@@ -1,5 +1,4 @@
 import { NextStep } from "./NextStep";
-import { ModeChoice } from "./Interface";
 import { labName } from "../game/identity";
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
@@ -51,7 +50,6 @@ export function TopBar({
   const disabled = g.isBusy || v.over;
   return (
     <header className="topbar">
-      <ModeChoice compact/>
       <button
         type="button"
         className="icon-btn nav-toggle"
@@ -225,7 +223,6 @@ export function MobileHeader({
   if (landscape)
     return (
       <header className="wide-status">
-        <ModeChoice compact/>
         <Link to="/" className="wide-date">
           <strong className="m-date">{day(v.t)}</strong>
           <span>
@@ -273,7 +270,6 @@ export function MobileHeader({
         "m-header" + (slim ? " slim" : "") + (collapsed ? " collapsed" : "")
       }
     >
-      {slim && <ModeChoice compact/>}
       {slim && (
         <button
           type="button"
@@ -321,7 +317,6 @@ export function MobileHeader({
               {labName(v, v.lab.id)}
             </p>
           </div>
-          <ModeChoice compact/>
           <div className="m-brand-row">
             <LangSelect onChange={onLang} />
             <p className="m-brand">

@@ -37,10 +37,8 @@ test("B1–B7 Career Map, multi-field share plan, identity, and maintenance UI (
 
   // Switch to English and check mobile 375px viewport
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/#/settings");
-  const langSelect = page.locator("select").first();
-  await langSelect.waitFor({ state: "visible" });
-  await langSelect.selectOption("en");
+  await page.goto("/#/system/settings");
+  await page.getByRole("button", { name: "English", exact: true }).click();
   await page.goto("/#/career");
   await expect(
     page.getByText("Scientific career map, identity and maintenance"),

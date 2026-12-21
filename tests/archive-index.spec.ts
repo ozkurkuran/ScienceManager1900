@@ -1,4 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { chooseInterface, startInText } from "./interface-mode";
+
+test.beforeEach(async ({ page }) => startInText(page));
 
 test("research index distinguishes topic links, career totals and bibliography", async ({
   page,
@@ -26,11 +29,8 @@ test("research index distinguishes topic links, career totals and bibliography",
   await expect(dialog.getByRole("status")).toHaveText("4701 sonuç");
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
-  await page.evaluate(() =>
-    localStorage.setItem("sm1900.interface", "graphic"),
-  );
+  await chooseInterface(page, "Grafik");
   await page.goto("/#/literature");
-  await page.reload();
   await page.getByRole("tab", { name: "Dönem ve tarih" }).click();
   await page.setViewportSize({ width: 390, height: 820 });
   await page.getByRole("tab", { name: "Dönem", exact: true }).waitFor();

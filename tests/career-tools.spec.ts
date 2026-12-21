@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { startInText } from "./interface-mode";
 
 for (const width of [390, 1440])
   test(
@@ -11,9 +12,8 @@ for (const width of [390, 1440])
         page.getByRole("button", { name, exact: true }).first();
       const free = () =>
         page.getByRole("radio", { name: "Serbest oyun" }).check();
+      if (width === 390) await startInText(page);
       await page.goto("/#/new");
-      if (width === 1440)
-        await page.locator(".mode-prompt button").nth(1).click();
       await free();
       await page.getByRole("radio", { name: "Kimya", exact: true }).check();
       await button("İleri").click();
@@ -76,6 +76,7 @@ for (const width of [390, 1440])
   );
 
 test("targeted advancement in free play", async ({ page }) => {
+  await startInText(page);
   await page.goto("/#/new");
   await page.getByRole("radio", { name: "Fizik", exact: true }).check();
   await page.getByRole("radio", {name:"Serbest oyun"}).check();

@@ -123,11 +123,11 @@ export function JournalCovers({ p }: { p: Project }) {
                           : t(high ? "research.risky" : "research.safer")}
                       </span>
                     )}
-                    <span className="pj-ask">{pick("Ece’ye sor|Ask Alex")}</span>
+                    <span className="pj-ask">{pick("Dr. Bilge’ye sor|Ask Dr. Sage")}</span>
                   </span>
                 </summary>
                 <div className="referee-advisor journal-advice-body">
-                  <strong>{pick("Dr. Ece Bilge|Dr. Alex Sage")}</strong>
+                  <strong>{pick("Dr. Bilge|Dr. Sage")}</strong>
                   <p>{assessment.result}</p>
                   {assessment.expectedRevision && (
                     <p>

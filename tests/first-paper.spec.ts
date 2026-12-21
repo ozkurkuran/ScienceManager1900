@@ -1,13 +1,13 @@
 import { test, expect } from "@playwright/test";
+import { startInText } from "./interface-mode";
 
 for (const width of [390, 1440, 1360, 375])
   test("guided first paper " + width, async ({ page }) => {
     // Up to 40 guided steps: on a busy machine this flow can outlast the default 60 s.
     test.slow();
     await page.setViewportSize({ width, height: 820 });
+    if (width === 390 || width === 1360) await startInText(page);
     await page.goto("/#/new");
-    if (width === 1440 || width === 375)
-      await page.locator(".mode-prompt button").nth(1).click();
     await page.getByRole("radio", { name: width === 1360 ? "Biyoloji" : "Fizik", exact: true }).check();
     for (const name of ["İleri", "İleri"])
       await page.getByRole("button", { name, exact: true }).click();
@@ -49,6 +49,7 @@ for (const width of [390, 1440, 1360, 375])
 
 for (const field of ["Fizik", "Kimya", "Biyoloji", "Tıp", "Matematik"]) {
   test("tutorial and free play in " + field, async ({ page }) => {
+    await startInText(page);
     for (const guided of [false, true]) {
       await page.goto("/#/new");
       const tutorial = page.getByRole("radio", { name: "Öğreticili oyun" });
