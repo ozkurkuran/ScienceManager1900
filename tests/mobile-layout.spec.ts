@@ -76,17 +76,22 @@ test("mobile management layout, pins, lists, rotation and reset", async ({
   await fits();
   await go("");
   await page.locator(".mini-clock").waitFor();
-  await page.locator(".mini-clock button").nth(1).click();
-  await expect(page.locator(".mini-clock button").nth(1)).toHaveAttribute(
+  const clockBar = page.locator(".mini-clock");
+  const pause = clockBar.getByRole("button", { name: "Duraklat" });
+  await expect(pause).toHaveCount(0);
+  await clockBar.getByRole("button", { name: "Zaman seçenekleri" }).click();
+  await clockBar.getByRole("button", { name: "Hız ×1" }).click();
+  await expect(clockBar.getByRole("button", { name: "Hız ×1" })).toHaveAttribute(
     "aria-pressed",
     "true",
   );
+  await expect(pause).toBeVisible();
+  await fits();
+  // Leaving the desk pauses the clock.
   await go("more");
   await go("");
-  await expect(page.locator(".mini-clock button").first()).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await clockBar.waitFor();
+  await expect(pause).toHaveCount(0);
   for (const [width, height] of [
     [320, 700],
     [375, 812],

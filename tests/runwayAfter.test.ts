@@ -16,6 +16,15 @@ describe("runwayAfter", () => {
     expect(after).toBe(runway(lab.cash - cost, burn({ ...lab, staff: [...lab.staff, slot] })));
     expect(after!).toBeLessThanOrEqual(runway(lab.cash - cost, burn(lab))!);
   });
+  test("a device adds its idle and upkeep costs", () => {
+    const lab = createWorld("1900", 1, true, true).labs[0];
+    const model = lab.devices[0].model;
+    const extra = Array.from({ length: 6 }, () => ({ ...lab.devices[0] }));
+    const full = { ...lab, devices: [...lab.devices, ...extra] };
+    const bought = { ...full, devices: [...full.devices, { ...lab.devices[0] }] };
+    expect(burn(bought)).toBeGreaterThan(burn(full));
+    expect(runwayAfter(full, { cost: 100, buy: model })).toBe(runway(full.cash - 100, burn(bought)));
+  });
   test("the lab itself is not changed", () => {
     const staff = [...lab.staff];
     runwayAfter(lab, { cost: 50, hire: slot });

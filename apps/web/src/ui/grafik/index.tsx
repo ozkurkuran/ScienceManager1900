@@ -1,8 +1,9 @@
 import { splitRoute } from "../../routeQuery";
 import { NextStep } from "../../components/NextStep";
+import { ContinueButton, PauseButton, TimeMenu } from "../../components/TimeControls";
 import { LangSelect } from "../../components/LangSelect";
 import { useState, useEffect, useRef } from "react";
-import { Pause, ChevronsRight, StepForward, Menu, X, Globe, Landmark } from "lucide-react";
+import { StepForward, Menu, X, Globe, Landmark } from "lucide-react";
 import { type Lang, useI18n } from "../../i18n";
 import { useView } from "../../game/client";
 import { groups, MarkAllRead } from "../../components/Navigation";
@@ -66,44 +67,20 @@ export function GraphicHeader({
         <>
           {!g.room ? (
             <div className="g-clock" role="group" aria-label={t("top.time")}>
-              <button
-                title={t("top.pause")}
-                aria-label={t("top.pause")}
-                onClick={() => g.setSpeed(0)}
-                aria-pressed={!g.speed}
-              >
-                <Pause size={16} />
-              </button>
-              {SPEEDS.map((n) => (
-                <button
-                  key={n}
-                  className="g-speed"
-                  aria-pressed={g.speed === n}
-                  aria-label={pick("Hız|Speed") + " ×" + n}
-                  disabled={v.over}
-                  onClick={() => g.setSpeed(n)}
-                >
-                  ×{n}
-                </button>
-              ))}
-              <button
-                title={t("top.nextEventHint")}
-                aria-label={t("top.nextEvent")}
-                disabled={disabled}
-                onClick={g.nextEvent}
-              >
-                <ChevronsRight size={17} />
-              </button>
+              <PauseButton className="g-pause" />
+              <ContinueButton className="g-go" />
               <button
                 className="g-end"
+                title={t("top.endWeek")}
                 aria-label={t("top.endWeek")}
                 aria-busy={g.isBusy}
                 disabled={disabled}
                 onClick={g.endWeek}
               >
-                <StepForward size={16} />
-                <span>{t("top.endWeek")}</span>
+                <StepForward size={16} aria-hidden />
+                <span>{t("common.weeksShort", { n: 1 })}</span>
               </button>
+              <TimeMenu className="g-time-more" />
               <NextStep className="g-next" compact />
             </div>
           ) : (
@@ -148,7 +125,6 @@ export function GraphicHeader({
     </header>
   );
 }
-const SPEEDS = [1, 4, 16] as const;
 const items = groups.flatMap(([group, links]) =>
   links.map((link) => ({ ...link, group })),
 );

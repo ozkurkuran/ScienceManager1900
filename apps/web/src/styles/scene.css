@@ -79,11 +79,11 @@
 .g-desk button {
   cursor: pointer;
 }
-.g-top button:not([aria-pressed="true"], .g-end):hover:enabled,
+.g-top button:not([aria-pressed="true"], .g-go, .g-next):hover:enabled,
 .g-clock select:hover:enabled {
   background: var(--dark-border);
 }
-.g-top .g-end:hover:enabled {
+.g-top .g-go:hover:enabled {
   background: var(--rust-hover);
 }
 .g-clock :disabled {
@@ -146,7 +146,7 @@
   justify-content: center;
   gap: 5px;
 }
-.g-top .g-end {
+.g-top .g-go {
   background: var(--rust);
   color: white;
 }
@@ -415,7 +415,7 @@
   }
 }
 @media (max-width: 365px) {
-  .g-top button[aria-pressed] {
+  .g-top button[aria-pressed]:not(.time-menu-panel button) {
     display: none;
   }
 }
@@ -834,7 +834,7 @@
   }
 }
 @media (max-width: 880px) {
-  .g-top button span {
+  .g-top button:not(.g-go) span {
     display: none;
   }
 }
@@ -1118,9 +1118,7 @@
     padding: 0 10px;
     gap: 6px;
   }
-  .g-top :is(.g-logo, .g-cash, .g-decisions, .g-lang),
-  .g-top .g-clock .g-speed,
-  .g-top .g-clock > button:nth-of-type(n + 5):not(.g-end) {
+  .g-top :is(.g-logo, .g-cash, .g-decisions, .g-lang) {
     display: none;
   }
   .g-calendar {
@@ -1141,12 +1139,15 @@
     min-height: 40px;
     min-width: 44px;
   }
-  .g-top .g-clock .g-end {
+  .g-top .g-clock .g-go {
     padding: 0 12px;
   }
-  .g-top .g-clock .g-end span {
+  .g-top .g-clock .g-go span {
     display: inline;
     font-weight: 600;
+  }
+  .g-top .g-clock .g-end span {
+    display: none;
   }
   .g-l-long {
     display: none;
@@ -1158,11 +1159,6 @@
     display: flex;
   }
   .g-crumb {
-    display: none;
-  }
-}
-@media (max-width: 360px) {
-  .g-top .g-clock .g-end span {
     display: none;
   }
 }
@@ -1190,7 +1186,7 @@
   gap: 6px;
 }
 
-/* "Sıradaki adım" next to End week. */
+/* What to do next, beside the time controls. */
 .g-top .g-next {
   max-width: 240px;
   padding: 0 10px;
@@ -1213,6 +1209,26 @@
 @media (max-width: 760px) {
   .g-top .g-clock .g-next {
     display: none;
+  }
+}
+/* Narrow bars have no room for the shortcut, but a stuck career must still see its way out. */
+@media (max-width: 819px) {
+  .graphic .g-top .g-clock .g-next[data-next-step="unlock"] {
+    position: absolute;
+    inset: calc(100% + 6px) 10px auto;
+    display: flex;
+    max-width: none;
+    justify-content: center;
+  }
+  .graphic .g-top .g-clock .g-next[data-next-step="unlock"] span {
+    display: inline;
+  }
+  .graphic .g-top:has(.g-next[data-next-step="unlock"]) {
+    margin-bottom: 52px;
+  }
+  .g-top .time-menu-panel {
+    right: 0;
+    left: auto;
   }
 }
 /* Room for the next-step button on mid-width screens: the week summary keeps its icon (and aria-label). */

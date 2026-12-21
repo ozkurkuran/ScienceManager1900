@@ -29,6 +29,7 @@ for (const width of [1360, 390])
 
     // Institute and personal reputation side by side.
     await expect(page.getByText("sen 0").first()).toBeVisible();
+    await page.getByRole("button", { name: "Zaman seçenekleri" }).first().click();
     // Phones offer no ×4 or ×16 speed (brief §4).
     await expect(page.getByRole("button", { name: "Hız ×4" })).toHaveCount(
       width < 600 ? 0 : 1,

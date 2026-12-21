@@ -25,7 +25,7 @@ export function WeekReport() {
       </summary>
       <div className="week-report-body">
         <HaltNote/>
-        {location.hash !== '#/' && (view.lab.life?.invitation || news.some(n=>n.kind==='historic')) && <CareerBar compact/>}
+        {location.hash !== '#/' && (view.lab.life?.invitation || news.some(n=>n.kind==='historic')) && <CareerBar />}
         {!projects.length && !news.length && !paidWork.length && <p>{t("week.noActivity")}</p>}
         <ul>
           {projects.map(

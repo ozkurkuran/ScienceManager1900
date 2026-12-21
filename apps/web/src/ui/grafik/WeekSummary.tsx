@@ -357,7 +357,7 @@ function WeekPopover({
               </li>
             ))}
           </ul>
-          {career && <CareerBar compact />}
+          {career && <CareerBar />}
           {next && (
             <p className="g-week-next">
               {pick("Sıradaki beklenen:|Next expected:")} <b>{names.topic(next.q)}</b> ·{" "}

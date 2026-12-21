@@ -14,7 +14,7 @@ Sekiz rozet ilk yayın, kazanılan fon, işe alım, bağımsız doğrulama, konf
 
 Tek oyunculu oyunda ana ekranın ve proje ayrıntısının üstünde Oyun rehberi bulunur. Diğer ekranlarda Ne yapmalıyım düğmesiyle açılır. Küçültme tercihi tarayıcıda kalır.
 
-Önerilen projeyi başlat düğmesi mevcut ekiple başlayabilen düşük kurulum maliyetli bir projeyi gerçekten başlatır. Sıradaki sonuca kadar ilerle ile yeni veriye, hakem incelemesinde ise doğrudan karara ilerleyin. Önemli olaylarda veya 52 hafta sonunda zaman durur. Tek hafta için Haftayı bitir düğmesini kullanın. Her hafta bir ölçüm çıkması gerekmez. İlk derginin ölçüm hedefi karşılandığında gönderim düğmesi açılır. Hakem kararını bekleyin. Ret gelirse ek veri toplayın. Arıza ve ödeme açığı önerileri araştırmadan önce ele alınabilir. Nasıl oynanır bölümünde finansman, araştırma, literatür, yönetim ve kayıt ekranlarına bağlantılar bulunur.
+Önerilen projeyi başlat düğmesi mevcut ekiple başlayabilen düşük kurulum maliyetli bir projeyi gerçekten başlatır. Sıradaki sonuca kadar ilerle ile yeni veriye, hakem incelemesinde ise doğrudan karara ilerleyin. Önemli olaylarda veya 52 hafta sonunda zaman durur. Üst çubuktaki Devam et de aynı biçimde ilerler. Tek hafta için 1 hf düğmesini kullanın. Başlatılabilir konu kalmazsa Yeni konu aç düğmesi, yeni konu açacak uzman ve cihazları maliyetleriyle gösterir. Her hafta bir ölçüm çıkması gerekmez. İlk derginin ölçüm hedefi karşılandığında gönderim düğmesi açılır. Hakem kararını bekleyin. Ret gelirse ek veri toplayın. Arıza ve ödeme açığı önerileri araştırmadan önce ele alınabilir. Nasıl oynanır bölümünde finansman, araştırma, literatür, yönetim ve kayıt ekranlarına bağlantılar bulunur.
 
 ## İlk beş dakika
 

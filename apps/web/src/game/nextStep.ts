@@ -3,6 +3,7 @@ import type { View } from "../../../../packages/engine";
 import { eligible, ready, type Goal } from "./advance";
 import { startableTopic } from "./nextTopics";
 import { freeStaff } from "./selectors";
+import { unlockOptions } from "./unlockTopics";
 
 /**
  * The one thing that moves the career forward now. Pending decisions have
@@ -12,6 +13,8 @@ export type NextStep =
   | { kind: "submit"; q: number }
   | { kind: "resume"; q: number }
   | { kind: "start"; q: number }
+  /** Out of topics: a hire or a device would open new ones. */
+  | { kind: "unlock" }
   | { kind: "advance"; goal: Goal; q?: number };
 
 export function nextStep(v: View, acts: Command[]): NextStep | null {
@@ -27,13 +30,19 @@ export function nextStep(v: View, acts: Command[]): NextStep | null {
     const q = startableTopic(v, acts);
     if (q !== undefined) return { kind: "start", q };
   }
-  // Nothing to do this week: offer the nearest research milestone.
+  if (unlockOptions(v, acts).length) return { kind: "unlock" };
+  return { kind: "advance", ...advanceTarget(v) };
+}
+
+/** Nearest research milestone; "Continue" always runs time towards it. */
+export function advanceTarget(v: View): { goal: Goal; q?: number } {
+  const projects = v.lab.projects;
   const running = projects.filter((p) => p.status === "active");
   const toReady = running.find((p) => eligible(v, p, "ready"));
-  if (toReady) return { kind: "advance", goal: "ready", q: toReady.q };
+  if (toReady) return { goal: "ready", q: toReady.q };
   const toReading = running.find((p) => eligible(v, p, "reading"));
-  if (toReading) return { kind: "advance", goal: "reading", q: toReading.q };
+  if (toReading) return { goal: "reading", q: toReading.q };
   const inReview = projects.find((p) => p.status === "review");
-  if (inReview) return { kind: "advance", goal: "review", q: inReview.q };
-  return { kind: "advance", goal: "event" };
+  if (inReview) return { goal: "review", q: inReview.q };
+  return { goal: "event" };
 }

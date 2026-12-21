@@ -8,6 +8,8 @@ export type Change = {
   cost?: number;
   /** Staff slot that joins the institute (hiring or recruiting). */
   hire?: number;
+  /** Device model that joins the laboratory (buying). */
+  buy?: number;
   /** A new project opened by one researcher (starting research). */
   open?: { q: number; d: number; m: number; lead: number };
   /** A researcher who joins a running project (topic q). */
@@ -23,6 +25,8 @@ export function runwayAfter(l: Lab, change: Change): number | null {
   let staff = l.staff;
   let projects = l.projects;
   if (change.hire !== undefined && !staff.includes(change.hire)) staff = [...staff, change.hire];
+  const devices =
+    change.buy === undefined ? l.devices : [...l.devices, { model: change.buy, x: 0, y: 0, epoch: 0, broken: false }];
   if (change.open) {
     const { q, d, m, lead } = change.open;
     projects = [
@@ -36,6 +40,6 @@ export function runwayAfter(l: Lab, change: Change): number | null {
       p.status === "active" && p.q === q && !p.team.includes(slot) ? { ...p, team: [...p.team, slot] } : p,
     );
   }
-  const next: Lab = { ...l, cash: l.cash - (change.cost ?? 0), staff, projects };
+  const next: Lab = { ...l, cash: l.cash - (change.cost ?? 0), staff, projects, devices };
   return runway(next.cash, burn(next));
 }

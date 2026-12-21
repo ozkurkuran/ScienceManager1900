@@ -1,3 +1,5 @@
+import { openUnlock } from "./UnlockTopics";
+import { unlockOptions } from "../game/unlockTopics";
 import { ResearchTiming } from "./ResearchTiming";
 import {CareerBar} from "./CareerTools";
 import { serviceFee } from "../../../../packages/engine";
@@ -127,7 +129,7 @@ export function Guide({
   // First paper first: equipment and staff advice starts after it.
   const growing = !p && !offer && papers.length > 0;
   const device = growing ? deviceAdvice(v, acts) : null;
-  const hire = growing && !device ? hireAdvice(v, acts) : null;
+  const hire = growing && !device && !unlockOptions(v, acts).length ? hireAdvice(v, acts) : null;
   const spare = p && freeStaff(v).length > 0 && !!offer;
   const deficit = budgetPreview(v).find((row) => row.cash < 0);
   const target = p
@@ -392,6 +394,14 @@ export function Guide({
         },
       };
     }
+    if (unlockOptions(v, acts).length)
+      return {
+        title: x("Yeni araştırma konusu aç|Open new research topics"),
+        body: x(
+          "Elindeki dallarda başlatabileceğin konu kalmadı. Yeni bir uzman veya cihaz yeni konular açar. Seçenekleri maliyetleriyle karşılaştır.|Your disciplines have no topic left to start. A new specialist or device opens more. Compare the options and their costs.",
+        ),
+        action: { label: x("Seçenekleri gör|See the options"), run: openUnlock },
+      };
     const available = v.available.some(
       (q) => !l.projects.some((a) => a.q === q),
     );

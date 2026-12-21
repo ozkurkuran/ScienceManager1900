@@ -1,8 +1,9 @@
 import { NextStep } from "./NextStep";
+import { ContinueButton, PauseButton, TimeMenu } from "./TimeControls";
 import { labName } from "../game/identity";
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { Pause, StepForward, ChevronsRight, Menu } from "lucide-react";
+import { StepForward, Menu } from "lucide-react";
 import { shortcuts } from "./Appearance";
 import { burn } from "../../../../packages/engine";
 import { demo } from "../../../../packages/content";
@@ -17,6 +18,8 @@ import { founderFame } from "../game/design";
 
 import { Badge, groupFor } from "./Navigation";
 import type { MenuCount } from "../game/notifications";
+
+const PHONE_SPEEDS = [1];
 
 /** Elapsed game time as years + weeks. */
 function useElapsed() {
@@ -99,46 +102,20 @@ export function TopBar({
         </div>
       ) : (
         <div className="time-controls" role="group" aria-label={t("top.time")}>
+          <PauseButton className="tc" />
+          <ContinueButton className="tc tc-end" />
           <button
             type="button"
             className="tc"
-            aria-pressed={g.speed === 0}
-            aria-keyshortcuts="Space"
-            onClick={() => g.setSpeed(0)}
-          >
-            {t("top.pause")}
-          </button>
-          {[1, 4, 16].map((n) => (
-            <button
-              type="button"
-              key={n}
-              className="tc"
-              aria-pressed={g.speed === n}
-              aria-label={t("top.speed", { n })}
-              disabled={v.over}
-              onClick={() => g.setSpeed(n)}
-            >
-              ×{n}
-            </button>
-          ))}
-          <button
-            type="button"
-            className="tc"
-            title={t("top.nextEventHint")}
-            disabled={disabled}
-            onClick={g.nextEvent}
-          >
-            {t("top.nextEvent")}
-          </button>
-          <button
-            type="button"
-            className="tc tc-end"
+            title={t("top.endWeek")}
+            aria-label={t("top.endWeek")}
             aria-keyshortcuts="Enter"
             disabled={disabled}
             onClick={g.endWeek}
           >
-            {t("top.endWeek")}
+            {t("common.weeksShort", { n: 1 })}
           </button>
+          <TimeMenu className="tc" />
           <NextStep className="tc tc-next" />
         </div>
       )}
@@ -451,34 +428,8 @@ export function MobileWeekBar() {
         role="group"
         aria-label={t("top.time")}
       >
-        <button
-          type="button"
-          aria-label={t("top.pause")}
-          aria-pressed={!g.speed}
-          onClick={() => g.setSpeed(0)}
-        >
-          <Pause size={17} />
-        </button>
-        {[1].map((n) => (
-          <button
-            key={n}
-            type="button"
-            aria-label={t("top.speed", { n })}
-            aria-pressed={g.speed === n}
-            disabled={g.view.over}
-            onClick={() => g.setSpeed(n)}
-          >
-            ×{n}
-          </button>
-        ))}
-        <button
-          type="button"
-          aria-label={t("top.nextEvent")}
-          disabled={disabled}
-          onClick={g.nextEvent}
-        >
-          <ChevronsRight size={20} />
-        </button>
+        <PauseButton className="mini-pause" />
+        <ContinueButton className="mini-go" />
         <button
           type="button"
           className="single-week"
@@ -489,28 +440,23 @@ export function MobileWeekBar() {
           <StepForward size={17} />
           {t("common.weeksShort", { n: 1 })}
         </button>
+        <TimeMenu className="mini-more" speeds={PHONE_SPEEDS} />
       </div>
     );
   return (
     <div className="m-weekbar">
-      <button
-        type="button"
-        className="btn btn-end btn-block"
-        disabled={disabled}
-        onClick={g.endWeek}
-      >
-        {t("top.endWeek")}
-      </button>
+      <ContinueButton className="btn btn-end btn-block" />
       <button
         type="button"
         className="btn btn-square"
-        aria-label={t("top.nextEvent")}
-        title={t("top.nextEventHint")}
+        aria-label={t("top.endWeek")}
+        title={t("top.endWeek")}
         disabled={disabled}
-        onClick={g.nextEvent}
+        onClick={g.endWeek}
       >
-        <ChevronsRight size={22} aria-hidden />
+        {t("common.weeksShort", { n: 1 })}
       </button>
+      <TimeMenu className="btn btn-square" speeds={[]} />
       <NextStep className="btn btn-block m-next" />
     </div>
   );

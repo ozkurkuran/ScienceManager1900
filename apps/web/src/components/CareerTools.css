@@ -181,3 +181,76 @@
 .history-card { overflow-wrap: anywhere; }
 .history-card .btn { width:100%; margin-top:6px; }
 .history-card > div { border-top:1px solid var(--border); padding-top:10px; }
+
+/* Time options: speeds and smart advance behind one button. */
+.time-menu {
+  position: relative;
+  display: inline-flex;
+}
+.time-menu > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.time-menu-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 40;
+  display: grid;
+  gap: 8px;
+  width: max-content;
+  padding: 12px;
+  border: 1px solid var(--brass);
+  border-radius: 10px;
+  background: var(--dark-top);
+  color: var(--dark-text);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.55);
+}
+.time-menu-panel p {
+  margin: 0;
+  font-size: 13px;
+}
+.time-menu-speeds {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.time-menu .time-menu-panel button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--dark-border);
+  border-radius: 8px;
+  background: var(--dark-raised);
+  color: var(--dark-text);
+  cursor: pointer;
+}
+.time-menu .time-menu-panel button[aria-pressed="true"] {
+  border-color: var(--brass);
+  color: var(--brass);
+}
+.time-menu .time-menu-panel button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.m-weekbar .time-menu-panel {
+  top: auto;
+  right: 0;
+  bottom: calc(100% + 8px);
+  left: auto;
+}
+.tc-end,
+.m-weekbar .btn-end {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.unlock-card .btn {
+  justify-self: start;
+}

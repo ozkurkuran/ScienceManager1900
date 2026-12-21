@@ -213,9 +213,9 @@ html.large-text .app-mobile {
   z-index: 10;
 }
 .mini-clock {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(44px, 1fr)) minmax(54px, 1.55fr);
-  gap: 1px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
   padding: 3px;
   background: var(--dark-top);
   border-radius: 10px;
@@ -239,7 +239,16 @@ html.large-text .app-mobile {
   background: var(--brass);
   color: var(--dark-top);
 }
+.mini-clock > button,
+.mini-clock .mini-more {
+  flex: 0 0 auto;
+  min-width: 48px;
+}
 .mini-clock .single-week {
+  min-width: 62px;
+}
+.mini-clock .mini-go {
+  flex: 1;
   background: var(--rust);
   color: white;
 }
@@ -324,9 +333,6 @@ body:has(.record-sheet[open]) {
 @media (max-width: 359px) {
   .mini-clock .single-week svg {
     display: none;
-  }
-  .mini-clock {
-    grid-template-columns: repeat(6, minmax(44px, 1fr));
   }
   .app-mobile .coach-track li {
     font-size: 10px;
@@ -780,17 +786,10 @@ body:has(.record-sheet[open]) {
   }
   .app-mobile[data-landscape] .mini-clock {
     width: 238px;
-    grid-template-columns: repeat(5, minmax(44px, 1fr));
   }
-  [data-landscape] .mini-clock button:first-child[aria-pressed="true"],
-  [data-landscape]
-    .mini-clock:has(button:first-child[aria-pressed="false"])
-    button:nth-child(2) {
+  /* Pause takes the place of the one-week step while time runs. */
+  [data-landscape] .mini-clock:has(.mini-pause) .single-week {
     display: none;
-  }
-  [data-landscape] .mini-clock button:first-child {
-    background: var(--brass);
-    color: var(--dark-top);
   }
   [data-landscape] .page-header .page-actions {
     gap: 3px;

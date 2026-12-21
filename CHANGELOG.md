@@ -4,6 +4,23 @@
 
 <!-- apps/web/src/releases.json üzerinden npm run changelog ile üretilir. -->
 
+## v1.61.0 · Devam et
+
+2026-12-21 23:54:30+03:00
+
+- Üst çubukta zamanı tek bir Devam et düğmesi ilerletir. Oyun bir sonuç, karar veya önemli olayda durur. Tek hafta için 1 hf düğmesi var; hızlar ve Akıllı ilerle, Zaman seçenekleri menüsünde.
+- Başlatılabilir konu kalmayınca Yeni konu aç düğmesi çıkar. Yeni konu açacak uzmanları ve gerekiyorsa cihazı, açacağı konu sayısı, maliyeti ve nakit ömrüne etkisiyle karşılaştırırsınız. Dr. Bilge de aynı seçenekleri önerir.
+- Akıllı ilerle, Kurum günlüğü ve Tarih gündemi pencerelerinde koyu zeminde okunmayan yazılar düzeltildi.
+
+<details>
+<summary>English · Continue</summary>
+
+- One Continue button in the top bar moves time. The game stops at a result, a decision or an important event. The 1 wk button plays a single week; speeds and Smart advance are in the Time options menu.
+- When no topic is left to start, an Open new topics button appears. Compare scientists, and a device when one is needed, by the topics they open, their cost and their effect on cash runway. Dr. Sage suggests the same options.
+- Fixed unreadable dark text on a dark background in the Smart advance, Institute journal and Historical agenda windows.
+
+</details>
+
 ## v1.60.0 · Tanıtım sayfası
 
 2026-12-21 21:10:26+03:00

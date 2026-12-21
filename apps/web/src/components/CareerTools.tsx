@@ -1,6 +1,6 @@
 import {HistoricalPanel} from "./HistoricalPanel";
 import { useState, useRef, useEffect } from "react";
-import { BookOpen, ChevronsRight, Trophy, Check, X, Mail } from "lucide-react";
+import { BookOpen, Trophy, Check, X, Mail } from "lucide-react";
 import { b, demo } from "../../../../packages/content";
 import {
   careerGoal,
@@ -23,6 +23,7 @@ import { eligible, type Goal, type Halt } from "../game/advance";
 import { ownPapers } from "../game/selectors";
 import { labName } from "../game/identity";
 import { BuildingScene } from "./BuildingScene";
+import { UnlockTopics } from "./UnlockTopics";
 import "./CareerTools.css";
 
 export const stops: Record<Halt, string> = {
@@ -48,7 +49,7 @@ export function HaltNote() {
   );
 }
 
-export function CareerBar({ compact = false }: { compact?: boolean }) {
+export function CareerBar() {
   const g = useView(),
     l = g.view.lab,
     { pick: x } = useI18n();
@@ -82,12 +83,6 @@ export function CareerBar({ compact = false }: { compact?: boolean }) {
       {l.history && <button type="button" className={l.history.pending.length && g.view.t>=16?"urgent":""} onClick={()=>{g.setSpeed(0);window.dispatchEvent(new Event("sm1900:history"))}}>
         {x("Tarih gündemi|Historical agenda")} {l.history.pending.length>0&&"· "+l.history.pending.length}
       </button>}
-      {!compact && (
-        <button type="button" onClick={g.nextEvent}>
-          <ChevronsRight size={17} />
-          {x("Zamanı ilerlet|Advance time")}
-        </button>
-      )}
     </div>
   );
 }
@@ -461,11 +456,13 @@ export function CareerTools() {
   const g = useGame(),
     { pick: x, t } = useI18n();
   const ref = useRef<HTMLDialogElement>(null);
-  const [panel, set] = useState<"time" | "life" | "history" | null>(null);
+  const [panel, set] = useState<"time" | "life" | "history" | "unlock" | null>(null);
   useEffect(() => {
     const time = () => set("time"),
       life = () => set("life"),history=()=>set("history");
     window.addEventListener("sm1900:history",history);
+    const unlock = () => set("unlock");
+    window.addEventListener("sm1900:unlock", unlock);
     const leave = () => set(null);
     window.addEventListener("hashchange", leave);
     window.addEventListener("sm1900:advance", time);
@@ -475,6 +472,7 @@ export function CareerTools() {
       window.removeEventListener("sm1900:advance", time);
       window.removeEventListener("sm1900:journal", life);
       window.removeEventListener("sm1900:history",history);
+      window.removeEventListener("sm1900:unlock", unlock);
     };
   }, []);
   useEffect(() => {
@@ -493,7 +491,7 @@ export function CareerTools() {
         <h2 id="career-modal-title">
           {panel === "time"
             ? t("top.nextEvent")
-            : panel==="history"?x("Tarih gündemi|Historical agenda"):x("Kurum günlüğü|Institute journal")}
+            : panel==="unlock"?x("Yeni araştırma konusu aç|Open new research topics"):panel==="history"?x("Tarih gündemi|Historical agenda"):x("Kurum günlüğü|Institute journal")}
         </h2>
         <button className="btn" aria-label={t("common.close")} onClick={close}>
           <X size={18} />
@@ -502,6 +500,8 @@ export function CareerTools() {
       <div className="career-content">
         {panel === "time" ? (
           <Advance close={close} />
+        ) : panel === "unlock" ? (
+          <UnlockTopics close={close} />
         ) : (
           panel==="history"&&g.view.lab.history?<HistoricalPanel/>:g.view.lab.life && <Journal />
         )}

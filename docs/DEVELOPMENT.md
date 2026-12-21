@@ -35,11 +35,11 @@ npm.cmd run preview
 ## İlk beş dakika
 
 1. **Araştırma › Teklifler** ekranında **Lümenit · Işıma** önerisini başlatın. Düzenle ile kayıtlı malzeme, özellik ve değişken üçlüsünü ve cihazı değiştirebilirsiniz. Başlangıçta kurucu tek başına yeterlidir.
-2. **Haftayı bitir** ile 8 Ocak'a geçin. Varsayılan ilk projede üç ölçüm çıkar. H1 değeri tahmini model desteğidir. Dikey çizgiler rastgele ölçüm hatasını gösterir. Grup içi ortak sapma kanıt hesabında ayrıca kalır.
+2. **1 hf** düğmesiyle 8 Ocak'a geçin. Varsayılan ilk projede üç ölçüm çıkar. H1 değeri tahmini model desteğidir. Dikey çizgiler rastgele ölçüm hatasını gösterir. Grup içi ortak sapma kanıt hesabında ayrıca kalır.
 3. Hızlı yayın için **Nova Acta** seçin ve iki hafta ilerleyin. **Annales Polaris** seçerseniz ilk üç ölçümle beş hafta sonra revizyon gerekir. Revizyon gönderip beş hafta daha bekleyin. Yan menüdeki Yayınlar ve Literatür bölümlerini inceleyin.
 4. Daha fazla kanıt için göndermeden önce **Atölye ve bakım** ekranından kalibre edin ve yeni ölçüm bekleyin. Ortak ölçüm de başka bir cihaz grubudur. Aynı ortak cihazla yapılan tekrarlar tek grup sayılır. Güçlü destek için en az iki grup ve %95 gerekir. Başka bir kurumun önceki bulgusunu kendi cihazınızla desteklemek bağımsız doğrulama sağlayabilir.
 5. **Fon çağrıları** ekranındaki Öncü deneyler çağrısına başvurun. İkinci çalışanı almadan önce maaş ve dört haftalık işe giriş maliyetini kontrol edin. Araştırma ayrıntısındaki ekip düğmeleri personel atar veya serbest bırakır. Boşta çalışanların sözleşmesi Personel ekranından bitirilebilir.
-6. Laboratuvarda bir cihaz ve ardından boş bir hücre seçin. Bobinin kenar komşuluğundaki optik cihazların σ değeri %80 artar. Arızayı Atölye ekranında veya karar kartından onarın. Masaüstünde ×1/×4/×16 gerçek zamanlı adım sıklığını değiştirir; **Sonraki olay** en çok 52 hafta veya bir sonraki öncelikli habere kadar ilerler. Boşluk tuşu duraklatır, Enter haftayı bitirir. Kritik haber otomatik ilerlemeyi durdurur.
+6. Laboratuvarda bir cihaz ve ardından boş bir hücre seçin. Bobinin kenar komşuluğundaki optik cihazların σ değeri %80 artar. Arızayı Atölye ekranında veya karar kartından onarın. **Devam et** bir sonuç, karar veya önemli habere kadar, en çok 52 hafta ilerler. Yanındaki **Zaman seçenekleri** menüsünde ×1/×4/×16 hızları ve **Akıllı ilerle** bulunur. Boşluk tuşu duraklatır, Enter haftayı bitirir. Kritik haber otomatik ilerlemeyi durdurur.
 
 Arayüz yapısı, tasarımdan sapmalar ve açık sorular: [docs/design/IMPLEMENTATION.md](design/IMPLEMENTATION.md).
 

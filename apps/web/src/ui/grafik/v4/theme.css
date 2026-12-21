@@ -26,7 +26,9 @@
   --v4-radius-panel: 16px;
   --v4-radius-btn: 12px;
   --v4-radius-pill: 999px;
-
+}
+/* The dialog keeps its paper background: its text is dark ink. */
+.graphic {
   background: #0e141d;
 }
 
@@ -59,21 +61,15 @@
 
 .graphic .g-top .g-clock button,
 .graphic .g-top .g-decisions,
-.graphic .g-top .g-end {
+.graphic .g-top .g-go {
   border-radius: var(--v4-radius-btn);
 }
 
-.graphic .g-top .g-end {
+.graphic .g-top .g-go {
   background: var(--v4-rust);
   border: none;
   color: #fff;
   font-weight: 600;
-}
-
-.graphic .g-top .g-speed[aria-pressed="true"] {
-  background: rgba(226, 184, 102, 0.16);
-  color: var(--v4-gold);
-  box-shadow: inset 0 0 0 1px var(--v4-gold);
 }
 
 /* Floating pill dock centered at the bottom */

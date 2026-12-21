@@ -12,6 +12,7 @@ test("knowledge screen and research detail render new paper tools", async ({ pag
   await expect(page.getByText("Kurum yönetimi · 1900–2026")).toBeVisible();
   // Let rivals publish so knowledge records appear.
   for (let i = 0; i < 3; i++) {
+    await page.getByRole("button", { name: "Zaman seçenekleri" }).first().click();
     await page.getByRole("button", { name: /^Akıllı ilerle/ }).first().click();
     await page.getByRole("button", { name: "Önemli bir olaya kadar" }).click();
     await expect(page.getByText("Hafta hesaplanıyor…")).toHaveCount(0);

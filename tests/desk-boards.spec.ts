@@ -14,6 +14,7 @@ test("grouped dock opens the institute drawer and speeds are buttons", async ({ 
   await graphicCareer(page);
   const desk = page.getByRole("navigation", { name: "Çalışma masası" });
   const speed = page.getByRole("button", { name: "Hız ×4" });
+  await page.getByRole("button", { name: "Zaman seçenekleri" }).click();
   await speed.click();
   await expect(speed).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Duraklat" }).first().click();

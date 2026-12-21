@@ -37,7 +37,8 @@ for (const width of [390, 1440])
         i < 12 && !(await open.innerText()).includes("Yanıtla");
         i++
       ) {
-        await button("Zamanı ilerlet").click();
+        await page.getByRole("button", { name: "Zaman seçenekleri" }).first().click();
+        await page.getByRole("button", { name: "Akıllı ilerle", exact: true }).click();
         await dialog.getByText("Önemli bir olaya kadar").click();
         await expect(dialog).toHaveCount(0);
         // Metin: in-flow report; Grafik: popover, or only the summary dot when an event dialog opened.
@@ -84,11 +85,13 @@ test("targeted advancement in free play", async ({ page }) => {
     await page.getByRole("button", { name, exact: true }).click();
   await page.locator(".coach-toggle").click();
   await page.locator(".coach .btn-primary").click();
+  await page.getByRole("button", { name: "Zaman seçenekleri" }).first().click();
   await page.getByRole("button",{name:"Akıllı ilerle",exact:true}).first().click();
   const d = page.locator(".career-modal");
   await expect(d.getByText("Hakem kararına kadar")).toBeDisabled();
   await d.getByText("Sonraki ölçüm veya analize kadar").click();
   await expect(page.locator(".week-report")).toContainText("Yeni sonuç alındı");
+  await page.getByRole("button", { name: "Zaman seçenekleri" }).first().click();
   await page.getByRole("button",{name:"Akıllı ilerle",exact:true}).first().click();
   await d.getByText("Araştırma gönderime hazır olana kadar").click();
   await expect(page.locator(".week-report")).toContainText(
