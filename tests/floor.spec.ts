@@ -37,3 +37,16 @@ test("idle visits, speech and animated tile orders", async ({ page }) => {
   await expect(person).not.toHaveAttribute("transform", from!);
   await expect(person).not.toHaveAttribute("aria-label", /Yürüyor/);
 });
+
+test("the Grafik layout plan is 3D and still moves instruments", async ({ page }) => {
+  await page.goto("/#/");
+  await page.goto("/#/labs");
+  const room = page.locator(".split-lab .card-scene");
+  await expect(room.locator(".lab-3d canvas")).toHaveAttribute("data-ready", "true");
+  await expect(room.locator("canvas.pixel-canvas")).toHaveCount(0);
+  await room.locator(".legend button").first().tap();
+  const device = room.locator(".pixel-overlay .cell[aria-pressed=true]");
+  const from = await device.getAttribute("transform");
+  await room.locator(".cell-target").last().tap();
+  await expect(device).not.toHaveAttribute("transform", from!);
+});

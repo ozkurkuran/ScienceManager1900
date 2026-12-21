@@ -7,11 +7,15 @@ import type { KeyboardEvent } from "react";
 import type { Lab } from "../../../../packages/contracts";
 import { useI18n } from "../i18n";
 import { PixelCanvas } from "./PixelCanvas";
+import { LabPlan3D } from "../ui/grafik/v4/LabPlan3D";
+import { v4EraForYear } from "../ui/grafik/v4/assets";
+import { feet } from "../ui/grafik/walkers";
 import { drawDevices, drawRoom, labGeometry } from "./pixel";
 import {
   emission,
   effectsAt,
   grid as gridOf,
+  member,
 } from "../../../../packages/engine";
 
 const HW = 16;
@@ -40,7 +44,8 @@ function deviceHitPath(model: number) {
 }
 
 /**
- * Pixel-art lab drawn from game data at an integer scale; the SVG overlay
+ * Lab plan drawn from game data: 3D in Grafik mode (pixel art where WebGL is missing
+ * and in Metin mode). The SVG overlay
  * carries pins, zones, targets and keyboard access. Desktop and mobile both
  * use "select device → select empty cell", so no precise dragging is needed.
  */
@@ -88,7 +93,10 @@ function Scene({
   const reduced = useMedia("(prefers-reduced-motion: reduce)");
   const { preferences } = useI18n();
   const [tick, setTick] = useState(0);
+  const [flat, setFlat] = useState(false);
+  const solid = !!graphic && !flat;
   const animate =
+    !solid &&
     !!graphic?.states.some((s) => s === "calisiyor" || s === "ariza") &&
     !reduced &&
     !("reduceMotion" in preferences && preferences.reduceMotion);
@@ -165,9 +173,12 @@ function Scene({
               onKeyDown={(e) => key(e, x, y, d)}
             >
               <path className="cell-floor" d={tilePath()} fill="transparent" />
-              {graphic && z && (
+              {graphic && z && (solid ? (
+                // The 3D model has no SVG outline: an invisible box keeps the instrument tappable.
+                <rect x={-11} y={-26} width={22} height={26} fill="transparent" />
+              ) : (
                 <path className="cell-device" d={deviceHitPath(z.model)} fill="transparent" />
-              )}
+              ))}
               {description && <title>{description}</title>}
               {description && (
                 <path
@@ -244,6 +255,35 @@ function Scene({
   };
   return (
     <div className={"scene" + (compact ? " scene-compact" : "")}>
+      {solid ? (
+        <LabPlan3D
+          model={{
+            n: GRID,
+            era: v4EraForYear(graphic.year),
+            devices: lab.devices.map((z, i) => ({
+              model: z.model,
+              x: z.x,
+              y: z.y,
+              state: z.broken ? "ariza" : graphic.states[i],
+            })),
+            people: (crew?.poses ?? []).map((p) => ({
+              id: p.id,
+              x: p.x,
+              y: p.y,
+              dx: feet(p, () => [0, 0])[0],
+            })),
+            desks: lab.staff.flatMap((id) => {
+              const desk = member(lab.institute, id).desk;
+              return desk ? [{ x: desk.x, y: desk.y }] : [];
+            }),
+          }}
+          width={LAB.w}
+          height={LAB.h}
+          maxScale={6}
+          overlay={overlay}
+          onFail={() => setFlat(true)}
+        />
+      ) : (
       <PixelCanvas
         width={LAB.w}
         height={LAB.h}
@@ -277,6 +317,7 @@ function Scene({
         overlay={overlay}
         maxScale={graphic ? (small ? 2 : GRID === 6 ? 3 : 4) : compact ? 3 : 5}
       />
+      )}
       {crew?.panel}
       {!compact && (
         <>

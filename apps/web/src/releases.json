@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.63.0",
+    "name": [
+      "3B yerleşim planı",
+      "3D layout plan"
+    ],
+    "releasedAt": "2026-12-22T02:23:43+03:00",
+    "changes": [
+      [
+        "Grafik modunda Kurum › Cihaz envanteri sayfasındaki yerleşim planı artık 3B: kendi cihazlarınız, masalarınız ve ekibiniz bulundukları karelerde görünür. Cihaza dokunup boş kareye taşımak, etki alanları ve personel yönlendirme eskisi gibi çalışır. WebGL olmayan cihazlarda ve Metin modunda piksel plan kalır.",
+        "In Grafik mode the layout plan on Institute › Instruments is now 3D: your own instruments, desks and team stand on their actual tiles. Tapping an instrument and an empty tile to move it, effect zones and crew orders work as before. Devices without WebGL and Text mode keep the pixel plan."
+      ]
+    ]
+  },
+  {
     "version": "1.62.3",
     "name": [
       "Reddedilen fon erken yeniden açılır",
