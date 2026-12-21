@@ -13,16 +13,12 @@ import {
 } from "../../packages/engine";
 import releases from "./src/releases.json";
 import { stopReason, crossed, type StopReason } from "./src/game/autosave";
+import { CURRENT_SAVE, SAVE_STORE, openSaveDatabase } from "./src/game/saveDatabase";
 const version = releases[0].version;
 let w = createWorld(),
   db: IDBDatabase;
 async function init() {
-  db = await new Promise<IDBDatabase>((resolve, reject) => {
-    const r = indexedDB.open("ScienceManager1900", 1);
-    r.onupgradeneeded = () => r.result.createObjectStore("game");
-    r.onsuccess = () => resolve(r.result);
-    r.onerror = reject;
-  });
+  db = await openSaveDatabase();
   await Promise.all(
     slots.map(async (_, i) => {
       const v = await read("slot:" + i);
@@ -31,7 +27,7 @@ async function init() {
   );
   const auto = await read("slot:auto");
   backupSlot = auto ? { ...JSON.parse(auto), corrupt: !readable(await read("auto")) } : null;
-  const current = await read("current");
+  const current = await read(CURRENT_SAVE);
   if (current) w = single(current);
 }
 /** Cheap integrity check: a save must parse and carry a pack and its history. */
@@ -50,17 +46,17 @@ function single(s: string) {
 }
 function read(key: string) {
   return new Promise<string>((resolve, reject) => {
-    const r = db.transaction("game").objectStore("game").get(key);
+    const r = db.transaction(SAVE_STORE).objectStore(SAVE_STORE).get(key);
     r.onsuccess = () => resolve(r.result);
     r.onerror = reject;
   });
 }
 function write(last: string) {
   return new Promise<void>((resolve, reject) => {
-    const t = db.transaction("game", "readwrite"),
-      s = t.objectStore("game");
+    const t = db.transaction(SAVE_STORE, "readwrite"),
+      s = t.objectStore(SAVE_STORE);
     s.put(last, "previous");
-    s.put(serialize(w), "current");
+    s.put(serialize(w), CURRENT_SAVE);
     t.oncomplete = () => resolve();
     t.onabort = reject;
   });
@@ -82,8 +78,8 @@ const slotEntry = (name: string): Slot => ({
 function backup() {
   const entry = slotEntry("");
   return new Promise<void>((resolve, reject) => {
-    const tx = db.transaction("game", "readwrite"),
-      store = tx.objectStore("game");
+    const tx = db.transaction(SAVE_STORE, "readwrite"),
+      store = tx.objectStore(SAVE_STORE);
     store.put(serialize(w), "auto");
     store.put(JSON.stringify(entry), "slot:auto");
     tx.oncomplete = () => {
@@ -96,8 +92,8 @@ function backup() {
 async function slotAction(i: number, name: string, remove = false) {
   const entry = slotEntry(name);
   await new Promise<void>((resolve, reject) => {
-    const tx = db.transaction("game", "readwrite"),
-      store = tx.objectStore("game");
+    const tx = db.transaction(SAVE_STORE, "readwrite"),
+      store = tx.objectStore(SAVE_STORE);
     if (remove) {
       store.delete("save:" + i);
       store.delete("slot:" + i);
@@ -140,7 +136,7 @@ self.onmessage = ({ data: c }) => {
         await slotAction(c.i, c.name ?? "", c.type === "deleteSlot");
         stop = true;
       } else if (c.type === "export") {
-        postMessage({ file: blocked ? (await read("current")) || last : last });
+        postMessage({ file: blocked ? (await read(CURRENT_SAVE)) || last : last });
         return;
       } else {
         if (c.type === "loadSlot" || c.type === "loadAuto") {

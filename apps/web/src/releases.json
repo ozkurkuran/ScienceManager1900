@@ -1,5 +1,23 @@
 [
   {
+    "version": "1.60.0",
+    "name": [
+      "Tanıtım sayfası",
+      "Landing page"
+    ],
+    "releasedAt": "2026-12-21T21:10:26+03:00",
+    "changes": [
+      [
+        "ScienceManager1900, Türkçe ve İngilizce bir tanıtım sayfasıyla açılır. Oyun /play adresinde açılır ve oyun paketi oyuna girildiğinde indirilir.",
+        "ScienceManager1900 has a Turkish and English landing page. The game opens at /play and downloads when you enter."
+      ],
+      [
+        "Cihazda kayıt varsa tanıtım sayfasından kariyerinize devam edebilirsiniz. Eski oyun bağlantıları doğrudan oyunu açar.",
+        "Continue your career from the landing page when a save is present on your device. Existing game links open the game directly."
+      ]
+    ]
+  },
+  {
     "version": "1.59.2",
     "name": [
       "Grafik kariyer testi",

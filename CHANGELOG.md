@@ -4,6 +4,21 @@
 
 <!-- apps/web/src/releases.json üzerinden npm run changelog ile üretilir. -->
 
+## v1.60.0 · Tanıtım sayfası
+
+2026-12-21 21:10:26+03:00
+
+- ScienceManager1900, Türkçe ve İngilizce bir tanıtım sayfasıyla açılır. Oyun /play adresinde açılır ve oyun paketi oyuna girildiğinde indirilir.
+- Cihazda kayıt varsa tanıtım sayfasından kariyerinize devam edebilirsiniz. Eski oyun bağlantıları doğrudan oyunu açar.
+
+<details>
+<summary>English · Landing page</summary>
+
+- ScienceManager1900 has a Turkish and English landing page. The game opens at /play and downloads when you enter.
+- Continue your career from the landing page when a save is present on your device. Existing game links open the game directly.
+
+</details>
+
 ## v1.59.2 · Grafik kariyer testi
 
 2026-12-21 17:57:04+03:00
