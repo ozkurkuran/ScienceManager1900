@@ -150,7 +150,7 @@ function QuickOptions({ c }: { c: NewCareerState }) {
     <details className="gc-more quick-career">
       <summary>{pick("Hızlı başlangıç|Quick start")}</summary>
       <p className="gc-hint">
-        {startLabel(c.guided)} · {t("newGame.overwrite")}
+        {startLabel(c.guided)}{!c.isNewPlayer && " · " + t("newGame.overwrite")}
       </p>
       <div className="gc-row gc-wrap">
         {previous && (

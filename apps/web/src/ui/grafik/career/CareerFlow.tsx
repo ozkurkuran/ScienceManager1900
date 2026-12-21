@@ -110,9 +110,11 @@ function Top({ c, go, changeLang }: { c: NewCareerState; go: Go; changeLang: (la
       <span className="gc-lang">
         <LangSelect onChange={changeLang} />
       </span>
-      <button type="button" className="gc-topbtn" onClick={() => navigate("/start")}>
-        {pick("Ana menü|Main menu")}
-      </button>
+      {!c.isNewPlayer && (
+        <button type="button" className="gc-topbtn" onClick={() => navigate("/start")}>
+          {pick("Ana menü|Main menu")}
+        </button>
+      )}
     </header>
   );
 }
@@ -122,14 +124,16 @@ function MobileTop({ c, go }: { c: NewCareerState; go: Go }) {
   return (
     <header className="gc-mtop">
       <div className="gc-mbar">
-        <button
-          type="button"
-          className="gc-back"
-          aria-label={c.step ? pick("Önceki adım|Previous step") : t("common.cancel")}
-          onClick={() => (c.step ? go(c.step - 1) : navigate("/"))}
-        >
-          <span aria-hidden>←</span>
-        </button>
+        {(c.step > 0 || !c.isNewPlayer) && (
+          <button
+            type="button"
+            className="gc-back"
+            aria-label={c.step ? pick("Önceki adım|Previous step") : t("common.cancel")}
+            onClick={() => (c.step ? go(c.step - 1) : navigate("/"))}
+          >
+            <span aria-hidden>←</span>
+          </button>
+        )}
         <b>
           {t("newGame.title")} · {c.step + 1}/3
         </b>
@@ -206,7 +210,11 @@ function Footer({ c, go, mobile }: { c: NewCareerState; go: Go; mobile: boolean 
   const canNext = c.step === 0 ? c.hasField : c.valid && c.hasField;
   return (
     <footer className="gc-foot">
-      {c.step === 0 ? (
+      {c.step === 0 && c.isNewPlayer ? (
+        <button type="button" className="gc-btn" onClick={() => navigate("/system")}>
+          {pick("Kayıt yükle|Load a save")}
+        </button>
+      ) : c.step === 0 ? (
         !mobile && (
           <button type="button" className="gc-btn" onClick={() => navigate("/")}>
             {t("common.cancel")}

@@ -17,6 +17,8 @@ import { CURRENT_SAVE, SAVE_STORE, openSaveDatabase } from "./src/game/saveDatab
 const version = releases[0].version;
 let w = createWorld(),
   db: IDBDatabase;
+/** No career has been saved yet: the world in memory is only a placeholder. */
+let unsaved = false;
 async function init() {
   db = await openSaveDatabase();
   await Promise.all(
@@ -29,6 +31,7 @@ async function init() {
   backupSlot = auto ? { ...JSON.parse(auto), corrupt: !readable(await read("auto")) } : null;
   const current = await read(CURRENT_SAVE);
   if (current) w = single(current);
+  unsaved = !current;
 }
 /** Cheap integrity check: a save must parse and carry a pack and its history. */
 function readable(s: string | undefined) {
@@ -193,6 +196,7 @@ self.onmessage = ({ data: c }) => {
         )
           throw Error("Save limits");
         await write(last);
+        unsaved = false;
         blocked = false;
       }
     } catch {
@@ -211,6 +215,7 @@ self.onmessage = ({ data: c }) => {
       reasons: [...reasons],
       error,
       blocked,
+      unsaved,
       adapted:
         !error && ["init", "import", "undo", "loadSlot", "loadAuto"].includes(c.type)
           ? skippedOnRestore(w)

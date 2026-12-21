@@ -730,7 +730,7 @@ export function NewCareer({
           <details className="quick-career">
             <summary>{pick("Hızlı başlangıç|Quick start")}</summary>
             <p>
-              {startLabel(guided)} · {t("newGame.overwrite")}
+              {startLabel(guided)}{!c.isNewPlayer && " · " + t("newGame.overwrite")}
             </p>
             {previous && (
               <>
@@ -991,7 +991,7 @@ export function NewCareer({
                 [t("newGame.founderName"), identity.founder],
               ]}
             />
-            {g.view && !g.room && (
+            {g.view && !g.room && !c.isNewPlayer && (
               <p className="callout callout-warning">
                 {t("newGame.overwrite")}
               </p>
@@ -1002,9 +1002,9 @@ export function NewCareer({
           <button
             type="button"
             className="btn"
-            onClick={() => (step ? setStep(step - 1) : navigate("/"))}
+            onClick={() => (step ? setStep(step - 1) : navigate(c.isNewPlayer ? "/system" : "/"))}
           >
-            {step ? t("wizard.back") : t("common.cancel")}
+            {step ? t("wizard.back") : c.isNewPlayer ? pick("Kayıt yükle|Load a save") : t("common.cancel")}
           </button>
           {step < 2 ? (
             <button

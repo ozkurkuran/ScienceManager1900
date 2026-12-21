@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 test("production offline reload", async ({ page, context }) => {
   await page.setViewportSize({ width: 1360, height: 900 });
-  await page.goto("http://127.0.0.1:4173/play#/research/proposals");
+  await page.goto("http://127.0.0.1:4173/#/research/proposals");
   await page.getByRole("button", { name: "Projeyi başlat" }).first().click();
   await expect(page).toHaveURL(/#\/research\/\d+/);
   await page.getByRole("button", { name: "Haftayı bitir" }).click();

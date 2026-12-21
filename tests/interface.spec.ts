@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { chooseInterface, startInText } from "./interface-mode";
+import { chooseInterface, startInText, quickStart } from "./interface-mode";
 
 for (const [width, headings, links] of [
   [1239, ["Sistem"], 7],
@@ -104,6 +104,7 @@ for (const width of [1360, 390]) {
   test("graphics are the default and only Settings changes the interface at " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/play");
+    await quickStart(page);
     await expect(page.locator(".observatory")).toBeVisible();
     await expect(page.locator(".interface-choice")).toHaveCount(0);
     await page.keyboard.press("Alt+g");
@@ -133,5 +134,5 @@ for (const width of [1360, 390]) {
 test("returning text players keep their saved preference", async ({ page }) => {
   await startInText(page);
   await page.goto("/play");
-  await expect(page.locator(".app-desktop")).toBeVisible();
+  await expect(page.locator(".text-setup")).toBeVisible();
 });

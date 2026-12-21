@@ -86,6 +86,8 @@ for (const [width, path] of [
     await startInText(page);
     await page.goto(path);
     const install = page.getByRole("button", { name: "Uygulama olarak yükle" });
+    // A new player gets the wizard first, where the options sit below the fields.
+    await install.scrollIntoViewIfNeeded();
     await expect(install).toBeInViewport();
     await expect(page.getByText(/Yüklemeden de tam ekran/)).toBeVisible();
     expect(

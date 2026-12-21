@@ -169,6 +169,7 @@ export function useNewCareer(onStart: (guided: boolean) => void) {
       scenario: randomScenario(),
     });
   const previous =
+    !g.isNewPlayer &&
     g.opening &&
     g.view &&
     (!g.view.science || (g.view.campaign && g.opening.departments?.length === 1))
@@ -214,6 +215,7 @@ export function useNewCareer(onStart: (guided: boolean) => void) {
     valid,
     hasField,
     previous,
+    isNewPlayer: g.isNewPlayer,
     disabled: g.isBusy || !!g.room || g.isBlocked,
     launch,
     start,

@@ -207,6 +207,10 @@ function Layout({ settings, update }: { settings: Settings; update: Update }) {
   const board = boardFor(route);
   useEffect(() => { if (tutorial) g.setSpeed(0) }, [tutorial, g.setSpeed]);
   const setup = ["/new", "/start", "/future"].includes(route);
+  // Without a saved career there is nothing to show yet; loading a save stays reachable.
+  const needsCareer =
+    g.isNewPlayer && !g.isBusy && route !== "/new" && route !== "/changelog" && !route.startsWith("/system");
+  useEffect(() => { if (needsCareer) navigate("/new") }, [needsCareer]);
   const over = g.view?.over;
   const wasOver = useRef(over);
   useEffect(() => {
@@ -268,7 +272,7 @@ function Layout({ settings, update }: { settings: Settings; update: Update }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [g, queue, tutorial]);
 
-  if (!g.view)
+  if (!g.view || needsCareer)
     return (
       <div className="loading" role="status">
         {g.hasError ? t("status.error") : t("status.loading")}

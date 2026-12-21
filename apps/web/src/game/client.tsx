@@ -54,6 +54,7 @@ type Reply = {
   stop?: boolean;
   error?: boolean;
   blocked?: boolean;
+  unsaved?: boolean;
   file?: string;
   revision?: number;
   ready?: boolean;
@@ -79,6 +80,8 @@ export type Game = {
   hasError: boolean;
   isBlocked: boolean;
   isReady: boolean;
+  /** Opened the game with no saved career: they start at the new-career wizard. */
+  isNewPlayer: boolean;
   status: SystemStatus;
   speed: number;
   setSpeed: (n: number) => void;
@@ -96,6 +99,9 @@ const room: string | null = import.meta.env.DEV
 const worker: Worker | null = room
   ? null
   : new Worker(new URL("../../worker.ts", import.meta.url), { type: "module" });
+
+/** "/play" is the public way in (see main.tsx); old "/#/..." links keep working as before. */
+const onPlayPath = /^\/play\/?$/.test(location.pathname);
 
 const SPEED_INTERVAL_MS = 1500;
 const LOW_STORAGE_BYTES = 10 * 1024 * 1024;
@@ -128,6 +134,7 @@ export function GameProvider({
   const [backup, setBackup] = useState<Slot | null>(null);
   const [lowStorage, setLowStorage] = useState(false);
   const [adapted, setAdapted] = useState(0);
+  const [unsaved, setUnsaved] = useState(false);
   const pauseOnRef = useRef(pauseOn);
   pauseOnRef.current = pauseOn;
   const [sessionRevision,bumpSession]=useState(0);
@@ -157,6 +164,7 @@ export function GameProvider({
       setBlocked(r.blocked);
       if (r.blocked) blockedRef.current();
     }
+    if (r.unsaved !== undefined) setUnsaved(r.unsaved);
     setError(!!r.error);
     // Errors always stop; critical events stop unless auto-pause is off (rule 10).
     if (
@@ -285,6 +293,7 @@ export function GameProvider({
       hasError,
       isBlocked,
       isReady,
+      isNewPlayer: unsaved && onPlayPath,
       status,
       speed,
       setSpeed,
@@ -311,6 +320,7 @@ export function GameProvider({
     hasError,
     isBlocked,
     isReady,
+    unsaved,
     speed,
     send,
     online,

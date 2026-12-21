@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { startInText } from "./interface-mode";
+import { quickStart, startInText } from "./interface-mode";
 
 test.describe("landing page at /", () => {
   test("Turkish visitors see the Turkish landing with a link to /play", async ({ browser }) => {
@@ -50,6 +50,8 @@ test.describe("landing page at /", () => {
 
   test("/play opens the game, and a played game shows the resume button", async ({ page }) => {
     await page.goto("/play");
+    await quickStart(page);
+    await page.goto("/play#/");
     await expect(page.getByRole("button", { name: "Haftayı bitir" })).toBeVisible();
     const date = page.locator(".g-date");
     const before = await date.textContent();
@@ -79,8 +81,8 @@ test.describe("landing page at /", () => {
     expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(0);
 
     await page.locator(".lp-hero a[href='/play']").click();
-    await expect(page).toHaveURL(/\/play$/);
-    await expect(page.getByRole("button", { name: "Haftayı bitir" })).toBeVisible();
+    await expect(page).toHaveURL(/\/play#\/new$/);
+    await expect(page.locator(".g-career")).toBeVisible();
     expect(gameRequests.some((path) => path.startsWith("/assets/App-"))).toBe(true);
   });
 

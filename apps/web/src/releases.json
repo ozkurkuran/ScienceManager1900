@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.62.1",
+    "name": [
+      "Yeni oyuncu kendi dalını seçer",
+      "New players choose their own field"
+    ],
+    "releasedAt": "2026-12-22T00:43:36+03:00",
+    "changes": [
+      [
+        "Kayıtlı kariyeri olmayan oyuncu artık hazır bir kurumla değil, yeni kariyer ekranıyla başlar ve bilim dalını kendisi seçer. Kayıt yükle düğmesiyle dışa aktarılmış bir kariyer de açılabilir.",
+        "Players with no saved career now start at the new-career screen instead of a ready-made institute, and choose their own field. The Load a save button opens an exported career."
+      ]
+    ]
+  },
+  {
     "version": "1.62.0",
     "name": [
       "Adım adım açılan kurum",
