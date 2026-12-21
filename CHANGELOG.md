@@ -4,6 +4,19 @@
 
 <!-- apps/web/src/releases.json üzerinden npm run changelog ile üretilir. -->
 
+## v1.59.1 · Arayüz testi düzeltmesi
+
+2026-12-21 17:54:26+03:00
+
+- Metin ve grafik görünümlerini doğrulayan tarayıcı testindeki TypeScript tipi düzeltildi.
+
+<details>
+<summary>English · Interface test fix</summary>
+
+- Fixed the TypeScript type in the browser tests for text and graphical views.
+
+</details>
+
 ## v1.59.0 · Dr. Bilge ve grafik açılış
 
 2026-12-21 17:50:50+03:00

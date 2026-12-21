@@ -106,7 +106,7 @@ test("new research on a started topic explains what to do instead of setup block
   await page.getByRole("button", { name: "Projeyi başlat" }).click();
   await expect(page).toHaveURL(/#\/research\/\d+/);
   const q = page.url().match(/research\/(\d+)/)![1];
-  for (const mode of ["Metin", "Grafik"]) {
+  for (const mode of ["Metin", "Grafik"] as const) {
     await chooseInterface(page, mode);
     await page.goto("/#/research/new/" + q);
     await expect(page.locator("#new-q optgroup[label='Başlatıldı'] option")).toHaveCount(1);
@@ -124,7 +124,7 @@ test("the next-step button leads to new research, then advances time in one clic
   page.on("pageerror", (e) => errors.push(e.message));
   await page.setViewportSize({ width: 1440, height: 900 });
   await newCareer(page, "Matematik");
-  for (const mode of ["Metin", "Grafik"]) {
+  for (const mode of ["Metin", "Grafik"] as const) {
     const route = page.url();
     await chooseInterface(page, mode);
     await page.goto(route);
