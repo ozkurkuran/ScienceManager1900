@@ -2,6 +2,6 @@
 
 Tek oyunculu statik paket. DNS A kaydı VPS'yi göstermeli. Docker Compose mevcut proxy ağı ve Traefik letsencrypt HTTP doğrulamasıyla çalışır. VPS üzerinde GitHub kimlik bilgisi gerekmez. Kaynak kod, araştırma raporları, oyun kayıtları ve oda sunucusu yüklenmez. Parola yoktur. Bağlantıyı alan herkes oynayabilir.
 
-Temiz bir commit üzerinde PowerShell 7.4+ ile `./deploy/publish.ps1 -Server my-server -Domain game.example.org` çalıştırın. Dosya adları içerik özetlidir. Önceki sürümün dosyaları açık oturumlar için korunur. Geri dönüş için VPS'de /opt/docker/sciencemanager1900/site dizininde eski commit dizinini doğruladıktan sonra `ln -sfn ESKI_COMMIT next && mv -Tf next current` çalıştırın.
+Temiz bir commit üzerinde PowerShell 7.4+ ile `./deploy/publish.ps1 -Server my-server -Domain game.example.org` çalıştırın. Sunucuya özel `compose.yml` ve `default.conf` dosyalarını depo dışında tutuyorsanız klasörünü `-Config` ile verin. Dosya adları içerik özetlidir. Önceki sürümün dosyaları açık oturumlar için korunur. Geri dönüş için VPS'de /opt/docker/sciencemanager1900/site dizininde eski commit dizinini doğruladıktan sonra `ln -sfn ESKI_COMMIT next && mv -Tf next current` çalıştırın.
 
 Yeni sürümü almak için tüm oyun sekmelerini kapatıp tekrar açın. Her tarayıcı profili ayrı bir kariyer saklar. Kayıt ekranında JSON içe ve dışa aktarımı vardır.

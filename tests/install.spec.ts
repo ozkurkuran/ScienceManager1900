@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.use({ baseURL: "http://127.0.0.1:4173" });
-const settings = "/#/system/settings";
+const settings = "/play#/system/settings";
 
 test("standalone launch manifest and offline icons", async ({
   page,
@@ -30,7 +30,7 @@ test("standalone launch manifest and offline icons", async ({
   });
   expect(manifest).toMatchObject({
     display: "standalone",
-    start_url: "/#/start",
+    start_url: "/play#/start",
     scope: "/",
   });
 });
@@ -38,7 +38,7 @@ test("standalone launch manifest and offline icons", async ({
 test("install offer survives navigation and is consumed once", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/play");
   await page.getByRole("combobox", { name: "Dil" }).first().waitFor();
   await page.evaluate(() => {
     const offer = Object.assign(
@@ -76,9 +76,9 @@ test("standalone window omits installation controls", async ({ page }) => {
 });
 
 for (const [width, path] of [
-  [320, "/#/new"],
-  [375, "/"],
-  [1360, "/"],
+  [320, "/play#/new"],
+  [375, "/play"],
+  [1360, "/play"],
 ] as const) {
   test(`play options at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 720 });

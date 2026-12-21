@@ -2,7 +2,7 @@
   "name": "ScienceManager1900",
   "short_name": "Science1900",
   "id": "/",
-  "start_url": "/#/start",
+  "start_url": "/play#/start",
   "scope": "/",
   "display": "standalone",
   "background_color": "#103e42",

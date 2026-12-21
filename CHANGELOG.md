@@ -4,6 +4,19 @@
 
 <!-- apps/web/src/releases.json üzerinden npm run changelog ile üretilir. -->
 
+## v1.58.4 · Oyun bağlantıları
+
+2026-12-21 16:31:30+03:00
+
+- Oyun bağlantıları ve kurulu uygulamanın açılış adresi game.mikroscix.com/play yoluna alındı.
+
+<details>
+<summary>English · Game links</summary>
+
+- Game links and the installed app now open at game.mikroscix.com/play.
+
+</details>
+
 ## v1.58.3 · GitHub tanıtımı
 
 2026-12-21 21:54:10+03:00
