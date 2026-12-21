@@ -1,0 +1,20 @@
+{"candidate": "Minovitch 1961 JPL TM — yerçekimi yardımlı yörünge hesabı", "status": "unverified", "reason": "Asıl JPL teknik notu açılamadı; konu Mariner 10 (X052) notunda anıldı.", "checked": "2026-12-21"}
+{"candidate": "Meteor uydusunda Hall (SPT) iticisinin 1972 uçuşu", "status": "unverified", "reason": "Uçuş tarihi ve ayrıntıları için yeterli bağımsız kaynak bulunamadı.", "checked": "2026-12-21"}
+{"candidate": "Luna 3 Ay'ın arka yüzü 1959", "status": "unverified", "reason": "NSSDCA sayfası hata verdi; ikinci bağımsız birincil kaynak bulunamadı.", "checked": "2026-12-21"}
+{"candidate": "Luna 9 Ay'a yumuşak iniş 1966", "status": "unverified", "reason": "NSSDCA sayfası hata verdi; öncelik bilgisi Surveyor 1 (X046) notunda anıldı.", "checked": "2026-12-21"}
+{"candidate": "Venera 4 atmosfer sondası 1967", "status": "unverified", "reason": "NSSDCA sayfası hata verdi; Venera 7 (X049) notunda anıldı.", "checked": "2026-12-21"}
+{"candidate": "Bumper-WAC iki kademeli roket 1949", "status": "unverified", "reason": "Birincil kaynak bulunamadı.", "checked": "2026-12-21"}
+{"candidate": "Jupiter-C ablatif burun konisi uçuşu 1957", "status": "unverified", "reason": "Birincil kaynak bulunamadı; ablasyon konusu Allen–Eggers (X031) ile kısmen kapsanıyor.", "checked": "2026-12-21"}
+{"candidate": "Kittinger Excelsior stratosfer atlayışı 1960", "status": "unverified", "reason": "Erişilebilir birincil kaynak bulunamadı; BME sınırında.", "checked": "2026-12-21"}
+{"candidate": "Junkers DE253788 kalın kanat patenti 1910", "status": "unverified", "reason": "Patent meta verisine erişilemedi.", "checked": "2026-12-21"}
+{"candidate": "Moss turbo süper şarj 1918 Pikes Peak denemesi", "status": "unverified", "reason": "Birincil NACA/GE kaynağı bulunamadı.", "checked": "2026-12-21"}
+{"candidate": "Eiffel Champ-de-Mars düşürme deneyleri 1903-1910", "status": "unverified", "reason": "Yeterli birincil kaynak bulunamadı.", "checked": "2026-12-21"}
+{"candidate": "PW-9 uçuş yükleri ölçümü (NACA TR-364)", "status": "excluded", "reason": "Kaynak var ancak yedek aday olarak bırakıldı; kota başka adaylarla doldu.", "checked": "2026-12-21"}
+{"candidate": "Busemann 1935 ok açılı kanat önerisi", "status": "excluded", "reason": "Ayrı kayıt yerine Jones ok açılı kanat (X025) notunda anıldı; Volta kongresi bildirisi Crossref'te yok.", "checked": "2026-12-21"}
+{"candidate": "Ingenuity Mars helikopteri 2021", "status": "excluded", "reason": "Mevcut AER1900_14 konusuyla çakışıyor.", "checked": "2026-12-21"}
+{"candidate": "Chandrayaan-3 ve Chang'e görevleri", "status": "excluded", "reason": "Mevcut AER1900_17 konusuyla çakışıyor.", "checked": "2026-12-21"}
+{"candidate": "Mars Climate Orbiter birim karışıklığı kaybı 1999", "status": "unverified", "reason": "Kaza kurulu raporunun kalıcı adresi doğrulanamadı.", "checked": "2026-12-21"}
+{"candidate": "SpaceShipOne 2004", "status": "excluded", "reason": "Ticari gösterim; bilimsel soru zayıf ve yeterli hakemli kaynak bulunamadı.", "checked": "2026-12-21"}
+{"candidate": "Clarke 1945 yer eşzamanlı iletişim uydusu önerisi", "status": "unverified", "reason": "Wireless World makalesinin DOI/kalıcı kaynağı bulunamadı; Syncom 2 (X042) notunda anıldı.", "checked": "2026-12-21"}
+{"candidate": "Rocket Lab Electron / Rutherford elektrikli pompalı motor 2017", "status": "unverified", "reason": "Hakemli ya da kurum dışı teknik kaynak bulunamadı; yerine detonasyon motoru (X097) seçildi.", "checked": "2026-12-21"}
+{"candidate": "Solar Impulse 2 dünya turu 2016", "status": "excluded", "reason": "Yalnız kısa haber notları bulundu (Physics Today, Reinforced Plastics); yerine IXV (X088) ve LightSail 2 (X094) seçildi.", "checked": "2026-12-21"}
