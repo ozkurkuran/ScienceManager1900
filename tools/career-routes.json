@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "description": "Scientific career routes (PLANNING.md B0, B1, B8). Each transition hires the cheapest legal specialist of the field in that year (retrying yearly while none exists) and moves the delegation focus there. Years come from fieldProfile: first year with a specialist and a runnable topic, never from a seed.",
+  "routes": [
+    { "id": "phy-nan", "founding": "PHY", "transitions": [{ "year": 1957, "field": "NAN" }] },
+    { "id": "phy-mse-nan", "founding": "PHY", "transitions": [{ "year": 1930, "field": "MSE" }, { "year": 1972, "field": "NAN" }] },
+    { "id": "phy-ene", "founding": "PHY", "transitions": [{ "year": 1911, "field": "ENE" }] },
+    { "id": "phy-eee", "founding": "PHY", "transitions": [{ "year": 1905, "field": "EEE" }] },
+    { "id": "bio-bme", "founding": "BIO", "transitions": [{ "year": 1926, "field": "BME" }] },
+    { "id": "bio-med-bme", "founding": "BIO", "transitions": [{ "year": 1910, "field": "MED" }, { "year": 1941, "field": "BME" }] },
+    { "id": "bio-neu", "founding": "BIO", "transitions": [{ "year": 1920, "field": "NEU" }] },
+    { "id": "che-pha", "founding": "CHE", "transitions": [{ "year": 1915, "field": "PHA" }] },
+    { "id": "che-mse-nan", "founding": "CHE", "transitions": [{ "year": 1925, "field": "MSE" }, { "year": 1972, "field": "NAN" }] },
+    { "id": "mat-aim", "founding": "MAT", "transitions": [{ "year": 1956, "field": "AIM" }] },
+    { "id": "mat-cse-aim", "founding": "MAT", "transitions": [{ "year": 1946, "field": "CSE" }, { "year": 1956, "field": "AIM" }] },
+    { "id": "phy-mec-aer", "founding": "PHY", "transitions": [{ "year": 1905, "field": "MEC" }, { "year": 1915, "field": "AER" }] }
+  ],
+  "seeds": ["1900", "1901", "1902"],
+  "strategies": [1, 2]
+}

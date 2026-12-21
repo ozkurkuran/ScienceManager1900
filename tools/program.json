@@ -1,0 +1,109 @@
+{
+  "version": "pilot-1",
+  "reports": {
+    "PHY": "b8ef4fbae8b41804d841d43c852d1af69f34e90da7c33f58c6ebcc6a9a17c916",
+    "BIO": "b08653d9c93884c8384188668973b0926f53e134a751952eba5cc05aaa80dc32",
+    "CHE": "257aba522637570017182a56fd128d43ab73e95086a176642b1d5e2e7106bf30",
+    "MED": "bf361c76bcea4298b99b5b968e7c94cc974ea436534b1c8f78ed70ac2168b9be"
+  },
+  "entries": [
+    [
+      "PHY01",
+      "Işıma eğrisi|Radiation curve",
+      "Spektrum|Spectrum",
+      0,
+      ""
+    ],
+    [
+      "PHY07",
+      "Kristal desenleri|Crystal patterns",
+      "Simetri|Symmetry",
+      0,
+      ""
+    ],
+    [
+      "PHY08",
+      "Örgü geometrisi|Lattice geometry",
+      "Açı|Angle",
+      0,
+      "PHY07"
+    ],
+    [
+      "BIO11",
+      "Bitki toplulukları|Plant communities",
+      "Arazi kayıtları|Field records",
+      2,
+      ""
+    ],
+    [
+      "BIO12",
+      "Bitki örtüsü|Vegetation",
+      "Zaman serileri|Time series",
+      2,
+      "BIO11"
+    ],
+    [
+      "CHE05",
+      "Yüzey dengesi|Surface equilibrium",
+      "Yoğunluk|Concentration",
+      0,
+      ""
+    ],
+    [
+      "CHE06",
+      "İnce filmler|Thin films",
+      "Yüzey alanı|Surface area",
+      0,
+      "CHE05"
+    ],
+    [
+      "CHE01",
+      "Element aileleri|Element families",
+      "Değerlik tablosu|Valence table",
+      2,
+      ""
+    ],
+    [
+      "MED05",
+      "Kalp sinyalleri|Cardiac signals",
+      "Kurgusal sinyal dizisi|Synthetic signal series",
+      1,
+      ""
+    ],
+    [
+      "MED11",
+      "Tıp eğitimi|Medical education",
+      "Kurum kayıtları|Institutional records",
+      2,
+      ""
+    ],
+    [
+      "MED12",
+      "Klinik eğitim|Clinical teaching",
+      "Anonim eğitim verileri|Anonymous education data",
+      2,
+      "MED11"
+    ],
+    [
+      "MAT01",
+      "Olasılık modeli|Probability model",
+      "Frekanslar|Frequencies",
+      2,
+      ""
+    ],
+    [
+      "MAT02",
+      "Hata dağılımı|Error distribution",
+      "Sayısal örnekler|Numerical examples",
+      2,
+      "MAT01"
+    ],
+    [
+      "BIO10",
+      "Popülasyon modeli|Population model",
+      "Frekans tabloları|Frequency tables",
+      2,
+      "MAT01"
+    ]
+  ]
+}

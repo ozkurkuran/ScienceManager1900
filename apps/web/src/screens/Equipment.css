@@ -1,0 +1,47 @@
+.market-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(195px, 100%), 1fr));
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  background: var(--sunken);
+  border-radius: 8px;
+}
+.market-filters label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-weight: 600;
+}
+.market-filters select,
+.market-filters input {
+  width: 100%;
+  font-weight: 400;
+}
+.equipment-summary,
+.equipment-details {
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.company-list {
+  max-height: 45vh;
+  overflow: auto;
+  margin-top: 8px;
+}
+.company-record {
+  border-top: 1px solid var(--border);
+  padding: 0 6px;
+}
+.company-record p,
+.company-record small {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.equipment-intro p {
+  margin: 0;
+}
+.equipment-intro p + p {
+  margin-block-start: 4px;
+}

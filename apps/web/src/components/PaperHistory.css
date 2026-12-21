@@ -1,0 +1,65 @@
+.paper-history {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--lit-rule, var(--line, #d6c9ad));
+  border-radius: 8px;
+  background: var(--lit-sheet, var(--surface-2, rgba(255, 253, 246, 0.8)));
+  font-size: 13px;
+}
+
+.paper-history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.paper-history-head h4 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.paper-history-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.paper-history-sub {
+  margin: 0;
+  font-size: 12px;
+}
+
+.paper-history-meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.paper-history-list {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+}
+
+.paper-history-rep {
+  border-top: 1px solid var(--lit-rule, var(--line, #d6c9ad));
+  padding-top: 6px;
+  font-size: 12px;
+}
+
+.paper-history-rep summary {
+  cursor: pointer;
+  font-weight: 600;
+}

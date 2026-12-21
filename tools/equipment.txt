@@ -1,0 +1,146 @@
+# Each block follows the numbered EQU records of one report.
+# Measurement channel(s), applicable departments, linked COM record(s), English label.
+# 0 optics, 1 electrical, 2 analysis. Analysis disciplines use channel 2.
+1800
+1 CHE PHY EEE ENE INS | - | Voltaic pile
+02 CHE BIO PHA AGR ENV GEO MED | - | Short-beam analytical balance
+1 EEE PHY CHE INS MEC ENE BME | - | Wheatstone bridge
+1 PHY EEE MED BME NEU INS | - | Thomson mirror galvanometer
+0 CHE PHY AST MSE GEO ENV INS | - | Bunsen–Kirchhoff spectroscope
+1 PHY EEE MSE INS | - | Crookes–Hittorf cathode ray tube
+0 PHY AST CHE INS | - | Rowland concave diffraction grating
+0 BIO MED PHA AGR NEU BME MSE NAN CHE | 180002 180008 | Zeiss apochromatic microscope
+0 PHY AST INS MEC MSE | - | Michelson interferometer
+2 GEO ENV MAT | - | Milne horizontal pendulum seismograph
+0 MED BME PHY MSE INS | - | Röntgen X-ray tube
+1 PHY EEE INS BME NEU | - | Braun cathode ray tube
+1900
+0 PHY AST INS | - | Wilson cloud chamber
+1 PHY GEO INS ENV | - | Rutherford–Geiger alpha counter
+1 MED BME NEU INS EEE PHY | 190010 | Einthoven string galvanometer
+01 PHY EEE INS | - | Millikan oil-drop apparatus
+0 CHE BIO NAN MSE MED PHA INS | 180002 | Slit ultramicroscope
+1 EEE PHY INS ENE | - | Fleming diode and Audion triode
+0 MED BME PHY MSE INS | 190001 | Coolidge hot-cathode X-ray tube
+0 MSE CHE PHY GEO NAN INS PHA | - | Bragg X-ray spectrometer
+01 AER MEC ENE ENV MAT | - | Göttingen closed-circuit wind tunnel
+2 GEO ENV MAT | - | Wiechert astatic seismograph
+0 MEC INS MSE AER MAT | - | Johansson gauge blocks
+1 EEE PHY INS BME ENE | 190010 | Duddell oscillograph
+1915
+1 CHE PHY GEO MSE ENV INS | - | Aston mass spectrograph
+02 BIO MED PHA CHE AGR | - | Svedberg ultracentrifuge
+1 PHY GEO ENV MED INS | - | Geiger–Müller counter tube
+1 NEU MED PSY BME INS | 180003 | Hans Berger EEG apparatus
+12 MAT CSE MEC EEE AER ENE | - | Bush continuous integraph
+2 MAT CSE GEO AGR PSY ENV | - | Brunsviga Trinks-Triplex calculator
+1 PHY MSE NAN INS | - | Stern–Gerlach apparatus
+1 PHY MSE NAN INS | 191501 | Davisson–Germer diffraction apparatus
+0 CHE PHY MSE NAN BIO PHA INS | - | Raman quartz spectrograph
+1 EEE PHY INS ENE | 191505 | General Radio Type 426-A
+1 EEE PHY INS | 191501 | Marrison–Horton quartz clock
+2 GEO ENV MAT | - | Vening Meinesz submarine gravimeter
+1930
+1 PHY MED PHA ENE INS | - | Lawrence cyclotron
+1 PHY EEE ENE INS | - | Van de Graaff generator
+0 AST PHY INS | - | Schmidt wide-field camera
+0 BIO MED MSE NAN PHY INS PHA | 180003 | Ruska–Knoll electron microscope
+1 CHE BIO MED AGR ENV PHA GEO | - | Beckman Model G pH meter
+1 BIO CHE MED PHA AGR | - | Tiselius electrophoresis apparatus
+1 EEE PHY BME NEU INS | - | DuMont cathode ray oscilloscope
+1 EEE PHY INS PSY NEU | 193001 | HP Model 200A audio oscillator
+1 CHE PHY GEO ENV MSE | - | Nier 60° sector mass spectrometer
+1 EEE PHY AER ENE INS | - | Cavity magnetron
+0 CHE BIO MED PHA AGR ENV INS | - | Beckman DU spectrophotometer
+12 MAT CSE AIM GEO AER MEC | - | Zuse Z3 and ENIAC
+1946
+1 EEE PHY INS BME NEU MEC | 194602 | Tektronix Type 511 oscilloscope
+02 BIO MED PHA CHE | - | Spinco Model E analytical ultracentrifuge
+1 CHE PHY BIO PHA MSE | 194603 | Varian HR-30 / HR-40 NMR spectrometer
+0 CHE MSE PHA ENV GEO | - | PerkinElmer Model 21 IR spectrometer
+1 CHE ENV PHA AGR BIO GEO | - | PerkinElmer Model 154 gas chromatograph
+0 AST PHY INS | - | Palomar 200-inch Hale telescope
+12 MAT CSE AIM GEO ENV AER | 194607 | IBM 704 scientific computer
+0 PHY AST INS | - | Bubble chamber
+1 PHY ENE INS | - | Bevatron proton synchrotron
+0 CHE GEO AGR ENV MED PHA | - | Walsh atomic absorption spectrometer
+1 PHY MED BME GEO ENV | - | NaI(Tl) scintillation counter
+1 PHY EEE INS AER | - | Caesium I atomic clock
+1961
+1 CHE PHY MSE BIO PHA MED | 196110 | Varian A-60 NMR spectrometer
+0 PHY INS BME MED NAN | 194601 | He-Ne gas laser
+1 MEC EEE CSE AIM MSE CHE | - | Unimate industrial robot
+2 MAT CSE AIM GEO MED ENV PSY | 196101 | IBM System/360 mainframe
+0 MSE NAN BIO GEO PHY INS | 196112 | Cambridge Stereoscan Mk I
+2 CSE MAT AIM MED PSY NEU BME | 196102 | DEC PDP-8 minicomputer
+02 BIO MED PHA AGR CHE | - | Edman automated protein sequencer
+1 CHE BIO MED PHA ENV AGR | - | High-performance liquid chromatography
+0 CHE MSE PHA ENV GEO BIO | - | Digilab FTS-14 FT-IR spectrometer
+0 AST PHY INS AER ENV BIO MED | 196103 | CCD image sensor
+2 MED BME NEU PSY | - | EMI Mark I CT scanner
+12 MAT CSE MEC EEE AER GEO | 196106 | HP-35 scientific calculator
+1976
+12 MAT CSE AIM GEO ENV PHY AER MEC | - | Cray-1 supercomputer
+1 NEU BME BIO MED PHA INS | - | Neher–Sakmann patch-clamp amplifier
+2 MED BME NEU PSY | 193012 | Whole-body MRI scanner
+1 NAN MSE PHY CHE INS | 196101 | IBM scanning tunnelling microscope
+0 NAN MSE BIO PHY CHE INS | 196101 | Atomic force microscope
+2 BIO MED PHA AGR ENV | 194609 | Perkin-Elmer Cetus PCR thermal cycler
+2 BIO MED PHA AGR ENV | 197603 | ABI 370A DNA sequencer
+1 CHE MSE PHY BIO PHA MED | - | High-field FT-NMR spectrometer
+0 MEC MSE BME AER INS CHE | 197610 | SLA-1 stereolithography printer
+12 CSE EEE INS MAT PSY BME NEU AIM | 196101 197601 | IBM PC 5150 and LabVIEW
+01 NAN MSE EEE INS PHY | - | GCA 4800 DSW photolithography system
+0 AST PHY AER INS | - | Hubble Space Telescope
+1991
+2 BIO AGR MED PHA ENV | 197603 194609 | ABI Prism 3700 DNA Analyzer
+2 BIO MED PHA AGR NEU | 199102 | Affymetrix GeneChip microarray
+2 BIO MED PHA AGR ENV | 197603 194609 | ABI Prism 7700 Sequence Detection System
+2 NEU MED PSY BME | - | BOLD functional MRI
+0 PHY NAN INS | - | Laser-cooled BEC apparatus
+01 NAN EEE MSE INS PHY | 197608 | ASML PAS 5500
+0 AST PHY INS | - | Keck I and II telescopes
+0 AST PHY INS | - | Very Large Telescope
+1 MEC MSE AER BME CHE | - | EOSINT M 250 metal 3D printer
+1 CHE BIO MED PHA AGR | - | Voyager-DE MALDI-TOF mass spectrometer
+0 AST PHY AER | - | Chandra X-ray Observatory
+12 MAT CSE AIM PHY GEO ENV AER | 196104 | ASCI Red supercomputer
+2001
+1 PHY INS ENE | - | Large Hadron Collider
+2 BIO AGR MED PHA ENV | 199109 | Illumina/Solexa Genome Analyzer
+2 BIO MED PHA AGR ENV | - | 454 Genome Sequencer
+1 CHE BIO MED PHA ENV | - | LTQ Orbitrap mass spectrometer
+0 BIO MED PHA NAN MSE | - | FEI Titan Krios cryo-TEM
+01 NAN MSE EEE INS PHY | 199107 | ASML TWINSCAN XT
+12 CSE AIM MAT PHY GEO ENV AER | 200106 | NVIDIA GeForce 8800 GTX / CUDA
+0 AST PHY AER | - | Kepler Space Telescope
+1 MSE MEC AER BME CHE | - | EOSINT M 270 and Arcam EBM
+1 PHY EEE CSE NAN INS | - | Transmon qubit apparatus
+12 GEO ENV BIO INS | - | Argo profiling float
+2 AIM CSE PSY NEU BME MED | 196108 | Microsoft Kinect depth sensor
+2011
+01 NAN EEE MSE INS PHY | 201105 180002 | ASML TWINSCAN NXE:3400B/C
+2 BIO MED AGR ENV PHA | 201109 | Oxford Nanopore MinION
+2 BIO MED AGR PHA ENV | 200104 | Illumina NovaSeq 6000
+0 PHY AST INS | - | Advanced LIGO
+0 AST PHY INS | - | Event Horizon Telescope
+2 AIM CSE MAT NEU MED PSY GEO ENV | 201107 | NVIDIA DGX-1 / DGX A100
+12 AIM CSE MAT PHY EEE | 200108 | Google TPU v1 / Sycamore
+0 BIO NAN MSE PHY INS MED | - | Gatan K2 Summit detector
+2 BIO MED PHA AGR NEU | 201110 | 10x Genomics Chromium
+0 AST PHY AER INS | - | Gaia astrometry observatory
+1 PHY GEO INS | - | IceCube neutrino observatory
+1 PHY EEE NAN INS | - | Bluefors LD/XLD dilution refrigerator
+2021
+0 AST PHY AER INS | - | James Webb Space Telescope
+01 NAN EEE MSE INS PHY | 202105 | ASML TWINSCAN EXE:5000
+2 AIM CSE MAT MED NEU GEO ENV | 202101 | NVIDIA H100 / Blackwell GB
+2 BIO MED AGR PHA ENV | 200104 | Illumina NovaSeq X Plus
+2 BIO MED AGR PHA | - | PacBio Revio
+1 CHE BIO MED PHA ENV | 200103 | Thermo Scientific Orbitrap
+12 MAT CSE AIM GEO ENV PHY AER ENE | 202111 | Frontier and El Capitan
+1 PHY EEE CSE NAN | 200108 | Google Willow quantum processor
+01 MSE CHE AIM MEC ENE | - | LBNL A-Lab
+0 AST PHY AER | - | Euclid Space Telescope
+0 AST PHY INS | - | Vera C. Rubin Observatory
+1 ENE PHY MEC MSE | - | JET and SPARC fusion experiments

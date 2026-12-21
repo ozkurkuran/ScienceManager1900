@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "description": "30-career reproducible benchmark suite for 1900-2026 institutional management (PLANNING.md K0)",
+  "checkpoints": [1900, 1904, 1914, 1929, 1945, 1960, 1980, 2000, 2010, 2026],
+  "scenarios": [
+    { "id": "free-phy-1900", "seed": "1900", "founding": "PHY", "strategy": 1, "invest": 2, "transitions": [] },
+    { "id": "free-bio-1900", "seed": "1900", "founding": "BIO", "strategy": 1, "invest": 2, "transitions": [] },
+    { "id": "free-che-1900", "seed": "1900", "founding": "CHE", "strategy": 1, "invest": 2, "transitions": [] },
+    { "id": "free-med-1900", "seed": "1900", "founding": "MED", "strategy": 1, "invest": 2, "transitions": [] },
+    { "id": "free-mat-1900", "seed": "1900", "founding": "MAT", "strategy": 1, "invest": 2, "transitions": [] },
+
+    { "id": "phy-nan-1905-1900", "seed": "1900", "founding": "PHY", "strategy": 1, "invest": 2, "transitions": [{ "year": 1905, "field": "NAN" }] },
+    { "id": "phy-nan-1957-1900", "seed": "1900", "founding": "PHY", "strategy": 1, "invest": 2, "transitions": [{ "year": 1957, "field": "NAN" }] },
+    { "id": "phy-nan-1972-1900", "seed": "1900", "founding": "PHY", "strategy": 1, "invest": 2, "transitions": [{ "year": 1972, "field": "NAN" }] },
+    { "id": "phy-ene-1905-1900", "seed": "1900", "founding": "PHY", "strategy": 1, "invest": 2, "transitions": [{ "year": 1905, "field": "ENE" }] },
+    { "id": "phy-ene-1911-1900", "seed": "1900", "founding": "PHY", "strategy": 1, "invest": 2, "transitions": [{ "year": 1911, "field": "ENE" }] },
+    { "id": "phy-mse-1910-nan-1972-1900", "seed": "1900", "founding": "PHY", "strategy": 1, "invest": 2, "transitions": [{ "year": 1910, "field": "MSE" }, { "year": 1972, "field": "NAN" }] },
+    { "id": "phy-ene-1911-nan-1972-1900", "seed": "1900", "founding": "PHY", "strategy": 1, "invest": 2, "transitions": [{ "year": 1911, "field": "ENE" }, { "year": 1972, "field": "NAN" }] },
+
+    { "id": "bio-bme-1905-1900", "seed": "1900", "founding": "BIO", "strategy": 1, "invest": 2, "transitions": [{ "year": 1905, "field": "BME" }] },
+    { "id": "bio-bme-1926-1900", "seed": "1900", "founding": "BIO", "strategy": 1, "invest": 2, "transitions": [{ "year": 1926, "field": "BME" }] },
+    { "id": "bio-bme-1941-1900", "seed": "1900", "founding": "BIO", "strategy": 1, "invest": 2, "transitions": [{ "year": 1941, "field": "BME" }] },
+    { "id": "bio-med-1910-bme-1941-1900", "seed": "1900", "founding": "BIO", "strategy": 1, "invest": 2, "transitions": [{ "year": 1910, "field": "MED" }, { "year": 1941, "field": "BME" }] },
+
+    { "id": "mat-aim-1915-1900", "seed": "1900", "founding": "MAT", "strategy": 1, "invest": 2, "transitions": [{ "year": 1915, "field": "AIM" }] },
+    { "id": "mat-aim-1956-1900", "seed": "1900", "founding": "MAT", "strategy": 1, "invest": 2, "transitions": [{ "year": 1956, "field": "AIM" }] },
+    { "id": "mat-aim-2000-1900", "seed": "1900", "founding": "MAT", "strategy": 1, "invest": 2, "transitions": [{ "year": 2000, "field": "AIM" }] },
+    { "id": "mat-cse-1930-aim-1956-1900", "seed": "1900", "founding": "MAT", "strategy": 1, "invest": 2, "transitions": [{ "year": 1930, "field": "CSE" }, { "year": 1956, "field": "AIM" }] },
+
+    { "id": "phy-nan-1957-1901", "seed": "1901", "founding": "PHY", "strategy": 1, "invest": 2, "transitions": [{ "year": 1957, "field": "NAN" }] },
+    { "id": "phy-ene-1911-1901", "seed": "1901", "founding": "PHY", "strategy": 1, "invest": 2, "transitions": [{ "year": 1911, "field": "ENE" }] },
+    { "id": "bio-bme-1926-1901", "seed": "1901", "founding": "BIO", "strategy": 1, "invest": 2, "transitions": [{ "year": 1926, "field": "BME" }] },
+    { "id": "mat-aim-1956-1901", "seed": "1901", "founding": "MAT", "strategy": 1, "invest": 2, "transitions": [{ "year": 1956, "field": "AIM" }] },
+
+    { "id": "phy-nan-1957-1902", "seed": "1902", "founding": "PHY", "strategy": 1, "invest": 2, "transitions": [{ "year": 1957, "field": "NAN" }] },
+    { "id": "phy-ene-1911-1902", "seed": "1902", "founding": "PHY", "strategy": 1, "invest": 2, "transitions": [{ "year": 1911, "field": "ENE" }] },
+    { "id": "bio-bme-1926-1902", "seed": "1902", "founding": "BIO", "strategy": 1, "invest": 2, "transitions": [{ "year": 1926, "field": "BME" }] },
+    { "id": "mat-aim-1956-1902", "seed": "1902", "founding": "MAT", "strategy": 1, "invest": 2, "transitions": [{ "year": 1956, "field": "AIM" }] },
+
+    { "id": "free-bio-1902", "seed": "1902", "founding": "BIO", "strategy": 1, "invest": 2, "transitions": [] },
+    { "id": "bio-bme-1941-1902", "seed": "1902", "founding": "BIO", "strategy": 1, "invest": 2, "transitions": [{ "year": 1941, "field": "BME" }] }
+  ]
+}

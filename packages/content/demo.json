@@ -1,0 +1,126 @@
+{
+  "version": "fiction-1",
+  "fiction": true,
+  "labs": [
+    "Meridyen",
+    "Vesper",
+    "Orbis",
+    "Aster"
+  ],
+  "names": [
+    "Deniz Erim",
+    "Mina Erten",
+    "Leo Vera",
+    "Ada Tünel",
+    "Rosa Klein",
+    "Emil Aras",
+    "Nora Ekin"
+  ],
+  "devices": [
+    "Prizma tezgâhı|Prism bench",
+    "İndüksiyon bobini|Induction coil",
+    "Hassas fotometre|Precision photometer",
+    "Akım köprüsü|Current bridge",
+    "İkiz spektrograf|Twin spectrograph",
+    "Diferansiyel ölçer|Differential meter"
+  ],
+  "journals": [
+    "Nova Acta",
+    "Prisma",
+    "Annales Polaris"
+  ],
+  "funds": [
+    "Öncü deneyler|Pioneer experiments",
+    "Akademi desteği|Academy support"
+  ],
+  "questions": [
+    [
+      "Lümenit|Lumenite",
+      "Işıma|Radiance",
+      "Sıcaklık|Temperature",
+      0,
+      -1
+    ],
+    [
+      "Orvin",
+      "İletkenlik|Conductivity",
+      "Basınç|Pressure",
+      1,
+      -1
+    ],
+    [
+      "Nerit|Nerite",
+      "Kırılma|Refraction",
+      "Gerilim|Voltage",
+      0,
+      -1
+    ],
+    [
+      "Lümenit|Lumenite",
+      "Soğurma|Absorption",
+      "Basınç|Pressure",
+      0,
+      0
+    ],
+    [
+      "Orvin",
+      "Direnç|Resistance",
+      "Sıcaklık|Temperature",
+      1,
+      1
+    ],
+    [
+      "Nerit|Nerite",
+      "Polarizasyon|Polarization",
+      "Gerilim|Voltage",
+      0,
+      3
+    ],
+    [
+      "Vesrit|Vesrite",
+      "Parlaklık|Luminosity",
+      "Basınç|Pressure",
+      0,
+      3
+    ],
+    [
+      "Solen",
+      "Manyetik tepki|Magnetic response",
+      "Akım|Current",
+      1,
+      0
+    ],
+    [
+      "Teral",
+      "Isıl kayıp|Heat loss",
+      "Gerilim|Voltage",
+      1,
+      7
+    ],
+    [
+      "Vesrit|Vesrite",
+      "Saçılma|Scattering",
+      "Nem|Humidity",
+      0,
+      6
+    ],
+    [
+      "Solen",
+      "Sönüm|Damping",
+      "Frekans|Frequency",
+      1,
+      5
+    ],
+    [
+      "Teral",
+      "Tayf kayması|Spectral shift",
+      "Hız|Speed",
+      0,
+      9
+    ]
+  ],
+  "methods": [
+    "Doğrudan ölçüm|Direct measurement",
+    "Karşılaştırmalı ölçüm|Comparative measurement"
+  ]
+}

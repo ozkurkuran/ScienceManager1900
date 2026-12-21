@@ -1,0 +1,18 @@
+{
+  "batch": "f25f3db0bc3f2dc2cd8892a7f121dbda9ab99b0ab84d832bf07a2a69430e0a57",
+  "version": "synthetic-1",
+  "reviewer": "demo-fixture",
+  "reason": "Sentetik şema testi. Tarihsel kullanım için uygun değildir.",
+  "selected": [
+    1,
+    2
+  ],
+  "sources": {
+    "urn:demo:catalog": "synthetic"
+  },
+  "aliases": {
+    "demo.scope": {
+      "local": "scope"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+.first-paper {
+  position: fixed;
+  inset: auto 12px 12px;
+  margin-inline: auto;
+  width: min(480px, calc(100vw - 24px));
+  max-height: 40dvh;
+  overflow: auto;
+  z-index: 10000;
+  background: #152337;
+  color: #fff;
+  border: 2px solid #f2c35a;
+  border-radius: 10px;
+  padding: 12px 16px;
+  box-shadow: 0 4px 24px #0005;
+  font: 15px/1.4 var(--font-sans);
+}
+.first-paper.lesson-above {
+  top: 12px;
+  bottom: auto;
+}
+.first-paper .link {
+  float: right;
+  color: #ffdc89;
+  text-decoration: underline;
+}
+.first-paper p {
+  clear: both;
+  margin: 6px 0 0;
+}
+.first-paper small {
+  color: #c8e7ff;
+}
+.lesson-focus {
+  outline: 4px solid #ffbd30 !important;
+  outline-offset: 2px;
+  scroll-margin: 12px;
+  /* Blinks so the next click is obvious; outline and shadow only, so the target never moves.
+     The animated glow also outranks a component's own box-shadow. */
+  animation: lesson-pulse 1.3s ease-in-out infinite;
+}
+@keyframes lesson-pulse {
+  0%,
+  100% {
+    outline-offset: 2px;
+    box-shadow:
+      0 0 0 7px #352704,
+      0 0 22px 9px #ffbd3055;
+  }
+  50% {
+    outline-offset: 6px;
+    box-shadow:
+      0 0 0 11px #ffbd30aa,
+      0 0 36px 18px #ffbd30aa;
+  }
+}
+html.reduce-motion .lesson-focus {
+  box-shadow:
+    0 0 0 7px #352704,
+    0 0 22px 9px #ffbd3055 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lesson-focus {
+    box-shadow:
+      0 0 0 7px #352704,
+      0 0 22px 9px #ffbd3055 !important;
+  }
+}

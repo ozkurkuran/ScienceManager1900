@@ -1,0 +1,5052 @@
+{
+ "devices": {
+  "180001": {
+   "ref": "EQU-1800-1899-01",
+   "label": "Volta pili",
+   "date": "1800",
+   "year": 1800,
+   "sources": "S01",
+   "maker": "Alessandro Volta",
+   "discipline": "Elektrokimya ve fizik",
+   "tech": "Sürekli akım elektrokimyası ve elektroliz",
+   "cost": 15,
+   "upkeep": 20,
+   "areas": [
+    "CHE",
+    "PHY",
+    "EEE",
+    "ENE",
+    "INS"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Voltaic pile",
+   "detail": "Bakır ve çinko katmanları arasındaki tuzlu sıvı, devreden akım geçmesini sağlar.",
+   "display": "",
+   "offer": null
+  },
+  "180002": {
+   "ref": "EQU-1800-1899-02",
+   "label": "Kısa kollu analitik terazi",
+   "date": "1866–1870",
+   "year": 1866,
+   "sources": "S02",
+   "maker": "Paul Bunge (tasarım); Florenz Sartorius (seri üretim)",
+   "discipline": "Analitik kimya ve metroloji",
+   "tech": "Hassas gravimetri ve stokiyometri",
+   "cost": 35,
+   "upkeep": 40,
+   "areas": [
+    "CHE",
+    "BIO",
+    "PHA",
+    "AGR",
+    "ENV",
+    "GEO",
+    "MED"
+   ],
+   "modes": "02",
+   "companies": [],
+   "en": "Short-beam analytical balance",
+   "detail": "Kısa kol, tartım sırasında salınımların daha çabuk durmasına yardımcı olur.",
+   "display": "",
+   "offer": null
+  },
+  "180003": {
+   "ref": "EQU-1800-1899-03",
+   "label": "Wheatstone köprüsü",
+   "date": "1833 / 1843",
+   "year": 1833,
+   "sources": "S03",
+   "maker": "Samuel Hunter Christie (1833); Charles Wheatstone (1843)",
+   "discipline": "Elektrik ve telgraf",
+   "tech": "Direnç kalibrasyonu ve telgraf mühendisliği",
+   "cost": 25,
+   "upkeep": 30,
+   "areas": [
+    "EEE",
+    "PHY",
+    "CHE",
+    "INS",
+    "MEC",
+    "ENE",
+    "BME"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Wheatstone bridge",
+   "detail": "Köprü dengedeyken bilinmeyen direnç, diğer üç dirençten hesaplanır.",
+   "display": "",
+   "offer": null
+  },
+  "180004": {
+   "ref": "EQU-1800-1899-04",
+   "label": "Aynalı galvanometre",
+   "date": "1858",
+   "year": 1858,
+   "sources": "S04",
+   "maker": "William Thomson (Lord Kelvin)",
+   "discipline": "Elektromanyetizma ve telekomünikasyon",
+   "tech": "Denizaltı telgrafı ve zayıf akım tespiti",
+   "cost": 45,
+   "upkeep": 55,
+   "areas": [
+    "PHY",
+    "EEE",
+    "MED",
+    "BME",
+    "NEU",
+    "INS"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Thomson mirror galvanometer",
+   "detail": "Küçük akımlar aynayı döndürür. Sapma, uzaktaki ışık lekesinden okunur.",
+   "display": "",
+   "offer": null
+  },
+  "180005": {
+   "ref": "EQU-1800-1899-05",
+   "label": "Bunsen–Kirchhoff spektroskobu",
+   "date": "1859–1860",
+   "year": 1859,
+   "sources": "S05",
+   "maker": "Robert Bunsen, Gustav Kirchhoff; Carl August Steinheil (üretici)",
+   "discipline": "Kimya ve astrofizik",
+   "tech": "Spektral element analizi ve astrofizik",
+   "cost": 50,
+   "upkeep": 55,
+   "areas": [
+    "CHE",
+    "PHY",
+    "AST",
+    "MSE",
+    "GEO",
+    "ENV",
+    "INS"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Bunsen–Kirchhoff spectroscope",
+   "detail": "Alevdeki örnekten gelen ışık, elementlere özgü çizgilere ayrılır.",
+   "display": "",
+   "offer": null
+  },
+  "180006": {
+   "ref": "EQU-1800-1899-06",
+   "label": "Crookes–Hittorf katot ışını tüpü",
+   "date": "1869–1875",
+   "year": 1869,
+   "sources": "S06",
+   "maker": "Johann Hittorf (1869); William Crookes (yakl. 1875)",
+   "discipline": "Vakum ve atom fiziği",
+   "tech": "Gaz boşalımı ve katot ışını fiziği",
+   "cost": 55,
+   "upkeep": 65,
+   "areas": [
+    "PHY",
+    "EEE",
+    "MSE",
+    "INS"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Crookes–Hittorf cathode ray tube",
+   "detail": "Düşük basınçlı tüpte katottan çıkan ışınların yolu incelenir.",
+   "display": "",
+   "offer": null
+  },
+  "180007": {
+   "ref": "EQU-1800-1899-07",
+   "label": "Rowland içbükey kırınım ağı",
+   "date": "1882",
+   "year": 1882,
+   "sources": "S07",
+   "maker": "Henry Augustus Rowland",
+   "discipline": "Optik ve spektroskopi",
+   "tech": "Yüksek çözünürlüklü güneş ve atom spektroskopisi",
+   "cost": 75,
+   "upkeep": 80,
+   "areas": [
+    "PHY",
+    "AST",
+    "CHE",
+    "INS"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Rowland concave diffraction grating",
+   "detail": "İçbükey yüzey, ışığı dalga boylarına ayırırken aynı zamanda odaklar.",
+   "display": "",
+   "offer": null
+  },
+  "180008": {
+   "ref": "EQU-1800-1899-08",
+   "label": "Zeiss apokromatik mikroskop objektifi",
+   "date": "1886",
+   "year": 1886,
+   "sources": "S08",
+   "maker": "Ernst Abbe, Otto Schott; Carl Zeiss",
+   "discipline": "Optik mikroskopi ve biyoloji",
+   "tech": "İleri mikroskopi ve hücresel/bakteriyolojik gözlem",
+   "cost": 70,
+   "upkeep": 60,
+   "areas": [
+    "BIO",
+    "MED",
+    "PHA",
+    "AGR",
+    "NEU",
+    "BME",
+    "MSE",
+    "NAN",
+    "CHE"
+   ],
+   "modes": "0",
+   "companies": [
+    180002,
+    180008
+   ],
+   "en": "Zeiss apochromatic microscope",
+   "detail": "Objektif, farklı renklerin odakları arasındaki farkı azaltır.",
+   "display": "",
+   "offer": {
+    "price": 82,
+    "service": 94,
+    "precision": 92
+   }
+  },
+  "180009": {
+   "ref": "EQU-1800-1899-09",
+   "label": "Michelson interferometresi",
+   "date": "1881 / 1887",
+   "year": 1881,
+   "sources": "S09",
+   "maker": "Albert A. Michelson ve Edward W. Morley",
+   "discipline": "Optik ve temel fizik",
+   "tech": "Hassas interferometri ve ışık hızı deneyleri",
+   "cost": 85,
+   "upkeep": 90,
+   "areas": [
+    "PHY",
+    "AST",
+    "INS",
+    "MEC",
+    "MSE"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Michelson interferometer",
+   "detail": "İki ayrı yol izleyen ışık demetleri yeniden birleşince girişim saçakları oluşur.",
+   "display": "",
+   "offer": null
+  },
+  "180010": {
+   "ref": "EQU-1800-1899-10",
+   "label": "Milne yatay sarkaçlı sismograf",
+   "date": "1894–1895",
+   "year": 1894,
+   "sources": "S10",
+   "maker": "John Milne; R. W. Munro (ticari üretici)",
+   "discipline": "Jeofizik ve sismoloji",
+   "tech": "Küresel sismoloji ağı ve teleseizm kaydı",
+   "cost": 60,
+   "upkeep": 50,
+   "areas": [
+    "GEO",
+    "ENV",
+    "MAT"
+   ],
+   "modes": "2",
+   "companies": [],
+   "en": "Milne horizontal pendulum seismograph",
+   "detail": "Yer hareketi, yatay sarkacın gövdeye göre konumunu değiştirir.",
+   "display": "",
+   "offer": null
+  },
+  "180011": {
+   "ref": "EQU-1800-1899-11",
+   "label": "Röntgen X-ışını tüpü (modifiye Crookes tüpü)",
+   "date": "1895",
+   "year": 1895,
+   "sources": "S11",
+   "maker": "Wilhelm Conrad Röntgen",
+   "discipline": "Radyasyon fiziği ve tıp",
+   "tech": "Radyografi ve yüksek enerjili ışınım araştırmaları",
+   "cost": 65,
+   "upkeep": 70,
+   "areas": [
+    "MED",
+    "BME",
+    "PHY",
+    "MSE",
+    "INS"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Röntgen X-ray tube",
+   "detail": "Tüpten çıkan X ışınları, farklı dokulardan farklı oranlarda geçer.",
+   "display": "",
+   "offer": null
+  },
+  "180012": {
+   "ref": "EQU-1800-1899-12",
+   "label": "Braun katot ışını tüpü (osiloskop)",
+   "date": "1897",
+   "year": 1897,
+   "sources": "S12",
+   "maker": "Karl Ferdinand Braun",
+   "discipline": "Elektronik ve ölçme tekniği",
+   "tech": "Osiloskopi ve alternatif akım dalga analizi",
+   "cost": 60,
+   "upkeep": 70,
+   "areas": [
+    "PHY",
+    "EEE",
+    "INS",
+    "BME",
+    "NEU"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Braun cathode ray tube",
+   "detail": "Elektron demetinin ekranda bıraktığı ışıklı nokta elektriksel değişimleri gösterir.",
+   "display": "",
+   "offer": null
+  },
+  "190001": {
+   "ref": "EQU-1900-1914-01",
+   "label": "Wilson sis odası",
+   "date": "1911–1912",
+   "year": 1911,
+   "sources": "S01, S02, S04",
+   "maker": "C. T. R. Wilson (Cavendish Laboratuvarı)",
+   "discipline": "Nükleer ve parçacık fiziği",
+   "tech": "Parçacık iz görüntüleme ve kozmik ışın deneyleri",
+   "cost": 68,
+   "upkeep": 74,
+   "areas": [
+    "PHY",
+    "AST",
+    "INS"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Wilson cloud chamber",
+   "detail": "Yüklü parçacıkların geçtiği yerlerde küçük sıvı damlaları oluşur.",
+   "display": "",
+   "offer": null
+  },
+  "190002": {
+   "ref": "EQU-1900-1914-02",
+   "label": "Rutherford–Geiger alfa parçacık sayacı",
+   "date": "1908",
+   "year": 1908,
+   "sources": "S03",
+   "maker": "Ernest Rutherford ve Hans Geiger",
+   "discipline": "Nükleer fizik",
+   "tech": "Nükleer sayım ve yarılanma ömrü analizi",
+   "cost": 52,
+   "upkeep": 60,
+   "areas": [
+    "PHY",
+    "GEO",
+    "INS",
+    "ENV"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Rutherford–Geiger alpha counter",
+   "detail": "Alfa parçacıklarının gazda oluşturduğu elektrik darbeleri sayılır.",
+   "display": "",
+   "offer": null
+  },
+  "190003": {
+   "ref": "EQU-1900-1914-03",
+   "label": "Einthoven sicim galvanometresi",
+   "date": "1901–1905",
+   "year": 1901,
+   "sources": "S05",
+   "maker": "Willem Einthoven; ticari üretim: Cambridge Scientific Instrument Co.",
+   "discipline": "Fizyoloji ve biyomedikal ölçüm",
+   "tech": "Elektrokardiyografi ve hızlı biyoelektrik kayıt",
+   "cost": 64,
+   "upkeep": 68,
+   "areas": [
+    "MED",
+    "BME",
+    "NEU",
+    "INS",
+    "EEE",
+    "PHY"
+   ],
+   "modes": "1",
+   "companies": [
+    190010
+   ],
+   "en": "Einthoven string galvanometer",
+   "detail": "Akım taşıyan ince telin manyetik alandaki hareketi kaydedilir.",
+   "display": "",
+   "offer": {
+    "price": 68,
+    "service": 91,
+    "precision": 83
+   }
+  },
+  "190004": {
+   "ref": "EQU-1900-1914-04",
+   "label": "Millikan yağ damlası düzeneği",
+   "date": "1909–1913",
+   "year": 1909,
+   "sources": "S06",
+   "maker": "Robert A. Millikan (Chicago Üniversitesi)",
+   "discipline": "Deneysel fizik ve elektromanyetizma",
+   "tech": "Temel sabit belirleme ve kuantum doğrulama",
+   "cost": 58,
+   "upkeep": 78,
+   "areas": [
+    "PHY",
+    "EEE",
+    "INS"
+   ],
+   "modes": "01",
+   "companies": [],
+   "en": "Millikan oil-drop apparatus",
+   "detail": "Damlacıkların elektrik alanındaki hareketi yüklerini hesaplamaya yarar.",
+   "display": "",
+   "offer": null
+  },
+  "190005": {
+   "ref": "EQU-1900-1914-05",
+   "label": "Yarık aydınlatmalı ultramikroskop",
+   "date": "1902–1903",
+   "year": 1902,
+   "sources": "S07",
+   "maker": "Heinrich Siedentopf ve Richard Zsigmondy; üretici: Carl Zeiss",
+   "discipline": "Koloid kimyası ve optik mikroskopi",
+   "tech": "Koloid bilimi ve nanoboyut karakterizasyonu",
+   "cost": 62,
+   "upkeep": 58,
+   "areas": [
+    "CHE",
+    "BIO",
+    "NAN",
+    "MSE",
+    "MED",
+    "PHA",
+    "INS"
+   ],
+   "modes": "0",
+   "companies": [
+    180002
+   ],
+   "en": "Slit ultramicroscope",
+   "detail": "Yandan aydınlatılan küçük parçacıklar karanlık zeminde ışık noktaları olarak görünür.",
+   "display": "",
+   "offer": {
+    "price": 82,
+    "service": 94,
+    "precision": 92
+   }
+  },
+  "190006": {
+   "ref": "EQU-1900-1914-06",
+   "label": "Fleming termiyonik diyot ve Audion triyot tüpü",
+   "date": "1904–1908",
+   "year": 1904,
+   "sources": "S08, S09, S16",
+   "maker": "John Ambrose Fleming (diyot); Lee de Forest (triyot)",
+   "discipline": "Elektronik ve haberleşme fiziği",
+   "tech": "Vakum elektroniği ve sinyal amplifikasyonu",
+   "cost": 48,
+   "upkeep": 52,
+   "areas": [
+    "EEE",
+    "PHY",
+    "INS",
+    "ENE"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Fleming diode and Audion triode",
+   "detail": "Diyot akımı doğrultur. Triyotta ek bir ızgara akımı denetler.",
+   "display": "",
+   "offer": null
+  },
+  "190007": {
+   "ref": "EQU-1900-1914-07",
+   "label": "Coolidge sıcak katotlu X-ışını tüpü",
+   "date": "1913",
+   "year": 1913,
+   "sources": "S10",
+   "maker": "William D. Coolidge (General Electric Research Laboratory)",
+   "discipline": "Radyoloji ve uygulamalı fizik",
+   "tech": "Kontrollü radyoloji ve endüstriyel X-ışını",
+   "cost": 76,
+   "upkeep": 72,
+   "areas": [
+    "MED",
+    "BME",
+    "PHY",
+    "MSE",
+    "INS"
+   ],
+   "modes": "0",
+   "companies": [
+    190001
+   ],
+   "en": "Coolidge hot-cathode X-ray tube",
+   "detail": "Isıtılan katottan yayılan elektronlar hedefe çarptığında X ışınları oluşur.",
+   "display": "",
+   "offer": {
+    "price": 78,
+    "service": 88,
+    "precision": 92
+   }
+  },
+  "190008": {
+   "ref": "EQU-1900-1914-08",
+   "label": "Bragg X-ışını spektrometresi",
+   "date": "1913",
+   "year": 1913,
+   "sources": "S11",
+   "maker": "William Henry Bragg ve William Lawrence Bragg",
+   "discipline": "Kristalografi ve katı hal fiziği",
+   "tech": "X-ışını kristalografisi ve atomik kafes analizi",
+   "cost": 72,
+   "upkeep": 80,
+   "areas": [
+    "MSE",
+    "CHE",
+    "PHY",
+    "GEO",
+    "NAN",
+    "INS",
+    "PHA"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Bragg X-ray spectrometer",
+   "detail": "Kristalden saçılan X ışınlarının açıları atom düzlemleri arasındaki uzaklığı verir.",
+   "display": "",
+   "offer": null
+  },
+  "190009": {
+   "ref": "EQU-1900-1914-09",
+   "label": "Göttingen kapalı çevrim rüzgar tüneli",
+   "date": "1907–1908",
+   "year": 1907,
+   "sources": "S12, S13",
+   "maker": "Ludwig Prandtl (MVA Göttingen)",
+   "discipline": "Aerodinamik ve akışkanlar mekaniği",
+   "tech": "Modern aerodinamik ve kanat profil optimizasyonu",
+   "cost": 90,
+   "upkeep": 76,
+   "areas": [
+    "AER",
+    "MEC",
+    "ENE",
+    "ENV",
+    "MAT"
+   ],
+   "modes": "01",
+   "companies": [],
+   "en": "Göttingen closed-circuit wind tunnel",
+   "detail": "Hava, modelin çevresinden geçtikten sonra tünele geri döner.",
+   "display": "",
+   "offer": null
+  },
+  "190010": {
+   "ref": "EQU-1900-1914-10",
+   "label": "Wiechert ters sarkaçlı astatik sismograf",
+   "date": "1903–1904",
+   "year": 1903,
+   "sources": "S14, S15",
+   "maker": "Emil Wiechert; üretim: G. Bartels ve Spindler & Hoyer",
+   "discipline": "Jeofizik ve sismoloji",
+   "tech": "Küresel sismik ağ ve yer kabuğu modelleme",
+   "cost": 74,
+   "upkeep": 64,
+   "areas": [
+    "GEO",
+    "ENV",
+    "MAT"
+   ],
+   "modes": "2",
+   "companies": [],
+   "en": "Wiechert astatic seismograph",
+   "detail": "Ağır bir kütle ile zemin arasındaki bağıl hareket büyütülerek kaydedilir.",
+   "display": "",
+   "offer": null
+  },
+  "190011": {
+   "ref": "EQU-1900-1914-11",
+   "label": "Johansson mastar blokları",
+   "date": "1901–1904",
+   "year": 1901,
+   "sources": "S17",
+   "maker": "Carl Edvard Johansson (Eskilstuna)",
+   "discipline": "Metroloji ve hassas imalat",
+   "tech": "Değiştirilebilir parça ve hassas tolerans standardı",
+   "cost": 42,
+   "upkeep": 44,
+   "areas": [
+    "MEC",
+    "INS",
+    "MSE",
+    "AER",
+    "MAT"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Johansson gauge blocks",
+   "detail": "Farklı kalınlıklardaki bloklar birleştirilerek referans uzunluk elde edilir.",
+   "display": "",
+   "offer": null
+  },
+  "190012": {
+   "ref": "EQU-1900-1914-12",
+   "label": "Duddell elektromanyetik osilografı",
+   "date": "1900–1902",
+   "year": 1900,
+   "sources": "S05",
+   "maker": "William Du Bois Duddell; üretim: Cambridge Scientific Instrument Co.",
+   "discipline": "Elektrik mühendisliği ve ölçüm",
+   "tech": "AC dalga biçimi analizi ve geçici olay kaydı",
+   "cost": 56,
+   "upkeep": 58,
+   "areas": [
+    "EEE",
+    "PHY",
+    "INS",
+    "BME",
+    "ENE"
+   ],
+   "modes": "1",
+   "companies": [
+    190010
+   ],
+   "en": "Duddell oscillograph",
+   "detail": "Hareketli ayna, hızla değişen elektrik akımını ışıklı bir ize dönüştürür.",
+   "display": "",
+   "offer": {
+    "price": 68,
+    "service": 91,
+    "precision": 83
+   }
+  },
+  "191501": {
+   "ref": "EQU-1915-1929-01",
+   "label": "Aston Kütle Spektrografı",
+   "date": "1919",
+   "year": 1919,
+   "sources": "S01, S02",
+   "maker": "Francis William Aston (Cavendish Laboratuvarı, Cambridge)",
+   "discipline": "Atom ve nükleer fizik; analitik kimya",
+   "tech": "İzotop haritalama ve kütle analizi",
+   "cost": 68,
+   "upkeep": 74,
+   "areas": [
+    "CHE",
+    "PHY",
+    "GEO",
+    "MSE",
+    "ENV",
+    "INS"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Aston mass spectrograph",
+   "detail": "İyonlar kütle ve yük oranlarına göre farklı izler bırakır.",
+   "display": "",
+   "offer": null
+  },
+  "191502": {
+   "ref": "EQU-1915-1929-02",
+   "label": "Svedberg Ultrasantrifüjü",
+   "date": "1924–1926",
+   "year": 1924,
+   "sources": "S03",
+   "maker": "Theodor Svedberg ve H. Lysholm (Uppsala Üniversitesi)",
+   "discipline": "Fiziksel kimya; biyokimya ve kolloid bilimi",
+   "tech": "Makromolekül sedimantasyon analizi",
+   "cost": 82,
+   "upkeep": 85,
+   "areas": [
+    "BIO",
+    "MED",
+    "PHA",
+    "CHE",
+    "AGR"
+   ],
+   "modes": "02",
+   "companies": [],
+   "en": "Svedberg ultracentrifuge",
+   "detail": "Hızlı dönüş, çözeltideki parçacıkların çökme hızlarını karşılaştırmayı sağlar.",
+   "display": "",
+   "offer": null
+  },
+  "191503": {
+   "ref": "EQU-1915-1929-03",
+   "label": "Geiger–Müller Sayacı (Tüpü)",
+   "date": "1928",
+   "year": 1928,
+   "sources": "S04",
+   "maker": "Hans Geiger ve Walther Müller (Kiel Üniversitesi)",
+   "discipline": "Nükleer fizik; radyasyon ve kozmik ışın ölçümü",
+   "tech": "Sayısal radyasyon tespiti ve kozmik ışın sayımı",
+   "cost": 34,
+   "upkeep": 42,
+   "areas": [
+    "PHY",
+    "GEO",
+    "ENV",
+    "MED",
+    "INS"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Geiger–Müller counter tube",
+   "detail": "Tüpteki gazın iyonlaşması sayılabilir bir elektrik darbesi üretir.",
+   "display": "",
+   "offer": null
+  },
+  "191504": {
+   "ref": "EQU-1915-1929-04",
+   "label": "Hans Berger EEG Düzeneği (Siemens Çift Bobinli Galvanometre)",
+   "date": "1924 (ilk kayıt) / 1929 (yayın)",
+   "year": 1924,
+   "sources": "S05",
+   "maker": "Hans Berger (Jena Üniversitesi); Siemens",
+   "discipline": "Nörofizyoloji; psikiyatri ve nöroloji",
+   "tech": "Klinik nörofizyoloji ve beyin dalgası kaydı",
+   "cost": 52,
+   "upkeep": 66,
+   "areas": [
+    "NEU",
+    "MED",
+    "PSY",
+    "BME",
+    "INS"
+   ],
+   "modes": "1",
+   "companies": [
+    180003
+   ],
+   "en": "Hans Berger EEG apparatus",
+   "detail": "Elektrotlar kafa derisindeki potansiyel farklarını zamana göre kaydeder.",
+   "display": "",
+   "offer": {
+    "price": 72,
+    "service": 87,
+    "precision": 89
+   }
+  },
+  "191505": {
+   "ref": "EQU-1915-1929-05",
+   "label": "Vannevar Bush Sürekli / Çarpım İntegrafı",
+   "date": "1925–1927",
+   "year": 1925,
+   "sources": "S06",
+   "maker": "Vannevar Bush, F. D. Gage, H. R. Stewart ve H. L. Hazen (MIT)",
+   "discipline": "Elektrik mühendisliği; analog hesaplama",
+   "tech": "Analog diferansiyel denklem çözümü",
+   "cost": 76,
+   "upkeep": 79,
+   "areas": [
+    "MAT",
+    "CSE",
+    "MEC",
+    "EEE",
+    "AER",
+    "ENE"
+   ],
+   "modes": "12",
+   "companies": [],
+   "en": "Bush continuous integraph",
+   "detail": "Mekanik düzenek, bir eğrinin integralini sürekli olarak izler.",
+   "display": "",
+   "offer": null
+  },
+  "191506": {
+   "ref": "EQU-1915-1929-06",
+   "label": "Brunsviga Trinks-Triplex Mekanik Hesap Makinesi",
+   "date": "1921",
+   "year": 1921,
+   "sources": "S07",
+   "maker": "Franz Trinks; Grimme, Natalis & Co. (Braunschweig)",
+   "discipline": "Laboratuvar hesaplaması; istatistik ve mühendislik",
+   "tech": "Toplu laboratuvar aritmetiği ve istatistik",
+   "cost": 24,
+   "upkeep": 20,
+   "areas": [
+    "MAT",
+    "CSE",
+    "GEO",
+    "AGR",
+    "PSY",
+    "ENV"
+   ],
+   "modes": "2",
+   "companies": [],
+   "en": "Brunsviga Trinks-Triplex calculator",
+   "detail": "Birbirine bağlı hesap birimleri birden fazla ara sonucu saklar.",
+   "display": "",
+   "offer": null
+  },
+  "191507": {
+   "ref": "EQU-1915-1929-07",
+   "label": "Stern–Gerlach Fırın ve Manyetik Alan Düzeneği",
+   "date": "1922",
+   "year": 1922,
+   "sources": "S08, S09",
+   "maker": "Otto Stern ve Walther Gerlach (Frankfurt Üniversitesi)",
+   "discipline": "Kuantum fiziği; atom fiziği",
+   "tech": "Uzaysal kuantizasyon ve atomik spin deneyleri",
+   "cost": 60,
+   "upkeep": 72,
+   "areas": [
+    "PHY",
+    "MSE",
+    "NAN",
+    "INS"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Stern–Gerlach apparatus",
+   "detail": "Düzgün olmayan manyetik alan, atom demetini ayrı izlere böler.",
+   "display": "",
+   "offer": null
+  },
+  "191508": {
+   "ref": "EQU-1915-1929-08",
+   "label": "Davisson–Germer Elektron Kırınım Düzeneği",
+   "date": "1927",
+   "year": 1927,
+   "sources": "S10",
+   "maker": "Clinton Davisson ve Lester H. Germer (Bell Telephone Laboratories)",
+   "discipline": "Kuantum mekaniği; yüzey ve katıhâl fiziği",
+   "tech": "Elektron kırınımı ve yüzey kristalografisi",
+   "cost": 70,
+   "upkeep": 80,
+   "areas": [
+    "PHY",
+    "MSE",
+    "NAN",
+    "INS"
+   ],
+   "modes": "1",
+   "companies": [
+    191501
+   ],
+   "en": "Davisson–Germer diffraction apparatus",
+   "detail": "Kristalden saçılan elektronların açısal dağılımı kırınım desenini verir.",
+   "display": "",
+   "offer": {
+    "price": 88,
+    "service": 93,
+    "precision": 97
+   }
+  },
+  "191509": {
+   "ref": "EQU-1915-1929-09",
+   "label": "Raman Kuvars Spektrografı ve Cıva Ark Düzeneği",
+   "date": "1928",
+   "year": 1928,
+   "sources": "S11, S12",
+   "maker": "C. V. Raman ve K. S. Krishnan (Indian Association for the Cultivation of Science)",
+   "discipline": "Optik fizik; moleküler spektroskopi",
+   "tech": "Moleküler titreşim ve Raman spektroskopisi",
+   "cost": 46,
+   "upkeep": 58,
+   "areas": [
+    "CHE",
+    "PHY",
+    "MSE",
+    "NAN",
+    "BIO",
+    "PHA",
+    "INS"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Raman quartz spectrograph",
+   "detail": "Saçılan ışığın frekans kayması, moleküler titreşimler hakkında bilgi verir.",
+   "display": "",
+   "offer": null
+  },
+  "191510": {
+   "ref": "EQU-1915-1929-10",
+   "label": "General Radio Type 426-A Termiyonik Voltmetre",
+   "date": "1928",
+   "year": 1928,
+   "sources": "S13",
+   "maker": "General Radio Company (Cambridge, Massachusetts)",
+   "discipline": "Elektrik-elektronik ölçüm; radyo mühendisliği",
+   "tech": "Yüksek empedanslı AC/RF ölçüm standardı",
+   "cost": 40,
+   "upkeep": 35,
+   "areas": [
+    "EEE",
+    "PHY",
+    "INS",
+    "ENE"
+   ],
+   "modes": "1",
+   "companies": [
+    191505
+   ],
+   "en": "General Radio Type 426-A",
+   "detail": "Tüplü voltmetre 300 kHz’e kadar alternatif gerilim ölçer. 1928 kataloğu 160 USD.",
+   "display": "",
+   "offer": {
+    "price": 62,
+    "service": 94,
+    "precision": 85
+   }
+  },
+  "191511": {
+   "ref": "EQU-1915-1929-11",
+   "label": "Marrison–Horton Kuvars Kristal Osilatör Saat",
+   "date": "1927 (yayın 1928)",
+   "year": 1927,
+   "sources": "S14",
+   "maker": "Warren A. Marrison ve J. W. Horton (Bell Telephone Laboratories)",
+   "discipline": "Metroloji; frekans standartları ve telekomünikasyon",
+   "tech": "Ultra hassas frekans ve zaman metrolojisi",
+   "cost": 78,
+   "upkeep": 84,
+   "areas": [
+    "EEE",
+    "PHY",
+    "INS"
+   ],
+   "modes": "1",
+   "companies": [
+    191501
+   ],
+   "en": "Marrison–Horton quartz clock",
+   "detail": "Kuvars titreşimi, düzenli zaman aralıkları üretmek için kullanılır.",
+   "display": "",
+   "offer": {
+    "price": 88,
+    "service": 93,
+    "precision": 97
+   }
+  },
+  "191512": {
+   "ref": "EQU-1915-1929-12",
+   "label": "Vening Meinesz Denizaltı Sarkaç Gravimetresi",
+   "date": "1923",
+   "year": 1923,
+   "sources": "S15",
+   "maker": "Felix Andries Vening Meinesz (Hollanda Donanması Hr. Ms. K-II)",
+   "discipline": "Jeofizik; jeodezi ve deniz jeolojisi",
+   "tech": "Denizaltı jeofizik ve yerçekimi haritalama",
+   "cost": 88,
+   "upkeep": 90,
+   "areas": [
+    "GEO",
+    "ENV",
+    "MAT"
+   ],
+   "modes": "2",
+   "companies": [],
+   "en": "Vening Meinesz submarine gravimeter",
+   "detail": "Birden çok sarkacın hareketi karşılaştırılarak denizaltının hareketinden kaynaklanan hata azaltılır.",
+   "display": "",
+   "offer": null
+  },
+  "193001": {
+   "ref": "EQU-1930-1945-01",
+   "label": "Lawrence Siklotronu",
+   "date": "1930–1932",
+   "year": 1930,
+   "sources": "S01, S02",
+   "maker": "Ernest O. Lawrence, M. Stanley Livingston (UC Berkeley)",
+   "discipline": "Nükleer fizik",
+   "tech": "Yapay radyoaktivite ve nükleer parçalanma",
+   "cost": 88,
+   "upkeep": 84,
+   "areas": [
+    "PHY",
+    "MED",
+    "PHA",
+    "ENE",
+    "INS"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Lawrence cyclotron",
+   "detail": "Yüklü parçacıklar her turda enerji kazanarak daha geniş bir yörüngeye geçer.",
+   "display": "",
+   "offer": null
+  },
+  "193002": {
+   "ref": "EQU-1930-1945-02",
+   "label": "Van de Graaff Elektrostatik Jeneratörü",
+   "date": "1931",
+   "year": 1931,
+   "sources": "S03",
+   "maker": "Robert J. Van de Graaff (Princeton Üniversitesi, MIT)",
+   "discipline": "Nükleer fizik ve yüksek gerilim",
+   "tech": "Yüksek gerilimli elektrostatik hızlandırma",
+   "cost": 72,
+   "upkeep": 70,
+   "areas": [
+    "PHY",
+    "EEE",
+    "ENE",
+    "INS"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Van de Graaff generator",
+   "detail": "Hareketli bant, elektrik yükünü yüksek gerilim kubbesine taşır.",
+   "display": "",
+   "offer": null
+  },
+  "193003": {
+   "ref": "EQU-1930-1945-03",
+   "label": "Schmidt Kamerası (Geniş Alan Teleskobu)",
+   "date": "1930–1932",
+   "year": 1930,
+   "sources": "S04",
+   "maker": "Bernhard Schmidt (Hamburg-Bergedorf Gözlemevi)",
+   "discipline": "Astronomi ve optik",
+   "tech": "Geniş alan gökyüzü haritalama",
+   "cost": 48,
+   "upkeep": 52,
+   "areas": [
+    "AST",
+    "PHY",
+    "INS"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Schmidt wide-field camera",
+   "detail": "Düzeltici plaka, gökyüzünün geniş bir bölgesini tek karede görüntülemeyi sağlar.",
+   "display": "",
+   "offer": null
+  },
+  "193004": {
+   "ref": "EQU-1930-1945-04",
+   "label": "Ruska–Knoll Elektron Mikroskobu ve Siemens Übermikroskop",
+   "date": "1931–1939",
+   "year": 1931,
+   "sources": "S05, S06",
+   "maker": "Max Knoll, Ernst Ruska, Bodo von Borries (TU Berlin, Siemens-Reiniger-Werke AG)",
+   "discipline": "Fizik, malzeme ve biyoloji",
+   "tech": "Atomaltı yapı ve virolojik görüntüleme",
+   "cost": 80,
+   "upkeep": 86,
+   "areas": [
+    "BIO",
+    "MED",
+    "MSE",
+    "NAN",
+    "PHY",
+    "INS",
+    "PHA"
+   ],
+   "modes": "0",
+   "companies": [
+    180003
+   ],
+   "en": "Ruska–Knoll electron microscope",
+   "detail": "İnce örnekten geçen elektronlar merceklerle görüntüye dönüştürülür.",
+   "display": "",
+   "offer": {
+    "price": 72,
+    "service": 87,
+    "precision": 89
+   }
+  },
+  "193005": {
+   "ref": "EQU-1930-1945-05",
+   "label": "Beckman Model G pH Metre",
+   "date": "1934–1935",
+   "year": 1934,
+   "sources": "S07, S08",
+   "maker": "Arnold O. Beckman (National Technical Laboratories)",
+   "discipline": "Analitik kimya ve biyokimya",
+   "tech": "Hızlı elektrokimyasal asitlik analizi",
+   "cost": 22,
+   "upkeep": 25,
+   "areas": [
+    "CHE",
+    "BIO",
+    "MED",
+    "AGR",
+    "ENV",
+    "PHA",
+    "GEO"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Beckman Model G pH meter",
+   "detail": "Cam elektrottaki gerilim pH değerine çevrilir. 1935 fiyatı 195 USD.",
+   "display": "",
+   "offer": null
+  },
+  "193006": {
+   "ref": "EQU-1930-1945-06",
+   "label": "Tiselius Elektroforez Cihazı",
+   "date": "1937",
+   "year": 1937,
+   "sources": "S09",
+   "maker": "Arne Tiselius (Uppsala Üniversitesi)",
+   "discipline": "Biyokimya ve immünoloji",
+   "tech": "Serum protein fraksiyonasyonu",
+   "cost": 54,
+   "upkeep": 62,
+   "areas": [
+    "BIO",
+    "CHE",
+    "MED",
+    "PHA",
+    "AGR"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Tiselius electrophoresis apparatus",
+   "detail": "Elektrik alanında ilerleyen bileşenlerin sınırları optik olarak izlenir.",
+   "display": "",
+   "offer": null
+  },
+  "193007": {
+   "ref": "EQU-1930-1945-07",
+   "label": "DuMont Ticari Katot Işınlı Osiloskop (Type 164)",
+   "date": "1931–1939",
+   "year": 1931,
+   "sources": "S10, S11",
+   "maker": "Allen B. DuMont (Allen B. DuMont Laboratories)",
+   "discipline": "Elektronik ölçüm",
+   "tech": "Gerçek zamanlı dalga biçimi gözlemi",
+   "cost": 18,
+   "upkeep": 30,
+   "areas": [
+    "EEE",
+    "PHY",
+    "BME",
+    "NEU",
+    "INS"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "DuMont cathode ray oscilloscope",
+   "detail": "Üç inçlik ekran, gerilimin zamanla değişimini gösterir. Dönem fiyatı 64,95 USD.",
+   "display": "",
+   "offer": null
+  },
+  "193008": {
+   "ref": "EQU-1930-1945-08",
+   "label": "HP Model 200A Ses Osilatörü",
+   "date": "1939",
+   "year": 1939,
+   "sources": "S12",
+   "maker": "William Hewlett, David Packard (Hewlett-Packard)",
+   "discipline": "Elektronik ve akustik",
+   "tech": "Düşük distorsiyonlu sinyal üretimi",
+   "cost": 14,
+   "upkeep": 20,
+   "areas": [
+    "EEE",
+    "PHY",
+    "INS",
+    "PSY",
+    "NEU"
+   ],
+   "modes": "1",
+   "companies": [
+    193001
+   ],
+   "en": "HP Model 200A audio oscillator",
+   "detail": "Osilatörün çıkış genliğini bir ampul dengeler. Dönem fiyatı 54,40 USD.",
+   "display": "",
+   "offer": {
+    "price": 44,
+    "service": 92,
+    "precision": 91
+   }
+  },
+  "193009": {
+   "ref": "EQU-1930-1945-09",
+   "label": "Nier 60° Sektör Kütle Spektrometresi",
+   "date": "1940",
+   "year": 1940,
+   "sources": "S13",
+   "maker": "Alfred O. C. Nier (Minnesota Üniversitesi)",
+   "discipline": "İzotop fiziği ve kimya",
+   "tech": "İzotopik kütle ayrımı ve saflık testi",
+   "cost": 68,
+   "upkeep": 78,
+   "areas": [
+    "CHE",
+    "PHY",
+    "GEO",
+    "ENV",
+    "MSE"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Nier 60° sector mass spectrometer",
+   "detail": "Manyetik alan iyon demetini 60 derece saptırarak farklı kütleleri ayırır.",
+   "display": "",
+   "offer": null
+  },
+  "193010": {
+   "ref": "EQU-1930-1945-10",
+   "label": "Boşluklu Magnetron",
+   "date": "1940",
+   "year": 1940,
+   "sources": "S14",
+   "maker": "John Randall, Harry Boot (Birmingham Üniversitesi, GEC)",
+   "discipline": "Mikrodalga fiziği ve radar",
+   "tech": "Santimetre dalga boylu radar",
+   "cost": 64,
+   "upkeep": 66,
+   "areas": [
+    "EEE",
+    "PHY",
+    "AER",
+    "ENE",
+    "INS"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Cavity magnetron",
+   "detail": "Rezonans boşlukları elektronların enerjisini mikrodalga enerjisine dönüştürür.",
+   "display": "",
+   "offer": null
+  },
+  "193011": {
+   "ref": "EQU-1930-1945-11",
+   "label": "Beckman DU Spektrofotometre",
+   "date": "1941",
+   "year": 1941,
+   "sources": "S15",
+   "maker": "Arnold O. Beckman (National Technical Laboratories)",
+   "discipline": "Analitik kimya ve farmakoloji",
+   "tech": "Rutin UV-Vis kimyasal nicelleştirme",
+   "cost": 36,
+   "upkeep": 38,
+   "areas": [
+    "CHE",
+    "BIO",
+    "MED",
+    "PHA",
+    "AGR",
+    "ENV",
+    "INS"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Beckman DU spectrophotometer",
+   "detail": "Kuvars prizma, örneğin soğurmasını ölçmek için dalga boyunu seçer. 1941 fiyatı 723 USD.",
+   "display": "",
+   "offer": null
+  },
+  "193012": {
+   "ref": "EQU-1930-1945-12",
+   "label": "Zuse Z3 ve ENIAC Hesaplama Makineleri",
+   "date": "1941–1945",
+   "year": 1941,
+   "sources": "S16, S17",
+   "maker": "Konrad Zuse (Berlin); J. Presper Eckert, John Mauchly (Pennsylvania Üniversitesi)",
+   "discipline": "Hesaplamalı bilim ve mühendislik",
+   "tech": "Programlanabilir sayısal hesaplama",
+   "cost": 96,
+   "upkeep": 94,
+   "areas": [
+    "MAT",
+    "CSE",
+    "AIM",
+    "GEO",
+    "AER",
+    "MEC"
+   ],
+   "modes": "12",
+   "companies": [],
+   "en": "Zuse Z3 and ENIAC",
+   "detail": "Programlanabilir hesap makineleri sayısal işlemleri bir dizi komutla yürütür.",
+   "display": "",
+   "offer": null
+  },
+  "194601": {
+   "ref": "EQU-1946-1960-01",
+   "label": "Tektronix Type 511 osiloskop",
+   "date": "1947",
+   "year": 1947,
+   "sources": "S01",
+   "maker": "Tektronix (Howard Vollum)",
+   "discipline": "Elektronik ve deneysel fizik",
+   "tech": "Tetiklemeli dalga biçimi analizi ve yüksek hızlı elektronik testi",
+   "cost": 18,
+   "upkeep": 22,
+   "areas": [
+    "EEE",
+    "PHY",
+    "INS",
+    "BME",
+    "NEU",
+    "MEC"
+   ],
+   "modes": "1",
+   "companies": [
+    194602
+   ],
+   "en": "Tektronix Type 511 oscilloscope",
+   "detail": "Tetikleme, tekrarlanan sinyali ekranda sabitler. 1947 çıkış fiyatı 795 USD.",
+   "display": "",
+   "offer": {
+    "price": 76,
+    "service": 93,
+    "precision": 86
+   }
+  },
+  "194602": {
+   "ref": "EQU-1946-1960-02",
+   "label": "Spinco Model E analitik ultrasantrifüj",
+   "date": "1947",
+   "year": 1947,
+   "sources": "S02",
+   "maker": "Spinco (Edward G. Pickels; 1955 sonrası Beckman Instruments)",
+   "discipline": "Biyokimya ve moleküler biyoloji",
+   "tech": "Makromolekül sedimantasyon analizi ve moleküler ağırlık tayini",
+   "cost": 52,
+   "upkeep": 64,
+   "areas": [
+    "BIO",
+    "MED",
+    "PHA",
+    "CHE"
+   ],
+   "modes": "02",
+   "companies": [],
+   "en": "Spinco Model E analytical ultracentrifuge",
+   "detail": "Dönen örnekteki çökelme optik olarak izlenir. Ek kayıttaki 1947 fiyatı 13.200 USD.",
+   "display": "",
+   "offer": null
+  },
+  "194603": {
+   "ref": "EQU-1946-1960-03",
+   "label": "Varian HR-30 / HR-40 NMR spektrometresi",
+   "date": "1952–1955",
+   "year": 1952,
+   "sources": "S03",
+   "maker": "Varian Associates",
+   "discipline": "Fiziksel ve organik kimya",
+   "tech": "Yüksek çözünürlüklü moleküler yapı tayini (proton NMR)",
+   "cost": 66,
+   "upkeep": 78,
+   "areas": [
+    "CHE",
+    "PHY",
+    "BIO",
+    "PHA",
+    "MSE"
+   ],
+   "modes": "1",
+   "companies": [
+    194603
+   ],
+   "en": "Varian HR-30 / HR-40 NMR spectrometer",
+   "detail": "Manyetik alandaki çekirdeklerin radyo dalgalarına verdiği yanıt ölçülür.",
+   "display": "",
+   "offer": {
+    "price": 84,
+    "service": 88,
+    "precision": 90
+   }
+  },
+  "194604": {
+   "ref": "EQU-1946-1960-04",
+   "label": "PerkinElmer Model 21 IR spektrofotometre",
+   "date": "1950",
+   "year": 1950,
+   "sources": "S04",
+   "maker": "Perkin-Elmer Corporation",
+   "discipline": "Analitik ve organik kimya",
+   "tech": "Otomatik fonksiyonel grup ve organik bileşik tanılama",
+   "cost": 46,
+   "upkeep": 48,
+   "areas": [
+    "CHE",
+    "MSE",
+    "PHA",
+    "ENV",
+    "GEO"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "PerkinElmer Model 21 IR spectrometer",
+   "detail": "Örneğin kızılötesi ışığı hangi frekanslarda soğurduğu kaydedilir.",
+   "display": "",
+   "offer": null
+  },
+  "194605": {
+   "ref": "EQU-1946-1960-05",
+   "label": "PerkinElmer Model 154 Vapor Fractometer (Gaz kromatografisi)",
+   "date": "1955",
+   "year": 1955,
+   "sources": "S05",
+   "maker": "Perkin-Elmer (öncü yöntem: A. T. James ve A. J. P. Martin, 1952)",
+   "discipline": "Analitik kimya ve petrokimya",
+   "tech": "Hızlı uçucu karışım ayırma ve eser bileşen kantifikasyonu",
+   "cost": 28,
+   "upkeep": 34,
+   "areas": [
+    "CHE",
+    "ENV",
+    "PHA",
+    "AGR",
+    "BIO",
+    "GEO"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "PerkinElmer Model 154 gas chromatograph",
+   "detail": "Kolondan farklı zamanlarda çıkan bileşenler ısıl iletkenlikle saptanır. 1955 liste fiyatı 1.375 USD.",
+   "display": "",
+   "offer": null
+  },
+  "194606": {
+   "ref": "EQU-1946-1960-06",
+   "label": "Palomar 200 inç Hale teleskopu",
+   "date": "1948 (ilk ışık 1949)",
+   "year": 1948,
+   "sources": "S06",
+   "maker": "Caltech / George Ellery Hale (Rockefeller Vakfı fonu)",
+   "discipline": "Astronomi ve astrofizik",
+   "tech": "Derin uzay fotometrisi ve galaksi dışı tayf gözlemi",
+   "cost": 94,
+   "upkeep": 86,
+   "areas": [
+    "AST",
+    "PHY",
+    "INS"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Palomar 200-inch Hale telescope",
+   "detail": "Beş metre çapındaki ayna, sönük gök cisimlerinden ışık toplar.",
+   "display": "",
+   "offer": null
+  },
+  "194607": {
+   "ref": "EQU-1946-1960-07",
+   "label": "IBM 704 bilimsel bilgisayar",
+   "date": "1954",
+   "year": 1954,
+   "sources": "S07",
+   "maker": "IBM (Gene Amdahl, John Backus)",
+   "discipline": "Sayısal hesaplama ve uygulamalı fizik",
+   "tech": "Otomatik bilimsel simülasyon ve erken derleyici (FORTRAN) hesaplaması",
+   "cost": 88,
+   "upkeep": 84,
+   "areas": [
+    "MAT",
+    "CSE",
+    "AIM",
+    "GEO",
+    "ENV",
+    "AER"
+   ],
+   "modes": "12",
+   "companies": [
+    194607
+   ],
+   "en": "IBM 704 scientific computer",
+   "detail": "Bilimsel hesaplar için kayan noktalı işlemler donanımda yürütülür.",
+   "display": "",
+   "offer": {
+    "price": 95,
+    "service": 94,
+    "precision": 92
+   }
+  },
+  "194608": {
+   "ref": "EQU-1946-1960-08",
+   "label": "Kabarcık odası (Bubble chamber)",
+   "date": "1952",
+   "year": 1952,
+   "sources": "S08",
+   "maker": "Donald A. Glaser (University of Michigan)",
+   "discipline": "Yüksek enerji parçacık fiziği",
+   "tech": "Yoğun sıvıda yüklü parçacık izleme ve rezonans keşfi",
+   "cost": 40,
+   "upkeep": 72,
+   "areas": [
+    "PHY",
+    "AST",
+    "INS"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Bubble chamber",
+   "detail": "Yüklü parçacıklar sıvı içinde kabarcıklardan oluşan izler bırakır.",
+   "display": "",
+   "offer": null
+  },
+  "194609": {
+   "ref": "EQU-1946-1960-09",
+   "label": "Bevatron proton sinkrotronu",
+   "date": "1954",
+   "year": 1954,
+   "sources": "S09",
+   "maker": "UC Berkeley Radiation Laboratory",
+   "discipline": "Yüksek enerji ve nükleer fizik",
+   "tech": "Yüksek enerjili parçacık çarpıştırma ve antimadde üretimi",
+   "cost": 98,
+   "upkeep": 95,
+   "areas": [
+    "PHY",
+    "ENE",
+    "INS"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Bevatron proton synchrotron",
+   "detail": "Proton demeti hızlandıkça manyetik alan yörüngeyi sabit tutacak şekilde ayarlanır.",
+   "display": "",
+   "offer": null
+  },
+  "194610": {
+   "ref": "EQU-1946-1960-10",
+   "label": "Atomik absorpsiyon spektroskopu (AAS)",
+   "date": "1953–1955",
+   "year": 1953,
+   "sources": "S10",
+   "maker": "Alan Walsh (CSIRO)",
+   "discipline": "Eser element ve analitik kimya",
+   "tech": "Eser metal analizi ve çevre/madencilik kimyası otomasyonu",
+   "cost": 30,
+   "upkeep": 38,
+   "areas": [
+    "CHE",
+    "GEO",
+    "AGR",
+    "ENV",
+    "MED",
+    "PHA"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Walsh atomic absorption spectrometer",
+   "detail": "Serbest atomların ışığı soğurma miktarı, element derişimini belirlemeye yarar.",
+   "display": "",
+   "offer": null
+  },
+  "194611": {
+   "ref": "EQU-1946-1960-11",
+   "label": "Sintilasyon sayacı (NaI(Tl) kristalli)",
+   "date": "1947–1948",
+   "year": 1947,
+   "sources": "S11",
+   "maker": "Hartmut Kallmann (1947) / Robert Hofstadter (1948)",
+   "discipline": "Nükleer fizik ve radyasyon ölçümü",
+   "tech": "Sayısal gama spektroskopisi ve düşük seviyeli radyasyon ölçümü",
+   "cost": 32,
+   "upkeep": 42,
+   "areas": [
+    "PHY",
+    "MED",
+    "BME",
+    "GEO",
+    "ENV"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "NaI(Tl) scintillation counter",
+   "detail": "Kristaldeki ışık parlamaları elektrik darbelerine çevrilir.",
+   "display": "",
+   "offer": null
+  },
+  "194612": {
+   "ref": "EQU-1946-1960-12",
+   "label": "Sezyum I atomik saati",
+   "date": "1955",
+   "year": 1955,
+   "sources": "S12",
+   "maker": "Louis Essen ve Jack Parry (NPL, Teddington)",
+   "discipline": "Metroloji ve zaman standardizasyonu",
+   "tech": "Atomik frekans standardı ve ultra hassas zaman senkronizasyonu",
+   "cost": 70,
+   "upkeep": 80,
+   "areas": [
+    "PHY",
+    "EEE",
+    "INS",
+    "AER"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Caesium I atomic clock",
+   "detail": "Saatin frekansı sezyum atomlarının enerji düzeyleri arasındaki geçişe göre ayarlanır.",
+   "display": "",
+   "offer": null
+  },
+  "196101": {
+   "ref": "EQU-1961-1975-01",
+   "label": "Varian A-60 NMR Spektrometresi",
+   "date": "1961",
+   "year": 1961,
+   "sources": "S01",
+   "maker": "Varian Associates",
+   "discipline": "Organik ve analitik kimya",
+   "tech": "Rutin organik yapı tayini ve MRI öncülü rezonans",
+   "cost": 68,
+   "upkeep": 58,
+   "areas": [
+    "CHE",
+    "PHY",
+    "MSE",
+    "BIO",
+    "PHA",
+    "MED"
+   ],
+   "modes": "1",
+   "companies": [
+    196110
+   ],
+   "en": "Varian A-60 NMR spectrometer",
+   "detail": "Proton spektrumu 60 MHz’de kaydedilir. Ek kayıttaki 1961 fiyatı 23.750 USD.",
+   "display": "",
+   "offer": {
+    "price": 81,
+    "service": 86,
+    "precision": 85
+   }
+  },
+  "196102": {
+   "ref": "EQU-1961-1975-02",
+   "label": "Helyum-Neon (He-Ne) Gaz Lazeri (632,8 nm sürekli dalga)",
+   "date": "1961-1962",
+   "year": 1961,
+   "sources": "S02",
+   "maker": "Bell Labs (Ali Javan, A. D. White, J. D. Rigden) ve Spectra-Physics",
+   "discipline": "Optik, fizik ve metroloji",
+   "tech": "Hassas interferometri ve optik hizalama",
+   "cost": 42,
+   "upkeep": 50,
+   "areas": [
+    "PHY",
+    "INS",
+    "BME",
+    "MED",
+    "NAN"
+   ],
+   "modes": "0",
+   "companies": [
+    194601
+   ],
+   "en": "He-Ne gas laser",
+   "detail": "Gaz karışımında helyumdan neona aktarılan enerji lazer ışığı üretir.",
+   "display": "",
+   "offer": {
+    "price": 88,
+    "service": 96,
+    "precision": 99
+   }
+  },
+  "196103": {
+   "ref": "EQU-1961-1975-03",
+   "label": "Unimate Endüstriyel Robot Kolu",
+   "date": "1961",
+   "year": 1961,
+   "sources": "S03",
+   "maker": "Unimation (George Devol, Joseph Engelberger)",
+   "discipline": "Otomasyon ve robotik",
+   "tech": "Programlanabilir deneysel manipülasyon",
+   "cost": 70,
+   "upkeep": 64,
+   "areas": [
+    "MEC",
+    "EEE",
+    "CSE",
+    "AIM",
+    "MSE",
+    "CHE"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Unimate industrial robot",
+   "detail": "Programlanmış mekanik kol aynı taşıma hareketini tekrarlar.",
+   "display": "",
+   "offer": null
+  },
+  "196104": {
+   "ref": "EQU-1961-1975-04",
+   "label": "IBM System/360 Ana Bilgisayar Ailesi",
+   "date": "1964",
+   "year": 1964,
+   "sources": "S04",
+   "maker": "IBM",
+   "discipline": "Hesaplama ve veri işleme",
+   "tech": "Kurumsal simülasyon ve merkezi veri arşivi",
+   "cost": 95,
+   "upkeep": 86,
+   "areas": [
+    "MAT",
+    "CSE",
+    "AIM",
+    "GEO",
+    "MED",
+    "ENV",
+    "PSY"
+   ],
+   "modes": "2",
+   "companies": [
+    196101
+   ],
+   "en": "IBM System/360 mainframe",
+   "detail": "Aynı komut kümesi farklı kapasitelerdeki bilgisayarlarda çalışır.",
+   "display": "",
+   "offer": {
+    "price": 94,
+    "service": 92,
+    "precision": 78
+   }
+  },
+  "196105": {
+   "ref": "EQU-1961-1975-05",
+   "label": "Cambridge Stereoscan Mk I Taramalı Elektron Mikroskobu (SEM)",
+   "date": "1965",
+   "year": 1965,
+   "sources": "S05",
+   "maker": "Cambridge Instrument Company (Charles Oatley ekibi)",
+   "discipline": "Malzeme bilimi ve mikroskopi",
+   "tech": "Yüzey topografisi ve nano-mikro malzeme analizi",
+   "cost": 82,
+   "upkeep": 76,
+   "areas": [
+    "MSE",
+    "NAN",
+    "BIO",
+    "GEO",
+    "PHY",
+    "INS"
+   ],
+   "modes": "0",
+   "companies": [
+    196112
+   ],
+   "en": "Cambridge Stereoscan Mk I",
+   "detail": "Yüzey boyunca gezdirilen elektron demeti, görüntüyü nokta nokta oluşturur.",
+   "display": "",
+   "offer": {
+    "price": 87,
+    "service": 80,
+    "precision": 90
+   }
+  },
+  "196106": {
+   "ref": "EQU-1961-1975-06",
+   "label": "DEC PDP-8 Minibilgisayarı",
+   "date": "1965",
+   "year": 1965,
+   "sources": "S06",
+   "maker": "Digital Equipment Corporation (DEC)",
+   "discipline": "Laboratuvar bilişimi ve kontrol",
+   "tech": "Laboratuvar içi çevrimiçi veri toplama",
+   "cost": 55,
+   "upkeep": 48,
+   "areas": [
+    "CSE",
+    "MAT",
+    "AIM",
+    "MED",
+    "PSY",
+    "NEU",
+    "BME"
+   ],
+   "modes": "2",
+   "companies": [
+    196102
+   ],
+   "en": "DEC PDP-8 minicomputer",
+   "detail": "Bilgisayar 12 bitlik sözcüklerle işlem yapar. Çıkış fiyatı 18.500 USD.",
+   "display": "",
+   "offer": {
+    "price": 68,
+    "service": 84,
+    "precision": 82
+   }
+  },
+  "196107": {
+   "ref": "EQU-1961-1975-07",
+   "label": "Edman Otomatik Protein Sekanslayıcısı (Sequenator / Beckman Model 890)",
+   "date": "1967-1969",
+   "year": 1967,
+   "sources": "S07",
+   "maker": "Pehr Edman, Geoffrey Begg ve Beckman Instruments",
+   "discipline": "Biyokimya ve moleküler biyoloji",
+   "tech": "Otomatik protein dizi analizi",
+   "cost": 74,
+   "upkeep": 69,
+   "areas": [
+    "BIO",
+    "MED",
+    "PHA",
+    "AGR",
+    "CHE"
+   ],
+   "modes": "02",
+   "companies": [],
+   "en": "Edman automated protein sequencer",
+   "detail": "Zincirin ucundan sırayla ayrılan amino asitler tanımlanır.",
+   "display": "",
+   "offer": null
+  },
+  "196108": {
+   "ref": "EQU-1961-1975-08",
+   "label": "Yüksek Performanslı Sıvı Kromatografisi (HPLC) ve Waters M6000 Pompası",
+   "date": "1966-1972",
+   "year": 1966,
+   "sources": "S08",
+   "maker": "Csaba Horváth (Yale) ve Waters Associates",
+   "discipline": "Analitik kimya ve biyokimya",
+   "tech": "Yüksek çözünürlüklü sıvı ayırma ve saflaştırma",
+   "cost": 62,
+   "upkeep": 54,
+   "areas": [
+    "CHE",
+    "BIO",
+    "MED",
+    "PHA",
+    "ENV",
+    "AGR"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "High-performance liquid chromatography",
+   "detail": "Basınçlı sıvı, karışımı ayırma kolonundan geçirir.",
+   "display": "",
+   "offer": null
+  },
+  "196109": {
+   "ref": "EQU-1961-1975-09",
+   "label": "Digilab FTS-14 FT-IR Spektrometresi",
+   "date": "1969",
+   "year": 1969,
+   "sources": "S09",
+   "maker": "Digilab Inc.",
+   "discipline": "Spektroskopi ve kimya",
+   "tech": "Dijital interferometrik moleküler parmak izi",
+   "cost": 72,
+   "upkeep": 66,
+   "areas": [
+    "CHE",
+    "MSE",
+    "PHA",
+    "ENV",
+    "GEO",
+    "BIO"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Digilab FTS-14 FT-IR spectrometer",
+   "detail": "Girişim kaydı Fourier dönüşümüyle kızılötesi spektruma çevrilir.",
+   "display": "",
+   "offer": null
+  },
+  "196110": {
+   "ref": "EQU-1961-1975-10",
+   "label": "CCD (Yük Bağlaşımlı Cihaz) Görüntü Sensörü",
+   "date": "1969",
+   "year": 1969,
+   "sources": "S10",
+   "maker": "Bell Labs (Willard Boyle, George Smith)",
+   "discipline": "Görüntüleme, astronomi ve fizik",
+   "tech": "Sayısal foton algılama ve elektronik görüntüleme",
+   "cost": 50,
+   "upkeep": 60,
+   "areas": [
+    "AST",
+    "PHY",
+    "INS",
+    "AER",
+    "ENV",
+    "BIO",
+    "MED"
+   ],
+   "modes": "0",
+   "companies": [
+    196103
+   ],
+   "en": "CCD image sensor",
+   "detail": "Işığın her pikselde oluşturduğu yük sırayla okuma devresine taşınır.",
+   "display": "",
+   "offer": {
+    "price": 55,
+    "service": 88,
+    "precision": 98
+   }
+  },
+  "196111": {
+   "ref": "EQU-1961-1975-11",
+   "label": "EMI Mark I CT (Bilgisayarlı Tomografi) Tarayıcı",
+   "date": "1971",
+   "year": 1971,
+   "sources": "S11",
+   "maker": "EMI Central Research Laboratories (Godfrey Hounsfield)",
+   "discipline": "Tıbbi görüntüleme ve radyoloji",
+   "tech": "Girişimsel olmayan kesit tomografisi",
+   "cost": 98,
+   "upkeep": 88,
+   "areas": [
+    "MED",
+    "BME",
+    "NEU",
+    "PSY"
+   ],
+   "modes": "2",
+   "companies": [],
+   "en": "EMI Mark I CT scanner",
+   "detail": "Farklı açılardan alınan X ışını ölçümleri bir kesit görüntüsünde birleştirilir.",
+   "display": "",
+   "offer": null
+  },
+  "196112": {
+   "ref": "EQU-1961-1975-12",
+   "label": "HP-35 Taşınabilir Bilimsel Hesap Makinesi",
+   "date": "1972",
+   "year": 1972,
+   "sources": "S12",
+   "maker": "Hewlett-Packard",
+   "discipline": "Mühendislik ve temel bilimler",
+   "tech": "Kişisel bilimsel saha hesaplaması",
+   "cost": 18,
+   "upkeep": 12,
+   "areas": [
+    "MAT",
+    "CSE",
+    "MEC",
+    "EEE",
+    "AER",
+    "GEO"
+   ],
+   "modes": "12",
+   "companies": [
+    196106
+   ],
+   "en": "HP-35 scientific calculator",
+   "detail": "Ters Polonya gösteriminde sayılar işlemden önce girilir. Liste fiyatı 395 USD.",
+   "display": "",
+   "offer": {
+    "price": 62,
+    "service": 91,
+    "precision": 83
+   }
+  },
+  "197601": {
+   "ref": "EQU-1976-1990-01",
+   "label": "Cray-1 süperbilgisayar",
+   "date": "1976",
+   "year": 1976,
+   "sources": "S01, S02",
+   "maker": "Cray Research / Seymour Cray",
+   "discipline": "Hesaplamalı bilim ve fizik",
+   "tech": "Vektörel simülasyon ve iklim/fizik modelleme",
+   "cost": 92,
+   "upkeep": 88,
+   "areas": [
+    "MAT",
+    "CSE",
+    "AIM",
+    "GEO",
+    "ENV",
+    "PHY",
+    "AER",
+    "MEC"
+   ],
+   "modes": "12",
+   "companies": [],
+   "en": "Cray-1 supercomputer",
+   "detail": "Vektör işlemleri aynı hesabı bir sayı dizisine uygular.",
+   "display": "",
+   "offer": null
+  },
+  "197602": {
+   "ref": "EQU-1976-1990-02",
+   "label": "Patch-clamp amplifikatör (Neher-Sakmann ve EPC-7)",
+   "date": "1976–1981",
+   "year": 1976,
+   "sources": "S03, S04",
+   "maker": "Erwin Neher, Bert Sakmann / List Electronic",
+   "discipline": "Elektrofizyoloji ve biyofizik",
+   "tech": "Tekil iyon kanalı elektrofizyolojisi",
+   "cost": 38,
+   "upkeep": 74,
+   "areas": [
+    "NEU",
+    "BME",
+    "BIO",
+    "MED",
+    "PHA",
+    "INS"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Neher–Sakmann patch-clamp amplifier",
+   "detail": "Cam pipetle sınırlandırılan küçük bir zar bölgesinden geçen akım ölçülür.",
+   "display": "",
+   "offer": null
+  },
+  "197603": {
+   "ref": "EQU-1976-1990-03",
+   "label": "Tam vücut MRI tarayıcı (Indomitable ve GE Signa 1,5 T)",
+   "date": "1977–1984",
+   "year": 1977,
+   "sources": "S05, S06",
+   "maker": "Raymond Damadian (FONAR) / General Electric",
+   "discipline": "Tıbbi görüntüleme ve biyofizik",
+   "tech": "İnvaziv olmayan klinik kesit görüntüleme",
+   "cost": 84,
+   "upkeep": 82,
+   "areas": [
+    "MED",
+    "BME",
+    "NEU",
+    "PSY"
+   ],
+   "modes": "2",
+   "companies": [
+    193012
+   ],
+   "en": "Whole-body MRI scanner",
+   "detail": "Manyetik alan gradyanları, sinyalin vücuttaki konumunu kodlar.",
+   "display": "",
+   "offer": {
+    "price": 88,
+    "service": 89,
+    "precision": 95
+   }
+  },
+  "197604": {
+   "ref": "EQU-1976-1990-04",
+   "label": "Taramalı tünelleme mikroskobu (STM)",
+   "date": "1981–1982",
+   "year": 1981,
+   "sources": "S07, S08",
+   "maker": "IBM Zurich Research Laboratory / Gerd Binnig, Heinrich Rohrer",
+   "discipline": "Yüzey fiziği ve nanoteknoloji",
+   "tech": "Atomik yüzey karakterizasyonu",
+   "cost": 56,
+   "upkeep": 85,
+   "areas": [
+    "NAN",
+    "MSE",
+    "PHY",
+    "CHE",
+    "INS"
+   ],
+   "modes": "1",
+   "companies": [
+    196101
+   ],
+   "en": "IBM scanning tunnelling microscope",
+   "detail": "Uç ile yüzey arasındaki tünelleme akımı, atom ölçeğindeki yükseklik farklarına duyarlıdır.",
+   "display": "",
+   "offer": {
+    "price": 94,
+    "service": 92,
+    "precision": 78
+   }
+  },
+  "197605": {
+   "ref": "EQU-1976-1990-05",
+   "label": "Atomik kuvvet mikroskobu (AFM)",
+   "date": "1986",
+   "year": 1986,
+   "sources": "S09",
+   "maker": "IBM ve Stanford / Gerd Binnig, Calvin Quate, Christoph Gerber",
+   "discipline": "Yüzey bilimi ve malzeme",
+   "tech": "Yalıtkan nano-yüzey topografisi",
+   "cost": 52,
+   "upkeep": 78,
+   "areas": [
+    "NAN",
+    "MSE",
+    "BIO",
+    "PHY",
+    "CHE",
+    "INS"
+   ],
+   "modes": "0",
+   "companies": [
+    196101
+   ],
+   "en": "Atomic force microscope",
+   "detail": "Yüzeyle etkileşim, ince bir kolun ucunu saptırır.",
+   "display": "",
+   "offer": {
+    "price": 94,
+    "service": 92,
+    "precision": 78
+   }
+  },
+  "197606": {
+   "ref": "EQU-1976-1990-06",
+   "label": "DNA Thermal Cycler (PCR termal döngüleyici)",
+   "date": "1985–1987",
+   "year": 1985,
+   "sources": "S10, S11",
+   "maker": "Perkin-Elmer Cetus / Kary Mullis ve ekip",
+   "discipline": "Moleküler biyoloji ve genetik",
+   "tech": "Otomatik hedef DNA çoğaltma",
+   "cost": 44,
+   "upkeep": 42,
+   "areas": [
+    "BIO",
+    "MED",
+    "PHA",
+    "AGR",
+    "ENV"
+   ],
+   "modes": "2",
+   "companies": [
+    194609
+   ],
+   "en": "Perkin-Elmer Cetus PCR thermal cycler",
+   "detail": "Otomatik sıcaklık geçişleri tekrarlanan çevrimlerin zamanlamasını düzenler.",
+   "display": "",
+   "offer": {
+    "price": 58,
+    "service": 87,
+    "precision": 81
+   }
+  },
+  "197607": {
+   "ref": "EQU-1976-1990-07",
+   "label": "ABI 370A otomatik DNA sekanslayıcı",
+   "date": "1986",
+   "year": 1986,
+   "sources": "S12, S13",
+   "maker": "Applied Biosystems / Lloyd Smith, Leroy Hood",
+   "discipline": "Genomik ve biyokimya",
+   "tech": "Yüksek verimli otomatik DNA dizileme",
+   "cost": 68,
+   "upkeep": 66,
+   "areas": [
+    "BIO",
+    "MED",
+    "PHA",
+    "AGR",
+    "ENV"
+   ],
+   "modes": "2",
+   "companies": [
+    197603
+   ],
+   "en": "ABI 370A DNA sequencer",
+   "detail": "Lazerle okunan dört renkli sinyal bilgisayara aktarılır. 1986 fiyatı 92.500 USD.",
+   "display": "",
+   "offer": {
+    "price": 84,
+    "service": 83,
+    "precision": 95
+   }
+  },
+  "197608": {
+   "ref": "EQU-1976-1990-08",
+   "label": "Yüksek alan FT-NMR spektrometre (Bruker AM-500)",
+   "date": "1980'ler",
+   "year": 1980,
+   "sources": "S14",
+   "maker": "Bruker",
+   "discipline": "Kimya ve yapısal biyoloji",
+   "tech": "Çok boyutlu moleküler yapı tayini",
+   "cost": 76,
+   "upkeep": 84,
+   "areas": [
+    "CHE",
+    "MSE",
+    "PHY",
+    "BIO",
+    "PHA",
+    "MED"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "High-field FT-NMR spectrometer",
+   "detail": "Zaman alanındaki sinyal, çekirdeklerin rezonans frekanslarına ayrılır.",
+   "display": "",
+   "offer": null
+  },
+  "197609": {
+   "ref": "EQU-1976-1990-09",
+   "label": "SLA-1 stereolitografi 3B yazıcı",
+   "date": "1987",
+   "year": 1987,
+   "sources": "S15",
+   "maker": "3D Systems / Chuck Hull",
+   "discipline": "İmalat mühendisliği ve malzeme",
+   "tech": "Dijital CAD tabanlı hızlı prototipleme",
+   "cost": 58,
+   "upkeep": 50,
+   "areas": [
+    "MEC",
+    "MSE",
+    "BME",
+    "AER",
+    "INS",
+    "CHE"
+   ],
+   "modes": "0",
+   "companies": [
+    197610
+   ],
+   "en": "SLA-1 stereolithography printer",
+   "detail": "Işık, sıvı reçineyi katman katman sertleştirir.",
+   "display": "",
+   "offer": {
+    "price": 79,
+    "service": 70,
+    "precision": 94
+   }
+  },
+  "197610": {
+   "ref": "EQU-1976-1990-10",
+   "label": "IBM PC 5150 ve LabVIEW 1.0 otomasyon ekosistemi",
+   "date": "1981–1986",
+   "year": 1981,
+   "sources": "S16, S17",
+   "maker": "IBM / National Instruments (Apple Macintosh üzerinde)",
+   "discipline": "Laboratuvar otomasyonu ve ölçüm",
+   "tech": "Masaüstü GPIB veri toplama ve otomasyon",
+   "cost": 24,
+   "upkeep": 35,
+   "areas": [
+    "CSE",
+    "EEE",
+    "INS",
+    "MAT",
+    "PSY",
+    "BME",
+    "NEU",
+    "AIM"
+   ],
+   "modes": "12",
+   "companies": [
+    196101,
+    197601
+   ],
+   "en": "IBM PC 5150 and LabVIEW",
+   "detail": "Ölçüm aygıtları bilgisayardan denetlenir ve veriler grafik olarak izlenir.",
+   "display": "",
+   "offer": {
+    "price": 94,
+    "service": 92,
+    "precision": 78
+   }
+  },
+  "197611": {
+   "ref": "EQU-1976-1990-11",
+   "label": "GCA 4800 DSW fotolitografi stepper",
+   "date": "1978",
+   "year": 1978,
+   "sources": "S18",
+   "maker": "GCA Corporation",
+   "discipline": "Yarı iletken ve mikroelektronik",
+   "tech": "Mikrometre altı entegre devre üretimi",
+   "cost": 79,
+   "upkeep": 86,
+   "areas": [
+    "NAN",
+    "MSE",
+    "EEE",
+    "INS",
+    "PHY"
+   ],
+   "modes": "01",
+   "companies": [],
+   "en": "GCA 4800 DSW photolithography system",
+   "detail": "Devre deseni bir plaka üzerine adım adım aktarılır.",
+   "display": "",
+   "offer": null
+  },
+  "197612": {
+   "ref": "EQU-1976-1990-12",
+   "label": "Hubble Uzay Teleskobu",
+   "date": "1990",
+   "year": 1990,
+   "sources": "S19",
+   "maker": "NASA ve ESA",
+   "discipline": "Astrofizik ve kozmoloji",
+   "tech": "Atmosfer dışı derin uzay gözlemi",
+   "cost": 99,
+   "upkeep": 96,
+   "areas": [
+    "AST",
+    "PHY",
+    "AER",
+    "INS"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Hubble Space Telescope",
+   "detail": "Atmosferin üzerindeki teleskop yeryüzündeki hava hareketlerinden etkilenmez.",
+   "display": "",
+   "offer": null
+  },
+  "199101": {
+   "ref": "EQU-1991-2000-01",
+   "label": "ABI Prism 3700 DNA Analyzer",
+   "date": "1998–1999",
+   "year": 1998,
+   "sources": "S01",
+   "maker": "Applied Biosystems (Perkin-Elmer) ve Hitachi",
+   "discipline": "Genomik / Moleküler Biyoloji",
+   "tech": "Yüksek verimli genom sekanslama",
+   "cost": 62,
+   "upkeep": 58,
+   "areas": [
+    "BIO",
+    "AGR",
+    "MED",
+    "PHA",
+    "ENV"
+   ],
+   "modes": "2",
+   "companies": [
+    197603,
+    194609
+   ],
+   "en": "ABI Prism 3700 DNA Analyzer",
+   "detail": "Kılcal kanallardan gelen floresan sinyalleri paralel olarak okunur.",
+   "display": "Kılcal DNA analizörü|Capillary DNA analyzer",
+   "offer": {
+    "price": 84,
+    "service": 83,
+    "precision": 95
+   }
+  },
+  "199102": {
+   "ref": "EQU-1991-2000-02",
+   "label": "Affymetrix GeneChip DNA mikroarray",
+   "date": "1994",
+   "year": 1994,
+   "sources": "S02",
+   "maker": "Affymetrix (S. P. A. Fodor, A. C. Pease ve ekibi)",
+   "discipline": "Genomik / Biyoteknoloji",
+   "tech": "Gen ifade profilleme ve mikroarray",
+   "cost": 54,
+   "upkeep": 50,
+   "areas": [
+    "BIO",
+    "MED",
+    "PHA",
+    "AGR",
+    "NEU"
+   ],
+   "modes": "2",
+   "companies": [
+    199102
+   ],
+   "en": "Affymetrix GeneChip microarray",
+   "detail": "Çip üzerindeki noktaların sinyal şiddetleri karşılaştırılır.",
+   "display": "DNA mikrodizisi|DNA microarray",
+   "offer": {
+    "price": 82,
+    "service": 80,
+    "precision": 94
+   }
+  },
+  "199103": {
+   "ref": "EQU-1991-2000-03",
+   "label": "ABI Prism 7700 Sequence Detection System (qPCR)",
+   "date": "1996",
+   "year": 1996,
+   "sources": "S03",
+   "maker": "Applied Biosystems / Perkin-Elmer",
+   "discipline": "Moleküler Biyoloji / Tanı",
+   "tech": "Gerçek zamanlı nükleik asit kantifikasyonu",
+   "cost": 42,
+   "upkeep": 40,
+   "areas": [
+    "BIO",
+    "MED",
+    "PHA",
+    "AGR",
+    "ENV"
+   ],
+   "modes": "2",
+   "companies": [
+    197603,
+    194609
+   ],
+   "en": "ABI Prism 7700 Sequence Detection System",
+   "detail": "Floresan sinyali her çevrimde kaydedilir.",
+   "display": "Gerçek zamanlı PCR sistemi|Real-time PCR system",
+   "offer": {
+    "price": 84,
+    "service": 83,
+    "precision": 95
+   }
+  },
+  "199104": {
+   "ref": "EQU-1991-2000-04",
+   "label": "fMRI (BOLD kontrastlı işlevsel MRG)",
+   "date": "1992",
+   "year": 1992,
+   "sources": "S04, S05",
+   "maker": "S. Ogawa, K. Uğurbil (4 T) ve K. K. Kwong, B. Rosen (1,5 T)",
+   "discipline": "Nörobilim / Tıbbi Görüntüleme",
+   "tech": "İşlevsel beyin haritalama (BOLD)",
+   "cost": 74,
+   "upkeep": 72,
+   "areas": [
+    "NEU",
+    "MED",
+    "PSY",
+    "BME"
+   ],
+   "modes": "2",
+   "companies": [],
+   "en": "BOLD functional MRI",
+   "detail": "Kanın oksijenlenmesine bağlı sinyal değişiklikleri beyin haritasında gösterilir.",
+   "display": "",
+   "offer": null
+  },
+  "199105": {
+   "ref": "EQU-1991-2000-05",
+   "label": "Lazer soğutmalı BEC düzeneği",
+   "date": "1995",
+   "year": 1995,
+   "sources": "S06",
+   "maker": "E. A. Cornell, C. E. Wieman (JILA) ve W. Ketterle (MIT)",
+   "discipline": "Atom ve Kuantum Fiziği",
+   "tech": "Ultra-soğuk kuantum madde simülasyonu",
+   "cost": 68,
+   "upkeep": 84,
+   "areas": [
+    "PHY",
+    "NAN",
+    "INS"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Laser-cooled BEC apparatus",
+   "detail": "Lazerle soğutulan atom bulutunda ortak kuantum davranışı incelenir.",
+   "display": "",
+   "offer": null
+  },
+  "199106": {
+   "ref": "EQU-1991-2000-06",
+   "label": "ASML PAS 5500 litografi platformu (i-line ve DUV KrF)",
+   "date": "1991–1995",
+   "year": 1991,
+   "sources": "S07",
+   "maker": "ASML",
+   "discipline": "Yarıiletken / Mikrofabrikasyon",
+   "tech": "Sub-mikron DUV mikrofabrikasyon",
+   "cost": 82,
+   "upkeep": 76,
+   "areas": [
+    "NAN",
+    "EEE",
+    "MSE",
+    "INS",
+    "PHY"
+   ],
+   "modes": "01",
+   "companies": [
+    197608
+   ],
+   "en": "ASML PAS 5500",
+   "detail": "Duyarlı yüzeye devre deseni yansıtmak için morötesi ışık kullanılır.",
+   "display": "UV litografi sistemi|UV lithography system",
+   "offer": {
+    "price": 96,
+    "service": 77,
+    "precision": 98
+   }
+  },
+  "199107": {
+   "ref": "EQU-1991-2000-07",
+   "label": "W. M. Keck I ve II Teleskopları",
+   "date": "1993 / 1996",
+   "year": 1993,
+   "sources": "S08",
+   "maker": "W. M. Keck Gözlemevi (Mauna Kea)",
+   "discipline": "Optik ve Kızılötesi Astronomi",
+   "tech": "Parçalı aynalı aktif optik astronomi",
+   "cost": 88,
+   "upkeep": 78,
+   "areas": [
+    "AST",
+    "PHY",
+    "INS"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Keck I and II telescopes",
+   "detail": "Birlikte hizalanan ayna parçaları büyük bir ışık toplama yüzeyi oluşturur.",
+   "display": "",
+   "offer": null
+  },
+  "199108": {
+   "ref": "EQU-1991-2000-08",
+   "label": "Very Large Telescope (VLT UT1 Antu)",
+   "date": "1998",
+   "year": 1998,
+   "sources": "S09",
+   "maker": "European Southern Observatory (ESO, Paranal)",
+   "discipline": "Optik ve Kızılötesi Astronomi",
+   "tech": "Çoklu teleskoplu interferometrik gözlem",
+   "cost": 90,
+   "upkeep": 82,
+   "areas": [
+    "AST",
+    "PHY",
+    "INS"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Very Large Telescope",
+   "detail": "Büyük açıklıklı teleskoplar tek başına veya birlikte gözlem yapabilir.",
+   "display": "",
+   "offer": null
+  },
+  "199109": {
+   "ref": "EQU-1991-2000-09",
+   "label": "EOSINT M 250 metal 3B yazıcı (DMLS)",
+   "date": "1995",
+   "year": 1995,
+   "sources": "S10",
+   "maker": "EOS GmbH",
+   "discipline": "Malzeme Bilimi / Eklemeli İmalat",
+   "tech": "Metal toz yatağı hızlı prototipleme",
+   "cost": 48,
+   "upkeep": 46,
+   "areas": [
+    "MEC",
+    "MSE",
+    "AER",
+    "BME",
+    "CHE"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "EOSINT M 250 metal 3D printer",
+   "detail": "Lazer, metal tozunun seçilen bölgelerini birleştirir.",
+   "display": "Lazerli metal yazıcı|Laser metal printer",
+   "offer": null
+  },
+  "199110": {
+   "ref": "EQU-1991-2000-10",
+   "label": "MALDI-TOF kütle spektrometresi (gecikmeli ekstraksiyon / Voyager-DE)",
+   "date": "1995",
+   "year": 1995,
+   "sources": "S11",
+   "maker": "PerSeptive Biosystems (M. L. Vestal, P. Juhasz, S. A. Martin)",
+   "discipline": "Analitik Kimya / Proteomik",
+   "tech": "Yüksek çözünürlüklü proteomik kütle analizi",
+   "cost": 56,
+   "upkeep": 55,
+   "areas": [
+    "CHE",
+    "BIO",
+    "MED",
+    "PHA",
+    "AGR"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Voyager-DE MALDI-TOF mass spectrometer",
+   "detail": "İyonların uçuş süreleri kütle ve yük oranlarına göre değişir.",
+   "display": "Uçuş zamanlı kütle spektrometresi|Time-of-flight mass spectrometer",
+   "offer": null
+  },
+  "199111": {
+   "ref": "EQU-1991-2000-11",
+   "label": "Chandra X-ışını Gözlemevi",
+   "date": "1999",
+   "year": 1999,
+   "sources": "S12",
+   "maker": "NASA / Smithsonian Astrophysical Observatory",
+   "discipline": "Yüksek Enerji Astrofiziği",
+   "tech": "Yüksek çözünürlüklü X-ışını astrofiziği",
+   "cost": 98,
+   "upkeep": 92,
+   "areas": [
+    "AST",
+    "PHY",
+    "AER"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Chandra X-ray Observatory",
+   "detail": "X ışınları aynalara çok küçük açılarla çarparak odaklanır.",
+   "display": "",
+   "offer": null
+  },
+  "199112": {
+   "ref": "EQU-1991-2000-12",
+   "label": "ASCI Red süperbilgisayar",
+   "date": "1997",
+   "year": 1997,
+   "sources": "S13",
+   "maker": "Intel ve Sandia National Laboratories",
+   "discipline": "Hesaplamalı Bilim",
+   "tech": "Teraflop ölçeğinde paralel simülasyon",
+   "cost": 86,
+   "upkeep": 80,
+   "areas": [
+    "MAT",
+    "CSE",
+    "AIM",
+    "PHY",
+    "GEO",
+    "ENV",
+    "AER"
+   ],
+   "modes": "12",
+   "companies": [
+    196104
+   ],
+   "en": "ASCI Red supercomputer",
+   "detail": "Paralel çalışan işlemciler büyük simülasyonların hesap yükünü paylaşır.",
+   "display": "",
+   "offer": {
+    "price": 64,
+    "service": 79,
+    "precision": 96
+   }
+  },
+  "200101": {
+   "ref": "EQU-2001-2010-01",
+   "label": "Büyük Hadron Çarpıştırıcısı (LHC)",
+   "date": "2008-2010",
+   "year": 2008,
+   "sources": "S01, S02",
+   "maker": "CERN",
+   "discipline": "Yüksek enerji fiziği",
+   "tech": "Yüksek Enerji Standart Model Testleri",
+   "cost": 100,
+   "upkeep": 98,
+   "areas": [
+    "PHY",
+    "INS",
+    "ENE"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Large Hadron Collider",
+   "detail": "Karşılıklı ilerleyen parçacık demetleri dedektörlerin içinde çarpışır.",
+   "display": "",
+   "offer": null
+  },
+  "200102": {
+   "ref": "EQU-2001-2010-02",
+   "label": "Illumina/Solexa Genome Analyzer (1G)",
+   "date": "2006-2007",
+   "year": 2006,
+   "sources": "S03, S04",
+   "maker": "Solexa (2007 sonrası Illumina)",
+   "discipline": "Genomik ve moleküler biyoloji",
+   "tech": "Yüksek Verimli Kısa Okuma Genomik",
+   "cost": 62,
+   "upkeep": 58,
+   "areas": [
+    "BIO",
+    "AGR",
+    "MED",
+    "PHA",
+    "ENV"
+   ],
+   "modes": "2",
+   "companies": [
+    199109
+   ],
+   "en": "Illumina/Solexa Genome Analyzer",
+   "detail": "Çok sayıda kısa dizi aynı görüntü alanında okunur.",
+   "display": "Optik genom dizileyici|Optical genome sequencer",
+   "offer": {
+    "price": 78,
+    "service": 74,
+    "precision": 93
+   }
+  },
+  "200103": {
+   "ref": "EQU-2001-2010-03",
+   "label": "454 Life Sciences Genome Sequencer 20 (GS20)",
+   "date": "2005",
+   "year": 2005,
+   "sources": "S05",
+   "maker": "454 Life Sciences",
+   "discipline": "Genomik ve yeni nesil dizileme",
+   "tech": "İlk Nesil Paralel Pirodizileme",
+   "cost": 56,
+   "upkeep": 52,
+   "areas": [
+    "BIO",
+    "MED",
+    "PHA",
+    "AGR",
+    "ENV"
+   ],
+   "modes": "2",
+   "companies": [],
+   "en": "454 Genome Sequencer",
+   "detail": "Dizinin okunması sırasında oluşan ışık sinyalleri kaydedilir.",
+   "display": "Işık algılamalı dizileyici|Luminescence sequencer",
+   "offer": null
+  },
+  "200104": {
+   "ref": "EQU-2001-2010-04",
+   "label": "Thermo Fisher LTQ Orbitrap kütle spektrometresi",
+   "date": "2005",
+   "year": 2005,
+   "sources": "S06, S07",
+   "maker": "Thermo Electron (Thermo Fisher) / Alexander Makarov",
+   "discipline": "Analitik kimya ve proteomik",
+   "tech": "Ultra Yüksek Çözünürlüklü Proteomik",
+   "cost": 68,
+   "upkeep": 66,
+   "areas": [
+    "CHE",
+    "BIO",
+    "MED",
+    "PHA",
+    "ENV"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "LTQ Orbitrap mass spectrometer",
+   "detail": "Elektrik alanında tutulan iyonların salınım frekansları ölçülür.",
+   "display": "İyon tuzaklı kütle spektrometresi|Ion trap mass spectrometer",
+   "offer": null
+  },
+  "200105": {
+   "ref": "EQU-2001-2010-05",
+   "label": "FEI Titan Krios cryo-TEM",
+   "date": "2008",
+   "year": 2008,
+   "sources": "S08",
+   "maker": "FEI Company (sonradan Thermo Fisher Scientific)",
+   "discipline": "Yapısal biyoloji ve cryo-EM",
+   "tech": "Otomatik Atomik Yapısal Biyoloji",
+   "cost": 88,
+   "upkeep": 86,
+   "areas": [
+    "BIO",
+    "MED",
+    "PHA",
+    "NAN",
+    "MSE"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "FEI Titan Krios cryo-TEM",
+   "detail": "Dondurulmuş örnek elektron demetiyle görüntülenir.",
+   "display": "Kriyo-elektron mikroskobu|Cryo-electron microscope",
+   "offer": null
+  },
+  "200106": {
+   "ref": "EQU-2001-2010-06",
+   "label": "ASML TWINSCAN XT:1250i ve XT:1400i",
+   "date": "2004-2006",
+   "year": 2004,
+   "sources": "S09, S10",
+   "maker": "ASML",
+   "discipline": "Yarıiletken litografisi",
+   "tech": "65 nm ve Altı Daldırmalı Çip Üretimi",
+   "cost": 96,
+   "upkeep": 92,
+   "areas": [
+    "NAN",
+    "MSE",
+    "EEE",
+    "INS",
+    "PHY"
+   ],
+   "modes": "01",
+   "companies": [
+    199107
+   ],
+   "en": "ASML TWINSCAN XT",
+   "detail": "Mercek ile yüzey arasındaki sıvı, daha ince desenlerin aktarılmasını sağlar.",
+   "display": "Daldırmalı litografi sistemi|Immersion lithography system",
+   "offer": {
+    "price": 96,
+    "service": 84,
+    "precision": 98
+   }
+  },
+  "200107": {
+   "ref": "EQU-2001-2010-07",
+   "label": "NVIDIA GeForce 8800 GTX / Tesla C870 (G80, CUDA)",
+   "date": "2006-2007",
+   "year": 2006,
+   "sources": "S11, S12",
+   "maker": "NVIDIA",
+   "discipline": "Hesaplamalı bilim ve GPGPU",
+   "tech": "Genel Amaçlı GPU Simülasyonları",
+   "cost": 14,
+   "upkeep": 26,
+   "areas": [
+    "CSE",
+    "AIM",
+    "MAT",
+    "PHY",
+    "GEO",
+    "ENV",
+    "AER"
+   ],
+   "modes": "12",
+   "companies": [
+    200106
+   ],
+   "en": "NVIDIA GeForce 8800 GTX / CUDA",
+   "detail": "Grafik işlemci aynı işlemi çok sayıda veri üzerinde eş zamanlı yürütür.",
+   "display": "Paralel hesaplama kartı|Parallel computing card",
+   "offer": {
+    "price": 56,
+    "service": 83,
+    "precision": 95
+   }
+  },
+  "200108": {
+   "ref": "EQU-2001-2010-08",
+   "label": "Kepler Uzay Teleskobu",
+   "date": "2009",
+   "year": 2009,
+   "sources": "S13, S14",
+   "maker": "NASA",
+   "discipline": "Astrofizik ve ötegezegen bilimi",
+   "tech": "Geçiş Yöntemiyle Ötegezegen Keşfi",
+   "cost": 92,
+   "upkeep": 78,
+   "areas": [
+    "AST",
+    "PHY",
+    "AER"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Kepler Space Telescope",
+   "detail": "Yıldız parlaklığındaki düzenli düşüşler gezegen geçişlerine işaret edebilir.",
+   "display": "",
+   "offer": null
+  },
+  "200109": {
+   "ref": "EQU-2001-2010-09",
+   "label": "EOSINT M 270 ve Arcam EBM A2 metal 3B yazıcı",
+   "date": "2004-2007",
+   "year": 2004,
+   "sources": "S15, S16",
+   "maker": "EOS / Arcam AB",
+   "discipline": "Eklemeli imalat ve malzeme bilimi",
+   "tech": "Karmaşık Metal Prototipleme",
+   "cost": 64,
+   "upkeep": 60,
+   "areas": [
+    "MSE",
+    "MEC",
+    "AER",
+    "BME",
+    "CHE"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "EOSINT M 270 and Arcam EBM",
+   "detail": "Metal katmanlar lazer veya elektron demetiyle işlenir.",
+   "display": "Metal toz yatağı yazıcısı|Metal powder bed printer",
+   "offer": null
+  },
+  "200110": {
+   "ref": "EQU-2001-2010-10",
+   "label": "Süperiletken transmon kübit deney düzeneği",
+   "date": "2007",
+   "year": 2007,
+   "sources": "S17",
+   "maker": "Yale Üniversitesi (Koch, Schoelkopf, Girvin, Devoret)",
+   "discipline": "Kuantum bilişim ve devre QED",
+   "tech": "Gürültüye Dayanıklı Devre QED Kübit",
+   "cost": 52,
+   "upkeep": 88,
+   "areas": [
+    "PHY",
+    "EEE",
+    "CSE",
+    "NAN",
+    "INS"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Transmon qubit apparatus",
+   "detail": "Süperiletken devrede iki enerji düzeyi bir kuantum biti olarak kullanılır.",
+   "display": "",
+   "offer": null
+  },
+  "200111": {
+   "ref": "EQU-2001-2010-11",
+   "label": "Argo otonom profilleme okyanus şamandırası",
+   "date": "2007",
+   "year": 2007,
+   "sources": "S18",
+   "maker": "Uluslararası Argo Programı",
+   "discipline": "Oşinografi ve iklim bilimi",
+   "tech": "Küresel Okyanus Isısı İzleme Ağı",
+   "cost": 46,
+   "upkeep": 44,
+   "areas": [
+    "GEO",
+    "ENV",
+    "BIO",
+    "INS"
+   ],
+   "modes": "12",
+   "companies": [],
+   "en": "Argo profiling float",
+   "detail": "Şamandıra yüzeye çıkarken farklı derinliklerdeki su özelliklerini kaydeder.",
+   "display": "",
+   "offer": null
+  },
+  "200112": {
+   "ref": "EQU-2001-2010-12",
+   "label": "Microsoft Kinect derinlik sensörü",
+   "date": "2010",
+   "year": 2010,
+   "sources": "S19",
+   "maker": "Microsoft / PrimeSense",
+   "discipline": "Bilgisayarlı görü ve robotik",
+   "tech": "Düşük Maliyetli 3B Hareket Yakalama",
+   "cost": 6,
+   "upkeep": 14,
+   "areas": [
+    "AIM",
+    "CSE",
+    "PSY",
+    "NEU",
+    "BME",
+    "MED"
+   ],
+   "modes": "2",
+   "companies": [
+    196108
+   ],
+   "en": "Microsoft Kinect depth sensor",
+   "detail": "Kızılötesi ölçümler renkli görüntüyle eşleştirilir. Kasım 2010 çıkış fiyatı 149,99 USD.",
+   "display": "Hareket izleme derinlik kamerası|Motion tracking depth camera",
+   "offer": {
+    "price": 34,
+    "service": 63,
+    "precision": 86
+   }
+  },
+  "201101": {
+   "ref": "EQU-2011-2020-01",
+   "label": "ASML TWINSCAN NXE:3400B/C EUV litografi sistemi",
+   "date": "2017–2019",
+   "year": 2017,
+   "sources": "S01, S02",
+   "maker": "ASML Holding (Carl Zeiss optik)",
+   "discipline": "Yarı iletken fiziği ve nanoteknoloji",
+   "tech": "7 nm ve 5 nm EUV çip üretimi",
+   "cost": 98,
+   "upkeep": 96,
+   "areas": [
+    "NAN",
+    "EEE",
+    "MSE",
+    "INS",
+    "PHY"
+   ],
+   "modes": "01",
+   "companies": [
+    201105,
+    180002
+   ],
+   "en": "ASML TWINSCAN NXE:3400B/C",
+   "detail": "Aynalar aşırı morötesi ışığı devre desenine odaklar.",
+   "display": "EUV litografi sistemi|EUV lithography system",
+   "offer": {
+    "price": 98,
+    "service": 94,
+    "precision": 95
+   }
+  },
+  "201102": {
+   "ref": "EQU-2011-2020-02",
+   "label": "Oxford Nanopore MinION taşınabilir dizileme cihazı",
+   "date": "2014–2015",
+   "year": 2014,
+   "sources": "S03",
+   "maker": "Oxford Nanopore Technologies",
+   "discipline": "Genomik ve moleküler biyoloji",
+   "tech": "Saha tipi uzun okuma genomik analizi",
+   "cost": 15,
+   "upkeep": 35,
+   "areas": [
+    "BIO",
+    "MED",
+    "AGR",
+    "ENV",
+    "PHA"
+   ],
+   "modes": "2",
+   "companies": [
+    201109
+   ],
+   "en": "Oxford Nanopore MinION",
+   "detail": "Küçük bir gözenekten geçen molekül elektrik akımını değiştirir.",
+   "display": "Taşınabilir nanogözenek dizileyici|Portable nanopore sequencer",
+   "offer": {
+    "price": 54,
+    "service": 76,
+    "precision": 89
+   }
+  },
+  "201103": {
+   "ref": "EQU-2011-2020-03",
+   "label": "Illumina NovaSeq 6000 dizileme sistemi",
+   "date": "2017",
+   "year": 2017,
+   "sources": "S04",
+   "maker": "Illumina",
+   "discipline": "Genomik ve biyoinformatik",
+   "tech": "Popülasyon ölçekli tüm genom dizileme",
+   "cost": 62,
+   "upkeep": 58,
+   "areas": [
+    "BIO",
+    "MED",
+    "AGR",
+    "PHA",
+    "ENV"
+   ],
+   "modes": "2",
+   "companies": [
+    200104
+   ],
+   "en": "Illumina NovaSeq 6000",
+   "detail": "Farklı akış hücreleri tek çalışmada okunabilen veri miktarını değiştirir. Mart 2017 liste fiyatı 985.000 USD.",
+   "display": "Yüksek kapasiteli dizileyici|High-throughput sequencer",
+   "offer": {
+    "price": 80,
+    "service": 84,
+    "precision": 92
+   }
+  },
+  "201104": {
+   "ref": "EQU-2011-2020-04",
+   "label": "Advanced LIGO kütleçekim dalgası gözlemevi",
+   "date": "2015",
+   "year": 2015,
+   "sources": "S05",
+   "maker": "LIGO Scientific Collaboration / Caltech / MIT",
+   "discipline": "Astrofizik ve temel fizik",
+   "tech": "Kütleçekim dalgası astronomisi",
+   "cost": 92,
+   "upkeep": 94,
+   "areas": [
+    "PHY",
+    "AST",
+    "INS"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Advanced LIGO",
+   "detail": "Birbirine dik iki koldaki ışık yollarının çok küçük uzunluk farkları ölçülür.",
+   "display": "",
+   "offer": null
+  },
+  "201105": {
+   "ref": "EQU-2011-2020-05",
+   "label": "Event Horizon Telescope (EHT) küresel VLBI ağı",
+   "date": "2017 / 2019",
+   "year": 2017,
+   "sources": "S06",
+   "maker": "Event Horizon Telescope Collaboration",
+   "discipline": "Radyoastronomik astrofizik",
+   "tech": "Olay ufku ölçeğinde radyo görüntüleme",
+   "cost": 85,
+   "upkeep": 95,
+   "areas": [
+    "AST",
+    "PHY",
+    "INS"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Event Horizon Telescope",
+   "detail": "Uzak radyo teleskoplarının kayıtları birleştirilerek açısal çözünürlük artırılır.",
+   "display": "",
+   "offer": null
+  },
+  "201106": {
+   "ref": "EQU-2011-2020-06",
+   "label": "NVIDIA DGX-1 / DGX A100 derin öğrenme sistemi",
+   "date": "2016 / 2020",
+   "year": 2016,
+   "sources": "S07, S08",
+   "maker": "NVIDIA",
+   "discipline": "Yapay zeka ve yüksek başarımlı hesaplama",
+   "tech": "Derin öğrenme küme eğitimi",
+   "cost": 52,
+   "upkeep": 60,
+   "areas": [
+    "AIM",
+    "CSE",
+    "MAT",
+    "NEU",
+    "MED",
+    "PSY",
+    "GEO",
+    "ENV"
+   ],
+   "modes": "2",
+   "companies": [
+    201107
+   ],
+   "en": "NVIDIA DGX-1 / DGX A100",
+   "detail": "Birbirine bağlı grafik işlemciler model eğitiminin hesap yükünü paylaşır.",
+   "display": "Derin öğrenme sunucusu|Deep learning server",
+   "offer": {
+    "price": 85,
+    "service": 90,
+    "precision": 94
+   }
+  },
+  "201107": {
+   "ref": "EQU-2011-2020-07",
+   "label": "Google TPU v1 / Sycamore kuantum işlemcisi",
+   "date": "2016 / 2019",
+   "year": 2016,
+   "sources": "S09, S10",
+   "maker": "Google",
+   "discipline": "Hesaplamalı bilim ve kuantum bilişim",
+   "tech": "ASIC yapay zeka çıkarımı ve NISQ kuantum deneyleri",
+   "cost": 88,
+   "upkeep": 97,
+   "areas": [
+    "AIM",
+    "CSE",
+    "MAT",
+    "PHY",
+    "EEE"
+   ],
+   "modes": "12",
+   "companies": [
+    200108
+   ],
+   "en": "Google TPU v1 / Sycamore",
+   "detail": "Bu kayıt matris işlemlerine ayrılmış donanımı ve kuantum devrelerini kapsar.",
+   "display": "Matris ve kuantum işlemcileri|Matrix and quantum processors",
+   "offer": {
+    "price": 34,
+    "service": 88,
+    "precision": 94
+   }
+  },
+  "201108": {
+   "ref": "EQU-2011-2020-08",
+   "label": "Gatan K2 Summit doğrudan elektron dedektörü (Cryo-EM)",
+   "date": "2012–2013",
+   "year": 2012,
+   "sources": "S11",
+   "maker": "Gatan / UCSF öncü iş birliği",
+   "discipline": "Yapısal biyoloji ve biyofizik",
+   "tech": "Atom altı yakın çözünürlüklü Cryo-EM",
+   "cost": 70,
+   "upkeep": 76,
+   "areas": [
+    "BIO",
+    "NAN",
+    "MSE",
+    "PHY",
+    "INS",
+    "MED"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Gatan K2 Summit detector",
+   "detail": "Algılayıcı, elektronları önce ışığa dönüştürmeden kaydeder.",
+   "display": "Doğrudan elektron dedektörü|Direct electron detector",
+   "offer": null
+  },
+  "201109": {
+   "ref": "EQU-2011-2020-09",
+   "label": "10x Genomics Chromium tek hücre analiz sistemi",
+   "date": "2016",
+   "year": 2016,
+   "sources": "S12",
+   "maker": "10x Genomics",
+   "discipline": "Tek hücre genomigi ve immünoloji",
+   "tech": "Yüksek verimli tek hücre transkriptomiği",
+   "cost": 48,
+   "upkeep": 54,
+   "areas": [
+    "BIO",
+    "MED",
+    "PHA",
+    "AGR",
+    "NEU"
+   ],
+   "modes": "2",
+   "companies": [
+    201110
+   ],
+   "en": "10x Genomics Chromium",
+   "detail": "Ölçümlere eklenen barkodlar tek tek hücreleri ayırt etmeyi sağlar.",
+   "display": "Tek hücre analiz sistemi|Single-cell analysis system",
+   "offer": {
+    "price": 72,
+    "service": 84,
+    "precision": 90
+   }
+  },
+  "201110": {
+   "ref": "EQU-2011-2020-10",
+   "label": "Gaia astrometri uzay gözlemevi",
+   "date": "2013",
+   "year": 2013,
+   "sources": "S13",
+   "maker": "European Space Agency (ESA)",
+   "discipline": "Uzay bilimleri ve astrometri",
+   "tech": "Üç boyutlu galaktik astrometri kataloğu",
+   "cost": 95,
+   "upkeep": 90,
+   "areas": [
+    "AST",
+    "PHY",
+    "AER",
+    "INS"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Gaia astrometry observatory",
+   "detail": "Farklı zamanlarda ölçülen yıldız konumları uzaklık ve hareket hesaplarında kullanılır.",
+   "display": "",
+   "offer": null
+  },
+  "201111": {
+   "ref": "EQU-2011-2020-11",
+   "label": "IceCube nötrino gözlemevi",
+   "date": "2010–2013",
+   "year": 2010,
+   "sources": "S14",
+   "maker": "IceCube Collaboration / University of Wisconsin–Madison",
+   "discipline": "Parçacık astrofiziği",
+   "tech": "Yüksek enerjili nötrino astrofiziği",
+   "cost": 89,
+   "upkeep": 88,
+   "areas": [
+    "PHY",
+    "GEO",
+    "INS"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "IceCube neutrino observatory",
+   "detail": "Buzun içine yerleştirilen algılayıcılar parçacık etkileşimlerinden gelen ışığı toplar.",
+   "display": "",
+   "offer": null
+  },
+  "201112": {
+   "ref": "EQU-2011-2020-12",
+   "label": "Bluefors LD/XLD kriyojen-siz seyreltme soğutucusu",
+   "date": "2011–2020",
+   "year": 2011,
+   "sources": "S15",
+   "maker": "Bluefors",
+   "discipline": "Yoğun madde fiziği ve kuantum mühendisliği",
+   "tech": "Süperiletken kübit kriyojenik ortamı",
+   "cost": 66,
+   "upkeep": 78,
+   "areas": [
+    "PHY",
+    "EEE",
+    "NAN",
+    "INS"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "Bluefors LD/XLD dilution refrigerator",
+   "detail": "Helyum izotoplarının karışması deney bölmesini mutlak sıfıra yakın sıcaklıklara soğutur.",
+   "display": "Seyreltme soğutucusu|Dilution refrigerator",
+   "offer": null
+  },
+  "202101": {
+   "ref": "EQU-2021-2026-01",
+   "label": "James Webb Uzay Teleskobu (JWST)",
+   "date": "2021–2022",
+   "year": 2021,
+   "sources": "S01",
+   "maker": "NASA, ESA, CSA",
+   "discipline": "Astrofizik ve kızılötesi astronomi",
+   "tech": "Derin kızılötesi ötegezegen atmosfer analizi",
+   "cost": 100,
+   "upkeep": 95,
+   "areas": [
+    "AST",
+    "PHY",
+    "AER",
+    "INS"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "James Webb Space Telescope",
+   "detail": "Bölümlü ana ayna, kızılötesi ışığı bilimsel aygıtlara yönlendirir.",
+   "display": "",
+   "offer": null
+  },
+  "202102": {
+   "ref": "EQU-2021-2026-02",
+   "label": "ASML TWINSCAN EXE:5000 High-NA EUV",
+   "date": "2023–2024",
+   "year": 2023,
+   "sources": "S02",
+   "maker": "ASML",
+   "discipline": "Yarıiletken litografisi",
+   "tech": "Sub-2 nm yonga ve dedektör üretimi",
+   "cost": 96,
+   "upkeep": 98,
+   "areas": [
+    "NAN",
+    "EEE",
+    "MSE",
+    "INS",
+    "PHY"
+   ],
+   "modes": "01",
+   "companies": [
+    202105
+   ],
+   "en": "ASML TWINSCAN EXE:5000",
+   "detail": "Daha yüksek sayısal açıklık, birbirine yakın çizgilerin ayırt edilmesini sağlar.",
+   "display": "Yüksek açıklıklı EUV sistemi|High-NA EUV system",
+   "offer": {
+    "price": 99,
+    "service": 89,
+    "precision": 96
+   }
+  },
+  "202103": {
+   "ref": "EQU-2021-2026-03",
+   "label": "NVIDIA H100 / Blackwell GB200 NVL72",
+   "date": "2022–2025",
+   "year": 2022,
+   "sources": "S03",
+   "maker": "NVIDIA",
+   "discipline": "Yapay zekâ ve bilimsel süperhesaplama",
+   "tech": "Trilyon parametreli bilimsel AI modelleri",
+   "cost": 85,
+   "upkeep": 82,
+   "areas": [
+    "AIM",
+    "CSE",
+    "MAT",
+    "MED",
+    "NEU",
+    "GEO",
+    "ENV"
+   ],
+   "modes": "2",
+   "companies": [
+    202101
+   ],
+   "en": "NVIDIA H100 / Blackwell GB",
+   "detail": "Birden çok hızlandırıcı büyük matrisler üzerinde birlikte çalışır.",
+   "display": "Yapay zekâ hızlandırıcı kümesi|AI accelerator cluster",
+   "offer": {
+    "price": 94,
+    "service": 90,
+    "precision": 97
+   }
+  },
+  "202104": {
+   "ref": "EQU-2021-2026-04",
+   "label": "Illumina NovaSeq X Plus",
+   "date": "2022–2023",
+   "year": 2022,
+   "sources": "S04",
+   "maker": "Illumina",
+   "discipline": "Yüksek verimli genom dizileme",
+   "tech": "Popülasyon ölçekli tüm genom tarama",
+   "cost": 62,
+   "upkeep": 58,
+   "areas": [
+    "BIO",
+    "MED",
+    "AGR",
+    "PHA",
+    "ENV"
+   ],
+   "modes": "2",
+   "companies": [
+    200104
+   ],
+   "en": "Illumina NovaSeq X Plus",
+   "detail": "İki akış hücresiyle tek çalışmanın veri çıktısı 16 terabaza ulaşabilir. Liste fiyatı 1.250.000 USD.",
+   "display": "Çift akış hücreli dizileyici|Dual flow cell sequencer",
+   "offer": {
+    "price": 80,
+    "service": 84,
+    "precision": 92
+   }
+  },
+  "202105": {
+   "ref": "EQU-2021-2026-05",
+   "label": "PacBio Revio",
+   "date": "2022–2023",
+   "year": 2022,
+   "sources": "S05",
+   "maker": "Pacific Biosciences (PacBio)",
+   "discipline": "Uzun okuma genom dizileme",
+   "tech": "Yüksek doğruluklu yapısal varyant ve metilasyon haritalama",
+   "cost": 54,
+   "upkeep": 55,
+   "areas": [
+    "BIO",
+    "MED",
+    "AGR",
+    "PHA"
+   ],
+   "modes": "2",
+   "companies": [],
+   "en": "PacBio Revio",
+   "detail": "Dört hücre paralel çalışır ve uzun okumalar yerleşik işlemcide değerlendirilir. Liste fiyatı 779.000 USD.",
+   "display": "Uzun okuma dizileyicisi|Long-read sequencer",
+   "offer": null
+  },
+  "202106": {
+   "ref": "EQU-2021-2026-06",
+   "label": "Thermo Scientific Orbitrap Astral",
+   "date": "2023",
+   "year": 2023,
+   "sources": "S06",
+   "maker": "Thermo Fisher Scientific",
+   "discipline": "Proteomik ve kütle spektrometrisi",
+   "tech": "Derin tek hücre ve klinik proteomik",
+   "cost": 68,
+   "upkeep": 74,
+   "areas": [
+    "CHE",
+    "BIO",
+    "MED",
+    "PHA",
+    "ENV"
+   ],
+   "modes": "1",
+   "companies": [
+    200103
+   ],
+   "en": "Thermo Scientific Orbitrap",
+   "detail": "Farklı kütle analizörleri aynı sistemde tamamlayıcı ölçümler yapar.",
+   "display": "Hibrit kütle spektrometresi|Hybrid mass spectrometer",
+   "offer": {
+    "price": 74,
+    "service": 94,
+    "precision": 68
+   }
+  },
+  "202107": {
+   "ref": "EQU-2021-2026-07",
+   "label": "Frontier (ORNL) ve El Capitan (LLNL)",
+   "date": "2022 / 2024",
+   "year": 2022,
+   "sources": "S07",
+   "maker": "HPE, AMD, ABD Enerji Bakanlığı",
+   "discipline": "Exascale yüksek başarımlı hesaplama",
+   "tech": "Ulusal ölçekli iklim, malzeme ve fizik simülasyonu",
+   "cost": 94,
+   "upkeep": 92,
+   "areas": [
+    "MAT",
+    "CSE",
+    "AIM",
+    "GEO",
+    "ENV",
+    "PHY",
+    "AER",
+    "ENE"
+   ],
+   "modes": "12",
+   "companies": [
+    202111
+   ],
+   "en": "Frontier and El Capitan",
+   "detail": "Hesap düğümleri büyük bilimsel modelleri paralel olarak çözer.",
+   "display": "",
+   "offer": {
+    "price": 70,
+    "service": 82,
+    "precision": 89
+   }
+  },
+  "202108": {
+   "ref": "EQU-2021-2026-08",
+   "label": "Google Willow kuantum işlemci",
+   "date": "2024",
+   "year": 2024,
+   "sources": "S08",
+   "maker": "Google Quantum AI",
+   "discipline": "Kuantum hesaplama ve hata düzeltme",
+   "tech": "Hata düzeltmeli mantıksal kübit deneyleri",
+   "cost": 78,
+   "upkeep": 96,
+   "areas": [
+    "PHY",
+    "EEE",
+    "CSE",
+    "NAN"
+   ],
+   "modes": "1",
+   "companies": [
+    200108
+   ],
+   "en": "Google Willow quantum processor",
+   "detail": "Süperiletken kübitlerle hata düzeltme deneyleri yürütülür.",
+   "display": "Süperiletken kuantum işlemci|Superconducting quantum processor",
+   "offer": {
+    "price": 34,
+    "service": 88,
+    "precision": 94
+   }
+  },
+  "202109": {
+   "ref": "EQU-2021-2026-09",
+   "label": "LBNL A-Lab otonom malzeme laboratuvarı",
+   "date": "2023",
+   "year": 2023,
+   "sources": "S09",
+   "maker": "Lawrence Berkeley National Laboratory",
+   "discipline": "Otonom malzeme sentezi ve robotik",
+   "tech": "Otonom malzeme keşif döngüsü",
+   "cost": 48,
+   "upkeep": 66,
+   "areas": [
+    "MSE",
+    "CHE",
+    "AIM",
+    "MEC",
+    "ENE"
+   ],
+   "modes": "01",
+   "companies": [],
+   "en": "LBNL A-Lab",
+   "detail": "Robotik düzenek, malzeme deneylerinin sonuçlarını bir sonraki deneyin seçimine aktarır.",
+   "display": "",
+   "offer": null
+  },
+  "202110": {
+   "ref": "EQU-2021-2026-10",
+   "label": "Euclid Uzay Teleskobu",
+   "date": "2023",
+   "year": 2023,
+   "sources": "S10",
+   "maker": "ESA (NASA katkılı)",
+   "discipline": "Kozmoloji ve karanlık evren haritalama",
+   "tech": "Karanlık madde ve karanlık enerji üç boyutlu haritası",
+   "cost": 88,
+   "upkeep": 84,
+   "areas": [
+    "AST",
+    "PHY",
+    "AER"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Euclid Space Telescope",
+   "detail": "Galaksilerin biçimleri ve uzaklıkları evrenin büyük ölçekli yapısını incelemeye yarar.",
+   "display": "",
+   "offer": null
+  },
+  "202111": {
+   "ref": "EQU-2021-2026-11",
+   "label": "Vera C. Rubin Gözlemevi (LSST)",
+   "date": "2025",
+   "year": 2025,
+   "sources": "S11",
+   "maker": "NSF, DOE, SLAC",
+   "discipline": "Geniş alan zaman-alan astronomisi",
+   "tech": "Gerçek zamanlı geçici gök olayı tespiti",
+   "cost": 76,
+   "upkeep": 72,
+   "areas": [
+    "AST",
+    "PHY",
+    "INS"
+   ],
+   "modes": "0",
+   "companies": [],
+   "en": "Vera C. Rubin Observatory",
+   "detail": "Aynı gökyüzü alanları tekrar görüntülenerek değişen ve hareket eden kaynaklar aranır.",
+   "display": "",
+   "offer": null
+  },
+  "202112": {
+   "ref": "EQU-2021-2026-12",
+   "label": "JET (DTE3) ve SPARC füzyon deney düzenekleri",
+   "date": "2023–2026",
+   "year": 2023,
+   "sources": "S12",
+   "maker": "UKAEA/EUROfusion (JET), CFS/MIT (SPARC)",
+   "discipline": "Plazma fiziği ve nükleer füzyon",
+   "tech": "Yüksek alanlı plazma ve net enerji (Q > 1) yolu",
+   "cost": 98,
+   "upkeep": 97,
+   "areas": [
+    "ENE",
+    "PHY",
+    "MEC",
+    "MSE"
+   ],
+   "modes": "1",
+   "companies": [],
+   "en": "JET and SPARC fusion experiments",
+   "detail": "Manyetik alanlar, yüksek sıcaklıktaki plazmayı deney odasında tutar.",
+   "display": "",
+   "offer": null
+  }
+ },
+ "profiles": {
+  "180004": {
+   "ref": "EQU-01",
+   "label": "Aynalı galvanometre (Thomson Mirror Galvanometer)",
+   "date": "1858 ilk kullanım; 1858 sonrası üretim",
+   "year": 1858,
+   "sources": "S01",
+   "maker": "William Thomson (Lord Kelvin) / James White (Glasgow)",
+   "discipline": "Elektromanyetizma ve telgraf fiziği",
+   "tech": "Zayıf akım ve telgraf ölçümü",
+   "cost": 14,
+   "upkeep": 25
+  },
+  "180005": {
+   "ref": "EQU-02",
+   "label": "Alev spektroskopu (Bunsen-Kirchhoff Spectroscope)",
+   "date": "1859 ilk geliştirme; 1860'lar atölye üretimi",
+   "year": 1859,
+   "sources": "S02",
+   "maker": "Robert Bunsen, Gustav Kirchhoff / C. A. Steinheil Söhne (Münih)",
+   "discipline": "Analitik kimya ve astrofizik",
+   "tech": "Spektral element analizi",
+   "cost": 18,
+   "upkeep": 28
+  },
+  "180002": {
+   "ref": "EQU-03",
+   "label": "Kısa kollu analitik terazi (Short-Beam Analytical Balance)",
+   "date": "1870 ilk üretim; 1876 sonrası küresel satış",
+   "year": 1870,
+   "sources": "S03",
+   "maker": "Florenz Sartorius (Göttingen)",
+   "discipline": "Analitik kimya ve metroloji",
+   "tech": "Hızlı kantitatif gravimetri",
+   "cost": 12,
+   "upkeep": 18
+  },
+  "180011": {
+   "ref": "EQU-04",
+   "label": "Crookes-Hittorf X-ışını tüpü",
+   "date": "1895 keşif; 1896 sonrası yaygın klinik/lab üretimi",
+   "year": 1895,
+   "sources": "S04",
+   "maker": "Wilhelm Conrad Röntgen / William Crookes",
+   "discipline": "Radyoloji ve atom fiziği",
+   "tech": "Radyografi ve yüksek gerilim deneyleri",
+   "cost": 22,
+   "upkeep": 35
+  },
+  "190008": {
+   "ref": "EQU-05",
+   "label": "X-ışını spektrometresi ve ticari difraktometre (Bragg / Norelco)",
+   "date": "1913 ilk prototip (Bragg); 1945 ticari Norelco",
+   "year": 1913,
+   "sources": "S05, S06",
+   "maker": "William Henry Bragg, William Lawrence Bragg / North American Philips",
+   "discipline": "Kristalografi ve malzeme bilimi",
+   "tech": "Kristal yapı çözümleme",
+   "cost": 36,
+   "upkeep": 48
+  },
+  "194602": {
+   "ref": "EQU-06",
+   "label": "Analitik ultrasantrifüj (Svedberg / Spinco Model E)",
+   "date": "1924 ilk prototip; 1947 ticari Spinco Model E",
+   "year": 1924,
+   "sources": "S07, S08",
+   "maker": "Theodor Svedberg / Spinco (Edward Pickels, Maurice Hanafin)",
+   "discipline": "Biyokimya ve makromolekül fiziği",
+   "tech": "Makromolekül ayırma ve DNA replikasyon deneyleri",
+   "cost": 44,
+   "upkeep": 55
+  },
+  "191503": {
+   "ref": "EQU-07",
+   "label": "Geiger-Müller sayacı (GM Tüpü)",
+   "date": "1928 ilk tasarım; 1930'lar ticari üretim",
+   "year": 1928,
+   "sources": "S09",
+   "maker": "Hans Geiger, Walther Müller (Kiel Üniversitesi)",
+   "discipline": "Nükleer fizik ve radyasyon güvenliği",
+   "tech": "Radyasyon izleme ve nükleer sayım",
+   "cost": 20,
+   "upkeep": 22
+  },
+  "193001": {
+   "ref": "EQU-08",
+   "label": "Siklotron (4-inç ve 11-inç prototipler)",
+   "date": "1930 ilk 4-inç prototip; 1931 11-inç model",
+   "year": 1930,
+   "sources": "S10",
+   "maker": "Ernest O. Lawrence, M. Stanley Livingston (UC Berkeley)",
+   "discipline": "Parçacık ve nükleer fizik",
+   "tech": "Yapay radyoizotop ve yüksek enerji fiziği",
+   "cost": 62,
+   "upkeep": 72
+  },
+  "193004": {
+   "ref": "EQU-09",
+   "label": "Geçirmeli elektron mikroskobu (TEM / Siemens UM 100)",
+   "date": "1931 ilk prototip; 1939 ticari UM 100",
+   "year": 1931,
+   "sources": "S11",
+   "maker": "Max Knoll, Ernst Ruska / Siemens-Reiniger-Werke AG",
+   "discipline": "Elektron optiği, biyoloji ve malzeme bilimi",
+   "tech": "Ultrayapı ve nanometre altı görüntüleme",
+   "cost": 58,
+   "upkeep": 68
+  },
+  "193006": {
+   "ref": "EQU-10",
+   "label": "Hareketli sınır elektroforez cihazı (Tiselius)",
+   "date": "1937 geliştirilmiş cihaz; 1940'lar klinik kullanım",
+   "year": 1937,
+   "sources": "S12",
+   "maker": "Arne Tiselius (Uppsala Üniversitesi)",
+   "discipline": "Biyokimya ve protein analizi",
+   "tech": "Serum protein ve klinik biyokimya",
+   "cost": 28,
+   "upkeep": 36
+  },
+  "193011": {
+   "ref": "EQU-11",
+   "label": "Beckman DU spektrofotometre",
+   "date": "1941 ticari çıkış",
+   "year": 1941,
+   "sources": "S13",
+   "maker": "Arnold O. Beckman / National Technical Laboratories",
+   "discipline": "Analitik kimya ve moleküler biyoloji",
+   "tech": "Hızlı UV-Vis nicel biyokimya",
+   "cost": 24,
+   "upkeep": 20
+  },
+  "194601": {
+   "ref": "EQU-12",
+   "label": "Osiloskop (Tektronix Type 511)",
+   "date": "1947 ticari çıkış",
+   "year": 1947,
+   "sources": "S14",
+   "maker": "Tektronix",
+   "discipline": "Elektronik ve test-ölçüm mühendisliği",
+   "tech": "Yüksek frekanslı devre ve sinyal doğrulama",
+   "cost": 26,
+   "upkeep": 24
+  },
+  "194605": {
+   "ref": "EQU-13",
+   "label": "Gaz kromatografisi (Martin-James / Perkin-Elmer Model 154)",
+   "date": "1952 ilk yöntem; 1955 ticari Model 154",
+   "year": 1952,
+   "sources": "S15",
+   "maker": "A. J. P. Martin, A. T. James / Perkin-Elmer Corporation",
+   "discipline": "Analitik ve petrokimya",
+   "tech": "Uçucu organik ve petrokimya ayrımı",
+   "cost": 38,
+   "upkeep": 40
+  },
+  "196101": {
+   "ref": "EQU-14",
+   "label": "NMR spektrometresi (Varian A-60)",
+   "date": "1961 ticari çıkış",
+   "year": 1961,
+   "sources": "S16",
+   "maker": "Varian Associates",
+   "discipline": "Organik ve analitik kimya",
+   "tech": "Rutin organik molekül yapı tayini",
+   "cost": 52,
+   "upkeep": 50
+  },
+  "197604": {
+   "ref": "EQU-15",
+   "label": "Taramalı tünelleme mikroskobu (STM)",
+   "date": "1981 ilk çalışma; 1980'ler sonu ticarileşme",
+   "year": 1980,
+   "sources": "S17",
+   "maker": "Gerd Binnig, Heinrich Rohrer (IBM Zürih)",
+   "discipline": "Yüzey fiziği ve nanoteknoloji",
+   "tech": "Atomik yüzey görüntüleme ve nanoteknoloji",
+   "cost": 60,
+   "upkeep": 70
+  },
+  "197606": {
+   "ref": "EQU-16",
+   "label": "PCR termal döngüleyici (Perkin-Elmer Cetus TC1)",
+   "date": "1987 ilk ticari otomatik model",
+   "year": 1987,
+   "sources": "S18",
+   "maker": "Kary Mullis (Cetus) / Perkin-Elmer Cetus",
+   "discipline": "Moleküler biyoloji ve genetik",
+   "tech": "Seri DNA çoğaltma ve moleküler tanı",
+   "cost": 32,
+   "upkeep": 26
+  },
+  "197607": {
+   "ref": "EQU-17",
+   "label": "Otomatik DNA sekanslayıcı (Applied Biosystems ABI 370A)",
+   "date": "1986 ticari çıkış",
+   "year": 1986,
+   "sources": "S19",
+   "maker": "Applied Biosystems / Leroy Hood ekibi (Caltech)",
+   "discipline": "Genomik ve biyoteknoloji",
+   "tech": "Otomatik genom dizileme",
+   "cost": 66,
+   "upkeep": 58
+  },
+  "200105": {
+   "ref": "EQU-18",
+   "label": "Kriyo-elektron mikroskobu (FEI / Thermo Fisher Titan Krios)",
+   "date": "2008 ticari çıkış",
+   "year": 2008,
+   "sources": "S20",
+   "maker": "FEI Company (sonra Thermo Fisher Scientific)",
+   "discipline": "Yapısal biyoloji",
+   "tech": "Atomik çözünürlüklü yapısal biyoloji",
+   "cost": 90,
+   "upkeep": 88
+  },
+  "201112": {
+   "ref": "EQU-19",
+   "label": "Kriyojensiz kuantum seyreltme soğutucusu (Bluefors)",
+   "date": "1965 ilk ıslak prototip; 2008 kriyojensiz ticari dönüşüm",
+   "year": 1965,
+   "sources": "S21",
+   "maker": "P. Das ve ark. (Leiden) / Bluefors (Finlandiya)",
+   "discipline": "Düşük sıcaklık fiziği ve kuantum hesaplama",
+   "tech": "Süperiletken kuantum işlemci testi",
+   "cost": 86,
+   "upkeep": 85
+  },
+  "201101": {
+   "ref": "EQU-20",
+   "label": "EUV litografi sistemi (ASML Twinscan NXE:3300B / NXE:3400B)",
+   "date": "2013 (NXE:3300B); 2017 (NXE:3400B) sevkiyat",
+   "year": 2013,
+   "sources": "S22",
+   "maker": "ASML",
+   "discipline": "Yarı iletken üretimi ve nanofabrikasyon",
+   "tech": "Sub-7 nm yarı iletken üretimi",
+   "cost": 100,
+   "upkeep": 98
+  }
+ },
+ "companies": {
+  "180001": {
+   "ref": "COM-1800-1899-01",
+   "label": "DuPont (E.I. du Pont de Nemours & Co.)",
+   "date": "1802, ABD (Wilmington, Delaware)",
+   "year": 1802,
+   "sources": "S01, S02",
+   "sector": "Kimya ve patlayıcılar"
+  },
+  "180002": {
+   "ref": "COM-1800-1899-02",
+   "label": "Carl Zeiss",
+   "date": "1846, Almanya (Jena)",
+   "year": 1846,
+   "sources": "S03, S04",
+   "sector": "Hassas mekanik ve optik"
+  },
+  "180003": {
+   "ref": "COM-1800-1899-03",
+   "label": "Siemens & Halske",
+   "date": "1847, Almanya (Berlin)",
+   "year": 1847,
+   "sources": "S05, S06",
+   "sector": "Elektrik mühendisliği ve telgraf"
+  },
+  "180004": {
+   "ref": "COM-1800-1899-04",
+   "label": "Bayer (Friedr. Bayer et comp.)",
+   "date": "1863, Almanya (Barmen)",
+   "year": 1863,
+   "sources": "S07, S08",
+   "sector": "Sentetik boyalar ve ilaç kimyası"
+  },
+  "180005": {
+   "ref": "COM-1800-1899-05",
+   "label": "BASF (Badische Anilin- & Soda-Fabrik)",
+   "date": "1865, Almanya (Mannheim / Ludwigshafen)",
+   "year": 1865,
+   "sources": "S09, S10",
+   "sector": "Endüstriyel kimya ve sentetik boyalar"
+  },
+  "180006": {
+   "ref": "COM-1800-1899-06",
+   "label": "Western Electric",
+   "date": "1869, ABD (Cleveland / Chicago)",
+   "year": 1869,
+   "sources": "S11, S12",
+   "sector": "Telekomünikasyon donanımı"
+  },
+  "180007": {
+   "ref": "COM-1800-1899-07",
+   "label": "Bell Telephone Company / AT&T",
+   "date": "1877/1885, ABD (Boston / New York)",
+   "year": 1877,
+   "sources": "S13, S14",
+   "sector": "Telekomünikasyon ağları"
+  },
+  "180008": {
+   "ref": "COM-1800-1899-08",
+   "label": "Schott (Schott & Genossen)",
+   "date": "1884, Almanya (Jena)",
+   "year": 1884,
+   "sources": "S15, S16",
+   "sector": "Özel ve optik cam bilimi"
+  },
+  "180009": {
+   "ref": "COM-1800-1899-09",
+   "label": "Westinghouse Electric",
+   "date": "1886, ABD (Pittsburgh)",
+   "year": 1886,
+   "sources": "S17, S18",
+   "sector": "Alternatif akım (AC) enerji sistemleri"
+  },
+  "180010": {
+   "ref": "COM-1800-1899-10",
+   "label": "Eastman Kodak",
+   "date": "1888, ABD (Rochester, New York)",
+   "year": 1888,
+   "sources": "S19, S20",
+   "sector": "Fotoğraf kimyası ve görüntüleme"
+  },
+  "180011": {
+   "ref": "COM-1800-1899-11",
+   "label": "General Electric",
+   "date": "1892, ABD (Schenectady, New York)",
+   "year": 1892,
+   "sources": "S21, S22",
+   "sector": "Elektrik enerjisi ve aydınlatma"
+  },
+  "180012": {
+   "ref": "COM-1800-1899-12",
+   "label": "Marconi's Wireless Telegraph Company",
+   "date": "1897, Birleşik Krallık (Londra)",
+   "year": 1897,
+   "sources": "S23, S24",
+   "sector": "Kablosuz telgraf ve radyo"
+  },
+  "190001": {
+   "ref": "COM-1900-1914-01",
+   "label": "General Electric Research Laboratory",
+   "date": "1900, ABD",
+   "year": 1900,
+   "sources": "S01",
+   "sector": "Elektrik mühendisliği ve endüstriyel fizik-kimya"
+  },
+  "190002": {
+   "ref": "COM-1900-1914-02",
+   "label": "DuPont Experimental Station",
+   "date": "1903, ABD",
+   "year": 1903,
+   "sources": "S02",
+   "sector": "Kimya, patlayıcılar ve malzeme bilimi"
+  },
+  "190003": {
+   "ref": "COM-1900-1914-03",
+   "label": "Ford Motor Company",
+   "date": "1903 (1908 Model T, 1913 montaj hattı), ABD",
+   "year": 1903,
+   "sources": "S03",
+   "sector": "Otomotiv ve seri üretim mühendisliği"
+  },
+  "190004": {
+   "ref": "COM-1900-1914-04",
+   "label": "Computing-Tabulating-Recording Company (CTR)",
+   "date": "1911, ABD",
+   "year": 1911,
+   "sources": "S04",
+   "sector": "Elektromekanik veri işleme ve ölçüm cihazları"
+  },
+  "190005": {
+   "ref": "COM-1900-1914-05",
+   "label": "Robert Bosch GmbH",
+   "date": "1901–1902 dönüm noktası, Almanya",
+   "year": 1901,
+   "sources": "S05",
+   "sector": "Otomotiv elektriği ve ateşleme sistemleri"
+  },
+  "190006": {
+   "ref": "COM-1900-1914-06",
+   "label": "BASF (Badische Anilin- und Soda-Fabrik)",
+   "date": "1908–1913 dönüm noktası, Almanya",
+   "year": 1908,
+   "sources": "S06",
+   "sector": "Kimya mühendisliği ve yüksek basınçlı sentez"
+  },
+  "190007": {
+   "ref": "COM-1900-1914-07",
+   "label": "Marconi's Wireless Telegraph Company",
+   "date": "1901 ve 1904 dönüm noktaları, Birleşik Krallık",
+   "year": 1901,
+   "sources": "S07",
+   "sector": "Kablosuz telgraf ve erken elektronik"
+  },
+  "190008": {
+   "ref": "COM-1900-1914-08",
+   "label": "AT&T / Western Electric",
+   "date": "1913 dönüm noktası, ABD",
+   "year": 1913,
+   "sources": "S08",
+   "sector": "Telekomünikasyon ve vakum tüplü yükselteç"
+  },
+  "190009": {
+   "ref": "COM-1900-1914-09",
+   "label": "Carl Zeiss Jena",
+   "date": "1903 dönüm noktası, Almanya",
+   "year": 1903,
+   "sources": "S09",
+   "sector": "Optik ve hassas mikroskopi"
+  },
+  "190010": {
+   "ref": "COM-1900-1914-10",
+   "label": "Cambridge Scientific Instrument Company",
+   "date": "1900–1914 dönüm noktası, Birleşik Krallık",
+   "year": 1900,
+   "sources": "S10",
+   "sector": "Bilimsel ölçüm ve laboratuvar enstrümantasyonu"
+  },
+  "190011": {
+   "ref": "COM-1900-1914-11",
+   "label": "The Wright Company",
+   "date": "1909, ABD",
+   "year": 1909,
+   "sources": "S11",
+   "sector": "Havacılık mühendisliği ve uçak üretimi"
+  },
+  "190012": {
+   "ref": "COM-1900-1914-12",
+   "label": "Westinghouse Electric & Manufacturing Company",
+   "date": "1900–1904 dönüm noktası, ABD",
+   "year": 1900,
+   "sources": "S12",
+   "sector": "Alternatif akım güç sistemleri ve buhar türbinleri"
+  },
+  "191501": {
+   "ref": "COM-1915-1929-01",
+   "label": "Bell Telephone Laboratories",
+   "date": "1925, ABD",
+   "year": 1925,
+   "sources": "S01",
+   "sector": "Telekomünikasyon ve temel endüstriyel fizik"
+  },
+  "191502": {
+   "ref": "COM-1915-1929-02",
+   "label": "Radio Corporation of America (RCA)",
+   "date": "1919, ABD",
+   "year": 1919,
+   "sources": "S02",
+   "sector": "Radyo iletişimi ve elektronik yayıncılık"
+  },
+  "191503": {
+   "ref": "COM-1915-1929-03",
+   "label": "International Business Machines (IBM)",
+   "date": "1924 yeniden adlandırma, ABD",
+   "year": 1924,
+   "sources": "S03",
+   "sector": "Elektromekanik veri işleme ve ofis makineleri"
+  },
+  "191504": {
+   "ref": "COM-1915-1929-04",
+   "label": "IG Farben",
+   "date": "1925, Almanya",
+   "year": 1925,
+   "sources": "S04",
+   "sector": "Kimya, sentetik boya, ilaç ve yüksek basınç sentezi"
+  },
+  "191505": {
+   "ref": "COM-1915-1929-05",
+   "label": "General Radio Company",
+   "date": "1915, ABD",
+   "year": 1915,
+   "sources": "S05",
+   "sector": "Elektronik test ve hassas ölçüm cihazları"
+  },
+  "191506": {
+   "ref": "COM-1915-1929-06",
+   "label": "Philips Natuurkundig Laboratorium (NatLab)",
+   "date": "1914 kuruluş, 1920'ler yükselişi, Hollanda",
+   "year": 1915,
+   "sources": "S06",
+   "sector": "Endüstriyel fizik, aydınlatma ve vakum tüpleri"
+  },
+  "191507": {
+   "ref": "COM-1915-1929-07",
+   "label": "Eli Lilly and Company",
+   "date": "1923 insülin üretimi, ABD",
+   "year": 1923,
+   "sources": "S07",
+   "sector": "Farmasötik biyokimya ve seri ilaç üretimi"
+  },
+  "191508": {
+   "ref": "COM-1915-1929-08",
+   "label": "Boeing (Boeing Airplane Company)",
+   "date": "1916, ABD",
+   "year": 1916,
+   "sources": "S08",
+   "sector": "Havacılık mühendisliği ve uçak üretimi"
+  },
+  "191509": {
+   "ref": "COM-1915-1929-09",
+   "label": "British Broadcasting Company / Corporation (BBC)",
+   "date": "1922, Birleşik Krallık",
+   "year": 1922,
+   "sources": "S09",
+   "sector": "Radyo yayıncılığı ve iletişim teknolojisi"
+  },
+  "191510": {
+   "ref": "COM-1915-1929-10",
+   "label": "DuPont (Temel Araştırma Programı)",
+   "date": "1928, ABD",
+   "year": 1928,
+   "sources": "S10",
+   "sector": "Polimer kimyası ve malzeme bilimi"
+  },
+  "191511": {
+   "ref": "COM-1915-1929-11",
+   "label": "Corning Glass Works (Pyrex)",
+   "date": "1915, ABD",
+   "year": 1915,
+   "sources": "S11",
+   "sector": "Cam kimyası ve laboratuvar malzemeleri"
+  },
+  "191512": {
+   "ref": "COM-1915-1929-12",
+   "label": "Friedrich Krupp AG (Widia)",
+   "date": "1926, Almanya",
+   "year": 1926,
+   "sources": "S12",
+   "sector": "Metalurji, toz metalurjisi ve kesici takımlar"
+  },
+  "193001": {
+   "ref": "COM-1930-1945-01",
+   "label": "Hewlett-Packard (HP)",
+   "date": "1939, ABD",
+   "year": 1939,
+   "sources": "S01",
+   "sector": "Elektronik test ve ölçüm cihazları"
+  },
+  "193002": {
+   "ref": "COM-1930-1945-02",
+   "label": "DuPont",
+   "date": "1935 naylon, 1938 Teflon, 1939 ticari tanıtım, ABD",
+   "year": 1935,
+   "sources": "S02",
+   "sector": "Polimer kimyası ve sentetik malzemeler"
+  },
+  "193003": {
+   "ref": "COM-1930-1945-03",
+   "label": "Imperial Chemical Industries (ICI)",
+   "date": "1933 keşif, 1939 ticari üretim, Birleşik Krallık",
+   "year": 1933,
+   "sources": "S03",
+   "sector": "Endüstriyel kimya ve yüksek basınç polimerleri"
+  },
+  "193004": {
+   "ref": "COM-1930-1945-04",
+   "label": "Siemens & Halske",
+   "date": "1939 ticari elektron mikroskobu, Almanya",
+   "year": 1939,
+   "sources": "S04",
+   "sector": "Elektron optiği ve hassas bilimsel cihazlar"
+  },
+  "193005": {
+   "ref": "COM-1930-1945-05",
+   "label": "National Technical Laboratories (Beckman Instruments)",
+   "date": "1935 kuruluş, 1941 DU spektrofotometresi, ABD",
+   "year": 1935,
+   "sources": "S05",
+   "sector": "Analitik kimya ve elektronik laboratuvar cihazları"
+  },
+  "193006": {
+   "ref": "COM-1930-1945-06",
+   "label": "Bell Telephone Laboratories (Bell Labs)",
+   "date": "1931–1945, ABD",
+   "year": 1931,
+   "sources": "S06",
+   "sector": "Telekomünikasyon, kontrol kuramı, radar ve hesaplama"
+  },
+  "193007": {
+   "ref": "COM-1930-1945-07",
+   "label": "Chas. Pfizer & Co.",
+   "date": "1941–1944 derin tank fermantasyonu, ABD",
+   "year": 1941,
+   "sources": "S07",
+   "sector": "Endüstriyel fermantasyon ve antibiyotik üretimi"
+  },
+  "193008": {
+   "ref": "COM-1930-1945-08",
+   "label": "International Business Machines (IBM)",
+   "date": "1930–1944 Harvard Mark I, ABD",
+   "year": 1930,
+   "sources": "S08",
+   "sector": "Elektromekanik veri işleme ve erken bilgisayar"
+  },
+  "193009": {
+   "ref": "COM-1930-1945-09",
+   "label": "Merck & Co.",
+   "date": "1943–1945 antibiyotik ölçekleme, ABD",
+   "year": 1943,
+   "sources": "S09",
+   "sector": "Farmasötik kimya ve mikrobiyolojik üretim"
+  },
+  "193010": {
+   "ref": "COM-1930-1945-10",
+   "label": "Geophysical Service Inc. (GSI)",
+   "date": "1930 kuruluş, 1941 yönetim devri, ABD",
+   "year": 1930,
+   "sources": "S10",
+   "sector": "Uygulamalı jeofizik ve savunma elektroniği"
+  },
+  "193011": {
+   "ref": "COM-1930-1945-11",
+   "label": "Lockheed (Skunk Works)",
+   "date": "1943 XP-80 prototipi, ABD",
+   "year": 1943,
+   "sources": "S11",
+   "sector": "Havacılık mühendisliği ve gizli hızlı prototipleme"
+  },
+  "193012": {
+   "ref": "COM-1930-1945-12",
+   "label": "General Electric (GE)",
+   "date": "1942 I-A jet motoru, 1940–1945 radar ve malzeme Ar-Ge, ABD",
+   "year": 1940,
+   "sources": "S12",
+   "sector": "Gaz türbinleri, jet itki ve elektrik mühendisliği"
+  },
+  "194601": {
+   "ref": "COM-1946-1960-01",
+   "label": "Bell Labs",
+   "date": "1947 (transistör) ve 1948 (bilgi kuramı), ABD",
+   "year": 1947,
+   "sources": "S01, S02, S03",
+   "sector": "Telekomünikasyon, katı-hal fiziği, bilgi kuramı"
+  },
+  "194602": {
+   "ref": "COM-1946-1960-02",
+   "label": "Tektronix",
+   "date": "1946 (kuruluş), ABD",
+   "year": 1946,
+   "sources": "S04",
+   "sector": "Test ve ölçüm cihazları, osiloskop"
+  },
+  "194603": {
+   "ref": "COM-1946-1960-03",
+   "label": "Varian Associates",
+   "date": "1948 (kuruluş), ABD",
+   "year": 1948,
+   "sources": "S05, S06",
+   "sector": "Mikrodalga tüpleri (klystron), NMR spektroskopisi"
+  },
+  "194604": {
+   "ref": "COM-1946-1960-04",
+   "label": "Beckman Instruments",
+   "date": "1952 (halka arz) ve 1956 (yarı iletken yatırımı), ABD",
+   "year": 1952,
+   "sources": "S07",
+   "sector": "Analitik laboratuvar cihazları, kimyasal ölçüm"
+  },
+  "194605": {
+   "ref": "COM-1946-1960-05",
+   "label": "Fairchild Semiconductor",
+   "date": "1957 (kuruluş), ABD",
+   "year": 1957,
+   "sources": "S08",
+   "sector": "Silisyum yarı iletkenler, planar süreç, IC"
+  },
+  "194606": {
+   "ref": "COM-1946-1960-06",
+   "label": "Texas Instruments",
+   "date": "1954 (Si transistör) ve 1958 (IC), ABD",
+   "year": 1954,
+   "sources": "S09, S10",
+   "sector": "Yarı iletkenler, savunma ve elektronik sistemler"
+  },
+  "194607": {
+   "ref": "COM-1946-1960-07",
+   "label": "IBM",
+   "date": "1953–1957 (mainframe ve yazılım), ABD",
+   "year": 1953,
+   "sources": "S11",
+   "sector": "Bilimsel bilgisayarlar, manyetik depolama, derleyiciler"
+  },
+  "194608": {
+   "ref": "COM-1946-1960-08",
+   "label": "Hewlett-Packard",
+   "date": "1951 (524A), 1956 (osiloskop) ve 1957 (halka arz), ABD",
+   "year": 1951,
+   "sources": "S12",
+   "sector": "Elektronik test ve ölçüm cihazları"
+  },
+  "194609": {
+   "ref": "COM-1946-1960-09",
+   "label": "Perkin-Elmer",
+   "date": "1957 (Infracord 137), ABD",
+   "year": 1957,
+   "sources": "S13",
+   "sector": "Optik ve kızılötesi (IR) spektroskopi cihazları"
+  },
+  "194610": {
+   "ref": "COM-1946-1960-10",
+   "label": "Sony (Tokyo Tsushin Kogyo)",
+   "date": "1946 (kuruluş), 1955 (TR-55), 1958 (Sony adı), Japonya",
+   "year": 1946,
+   "sources": "S14",
+   "sector": "Tüketici elektroniği, manyetik kayıt, transistörlü radyo"
+  },
+  "194611": {
+   "ref": "COM-1946-1960-11",
+   "label": "Digital Equipment Corporation (DEC)",
+   "date": "1957 (kuruluş) ve 1959–1960 (PDP-1), ABD",
+   "year": 1957,
+   "sources": "S15",
+   "sector": "Dijital mantık modülleri ve etkileşimli bilgisayarlar"
+  },
+  "194612": {
+   "ref": "COM-1946-1960-12",
+   "label": "Haloid Xerox (Xerox)",
+   "date": "1947 (hak alımı), 1958 (ad değişimi), 1959 (Model 914), ABD",
+   "year": 1947,
+   "sources": "S16",
+   "sector": "Kserografi, ofis ve belge çoğaltma teknolojileri"
+  },
+  "196101": {
+   "ref": "COM-1961-1975-01",
+   "label": "IBM",
+   "date": "Dönüm: 1964 (ABD)",
+   "year": 1964,
+   "sources": "S01, S02",
+   "sector": "Ana bilgisayar ve kurumsal bilişim mimarisi"
+  },
+  "196102": {
+   "ref": "COM-1961-1975-02",
+   "label": "Digital Equipment Corporation (DEC)",
+   "date": "Dönüm: 1965 ve 1970 (ABD)",
+   "year": 1965,
+   "sources": "S03",
+   "sector": "Minibilgisayar ve laboratuvar otomasyonu"
+  },
+  "196103": {
+   "ref": "COM-1961-1975-03",
+   "label": "Bell Laboratories (AT&T)",
+   "date": "Dönüm: 1969 ve 1972 (ABD)",
+   "year": 1969,
+   "sources": "S04, S05",
+   "sector": "İşletim sistemleri, programlama dilleri ve yarı iletken sensörler"
+  },
+  "196104": {
+   "ref": "COM-1961-1975-04",
+   "label": "Intel Corporation",
+   "date": "Kuruluş: 1968; dönüm: 1971 ve 1974 (ABD)",
+   "year": 1968,
+   "sources": "S06",
+   "sector": "Yarı iletken bellek ve mikroişlemci tasarımı"
+  },
+  "196105": {
+   "ref": "COM-1961-1975-05",
+   "label": "Advanced Micro Devices (AMD)",
+   "date": "Kuruluş: 1969 (ABD)",
+   "year": 1969,
+   "sources": "S07",
+   "sector": "Mantık ve bellek entegre devreleri"
+  },
+  "196106": {
+   "ref": "COM-1961-1975-06",
+   "label": "Hewlett-Packard (HP)",
+   "date": "Dönüm: 1972 (ABD)",
+   "year": 1972,
+   "sources": "S08",
+   "sector": "Bilimsel hesaplama cihazları ve test/ölçüm enstrümantasyonu"
+  },
+  "196107": {
+   "ref": "COM-1961-1975-07",
+   "label": "Xerox PARC",
+   "date": "Kuruluş: 1970; dönüm: 1973 (ABD)",
+   "year": 1970,
+   "sources": "S09, S10",
+   "sector": "Kişisel iş istasyonları, grafik arayüzler ve yerel ağlar"
+  },
+  "196108": {
+   "ref": "COM-1961-1975-08",
+   "label": "Microsoft (Micro-Soft)",
+   "date": "Kuruluş: 1975 (ABD)",
+   "year": 1975,
+   "sources": "S11",
+   "sector": "Mikrobilgisayar yazılımları ve programlama dilleri"
+  },
+  "196109": {
+   "ref": "COM-1961-1975-09",
+   "label": "Corning Glass Works",
+   "date": "Dönüm: 1970 (ABD)",
+   "year": 1970,
+   "sources": "S12",
+   "sector": "Özel cam bilimi ve optik fiber malzemeleri"
+  },
+  "196110": {
+   "ref": "COM-1961-1975-10",
+   "label": "Varian Associates",
+   "date": "Dönüm: 1961 (ABD)",
+   "year": 1961,
+   "sources": "S13",
+   "sector": "Analitik spektrometri ve manyetik rezonans sistemleri"
+  },
+  "196111": {
+   "ref": "COM-1961-1975-11",
+   "label": "Waters Associates",
+   "date": "Dönüm: 1972–1973 (ABD)",
+   "year": 1972,
+   "sources": "S14",
+   "sector": "Yüksek performanslı sıvı kromatografisi (HPLC)"
+  },
+  "196112": {
+   "ref": "COM-1961-1975-12",
+   "label": "Cambridge Instrument Company",
+   "date": "Dönüm: 1965 (Birleşik Krallık)",
+   "year": 1965,
+   "sources": "S15",
+   "sector": "Elektron mikroskopisi ve yüzey görüntüleme cihazları"
+  },
+  "197601": {
+   "ref": "COM-1976-1990-01",
+   "label": "Apple Computer",
+   "date": "Kuruluş: 1976; dönüm: 1984 (ABD)",
+   "year": 1976,
+   "sources": "S01, S02",
+   "sector": "Kişisel bilgisayar ve grafik kullanıcı arayüzü"
+  },
+  "197602": {
+   "ref": "COM-1976-1990-02",
+   "label": "Genentech",
+   "date": "Kuruluş: 1976; dönüm: 1978 ve 1982 (ABD)",
+   "year": 1976,
+   "sources": "S03, S04",
+   "sector": "Rekombinant DNA ve modern biyoteknoloji"
+  },
+  "197603": {
+   "ref": "COM-1976-1990-03",
+   "label": "Applied Biosystems (ABI)",
+   "date": "Kuruluş: 1981; dönüm: 1986 (ABD)",
+   "year": 1981,
+   "sources": "S05",
+   "sector": "Otomatik moleküler biyoloji cihazları"
+  },
+  "197604": {
+   "ref": "COM-1976-1990-04",
+   "label": "Silicon Graphics (SGI)",
+   "date": "Kuruluş: 1981; dönüm: 1983–1984 (ABD)",
+   "year": 1981,
+   "sources": "S06",
+   "sector": "3B grafik iş istasyonları ve bilimsel görselleştirme"
+  },
+  "197605": {
+   "ref": "COM-1976-1990-05",
+   "label": "Sun Microsystems",
+   "date": "Kuruluş: 1982; dönüm: 1984–1987 (ABD)",
+   "year": 1982,
+   "sources": "S07",
+   "sector": "Ağ bağlantılı UNIX iş istasyonları ve RISC işlemciler"
+  },
+  "197606": {
+   "ref": "COM-1976-1990-06",
+   "label": "Autodesk",
+   "date": "Kuruluş: 1982 (ABD)",
+   "year": 1982,
+   "sources": "S08",
+   "sector": "Bilgisayar destekli tasarım (CAD) yazılımı"
+  },
+  "197607": {
+   "ref": "COM-1976-1990-07",
+   "label": "Adobe Systems",
+   "date": "Kuruluş: 1982; dönüm: 1984–1985 (ABD)",
+   "year": 1982,
+   "sources": "S09",
+   "sector": "Sayfa betimleme dilleri ve masaüstü yayıncılık"
+  },
+  "197608": {
+   "ref": "COM-1976-1990-08",
+   "label": "ASML (ASM Lithography)",
+   "date": "Kuruluş: 1984; dönüm: 1986 (Hollanda)",
+   "year": 1984,
+   "sources": "S10",
+   "sector": "Yarı iletken fotolitografi sistemleri"
+  },
+  "197609": {
+   "ref": "COM-1976-1990-09",
+   "label": "Cisco Systems",
+   "date": "Kuruluş: 1984; dönüm: 1986 (ABD)",
+   "year": 1984,
+   "sources": "S11",
+   "sector": "Ağ yönlendirme ve internet altyapısı"
+  },
+  "197610": {
+   "ref": "COM-1976-1990-10",
+   "label": "3D Systems",
+   "date": "Kuruluş: 1986; dönüm: 1987 (ABD)",
+   "year": 1986,
+   "sources": "S12, S13",
+   "sector": "Katmanlı imalat ve hızlı prototipleme"
+  },
+  "197611": {
+   "ref": "COM-1976-1990-11",
+   "label": "TSMC",
+   "date": "Kuruluş: 1987 (Tayvan)",
+   "year": 1987,
+   "sources": "S14",
+   "sector": "Yarı iletken dökümhane (foundry) üretimi"
+  },
+  "197612": {
+   "ref": "COM-1976-1990-12",
+   "label": "Acorn Computers / ARM",
+   "date": "Dönüm: 1985; kuruluş: 1990 (Birleşik Krallık)",
+   "year": 1985,
+   "sources": "S15",
+   "sector": "Düşük güçlü RISC işlemci mimarisi"
+  },
+  "199101": {
+   "ref": "COM-1991-2000-01",
+   "label": "Qualcomm",
+   "date": "Kuruluş: 1985; dönüm: 1991, 1993 ve 1995 (ABD)",
+   "year": 1991,
+   "sources": "S01, S02",
+   "sector": "Sayısal kablosuz iletişim ve mobil yonga setleri"
+  },
+  "199102": {
+   "ref": "COM-1991-2000-02",
+   "label": "Affymetrix",
+   "date": "Kuruluş: 1992; dönüm: 1994 ve 1996 (ABD)",
+   "year": 1992,
+   "sources": "S03",
+   "sector": "Yüksek yoğunluklu DNA mikroarray (GeneChip)"
+  },
+  "199103": {
+   "ref": "COM-1991-2000-03",
+   "label": "NVIDIA",
+   "date": "Kuruluş: 1993; dönüm: 1999 (ABD)",
+   "year": 1993,
+   "sources": "S04, S05",
+   "sector": "Grafik işlemci birimleri (GPU)"
+  },
+  "199104": {
+   "ref": "COM-1991-2000-04",
+   "label": "Red Hat",
+   "date": "Kuruluş: 1993; dönüm: 1999 (ABD)",
+   "year": 1993,
+   "sources": "S06",
+   "sector": "Açık kaynak Linux dağıtımı ve kurumsal destek"
+  },
+  "199105": {
+   "ref": "COM-1991-2000-05",
+   "label": "Netscape Communications",
+   "date": "Kuruluş: 1994; dönüm: 1995 ve 1998 (ABD)",
+   "year": 1994,
+   "sources": "S07",
+   "sector": "Web tarayıcısı, güvenlik protokolü ve betik dili"
+  },
+  "199106": {
+   "ref": "COM-1991-2000-06",
+   "label": "Amazon",
+   "date": "Kuruluş: 1994; dönüm: 1995 (ABD)",
+   "year": 1994,
+   "sources": "S08",
+   "sector": "E-ticaret ve web ölçekli dağıtık yazılım altyapısı"
+  },
+  "199107": {
+   "ref": "COM-1991-2000-07",
+   "label": "ASML",
+   "date": "Kuruluş: 1984; dönüm: 1991 ve 1995 (Hollanda)",
+   "year": 1991,
+   "sources": "S09",
+   "sector": "Derin morötesi (DUV) fotolitografi sistemleri"
+  },
+  "199108": {
+   "ref": "COM-1991-2000-08",
+   "label": "VMware",
+   "date": "Kuruluş: 1998; dönüm: 1999 (ABD)",
+   "year": 1998,
+   "sources": "S10",
+   "sector": "x86 donanım sanallaştırması"
+  },
+  "199109": {
+   "ref": "COM-1991-2000-09",
+   "label": "Illumina",
+   "date": "Kuruluş: 1998 (ABD)",
+   "year": 1998,
+   "sources": "S11",
+   "sector": "Fiber optik mikroarray ve genomik analiz"
+  },
+  "199110": {
+   "ref": "COM-1991-2000-10",
+   "label": "Celera Genomics",
+   "date": "Kuruluş: 1998; dönüm: 2000 (ABD)",
+   "year": 1998,
+   "sources": "S12",
+   "sector": "Yüksek verimli DNA dizileme ve biyoinformatik"
+  },
+  "199111": {
+   "ref": "COM-1991-2000-11",
+   "label": "Google",
+   "date": "Kuruluş: 1998 (ABD)",
+   "year": 1998,
+   "sources": "S13, S14",
+   "sector": "Web arama motoru ve bilgi erişimi"
+  },
+  "199112": {
+   "ref": "COM-1991-2000-12",
+   "label": "Agilent Technologies",
+   "date": "Kuruluş/dönüm: 1999 ve 2000 (ABD)",
+   "year": 1999,
+   "sources": "S15",
+   "sector": "Test, ölçüm ve analitik kimya cihazları"
+  },
+  "200101": {
+   "ref": "COM-2001-2010-01",
+   "label": "SpaceX",
+   "date": "2002 kuruluş; 2008 Falcon 1 yörünge; 2010 Falcon 9 ve Dragon uçuşu; ABD",
+   "year": 2002,
+   "sources": "S01",
+   "sector": "Ticari uzay fırlatma ve roket itki sistemleri"
+  },
+  "200102": {
+   "ref": "COM-2001-2010-02",
+   "label": "Tesla Motors",
+   "date": "2003 kuruluş; 2008 Roadster üretimi; ABD",
+   "year": 2003,
+   "sources": "S02",
+   "sector": "Elektrikli araçlar ve lityum-iyon batarya sistemleri"
+  },
+  "200103": {
+   "ref": "COM-2001-2010-03",
+   "label": "Thermo Fisher Scientific",
+   "date": "2006 birleşme (9 Kasım 2006 tamamlanma); ABD",
+   "year": 2006,
+   "sources": "S03",
+   "sector": "Analitik cihazlar, laboratuvar sarf malzemeleri ve reaktifler"
+  },
+  "200104": {
+   "ref": "COM-2001-2010-04",
+   "label": "Illumina",
+   "date": "2007 Solexa alımı (Ocak 2007); ABD",
+   "year": 2007,
+   "sources": "S04",
+   "sector": "Yeni nesil DNA dizileme (NGS) ve genotipleme"
+  },
+  "200105": {
+   "ref": "COM-2001-2010-05",
+   "label": "Amazon Web Services (AWS)",
+   "date": "2006 S3 ve EC2 lansmanı; ABD",
+   "year": 2006,
+   "sources": "S05",
+   "sector": "Bulut bilişim, depolama ve esnek hesaplama"
+  },
+  "200106": {
+   "ref": "COM-2001-2010-06",
+   "label": "NVIDIA",
+   "date": "2006 G80 mimarisi ve CUDA duyurusu; ABD",
+   "year": 2006,
+   "sources": "S06",
+   "sector": "Grafik işlem birimleri (GPU) ve paralel hesaplama"
+  },
+  "200107": {
+   "ref": "COM-2001-2010-07",
+   "label": "Apple",
+   "date": "2007 iPhone; 2008 App Store; ABD",
+   "year": 2007,
+   "sources": "S07",
+   "sector": "Mobil bilişim, tüketici elektroniği ve uygulama ekosistemi"
+  },
+  "200108": {
+   "ref": "COM-2001-2010-08",
+   "label": "Google",
+   "date": "2004 MapReduce; 2005 Android alımı; 2008 Chrome; ABD",
+   "year": 2004,
+   "sources": "S08, S09",
+   "sector": "Büyük veri işleme, mobil işletim sistemi ve web tarayıcısı"
+  },
+  "200109": {
+   "ref": "COM-2001-2010-09",
+   "label": "DeepMind Technologies",
+   "date": "2010 kuruluş; Birleşik Krallık",
+   "year": 2010,
+   "sources": "S10",
+   "sector": "Genel yapay zeka (AGI) ve makine öğrenmesi"
+  },
+  "200110": {
+   "ref": "COM-2001-2010-10",
+   "label": "Palantir Technologies",
+   "date": "2003 kuruluş; ABD",
+   "year": 2003,
+   "sources": "S11",
+   "sector": "Büyük veri analitiği ve karar destek yazılımı"
+  },
+  "200111": {
+   "ref": "COM-2001-2010-11",
+   "label": "Cree (günümüzde Wolfspeed / Cree LED)",
+   "date": "2006 XLamp XR-E çıkışı; ABD",
+   "year": 2006,
+   "sources": "S12",
+   "sector": "Silisyum karbür (SiC) yarıiletkenler ve katı hal LED"
+  },
+  "200112": {
+   "ref": "COM-2001-2010-12",
+   "label": "Samsung Electronics",
+   "date": "2000'ler DRAM/NAND ölçekleme; 2010 Galaxy S; Güney Kore",
+   "year": 2001,
+   "sources": "S13",
+   "sector": "Yarıiletken bellek (DRAM/NAND), ekran ve mobil cihazlar"
+  },
+  "201101": {
+   "ref": "COM-2011-2020-01",
+   "label": "OpenAI",
+   "date": "2015 kuruluş, ABD",
+   "year": 2015,
+   "sources": "S01",
+   "sector": "Yapay zekâ ve büyük dil modelleri"
+  },
+  "201102": {
+   "ref": "COM-2011-2020-02",
+   "label": "Google DeepMind",
+   "date": "2010 kuruluş / 2014 Google satın alımı, Birleşik Krallık",
+   "year": 2011,
+   "sources": "S02",
+   "sector": "Derin pekiştirmeli öğrenme ve hesaplamalı biyoloji"
+  },
+  "201103": {
+   "ref": "COM-2011-2020-03",
+   "label": "BioNTech",
+   "date": "2008 kuruluş / 2020 Pfizer işbirliği, Almanya",
+   "year": 2011,
+   "sources": "S03",
+   "sector": "mRNA immünoterapi ve aşı teknolojisi"
+  },
+  "201104": {
+   "ref": "COM-2011-2020-04",
+   "label": "Moderna",
+   "date": "2010 kuruluş / 2020 klinik dönüm, ABD",
+   "year": 2011,
+   "sources": "S04",
+   "sector": "Sentetik mRNA terapötikleri ve aşıları"
+  },
+  "201105": {
+   "ref": "COM-2011-2020-05",
+   "label": "ASML",
+   "date": "1984 kuruluş / 2019-2020 EUV ticarileşme, Hollanda",
+   "year": 2011,
+   "sources": "S05",
+   "sector": "Yarı iletken litografi sistemleri"
+  },
+  "201106": {
+   "ref": "COM-2011-2020-06",
+   "label": "TSMC",
+   "date": "1987 kuruluş / 2019-2020 ileri düğümler, Tayvan",
+   "year": 2011,
+   "sources": "S06",
+   "sector": "Sözleşmeli yarı iletken dökümhane"
+  },
+  "201107": {
+   "ref": "COM-2011-2020-07",
+   "label": "NVIDIA",
+   "date": "1993 kuruluş / 2016-2017 AI donanımı, ABD",
+   "year": 2011,
+   "sources": "S07",
+   "sector": "GPU hızlandırma ve yapay zekâ süper bilgisayarları"
+  },
+  "201108": {
+   "ref": "COM-2011-2020-08",
+   "label": "SpaceX",
+   "date": "2002 kuruluş / 2015-2019 dönüm, ABD",
+   "year": 2011,
+   "sources": "S08",
+   "sector": "Havacılık, yeniden kullanılabilir roket ve uydu ağı"
+  },
+  "201109": {
+   "ref": "COM-2011-2020-09",
+   "label": "Oxford Nanopore Technologies",
+   "date": "2005 kuruluş / 2014 MinION erişimi, Birleşik Krallık",
+   "year": 2011,
+   "sources": "S09",
+   "sector": "Nanopore tabanlı DNA/RNA dizileme"
+  },
+  "201110": {
+   "ref": "COM-2011-2020-10",
+   "label": "10x Genomics",
+   "date": "2012 kuruluş / 2016 Chromium, ABD",
+   "year": 2012,
+   "sources": "S10",
+   "sector": "Tek-hücreli genomik ve mikroakışkanlar"
+  },
+  "201111": {
+   "ref": "COM-2011-2020-11",
+   "label": "Boston Dynamics",
+   "date": "1992 kuruluş / 2013 Atlas tanıtımı, ABD",
+   "year": 2011,
+   "sources": "S11",
+   "sector": "Dinamik robotik ve denge kontrolü"
+  },
+  "201112": {
+   "ref": "COM-2011-2020-12",
+   "label": "CATL",
+   "date": "2011 kuruluş, Çin",
+   "year": 2011,
+   "sources": "S12",
+   "sector": "Lityum-iyon batarya ve enerji depolama"
+  },
+  "202101": {
+   "ref": "COM-2021-2026-01",
+   "label": "NVIDIA",
+   "date": "1993, ABD (dönüm: 2022 Hopper, 2024 Blackwell, 2026 Vera Rubin)",
+   "year": 2021,
+   "sources": "S01, S02",
+   "sector": "Yapay zeka hızlandırıcıları ve veri merkezi altyapısı"
+  },
+  "202102": {
+   "ref": "COM-2021-2026-02",
+   "label": "OpenAI",
+   "date": "2015, ABD (dönüm: 2022 ChatGPT, 2023 GPT-4, 2024 o1, 2025 o3 ve GPT-5)",
+   "year": 2021,
+   "sources": "S03, S04",
+   "sector": "Öncü büyük dil, muhakeme ve ajan modelleri"
+  },
+  "202103": {
+   "ref": "COM-2021-2026-03",
+   "label": "Anthropic",
+   "date": "2021, ABD (dönüm: 2022 Constitutional AI, 2023 Claude 1-2, 2024 Claude 3/3.5)",
+   "year": 2021,
+   "sources": "S05",
+   "sector": "AI güvenliği, yorumlanabilirlik ve dil modelleri"
+  },
+  "202104": {
+   "ref": "COM-2021-2026-04",
+   "label": "Google DeepMind",
+   "date": "2010, Birleşik Krallık ve ABD (dönüm: 2024 AlphaFold 3 ve AlphaProof, 2023-2025 Gemini)",
+   "year": 2021,
+   "sources": "S06, S07",
+   "sector": "Bilimsel yapay zeka, çok modlu modeller ve formal muhakeme"
+  },
+  "202105": {
+   "ref": "COM-2021-2026-05",
+   "label": "ASML",
+   "date": "1984, Hollanda (dönüm: 2023 EXE:5000, 2025 EXE:5200 sevkiyatları)",
+   "year": 2021,
+   "sources": "S08",
+   "sector": "Yüksek sayısal açıklıklı EUV litografi sistemleri"
+  },
+  "202106": {
+   "ref": "COM-2021-2026-06",
+   "label": "TSMC",
+   "date": "1987, Tayvan (dönüm: 2022 N3, 2025 N2 GAA ve CoWoS genişlemesi)",
+   "year": 2021,
+   "sources": "S09",
+   "sector": "İleri düğüm yarı iletken döküm ve 2.5D/3D paketleme"
+  },
+  "202107": {
+   "ref": "COM-2021-2026-07",
+   "label": "SpaceX",
+   "date": "2002, ABD (dönüm: 2024 Starship Flight 5 yakalama, Starlink Direct to Cell)",
+   "year": 2021,
+   "sources": "S10",
+   "sector": "Yeniden kullanılabilir ağır fırlatma ve uydu haberleşmesi"
+  },
+  "202108": {
+   "ref": "COM-2021-2026-08",
+   "label": "Novo Nordisk",
+   "date": "1923, Danimarka (dönüm: 2023 SELECT kardiyovasküler çalışması)",
+   "year": 2021,
+   "sources": "S11",
+   "sector": "Metabolik hastalıklar ve GLP-1 biyofarması"
+  },
+  "202109": {
+   "ref": "COM-2021-2026-09",
+   "label": "Eli Lilly",
+   "date": "1876, ABD (dönüm: 2022 Mounjaro ve SURMOUNT-1, 2023 Zepbound, 2024 Kisunla)",
+   "year": 2021,
+   "sources": "S12",
+   "sector": "İkili inkretin biyofarması ve nörodejenerasyon tedavisi"
+  },
+  "202110": {
+   "ref": "COM-2021-2026-10",
+   "label": "Microsoft",
+   "date": "1975, ABD (dönüm: 2023-2025 Azure AI ve Copilot, Şubat 2025 Majorana 1)",
+   "year": 2021,
+   "sources": "S13",
+   "sector": "Bulut AI altyapısı, üretkenlik yazılımları ve topolojik kuantum"
+  },
+  "202111": {
+   "ref": "COM-2021-2026-11",
+   "label": "AMD",
+   "date": "1969, ABD (dönüm: 2023 MI300X, 2024 MI325X, 2025 MI350 serisi)",
+   "year": 2021,
+   "sources": "S14",
+   "sector": "Chiplet tabanlı veri merkezi GPU ve HPC hızlandırıcıları"
+  },
+  "202112": {
+   "ref": "COM-2021-2026-12",
+   "label": "CATL",
+   "date": "2011, Çin (dönüm: 2021 Na-ion, 2022 Qilin, 2023 Shenxing, 2025 Naxtra)",
+   "year": 2021,
+   "sources": "S15",
+   "sector": "Lityum-demir fosfat, yapısal paket ve sodyum-iyon bataryalar"
+  },
+  "1": {
+   "ref": "COM-01",
+   "label": "Carl Zeiss",
+   "date": "1846, Almanya (Jena)",
+   "year": 1846,
+   "sources": "S01, S02",
+   "sector": "Hassas optik, mikroskopi ve litografi mercekleri"
+  },
+  "2": {
+   "ref": "COM-02",
+   "label": "Siemens",
+   "date": "1847, Almanya (Berlin)",
+   "year": 1847,
+   "sources": "S03",
+   "sector": "Elektrik mühendisliği, iletişim ve ölçüm altyapısı"
+  },
+  "3": {
+   "ref": "COM-03",
+   "label": "General Electric",
+   "date": "1892, ABD (New York)",
+   "year": 1892,
+   "sources": "S04",
+   "sector": "Elektrik enerjisi, vakum tüpleri ve tıbbi/analitik cihazlar"
+  },
+  "4": {
+   "ref": "COM-04",
+   "label": "DuPont",
+   "date": "1802, ABD (Wilmington)",
+   "year": 1802,
+   "sources": "S05",
+   "sector": "Kimyasal malzemeler, polimerler ve laboratuvar materyalleri"
+  },
+  "5": {
+   "ref": "COM-05",
+   "label": "Bell Labs / AT&T",
+   "date": "1925, ABD (Murray Hill)",
+   "year": 1925,
+   "sources": "S06",
+   "sector": "Telekomünikasyon, yarı iletken ve yazılım altyapısı"
+  },
+  "6": {
+   "ref": "COM-06",
+   "label": "IBM",
+   "date": "1911, ABD (New York)",
+   "year": 1911,
+   "sources": "S07",
+   "sector": "Kurumsal hesaplama, ana bilgisayar (mainframe) ve veri işleme"
+  },
+  "7": {
+   "ref": "COM-07",
+   "label": "Hewlett-Packard",
+   "date": "1939, ABD (Palo Alto)",
+   "year": 1939,
+   "sources": "S08, S09",
+   "sector": "Elektronik test-ölçüm cihazları ve bilgisayar sistemleri"
+  },
+  "8": {
+   "ref": "COM-08",
+   "label": "Tektronix",
+   "date": "1946, ABD (Portland)",
+   "year": 1946,
+   "sources": "S10",
+   "sector": "Osiloskop ve yüksek hızlı elektronik ölçüm cihazları"
+  },
+  "9": {
+   "ref": "COM-09",
+   "label": "Varian Associates",
+   "date": "1948, ABD (San Carlos/Palo Alto)",
+   "year": 1948,
+   "sources": "S11",
+   "sector": "Mikrodalga tüpleri, NMR spektrometresi ve vakum sistemleri"
+  },
+  "10": {
+   "ref": "COM-10",
+   "label": "Shimadzu",
+   "date": "1875, Japonya (Kyoto)",
+   "year": 1875,
+   "sources": "S12",
+   "sector": "Analitik enstrümanlar, kütle spektrometresi ve tıbbi cihazlar"
+  },
+  "11": {
+   "ref": "COM-11",
+   "label": "Thermo Fisher Scientific",
+   "date": "1956/1902, ABD (Waltham)",
+   "year": 1902,
+   "sources": "S13",
+   "sector": "Analitik cihazlar, laboratuvar sarfları, reaktifler ve genetik analiz"
+  },
+  "12": {
+   "ref": "COM-12",
+   "label": "Intel",
+   "date": "1968, ABD (Santa Clara)",
+   "year": 1968,
+   "sources": "S14",
+   "sector": "Yarı iletken bellek ve mikroişlemci tasarımı/üretimi"
+  },
+  "13": {
+   "ref": "COM-13",
+   "label": "Microsoft",
+   "date": "1975, ABD (Albuquerque/Redmond)",
+   "year": 1975,
+   "sources": "S15",
+   "sector": "İşletim sistemi, geliştirici araçları ve bulut bilişim"
+  },
+  "14": {
+   "ref": "COM-14",
+   "label": "ASML",
+   "date": "1984, Hollanda (Eindhoven/Veldhoven)",
+   "year": 1984,
+   "sources": "S16",
+   "sector": "Yarı iletken fotolitografi makineleri"
+  },
+  "15": {
+   "ref": "COM-15",
+   "label": "TSMC",
+   "date": "1987, Tayvan (Hsinchu)",
+   "year": 1987,
+   "sources": "S17",
+   "sector": "Saf dökümhane (pure-play foundry) yarı iletken üretimi"
+  },
+  "16": {
+   "ref": "COM-16",
+   "label": "NVIDIA",
+   "date": "1993, ABD (Santa Clara)",
+   "year": 1993,
+   "sources": "S18",
+   "sector": "Grafik işlemciler (GPU), paralel hesaplama ve yapay zeka donanımı"
+  },
+  "17": {
+   "ref": "COM-17",
+   "label": "Illumina",
+   "date": "1998, ABD (San Diego)",
+   "year": 1998,
+   "sources": "S19",
+   "sector": "Yeni nesil DNA dizileme (NGS) ve genomik sarf malzemeleri"
+  },
+  "18": {
+   "ref": "COM-18",
+   "label": "Google DeepMind",
+   "date": "2010, Birleşik Krallık (Londra)",
+   "year": 2010,
+   "sources": "S20, S21",
+   "sector": "Bilimsel yapay zeka modelleri ve yapısal biyoloji yazılım altyapısı"
+  }
+ }
+}

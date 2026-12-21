@@ -1,0 +1,825 @@
+/* ScienceManager1900 · Grafik v4 "Diorama 3D" glass UI theme layer
+ * Supersedes pixel-art styling of v2/v3 in Grafik mode only.
+ * Metin mode is completely unaffected (scoped under .graphic).
+ * Rules: no circumflex letters, no pixelated scaling, WCAG AA contrast on glass.
+ */
+
+/* The career dialog renders outside .graphic but shows the 3D facade. */
+.graphic,
+.career-modal {
+  --v4-ink: #141b24;
+  --v4-muted: #5b6470;
+  --v4-border: #e1e5ea;
+  --v4-border-strong: #d5dae1;
+  --v4-gold: #e2b866;
+  --v4-blue: #2563a8;
+  --v4-blue-hover: #1d4f88;
+  --v4-rust: #b4532a;
+  --v4-green: #2d5b33;
+  --v4-amber: #8a5a00;
+  --v4-danger: #9b2c2c;
+  --v4-glass-light: rgba(251, 250, 247, 0.96);
+  --v4-glass-dark: rgba(10, 14, 20, 0.78);
+  --v4-glass-dock: rgba(10, 14, 20, 0.84);
+  --v4-shadow-panel: 0 18px 44px rgba(0, 0, 0, 0.34);
+  --v4-shadow-dock: 0 12px 34px rgba(0, 0, 0, 0.45);
+  --v4-radius-panel: 16px;
+  --v4-radius-btn: 12px;
+  --v4-radius-pill: 999px;
+
+  background: #0e141d;
+}
+
+/* Smooth rendering everywhere in Grafik v4 */
+.graphic img,
+.graphic canvas {
+  image-rendering: auto !important;
+}
+
+.graphic img[src*="/assets/v4/pt_"] {
+  object-fit: cover;
+  object-position: 50% 20%;
+  background: radial-gradient(circle at 50% 40%, #e9edf2, #b9c3cf);
+  border-radius: 12px;
+}
+
+.graphic img[src*="/assets/v4/dev_"] {
+  object-fit: contain;
+}
+
+/* Top bar: dark glass, 56px, crisp gold/rust accents */
+.graphic .g-top {
+  min-height: 56px;
+  background: rgba(10, 14, 20, 0.76);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+
+.graphic .g-top .g-clock button,
+.graphic .g-top .g-decisions,
+.graphic .g-top .g-end {
+  border-radius: var(--v4-radius-btn);
+}
+
+.graphic .g-top .g-end {
+  background: var(--v4-rust);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+}
+
+.graphic .g-top .g-speed[aria-pressed="true"] {
+  background: rgba(226, 184, 102, 0.16);
+  color: var(--v4-gold);
+  box-shadow: inset 0 0 0 1px var(--v4-gold);
+}
+
+/* Floating pill dock centered at the bottom */
+.graphic .g-desk {
+  position: fixed;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  bottom: 10px;
+  height: 56px;
+  width: min(1180px, calc(100% - 24px));
+  padding: 4px 8px;
+  gap: 2px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--v4-glass-dock);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--v4-shadow-dock);
+  z-index: 40;
+}
+
+.graphic .g-desk > a,
+.graphic .g-desk-slot > button,
+.graphic .g-desk-menu {
+  border-right: none;
+  border-radius: 22px;
+  margin: 2px 1px;
+  min-height: 44px;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.graphic .g-desk > a[aria-current],
+.graphic .g-desk-slot > button[data-current] {
+  background: var(--v4-gold);
+  color: var(--v4-ink);
+  box-shadow: none;
+}
+
+.graphic .g-desk > a[aria-current] svg,
+.graphic .g-desk-slot > button[data-current] svg {
+  color: var(--v4-ink);
+}
+
+.graphic .g-drawer,
+.graphic .g-index {
+  background: rgba(12, 17, 24, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.graphic .g-desk .g-drawer a {
+  border-radius: 10px;
+}
+
+/* Sub-tab row: pills under the top bar, white pill = active */
+.graphic .g-tabs {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px 8px;
+  background: transparent;
+  border-bottom: none;
+}
+
+.graphic .g-tabs > a {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--v4-radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(14, 20, 28, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #e6ebf2;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.graphic .g-tabs > a:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.graphic .g-tabs > a[aria-current] {
+  background: var(--v4-glass-light);
+  color: var(--v4-ink);
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* Unread counter on a sub-tab; stays until that tab is opened. */
+.graphic .g-tabs > a > .g-tab-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: var(--v4-radius-pill);
+  background: var(--v4-gold);
+  color: var(--v4-ink);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.graphic .g-tabs > a[aria-current] > .g-tab-count {
+  background: var(--v4-ink);
+  color: var(--v4-gold);
+}
+
+.graphic .g-crumb {
+  margin: 0 0 0 auto;
+  padding: 4px 12px;
+  border-radius: var(--v4-radius-pill);
+  background: rgba(10, 14, 20, 0.52);
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.graphic .g-crumb b {
+  color: #f8fafc;
+}
+
+/* The floating dock (10 px off the bottom, 56-58 px tall) plus an 8-10 px gap.
+   .graphic reserves this once as its bottom padding and the boards subtract it
+   from their height, so a page that fits the window does not scroll. */
+:root .graphic {
+  --rail: 76px;
+}
+
+/* Section backdrop layer behind glass panels */
+.graphic .g-work {
+  position: relative;
+  min-height: calc(100dvh - var(--head) - var(--rail));
+  isolation: isolate;
+}
+
+.graphic .g-v4-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #0e141d;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.graphic .g-v4-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 12, 18, 0.58) 0%,
+    rgba(8, 12, 18, 0.72) 100%
+  );
+}
+
+.graphic .g-v4-backdrop[data-tone="light"]::after {
+  background: linear-gradient(
+    180deg,
+    rgba(246, 247, 249, 0.86) 0%,
+    rgba(246, 247, 249, 0.92) 100%
+  );
+}
+
+/* Glass panel surfaces */
+.graphic .g-paper {
+  position: relative;
+  z-index: 1;
+  background: var(--v4-glass-light);
+  border: 1px solid rgba(225, 229, 234, 0.9);
+  border-radius: var(--v4-radius-panel);
+  box-shadow: var(--v4-shadow-panel);
+  color: var(--v4-ink);
+}
+
+.graphic .g-rail {
+  position: relative;
+  z-index: 1;
+  background: rgba(251, 250, 247, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(225, 229, 234, 0.9);
+  border-radius: var(--v4-radius-panel);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+
+.graphic .g-paper .card,
+.graphic .g-rail .card {
+  border-radius: 14px;
+  border-color: var(--v4-border);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Buttons & chips in v4 */
+.graphic .btn {
+  border-radius: var(--v4-radius-btn);
+}
+
+.graphic .btn.primary,
+.graphic button.primary {
+  background: var(--v4-blue);
+  border-color: var(--v4-blue);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(37, 99, 168, 0.3);
+}
+
+.graphic .btn.primary:hover,
+.graphic button.primary:hover {
+  background: var(--v4-blue-hover);
+}
+
+/* 3D Facade card */
+:is(.graphic, .career-modal) .g-facade-v4 {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0e141d;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+
+:is(.graphic, .career-modal) .g-facade-v4 img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 68vh;
+  object-fit: cover;
+}
+
+/* The stage caption sits above the live 3D canvas (z-index 1). */
+:is(.graphic, .career-modal) .g-facade-v4 figcaption {
+  z-index: 2;
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(10, 14, 20, 0.78);
+  backdrop-filter: blur(8px);
+  color: #f4efe4;
+  font-size: 13px;
+}
+
+/* 3D Diorama Lab Scene (replaces pixel canvas in Grafik mode) */
+.graphic .v4-lab-stage {
+  position: relative;
+  width: 100%;
+  min-height: 440px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0e141d;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+}
+
+.graphic .v4-lab-stage > img.v4-lab-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+  max-height: 68vh;
+  object-fit: cover;
+}
+
+.graphic .v4-lab-hud {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.graphic .v4-lab-hud > * {
+  pointer-events: auto;
+}
+
+:is(.graphic, .career-modal) .v4-lab-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--v4-radius-pill);
+  background: rgba(10, 14, 20, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f4efe4;
+  font-size: 12.5px;
+}
+
+.graphic .v4-lab-legend {
+  position: absolute;
+  top: 56px;
+  left: 14px;
+  padding: 5px 11px;
+  border-radius: var(--v4-radius-pill);
+  background: rgba(10, 14, 20, 0.82);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(226, 184, 102, 0.45);
+  color: #e2b866;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.graphic .v4-lab-pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.graphic .v4-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: var(--v4-radius-pill);
+  border: 2px solid #141b24;
+  background: rgba(246, 247, 249, 0.94);
+  color: #141b24;
+  font: 600 12px var(--font-sans);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+.graphic .v4-pin:hover,
+.graphic .v4-pin[aria-pressed="true"] {
+  border-color: var(--v4-gold);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(226, 184, 102, 0.45), 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.graphic .v4-pin[data-state="ariza"] {
+  background: var(--v4-rust);
+  color: #fff;
+  border-color: #f4efe4;
+}
+
+.graphic .v4-pin[data-kind="person"] {
+  background: rgba(20, 27, 36, 0.88);
+  color: #f4efe4;
+  border-color: rgba(255, 255, 255, 0.25);
+  font-weight: 500;
+}
+
+.graphic .v4-lab-tray {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(10, 14, 20, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.graphic .v4-lab-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4efe4;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.graphic .v4-lab-chip[aria-pressed="true"] {
+  background: var(--v4-gold);
+  color: var(--v4-ink);
+  border-color: var(--v4-gold);
+  font-weight: 600;
+}
+
+.graphic .v4-lab-chip[data-state="ariza"] {
+  border-color: var(--v4-rust);
+  background: rgba(180, 83, 42, 0.35);
+}
+
+.graphic .v4-lab-chip img {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  object-fit: contain;
+}
+
+/* Growth (GR_A / GR_B) components */
+.graphic .v4-growth-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.graphic .v4-growth-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--v4-border);
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.graphic .v4-growth-card[data-active="true"] {
+  border: 2px solid var(--v4-gold);
+  box-shadow: 0 8px 24px rgba(226, 184, 102, 0.25);
+}
+
+.graphic .v4-growth-card[data-locked="true"] img {
+  filter: saturate(0.35) brightness(0.85);
+}
+
+.graphic .v4-room-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.graphic .v4-room-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--v4-border);
+  border-left: 5px solid #2563a8;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--v4-ink);
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.graphic .v4-room-office { border-left-color: #5b6470; }
+.graphic .v4-room-library { border-left-color: #2d5b33; }
+.graphic .v4-room-showroom { border-left-color: #8a5a00; }
+.graphic .v4-room-finance { border-left-color: #7c4a1d; }
+.graphic .v4-room-mail { border-left-color: #475569; }
+
+.graphic a.v4-room-cell:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.12);
+}
+
+.graphic .v4-room-meta {
+  font-size: 12px;
+  color: var(--v4-muted);
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.graphic .v4-room-next {
+  border: 2px dashed #b8c2cd;
+  border-left-width: 2px;
+  background: rgba(251, 250, 247, 0.82);
+}
+
+.graphic .v4-growth-reqs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.graphic .v4-growth-req {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #8a5a00;
+}
+
+.graphic .v4-growth-req[data-ok="true"] {
+  background: #e6f4ea;
+  color: #2d5b33;
+}
+
+.graphic .v4-growth-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #141b24;
+}
+
+.graphic .v4-cutaway-box {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--v4-border-strong);
+  background: #111822;
+}
+
+.graphic .v4-cutaway-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  max-height: 400px;
+}
+
+/* Week boxes for construction progress (never percentage bars) */
+.graphic .v4-week-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.graphic .v4-week-box {
+  width: 18px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid #cbd5e1;
+  background: #eef2f6;
+}
+
+.graphic .v4-week-box[data-done="true"] {
+  background: var(--v4-gold);
+  border-color: #b88c32;
+}
+
+/* Device thumbnail tile */
+.graphic .v4-dev-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 45%, #f8fafc, #e5e9f0);
+  border: 1px solid var(--v4-border);
+  padding: 8px;
+  overflow: hidden;
+}
+
+.graphic .v4-dev-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.graphic .v4-dev-tile-inline {
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+}
+
+/* New career v4 scenes */
+.graphic .v4-nk-scene,
+.graphic .v4-nk-facade {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0e141d;
+}
+
+.graphic .v4-nk-scene > img,
+.graphic .v4-nk-facade > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.graphic .v4-nk-devices {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.graphic .v4-nk-plate-pos {
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+}
+
+.graphic .v4-nk-sprite {
+  display: inline-flex;
+  width: 56px;
+  height: 56px;
+}
+
+.graphic .v4-nk-sprite > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.graphic .v4-pin-pos-0 { left: 34%; top: 42%; }
+.graphic .v4-pin-pos-1 { left: 52%; top: 36%; }
+.graphic .v4-pin-pos-2 { left: 68%; top: 44%; }
+.graphic .v4-pin-pos-3 { left: 42%; top: 58%; }
+.graphic .v4-pin-pos-4 { left: 60%; top: 56%; }
+.graphic .v4-pin-pos-5 { left: 26%; top: 54%; }
+.graphic .v4-person-pos-0 { left: 38%; top: 68%; }
+.graphic .v4-person-pos-1 { left: 62%; top: 66%; }
+.graphic .v4-person-pos-2 { left: 48%; top: 72%; }
+.graphic .v4-person-pos-3 { left: 74%; top: 58%; }
+
+/* Optional live Three.js diorama canvas with instant pre-rendered fallback */
+:is(.graphic, .career-modal) .v4-live-host {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+}
+
+:is(.graphic, .career-modal) .v4-live-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+
+:is(.graphic, .career-modal) .v4-live-canvas:active {
+  cursor: grabbing;
+}
+
+.graphic .v4-lab-hud,
+.graphic .v4-lab-legend,
+.graphic .v4-lab-pins,
+.graphic .v4-lab-tray {
+  z-index: 2;
+}
+
+:is(.graphic, .career-modal) .v4-live-ctl {
+  position: absolute;
+  right: 14px;
+  bottom: 72px;
+  z-index: 3;
+  display: flex;
+  gap: 6px;
+}
+
+:is(.graphic, .career-modal) .v4-live-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: var(--v4-radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(10, 14, 20, 0.8);
+  backdrop-filter: blur(10px);
+  color: #f4efe4;
+  font: 500 12px var(--font-sans);
+  cursor: pointer;
+}
+
+:is(.graphic, .career-modal) .v4-live-btn[aria-pressed="true"] {
+  background: var(--v4-gold);
+  color: var(--v4-ink);
+  border-color: var(--v4-gold);
+}
+
+:is(.graphic, .career-modal) .v4-live-host[data-live="true"] > img.v4-lab-img {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Mobile floating tab bar */
+@media (max-width: 760px) {
+  .graphic .g-desk {
+    left: 10px;
+    right: 10px;
+    transform: none;
+    width: auto;
+    height: 58px;
+    bottom: 10px;
+    border-radius: 29px;
+    padding: 4px 6px;
+  }
+
+  .graphic .g-tabs {
+    padding: 8px 12px 6px;
+  }
+
+  .graphic .g-crumb {
+    display: none;
+  }
+
+  .graphic .v4-lab-stage,
+  .graphic .v4-lab-stage > img.v4-lab-img {
+    min-height: 270px;
+    max-height: 360px;
+  }
+
+  .graphic .v4-growth-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .graphic .v4-growth-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* "Mark all read" in the dock menu: only when more than 20 updates wait. */
+.graphic .g-index .g-index-markall {
+  justify-self: start;
+  align-self: start;
+  margin: 4px 0;
+  padding: 6px 14px;
+  border: 1px solid var(--v4-gold);
+  border-radius: var(--v4-radius-pill);
+  background: rgba(226, 184, 102, 0.12);
+  color: var(--v4-gold);
+}
+.graphic .g-index .g-index-markall:hover {
+  background: var(--v4-gold);
+  color: var(--v4-ink);
+}

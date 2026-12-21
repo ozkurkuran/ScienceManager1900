@@ -1,0 +1,3 @@
+{"id":"demo.scope","kind":"instrument","label":"Örnek ölçer","predicate":"released","type":"date","value":"1902","source":"urn:demo:catalog","locator":"p. 4","rights":"synthetic"}
+{"id":"demo.scope","kind":"instrument","label":"Örnek ölçer","predicate":"resolution","type":"quantity","value":2,"unit":"mV","source":"urn:demo:catalog","locator":"p. 5","rights":"synthetic"}
+{"id":"demo.bad","kind":"instrument","label":"Hatalı örnek","predicate":"released","type":"date","value":"1902-02-30","source":"urn:demo:test","locator":"p. 7","rights":"synthetic"}

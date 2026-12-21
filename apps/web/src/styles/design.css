@@ -1,0 +1,110 @@
+/* Opening screen, upcoming dates, plan/actual and end-of-game cards. */
+
+.setup.start {
+  grid-template-columns: minmax(0, 560px);
+  justify-content: center;
+}
+.start-panel {
+  gap: 16px;
+  min-width: 0;
+}
+.start-title {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  line-height: 1.1;
+  margin: 0;
+}
+.start-title span {
+  color: var(--rust);
+}
+.start-scene {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--scene-bg);
+  padding: 8px;
+}
+.start-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.start-menu .btn {
+  min-height: var(--touch);
+  justify-content: center;
+}
+.start-continue {
+  flex-direction: column;
+  gap: 2px;
+  padding-block: 10px;
+  text-align: center;
+}
+.start-continue small {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.9;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  max-width: 100%;
+}
+
+.upcoming,
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.upcoming li,
+.timeline-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--divider);
+  min-height: var(--touch);
+}
+.upcoming li:last-child,
+.timeline-list li:last-child {
+  border-bottom: 0;
+}
+.upcoming a,
+.timeline-list li > span:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+.upcoming-date {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card-action .segmented {
+  flex-wrap: wrap;
+}
+tr.row-own th,
+tr.row-own td {
+  background: var(--select-tint);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .upcoming li,
+  .timeline-list li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .upcoming-date,
+  .timeline-list li > .mono {
+    grid-column: 1 / -1;
+  }
+  .start-title {
+    font-size: 28px;
+  }
+}
+
+.rep-you {
+  font-size: 0.8em;
+  opacity: 0.85;
+  white-space: nowrap;
+}

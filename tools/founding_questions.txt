@@ -1,0 +1,499 @@
+# Research question shown for each founding-field topic added from research.db.
+# Key: field + report end year + record number. One line: KEY Soru?|Question?
+PHY1914-02 Işığın hızı hareketli bir gözlemciye göre değişiyor mu?|Does the speed of light change for a moving observer?
+PHY1914-03 Radyoaktif ışıma atomların başka elementlere dönüşmesinden mi kaynaklanıyor?|Does radioactive emission come from atoms transforming into other elements?
+PHY1914-04 İnce metal varaktan geçen alfa parçacıkları büyük açılarla geri sekiyor mu?|Do alpha particles passing through a thin metal foil scatter back at large angles?
+PHY1914-05 Kaskad soğutmayla helyum sıvı hale indirilebilir mi?|Can helium be cooled into a liquid by cascade expansion?
+PHY1914-06 Saf cıvanın elektrik direnci çok düşük sıcaklıkta aniden düşüyor mu?|Does the electrical resistance of pure mercury drop abruptly at very low temperature?
+PHY1914-09 Düşük viskoziteli akışta sürtünme yüzeye bitişik ince bir tabakada mı toplanıyor?|Is friction in low-viscosity flow confined to a thin layer adjacent to the surface?
+PHY1914-10 Profil çevresindeki dolaşım kaldırma kuvvetini nicel olarak belirliyor mu?|Does circulation around a profile quantitatively determine its lift force?
+PHY1914-11 Mikroskobik yüklü damlacıkların yükü tek bir temel birimin katları mı?|Is the charge on microscopic droplets always a multiple of one elementary unit?
+PHY1914-12 Üçüncü bir elektrot zayıf elektrik sinyallerini yükseltebiliyor mu?|Can a third electrode amplify weak electrical signals?
+PHY1929-01 Kütleçekimi uzay ve zamanın eğriliğiyle tutarlı biçimde yazılabilir mi?|Can gravitation be written consistently as curvature of space and time?
+PHY1929-03 Atom fiziği yalnız gözlemlenebilir geçiş sıklıklarıyla kurulabilir mi?|Can atomic physics be formulated using only observable transition frequencies?
+PHY1929-04 Konum ve momentum aynı anda keyfi doğrulukla ölçülebilir mi?|Can position and momentum be measured simultaneously to arbitrary precision?
+PHY1929-05 Tayf çizgilerindeki yarılmalar ek bir ikili içsel durumla açıklanabilir mi?|Can splittings in spectral lines be explained by an extra binary internal state?
+PHY1929-06 Işık kuantumlarını ayırt edilemez saymak ışıma yasasını yeniden veriyor mu?|Does counting light quanta as indistinguishable reproduce the radiation law?
+PHY1929-07 Elektron gibi madde parçacıkları da momentumla ilişkili dalga boyu taşıyor mu?|Do matter particles like electrons carry a wavelength tied to their momentum?
+PHY1929-08 Göreli bir dalga denklemi elektronun içsel davranışını türetebiliyor mu?|Can a relativistic wave equation derive the intrinsic behaviour of the electron?
+PHY1929-09 Eliptik yörüngeler hidrojen tayfındaki ince çizgi yarılmalarını veriyor mu?|Do elliptical orbits reproduce the fine line splittings in the hydrogen spectrum?
+PHY1929-11 Nikel kristalinden yansıyan elektronlar belirli açılarda girişim gösteriyor mu?|Do electrons reflected from a nickel crystal show interference at specific angles?
+PHY1929-12 Düşük gerilimli gaz tüpü tekil zayıf ışımaları güvenilir biçimde sayabilir mi?|Can a low-voltage gas tube count individual weak radiations reliably?
+BIO1914-01 Melez döllerde özellikler karışmak yerine ayrık oranlarla mı aktarılıyor?|Are traits passed on in discrete ratios rather than blending in hybrid offspring?
+BIO1914-02 Kesikli kalıtım kuralları bitkilerin ötesinde hayvanlarda da geçerli mi?|Do discrete rules of heredity hold in animals as well as plants?
+BIO1914-03 Kalıtsal faktörlerin bölünme sırasındaki davranışı kromozomlarla örtüşüyor mu?|Does the behaviour of hereditary factors during division match that of chromosomes?
+BIO1914-04 Birlikte kalıtılma sıklıkları özelliklerin doğrusal sırasını veriyor mu?|Do co-inheritance frequencies reveal a linear ordering of traits?
+BIO1914-05 Bazı boyalar hücre granüllerini canlılığı bozmadan görünür kılabilir mi?|Can certain dyes make cell granules visible without killing the cell?
+BIO1914-06 Tek bir sinir hücresinin ucu organizma dışında da büyümeyi sürdürüyor mu?|Does a single nerve cell tip keep growing outside the organism?
+BIO1914-07 Nadir bir metabolik bozukluk çekinik kalıtım izliyor olabilir mi?|Could a rare metabolic disorder follow recessive inheritance?
+BIO1914-08 Enzim tepkimesinin başlangıç hızı geçici bir bileşiğin derişimine mi bağlı?|Does the initial rate of an enzyme reaction depend on a transient complex?
+BIO1914-09 Kalıtsal olarak türdeş bir hat içinde seçilim yeni değişiklik yaratıyor mu?|Does selection inside a hereditarily uniform line produce new change?
+BIO1929-01 Çok sayıda küçük etkili ayrık faktör sürekli özellik dağılımı üretiyor mu?|Do many small-effect discrete factors produce a continuous trait distribution?
+BIO1929-02 Küçük bir seçilim üstünlüğü bir toplulukta zamanla yayılabilir mi?|Can a small selective advantage spread through a population over time?
+BIO1929-03 Kalıtsal özellikler kromozomlarda doğrusal bir sıra oluşturuyor mu?|Do hereditary traits form a linear arrangement along chromosomes?
+BIO1929-04 X-ışını uygulaması kalıcı ve kalıtsal değişimler doğurabiliyor mu?|Can exposure to X-rays induce permanent heritable changes?
+BIO1929-05 Embriyonik evreler ataların yetişkin değil embriyonik biçimlerini mi yansıtıyor?|Do embryonic stages reflect ancestral embryos rather than ancestral adults?
+BIO1929-06 Bir embriyodan aktarılan doku konakta ikinci bir eksen başlatabiliyor mu?|Can tissue transplanted from an embryo induce a second axis in a host?
+BIO1929-07 Hızlı denge varsaymadan da aynı enzim hız yasası geçerli kalıyor mu?|Does the same enzyme rate law hold without assuming rapid equilibrium?
+BIO1929-08 Yüksek katalitik etkinlik gösteren bir enzim kristal olarak ayrıştırılabilir mi?|Can a highly active enzyme be isolated as a pure crystal?
+BIO1929-10 Bitki uçlarında taşınabilir bir kimyasal büyüme maddesi var mı?|Is there a diffusible chemical growth substance in plant tips?
+BIO1929-11 Bitki birlikleri bütünleşik bir birim mi yoksa bağımsız tür toplamı mı?|Are plant associations integrated units or collections of independent species?
+CHE1914-02 Paylaşılan elektron halkaları iki çekirdekli bağ enerjisini öngörüyor mu?|Do shared electron rings predict the bond energy between two nuclei?
+CHE1914-03 İdeal olmayan çözeltilerde etkin derişim kütle etkisi yasasını koruyor mu?|Does effective concentration preserve the mass-action law in non-ideal solutions?
+CHE1914-04 Hidrojen iyonu derişiminin logaritmik ölçeği asitliği güvenilir ölçüyor mu?|Does a logarithmic scale of hydrogen-ion concentration measure acidity reliably?
+CHE1914-07 Katı dolgulu cam sütunlar bitki pigmentlerini ayrıştırabiliyor mu?|Can solid-packed glass columns separate plant pigments?
+CHE1914-08 Sütun ayrımı süt ve yumurta sarısı pigmentlerinde de tekrarlanabiliyor mu?|Can column separation be repeated on milk and egg-yolk pigments?
+CHE1914-09 Radyoaktif bozunma hızı dış sıcaklıktan bağımsız olarak üstel mi azalıyor?|Does radioactive decay fall exponentially regardless of external temperature?
+CHE1914-10 Kimyasal açıdan özdeş türler farklı atom kütleleri taşıyabilir mi?|Can chemically identical species carry different atomic masses?
+CHE1914-11 Azot ve hidrojen yüksek basınçta katalizörle amonyağa dönüşüyor mu?|Do nitrogen and hydrogen combine into ammonia over a catalyst at high pressure?
+CHE1914-12 Metal katalizörler yükseltgeme ve hidrojenlemeyi doğrudan hızlandırıyor mu?|Do metal catalysts directly speed up oxidation and hydrogenation?
+CHE1929-02 Elektron paylaşımı kuralı ağır elementlerin çoklu bağlarına da uygulanabilir mi?|Does the electron-sharing rule extend to multiple bonds in heavier elements?
+CHE1929-03 Asit ve baz tanımı proton alışverişiyle susuz çözeltilere taşınabilir mi?|Can acids and bases be extended to non-aqueous solvents via proton transfer?
+CHE1929-04 Elektron çifti alışverişi proton içermeyen asitleri de kapsıyor mu?|Does electron-pair exchange also cover acids that contain no proton?
+CHE1929-06 Katalitik hidrojenlemeden sonra kauçuğun dev zincir özelliği sürüyor mu?|Does the long-chain nature of rubber persist after catalytic hydrogenation?
+CHE1929-07 Dalga mekaniği iki nötr hidrojen atomunun bağ enerjisini verebiliyor mu?|Can wave mechanics yield the bond energy of two neutral hydrogen atoms?
+CHE1929-08 Elektronlar tüm moleküle yayılan kuantum durumlarına atanabilir mi?|Can electrons be assigned to quantum states spread over the entire molecule?
+CHE1929-09 X-ışını kırınımı organik kristallerde dört yüzlü karbon düzenini gösteriyor mu?|Does X-ray diffraction reveal tetrahedral carbon order in organic crystals?
+CHE1929-10 İyon yarıçapları ve çokyüzlü kuralları karmaşık kristal yapıyı öngörüyor mu?|Do ion radii and polyhedral rules predict complex crystal structures?
+CHE1929-11 Yenilenen cıva damlası eser iyonlarda tekrarlanabilir akım eğrisi veriyor mu?|Does a renewing mercury drop give repeatable current curves for trace ions?
+CHE1929-12 Miligram altı örneklerle organik element bileşimi doğru ölçülebilir mi?|Can organic elemental composition be measured accurately on sub-milligram samples?
+MED1914-01 Sağlıklı insanların serumu başka kan örneklerini düzenli biçimde kümeleştiriyor mu?|Does serum from healthy people regularly agglutinate other blood samples?
+MED1914-02 Tüm insan kan örnekleri dört tutarlı uyumluluk grubuna ayrılabiliyor mu?|Do all human blood samples fall into four consistent compatibility groups?
+MED1914-03 Kompleman fiksasyonu gizli enfeksiyon antikorlarını dolaylı gösterebilir mi?|Can complement fixation reveal latent-infection antibodies indirectly?
+MED1914-04 Seyreltilmiş toksinin deri içi tepkisi difteri duyarlılığını ayırt ediyor mu?|Does an intradermal reaction to diluted toxin distinguish diphtheria susceptibility?
+MED1914-06 Damar ses evreleri hem büyük hem küçük kan basıncını veriyor mu?|Do arterial sound phases give both upper and lower blood pressures?
+MED1914-07 Sarıhumma hasta eşyalarıyla değil enfekte sivrisineklerle mi bulaşıyor?|Is yellow fever transmitted by infected mosquitoes rather than contaminated goods?
+MED1914-08 Düzenli uluslararası salgın bildirimi karantina uygulamalarını iyileştiriyor mu?|Does regular international epidemic reporting improve quarantine practice?
+MED1914-09 İkinci düşük toksin dozu koruma yerine şiddetli şoka yol açabiliyor mu?|Can a second small dose of venom trigger severe shock instead of protection?
+MED1914-10 Serum sonrası beklenmedik tepkiler değişmiş bağışık duyarlılıktan mı doğuyor?|Do unexpected post-serum reactions arise from altered immune sensitivity?
+MED1929-01 Saflaştırılmış pankreas özütü yüksek kan şekerini hızla düşürüyor mu?|Does a purified pancreatic extract rapidly lower high blood sugar?
+MED1929-02 Tiroid bezinden iyot içeren tek bir aktif kristal ayrıştırılabilir mi?|Can a single iodine-bearing active crystal be isolated from the thyroid gland?
+MED1929-03 Kontrollü hayvan kolonilerinde salgın eğrileri nicel olarak sınanabilir mi?|Can epidemic curves be tested quantitatively in controlled animal colonies?
+MED1929-05 Seri pasajla zayıflatılan sığır basili tüberküloza karşı bağışıklık sağlıyor mu?|Does a bovine bacillus weakened by serial passage confer immunity to tuberculosis?
+MED1929-06 Isı ve formalinle etkisizleştirilen toksin koruyucu bağışıklığı koruyor mu?|Does a toxin inactivated with heat and formalin preserve protective immunity?
+MED1929-07 Beyin sıvısının havayla yer değiştirmesi boşlukları grafide görünür kılıyor mu?|Does replacing brain fluid with air make the ventricles visible on a radiograph?
+MED1929-09 A etkeni yok edilmiş yağ raşitizmi iyileştirmeyi sürdürüyor mu?|Does oil stripped of factor A still cure rickets?
+MED1929-10 Büyüme durması yağda çözünen ayrı bir mikrobesin eksikliğinden mi doğuyor?|Does stunted growth arise from lacking a distinct fat-soluble micronutrient?
+MED1929-11 Kalıcı bir uluslararası sağlık bürosu erken uyarı ağını kurabilir mi?|Can a permanent international health bureau establish an early-warning network?
+MED1929-12 Biyolojik ilaçlar için standart güç ölçüleri hasta kayıplarını azaltıyor mu?|Do standard potency measures for biological drugs reduce patient harm?
+MAT1914-03 Değer kümesini bölen bir integral daha geniş fonksiyonları kapsıyor mu?|Does an integral that partitions the range handle a wider class of functions?
+MAT1914-04 Genel bir dış ölçü ölçütü aralık dışı uzaylarda da çalışıyor mu?|Does a general outer-measure criterion work in spaces beyond intervals?
+MAT1914-05 Önemsiz temel grup tek başına üç boyutlu küreyi belirliyor mu?|Does a trivial fundamental group alone determine the three-dimensional sphere?
+MAT1914-06 Farklı boyutlu Öklid uzayları sürekli ve tersinir eşlenebilir mi?|Can Euclidean spaces of different dimensions be mapped continuously and invertibly?
+MAT1914-07 Sonsuz determinantlar doğrusal integral denklemlerini çözebiliyor mu?|Can infinite determinants solve linear integral equations?
+MAT1914-08 Soyut bir uzaklık tanımı yakınsaklık ve kompaktlık kuramını taşıyor mu?|Can an abstract distance definition carry convergence and compactness theory?
+MAT1914-09 Öz-göndergeli küme tanımları hiyerarşik tiplerle önlenebilir mi?|Can self-referential set definitions be avoided through hierarchical types?
+MAT1914-10 Ayırma aksiyomu paradoksları dışlayarak her kümeyi iyi-sıralayabiliyor mu?|Can the separation axiom avoid paradoxes while well-ordering every set?
+MAT1914-11 Gözlenen ve beklenen frekans sapmaları tek bir ölçütle sınanabilir mi?|Can deviations between observed and expected frequencies be tested with one statistic?
+MAT1914-12 Küçük örneklemlerde ortalama hatasının dağılımı normalden ne kadar sapıyor?|How far does the error distribution of a small-sample mean depart from normal?
+MAT1929-01 Sürekli bir varyasyon simetrisi her zaman bir korunum yasası verir mi?|Does a continuous variational symmetry always yield a conservation law?
+MAT1929-02 Sürekli grupların doğrusal temsilleri değişmez integralle indirgenebilir mi?|Can linear representations of continuous groups be reduced via invariant integration?
+MAT1929-03 Artan zincir koşulu soyut halkalarda birincil ayrıştırmayı sağlıyor mu?|Does the ascending chain condition guarantee primary decomposition in abstract rings?
+MAT1929-04 Genel sayı cisimlerinde karşılıklılık yasaları tek bir eşlemeyle birleşiyor mu?|Do reciprocity laws in general number fields unite under one canonical map?
+MAT1929-05 Dört kapanış aksiyomu tüm temel topolojik kavramları türetebiliyor mu?|Do four closure axioms suffice to derive all basic topological concepts?
+MAT1929-06 Hangi saf topolojik koşullar bir uzayın uzaklıkla tanımlanmasını sağlıyor?|Which purely topological conditions allow a space to be defined by a distance?
+MAT1929-07 Tam normlu vektör uzayları genel integral denklemlerini kapsıyor mu?|Do complete normed vector spaces encompass general integral equations?
+MAT1929-08 Alt uzayda tanımlı doğrusal fonksiyonel norm korunarak genişletilebilir mi?|Can a linear functional on a subspace be extended without increasing its norm?
+MAT1929-11 Sonsuz modeli olan birinci basamak kuramın sayılabilir modeli de var mı?|Does a first-order theory with an infinite model also have a countable model?
+MAT1929-12 Birinci basamak mantığın her geçerli formülü aksiyomlardan türetilebilir mi?|Is every valid formula of first-order logic derivable from the axioms?
+BIO1945-01 Doğal seçilim ayrık kalıtım kurallarıyla nicel olarak bağdaşıyor mu?|Is natural selection quantitatively compatible with discrete inheritance?
+BIO1945-02 Doğadaki türleşme kromozom düzeni farklarıyla ilişkili mi?|Is speciation in nature linked to differences in chromosome structure?
+BIO1945-03 Tekil kalıtsal değişimler belirli besin sentez adımlarını kesiyor mu?|Do single heritable changes block specific nutrient synthesis steps?
+BIO1945-04 Bakterilerde özellik aktaran saflaştırılmış madde protein mi yoksa asit mi?|Is the purified factor transferring bacterial traits a protein or an acid?
+BIO1945-05 Manyetik bobinler elektron demetini ışıktan keskin görüntüye odaklayabilir mi?|Can magnetic coils focus an electron beam sharper than visible light?
+BIO1945-06 Bütün doku kültürü hücreleri elektron demetinde iç yapı gösteriyor mu?|Do intact cultured tissue cells reveal internal structure under electrons?
+BIO1945-09 Hayvan dokusunda şeker yakımı doğrusal mı yoksa döngüsel mi ilerliyor?|Does sugar breakdown in animal tissue follow a line or a cycle?
+BIO1945-10 Hücrede enerji aktarımı özel fosfat bağları üzerinden mi yürüyor?|Does cellular energy transfer run through high-energy phosphate bonds?
+BIO1945-11 Doğuştan gelen işaretler hayvanlarda kalıplı sosyal tepkileri başlatıyor mu?|Do innate cues trigger patterned social responses in animals?
+BIO1945-12 Pekiştirme aralığı davranışı ve sönmeye direnci sistematik değiştiriyor mu?|Does reinforcement timing systematically alter behaviour and extinction?
+BIO1960-01 Nükleik asitlerde dört bazın oranları türden türe değişiyor mu?|Do the ratios of the four bases in nucleic acids vary across species?
+BIO1960-02 Lif kristallerinin kırınım deseni düzenli bir sarmal simetri gösteriyor mu?|Does the diffraction pattern of fibre crystals show regular helical symmetry?
+BIO1960-03 Bağ açıları peptit zincirinde kararlı katlanmış biçimler doğuruyor mu?|Do bond angles produce stable folded shapes in a peptide chain?
+BIO1960-04 Bir protein zinciri parçalandığında sabit bir amino asit sırası çıkıyor mu?|Does cleaving a protein chain reveal a fixed amino acid sequence?
+BIO1960-05 Hücre sıvısı homojen bir jel mi yoksa ince zar ağları içeriyor mu?|Is cytoplasm a uniform gel or laced with fine membrane networks?
+BIO1960-06 Santrifüjle ayrılan kesirlerde asit sindirim enzimleri toplanıyor mu?|Do acid digestive enzymes concentrate inside distinct centrifuged fractions?
+BIO1960-07 Bir faj hücreye bulaşırken protein mi yoksa fosforlu zincir mi içeri giriyor?|When a phage infects a cell, does protein or phosphorus-rich chain enter?
+BIO1960-08 Ağır azotla büyüyen hücrelerin yeni iplikleri hangi yoğunluk bandında toplanıyor?|Which density band holds new strands from cells grown in heavy nitrogen?
+BIO1960-11 Basit maket uyaranlar yavrularda doğal tepkiyi tetikleyebiliyor mu?|Can simple model stimuli trigger natural feeding responses in chicks?
+BIO1960-12 Değişken pekiştirme tarifesi davranışın sönmesini yavaşlatıyor mu?|Does a variable reinforcement schedule slow the extinction of a habit?
+CHE1945-02 İyonlaşma enerjisi ve elektron ilgisi bağ polarlığını nicel ölçüyor mu?|Do ionisation energy and electron affinity measure bond polarity?
+CHE1945-04 Etilen yüksek basınç altında tekrarlanabilir biçimde katıya dönüşüyor mu?|Does ethylene reliably turn into a solid under very high pressure?
+CHE1945-05 Karbon atomunun dört eşdeğer bağı orbital karışımıyla açıklanabilir mi?|Can carbon's four equivalent bonds be explained by mixed orbitals?
+CHE1945-06 Potansiyel enerji yüzeyi tepkime aktivasyon engelini verebiliyor mu?|Does a potential energy surface yield the reaction activation barrier?
+CHE1945-07 Zenginleştirilmiş hidrojenin tayfında ağır izotop çizgisi seçilebiliyor mu?|Can a heavy-isotope line be resolved in enriched hydrogen spectra?
+CHE1945-08 İzotoplu atomlar dokuların sürekli yenilendiğini gösterebiliyor mu?|Can labelled atoms reveal whether tissues constantly turn over?
+CHE1945-09 İki karışmaz sıvı fazı benzer amino asitleri nicel olarak ayırabiliyor mu?|Can two liquid phases quantitatively separate closely related amino acids?
+CHE1945-10 Soğutmalı elektrik alanında serum proteinleri ayrı bantlara göçüyor mu?|Do serum proteins migrate into distinct bands in a cooled electric field?
+CHE1945-11 Küçük organik ilacın kristali kırınımda halka düzenini gösteriyor mu?|Does a small-drug crystal reveal its ring arrangement under diffraction?
+CHE1945-12 Gaz fazında elektron saçılması doğrudan bağ uzunluğunu ölçüyor mu?|Does gas-phase electron scattering directly measure bond lengths?
+CHE1960-02 Çift ışınlı optik düzenek atmosfer gürültüsünü soğurma eğrisinden eliyor mu?|Does a double-beam optics path remove air drift from absorption curves?
+CHE1960-03 Hareketli faz gaz olduğunda uçucu karışımlar daha hızlı ayrılıyor mu?|Do volatile mixtures separate faster when the mobile phase is a gas?
+CHE1960-04 İyon değişim kolonunun renkli çıkışı sürekli otomatik kaydedilebilir mi?|Can the coloured output of an ion-exchange column be logged continuously?
+CHE1960-05 Metal katalizörleri normal basınçta düzenli polimer zinciri üretiyor mu?|Do metal catalysts yield ordered polymer chains at atmospheric pressure?
+CHE1960-06 Sonlanmanın olmadığı anyonik sistemlerde zincirler yeniden büyüyebiliyor mu?|Can chains resume growing in termination-free anionic systems?
+CHE1960-07 Demirli halka bileşiği beklenmedik kararlılığını simetrik bağdan mı alıyor?|Does the stable iron-ring compound owe its stability to symmetric bonding?
+CHE1960-08 Alan şiddeti parametreleri metal iyonu soğurma bantlarını öngörüyor mu?|Do field-strength parameters predict absorption bands of metal ions?
+CHE1960-09 Amino asit kristal açıları hangi sarmal geometrilerine izin veriyor?|Which helical geometries are allowed by amino acid crystal angles?
+CHE1960-10 İki zincirli sarmal modeli lif kırınım şiddetleriyle örtüşüyor mu?|Does a two-strand helical model match fibre diffraction intensities?
+CHE1960-11 Molekül orbitallerinin matris formu sayısal çözümü kolaylaştırıyor mu?|Does a matrix form of molecular orbitals make numerical solutions practical?
+MAT1945-01 Tutarlı bir aritmetik sistem kendi tüm doğrularını kanıtlayabilir mi?|Can a consistent arithmetic system prove all of its own truths?
+MAT1945-02 Aritmetiğin tutarlılığı sonlu-üstü tümevarımla gösterilebilir mi?|Can the consistency of arithmetic be shown by transfinite induction?
+MAT1945-03 Olasılık sayılabilir toplamsal bir ölçü olarak aksiyomlaştırılabilir mi?|Can probability be axiomatised as a countably additive measure?
+MAT1945-04 Tutarlı bahis oranları sıklık varsaymadan olasılık kurallarını veriyor mu?|Do coherent betting odds yield probability laws without frequencies?
+MAT1945-05 Birinci basamak mantıkta her önermeyi çözen genel bir algoritma var mı?|Is there a general algorithm deciding every first-order statement?
+MAT1945-06 Soyut bir otomatik makine tüm etkin hesaplamaları temsil ediyor mu?|Does an abstract automatic machine capture every effective computation?
+MAT1945-07 Üç boyutlu akış denklemlerinde küresel zayıf çözüm her zaman var mı?|Do global weak solutions always exist for three-dimensional flow?
+MAT1945-08 Zayıf türev normları bir fonksiyonun sürekliliğini garanti ediyor mu?|Do weak-derivative norms guarantee continuity of a function?
+MAT1945-09 Üç küreden iki küreye büzülemez çember lifli bir eşleme kurulabilir mi?|Can a non-contractible circle-fibred map go from the 3-sphere to the 2-sphere?
+MAT1945-10 Eğrilik integrali dış uzaya gömmeden içsel olarak hesaplanabilir mi?|Can the curvature integral be computed intrinsically without embedding?
+MAT1960-01 Demet kohomolojisi soyut bir kategoride türetilmiş işlev olarak kurulabilir mi?|Can sheaf cohomology be built as a derived functor in an abstract category?
+MAT1960-02 Evrensel özellikler genel eşlenik çiftleriyle tek çatıda toplanabilir mi?|Can universal properties be unified under general adjoint pairs?
+MAT1960-04 Eşitsizlik kısıtlı uç değerler için genel türev koşulları geçerli mi?|Do general derivative conditions hold for extrema under inequalities?
+MAT1960-06 Sınırlı koşullu beklenen değer dizileri neredeyse kesin yakınsıyor mu?|Do bounded sequences of conditional means converge almost surely?
+MAT1960-07 Bir lifli uzayın homolojisi taban ve lif üzerinden hesaplanabilir mi?|Can a fibred space's homology be computed from its base and fibre?
+MAT1960-08 Bir küreye eşbiçimli uzaylar farklı türevlenebilir yapılar taşıyabilir mi?|Can spaces homeomorphic to a sphere carry distinct smooth structures?
+MAT1960-09 Sonlu fark şemasında yakınsaklık kararlılıkla eşdeğer midir?|Is convergence equivalent to stability for a finite-difference scheme?
+MAT1960-10 Seyrek simetrik sistemler sınırlı adımda yinelemeli çözülebilir mi?|Can sparse symmetric systems be solved iteratively in finite steps?
+MAT1960-11 Sürekli doğrusal fonksiyoneller her dağılımın türevini tanımlıyor mu?|Do continuous linear functionals define derivatives for every distribution?
+MAT1960-12 Holomorf fonksiyonların sınır değerleri daha genel çözüm uzayı veriyor mu?|Do boundary values of holomorphic maps yield a wider solution space?
+MED1945-01 Pazarlama öncesi güvenlik denetimi çözücü zehirlenmelerini önlüyor mu?|Does pre-market safety review prevent solvent-poisoning tragedies?
+MED1945-02 Çok merkezli kör deneme gözlemci yanlılığını ortadan kaldırıyor mu?|Does a multicentre blinded trial remove observer bias from drug testing?
+MED1945-03 Belirli boya bileşikleri bakteriyel enfeksiyonu canlıda durdurabiliyor mu?|Can certain dye compounds halt bacterial infection inside living hosts?
+MED1945-04 Saflaştırılmış küf süzüntüsü düşük toksisiteyle sistemik etki veriyor mu?|Does purified mould filtrate act systemically with low toxicity?
+MED1945-05 Soğutulan kan hastane içinde günlerce güvenle saklanabilir mi?|Can chilled blood be stored safely in hospitals for several days?
+MED1945-06 Tam kandan ayrılan plazma uzak mesafelere bozulmadan taşınabilir mi?|Can plasma separated from whole blood be shipped long distances safely?
+MED1945-07 Zayıflatılmış sarıhumma virüsü sahada kalıcı koruma sağlıyor mu?|Does a weakened yellow fever virus provide lasting protection in the field?
+MED1945-10 Etkili tedavi çıktığında onamsız izlemin sürmesi hangi riskleri doğuruyor?|What harms follow continuing unconsented observation after therapy exists?
+MED1945-11 Kalbin sağ boşluğuna ilerletilen kateter basınç ve debiyi ölçüyor mu?|Can a catheter in the right heart safely measure pressure and output?
+MED1945-12 Sistemik bir damarı akciğer arterine bağlamak kan oksijenini artırıyor mu?|Does shunting a systemic artery to the lung artery raise blood oxygen?
+MED1960-01 Rastgele gizlenmiş atama ilaç etkinliğinde yanlılığı azaltıyor mu?|Does concealed random allocation reduce bias in testing drug efficacy?
+MED1960-04 Uzun süreli tüketim verisi akciğer hastalığıyla doz bağı gösteriyor mu?|Do long-term intake records show a dose link with lung disease?
+MED1960-05 Formalinle etkisizleştirilen virüs güvenli antikor yanıtı üretiyor mu?|Does formalin-inactivated virus elicit a safe antibody response?
+MED1960-06 Ağızdan alınan canlı suş bağırsak düzeyinde koruma sağlıyor mu?|Does an oral weakened strain confer protection at the gut barrier?
+MED1960-07 Erken dönem yabancı hücre teması ileride doku reddini önlüyor mu?|Does early exposure to foreign cells prevent later graft rejection?
+MED1960-08 Genetik olarak özdeş ikizler arası böbrek nakli kalıcı çalışıyor mu?|Does a kidney graft between identical twins function long term?
+MED1960-09 Kalp dışı pompa ve oksijenatör dolaşımı güvenle sürdürebiliyor mu?|Can an external pump and oxygenator safely sustain circulation?
+MED1960-10 Pilli vücut içi uyarım kalp ritmini kesintisiz düzenleyebiliyor mu?|Can an implanted battery unit regulate heart rhythm continuously?
+MED1960-11 Radyoizotoplu yarışmalı bağlanma eser hormon düzeylerini ölçüyor mu?|Does competitive radioisotope binding measure trace hormone levels?
+MED1960-12 Hipotonik yayma insan hücrelerindeki kromozom sayısını düzeltiyor mu?|Does hypotonic spreading correct the chromosome count in human cells?
+PHY1945-01 Berilyum ışınımının geri tepme enerjisi yüksüz parçacık gerektiriyor mu?|Does recoil energy from beryllium rays require a neutral particle?
+PHY1945-02 Uranyum ışınlaması kimyasal olarak daha hafif elementler mi üretiyor?|Does irradiating uranium produce chemically lighter elements?
+PHY1945-03 Sürekli beta tayfı görünmez bir parçacığın enerji payıyla uyumlu mu?|Does the continuous beta spectrum fit energy carried by an unseen particle?
+PHY1945-04 Kısa menzilli çekirdek kuvveti orta kütleli bir taşıyıcıdan mı doğuyor?|Does the short-range nuclear force arise from an intermediate-mass carrier?
+PHY1945-06 Safsızlık sınırı silisyum külçesinde ışığa duyar akım üretiyor mu?|Does an impurity boundary in silicon generate light-sensitive current?
+PHY1945-07 Zıt yönlü iki alt örgü sıfır net mıknatıslanma açıklayabilir mi?|Can two opposite sublattices explain zero net magnetisation?
+PHY1945-08 Sabit alana dik radyo frekansı spin rezonansını görünür kılıyor mu?|Does a crossed radio-frequency field reveal spin resonance absorption?
+PHY1945-09 Süperiletken geçişte manyetik akı dışarı mı itiliyor?|Is magnetic flux expelled from a sample upon entering superconductivity?
+PHY1945-10 Soğuk helyum dar kanallardan neredeyse dirençsiz akabiliyor mu?|Can cold helium flow through narrow channels with nearly zero resistance?
+PHY1945-11 Manyetik odaklı elektron demeti ışık mikroskobunu aşabiliyor mu?|Can a magnetically focused electron beam surpass optical microscopes?
+PHY1960-02 Tek kristalde katkılama geçişi kararlı doğrultma sağlıyor mu?|Does a doped transition in a single crystal give steady rectification?
+PHY1960-03 Elektron çiftleri soğukta ölçülebilir bir enerji aralığı açıyor mu?|Do paired electrons open a measurable energy gap at low temperatures?
+PHY1960-04 İki kritik alan arasında manyetik akı girdaplarla mı içeri sızıyor?|Does magnetic flux penetrate between two critical fields as vortices?
+PHY1960-05 Mikrodalga ölçümü iki hidrojen düzeyi arasında küçük kayma gösteriyor mu?|Does microwave probing reveal a small shift between two hydrogen levels?
+PHY1960-06 Alan düzeltmeleri elektronun manyetik momentini deneyle eşleştiriyor mu?|Do field corrections match the electron magnetic moment to measurement?
+PHY1960-07 Radyo frekansı yoğun maddede çekirdek rezonansı soğurması veriyor mu?|Does radio-frequency probing give nuclear resonance in solids and liquids?
+PHY1960-08 Tek kristalde rezonans çizgi eni yönelime göre nasıl değişiyor?|How does resonance line width in a single crystal vary with orientation?
+PHY1960-09 Uyarılmış moleküller kararlı mikrodalga salınımı üretebiliyor mu?|Can stimulated molecules sustain a steady microwave oscillation?
+PHY1960-11 Reaktör yakınında gecikmeli çakışma yüksüz hafif parçacık izi veriyor mu?|Do delayed coincidences near a reactor trace a neutral light particle?
+PHY1960-12 Polarize çekirdekten çıkan elektronlar ayna simetrisini bozuyor mu?|Do electrons emitted from polarised nuclei break mirror symmetry?
+BIO1975-01 Bir veya iki baz eklemesi okumayı bozarken üçlü ekleme düzeltiyor mu?|Do one or two insertions disrupt reading while three restore it?
+BIO1975-02 Hücresiz sistemde yapay RNA dizisi belirli bir amino asit üretiyor mu?|Does a synthetic RNA sequence yield a specific amino acid cell-free?
+BIO1975-03 Kısa ömürlü bir haberci molekül enzim üretimini açıp kapatıyor mu?|Does a short-lived messenger regulate bacterial enzyme synthesis?
+BIO1975-04 Aktif bölgeden uzak bağlanma enzim biçimini ve hızını kaydırıyor mu?|Does distal binding shift enzyme shape and reaction rate?
+BIO1975-05 Hücre içi enerji organelleri bağımsız bakterilerin ortakyaşamından mı geliyor?|Did energy organelles evolve from symbiotic free-living bacteria?
+BIO1975-06 Organel DNA'sının dairesel yapısı bakteriyel kökeni destekliyor mu?|Does circular organelle DNA support a bacterial origin?
+BIO1975-07 Moleküler düzeydeki değişim hızı seçilim yükü sınırını aşıyor mu?|Does the molecular substitution rate exceed selection-load limits?
+BIO1975-08 Protein dizilerindeki eşdeğer değişimler seçilim dışında birikiyor mu?|Do equivalent amino acid changes accumulate outside selection?
+BIO1975-11 Embriyo hücreleri yerlerini kimyasal yoğunluk gradiyentiyle mi algılıyor?|Do embryonic cells sense their position via a chemical gradient?
+BIO1975-12 Kanat gelişiminde hücreler belirli soy çizgisi sınırlarını geçiyor mu?|Do cells cross fixed lineage borders during wing development?
+BIO1990-01 Ribozomal RNA dizileri mikroorganizmaları üç ana dala ayırıyor mu?|Do ribosomal RNA sequences split organisms into three primary branches?
+BIO1990-02 Küresel insan mitokondri DNA'sı ortak bir erken kökene işaret ediyor mu?|Does global human mtDNA point toward a single early origin?
+BIO1990-03 Rastgele genetik sürüklenme moleküler çeşitlilik için boş hipotez oluyor mu?|Does random drift serve as a null hypothesis for molecular variation?
+BIO1990-04 İki parametreli model farklı mutasyon hızlarını daha doğru ölçüyor mu?|Does a two-parameter model estimate differing mutation rates better?
+BIO1990-05 Doygunluk mutagenezi embriyo bölüm sayısını yöneten genleri ayırıyor mu?|Does saturation mutagenesis isolate genes controlling segment count?
+BIO1990-06 Farklı canlı gruplarında korunmuş ortak bir gelişim dizisi var mı?|Is there a shared conserved switch motif across animal groups?
+BIO1990-07 Tür ve ekosistem kaybı tek bir küresel izleme çerçevesinde ölçülebilir mi?|Can species and habitat loss be tracked in one global framework?
+BIO1990-09 Genetik ve ekoloji verileri koruma alanı tasarımını iyileştiriyor mu?|Do genetic and ecological data improve conservation reserve design?
+BIO1990-10 Küçük popülasyonlar rastlantısal etkilerle hızla çökme eşiğine giriyor mu?|Do small populations cross a rapid collapse threshold from chance events?
+BIO1990-11 Zincir kesici moleküller tek baz duyarlılığında sıra okuması veriyor mu?|Do chain-terminating molecules allow single-base sequence reading?
+BIO1990-12 Sıcaklık döngüsü hedeflenen DNA parçasını hücresiz çoğaltabiliyor mu?|Can thermal cycling amplify a target DNA stretch outside cells?
+CHE1975-01 Halka kapanma yönünü en yüksek dolu orbitalin simetrisi mi belirliyor?|Does the symmetry of the highest occupied orbital steer ring closure?
+CHE1975-02 Simetri öğesi olmayan tepkimelerde orbital topolojisi sonucu veriyor mu?|Does orbital topology govern outcomes in low-symmetry reactions?
+CHE1975-04 Ayrı yığınlı organik molekül kristali metalik iletkenlik gösterebilir mi?|Can a segregated-stack organic crystal display metallic conductivity?
+CHE1975-05 Gaz fazında yumuşak iyonlaşma molekül iyonunu parçalamadan koruyor mu?|Does soft gas-phase ionisation preserve the molecular ion intact?
+CHE1975-07 Halkalı polieterler boyutuna göre farklı alkali iyonlarını seçiyor mu?|Do cyclic polyethers selectively bind alkali ions by ring size?
+CHE1975-08 Üç boyutlu molekül kafesleri düzlemsel halkalardan daha seçici mi?|Are three-dimensional molecular cages more selective than flat rings?
+CHE1975-09 Kromatogramlardaki bilinmeyen pikler eski arşiv örneklerinde de var mı?|Do unidentified chromatogram peaks also appear in archived specimens?
+CHE1975-10 Kararlı halojenli gazlar iki yarımkürede de atmosferde birikiyor mu?|Do stable halogenated gases accumulate across both hemispheres?
+CHE1975-11 Gauss tipi taban fonksiyonları büyük molekül hesabını pratik yapıyor mu?|Do Gaussian basis functions make larger molecular calculations practical?
+CHE1975-12 Kural tabanlı eleme düşük çözünürlüklü tayflardan yapı önerebiliyor mu?|Can rule-based pruning propose structures from low-resolution spectra?
+CHE1990-02 Karbon isinden elde edilen kafes yapı katı kristal olarak ayrılıyor mu?|Does the cage fraction from carbon soot crystallise as a solid?
+CHE1990-04 Çözeltiden kaplanan polimer ince film akım altında ışık yayıyor mu?|Does a solution-cast polymer thin film emit light under current?
+CHE1990-05 Kiral katalizör karışımı tepkime yüzünü öngörülebilir biçimde seçiyor mu?|Does a chiral catalyst pair steer the reaction face predictably?
+CHE1990-06 Eksenel kiral ligand keton indirgemesinde yüksek seçicilik veriyor mu?|Does an axially chiral ligand give high selectivity in reductions?
+CHE1990-07 Vakum aralığındaki tünelleme akımı yüzey atomlarını haritalıyor mu?|Does tunnelling current across a vacuum gap map surface atoms?
+CHE1990-08 Esnek yay kolundaki küçük kuvvetler yalıtkan yüzeyi tarayabiliyor mu?|Can small forces on a cantilever scan insulating surfaces?
+CHE1990-09 Kovalent olmayan etkileşimler seçici tanıma sistemleri kurabiliyor mu?|Can non-covalent interactions build selective recognition assemblies?
+CHE1990-10 Önceden şekillenmiş rijit boşluk seçici iyon bağlamasını artırıyor mu?|Does a pre-shaped rigid cavity raise selective ion binding?
+CHE1990-11 Katmanlı sülfür yapısı lityum iyonlarını tersinir kabul ediyor mu?|Does a layered sulphide host accept lithium ions reversibly?
+CHE1990-12 Katmanlı oksit elektrot yüksek gerilimde lityum alışverişi yapıyor mu?|Does a layered oxide electrode exchange lithium at higher voltage?
+MAT1975-02 Bir periyodun varlığı aralık dönüşümünde diğer periyotları zorunlu kılıyor mu?|Does one cycle period force other periods in an interval map?
+MAT1975-03 Yüksek boyutlarda düzlem olmayan tam minimal yüzeyler var mı?|Do non-planar complete minimal graphs exist in higher dimensions?
+MAT1975-04 Bağlantı formundan türetilen ikincil formlar yeni değişmezler veriyor mu?|Do secondary forms from connections yield new manifold invariants?
+MAT1975-05 Eliptik operatörün analitik indeksi topolojik veriden hesaplanabilir mi?|Does the analytic index of an elliptic operator equal its topological index?
+MAT1975-06 Tüm yüksek K grupları tek bir homotopi inşasıyla tanımlanabilir mi?|Can all higher K groups be defined through one homotopy construction?
+MAT1975-07 Ölçeklenmiş rastgele toplamlar kompakt bir yol kümesine yakınsıyor mu?|Do scaled random partial sums converge to a compact path set?
+MAT1975-08 Sonlu koşullu olasılıkların uyumu sonsuz örgü dağılımını belirliyor mu?|Does compatibility of finite conditionals define infinite lattice laws?
+MAT1975-10 Kısmi olabilirlik sansürlü sağkalım verisinde etki oranını ölçüyor mu?|Does partial likelihood estimate effects in censored survival data?
+MAT1975-11 Her ayrılabilir normlu uzay yaklaşma özelliğine sahip midir?|Does every separable Banach space have the approximation property?
+MAT1975-12 Operatör cebirinde doğal tek parametreli modüler grup kurulabilir mi?|Does an operator algebra carry a canonical modular automorphism group?
+MAT1990-02 Büzülme aileleri tek bir kompakt çekici ve değişmez ölçü üretiyor mu?|Do contraction families yield a unique attractor and invariant measure?
+MAT1990-03 Her düzlemsel harita en çok dört renkle boyanabilir mi?|Can every planar map be coloured with at most four colours?
+MAT1990-04 On mertebeli sonlu projektif bir düzlem mevcut mu?|Does a finite projective plane of order ten exist?
+MAT1990-05 Kapalı üç manifoldlar sekiz standart geometriye ayrılabilir mi?|Do closed 3-manifolds split into eight standard geometries?
+MAT1990-06 Operatör alt-faktörleri ayna görüntülü düğümleri ayıran polinom veriyor mu?|Do operator subfactors yield a polynomial separating mirror knots?
+MAT1990-07 Farklı tek modlu haritalar aynı periyot katlanma oranını paylaşıyor mu?|Do distinct unimodal maps share the same period-doubling ratio?
+MAT1990-08 Tek parametreli basit fark denklemi kaotik davranış üretebilir mi?|Can a simple one-parameter difference equation produce chaotic orbits?
+MAT1990-09 Ölçeklenen dalgacıklar zaman ve frekansı birlikte çözebilir mi?|Can scaled wavelets resolve time and frequency simultaneously?
+MAT1990-10 Hem düzgün hem kompakt destekli ortogonal dalgacık tabanı var mı?|Do smooth, compactly supported orthonormal wavelet bases exist?
+MAT1990-12 Beklenti ve maksimizasyon döngüsü eksik veride olabilirliği artırıyor mu?|Does alternating expectation and maximisation raise missing-data likelihood?
+MED1975-02 Manyetik alan gradyanı dokuları ışınımsız görüntülemeye elveriyor mu?|Do magnetic field gradients enable radiation-free tissue imaging?
+MED1975-03 Sürekli ritim izleme akut kalp krizinde ölümü düşürüyor mu?|Does continuous rhythm monitoring cut deaths in acute heart attacks?
+MED1975-04 Balonlu kateter floroskopisiz akciğer arter basıncını ölçebiliyor mu?|Can a balloon catheter measure lung-artery pressure without fluoroscopy?
+MED1975-05 Damar grefti tıkanık koroner arter çevresinde akışı sürdürüyor mu?|Does a vessel graft restore blood flow past blocked coronary arteries?
+MED1975-06 Yalnız gerektiğinde uyaran devre kalp ritim çakışmasını azaltıyor mu?|Does demand-sensing pacing cut dangerous heart-rhythm collisions?
+MED1975-07 Bilekte oluşturulan damar bağı tekrarlı diyaliz erişimi sağlıyor mu?|Does a wrist vessel fistula sustain repeated long-term dialysis?
+MED1975-08 Doku tiplendirme ve baskılama akraba dışı böbrek naklini mümkün kılıyor mu?|Do tissue matching and suppression enable unrelated kidney grafts?
+MED1975-09 Hücre kültüründe pasajlanan virüs güvenli kızamık aşısı üretiyor mu?|Does cell-cultured weakened virus yield a safe measles vaccine?
+MED1975-10 Yalnız temaslı çevresini aşılamak çiçek bulaşını durdurabiliyor mu?|Can vaccinating only contacts break smallpox transmission chains?
+MED1975-12 Yasal etik kurul incelemesi hasta istismarını önlüyor mu?|Does statutory ethics review prevent exploitation in human studies?
+MED1990-02 Sürekli dönüşlü tarama solunum kaynaklı kesit boşluklarını kapatıyor mu?|Does continuous-rotation scanning close breathing gaps in imaging?
+MED1990-03 Bağışıklık çöküşü vakalarında ortak bir retrovirüs izole ediliyor mu?|Is a shared retrovirus isolated from immune-collapse patients?
+MED1990-04 Mide biyopsisindeki kıvrık basil gastrit ile doğrudan ilişkili mi?|Is the curved bacillus in gastric biopsies linked to active gastritis?
+MED1990-05 Hibridoma hücreleri tanıda standart tek tip antikor üretiyor mu?|Do hybridoma lines yield uniform standard antibodies for diagnosis?
+MED1990-06 Isıl döngülü çoğaltma düşük kopyalı patojen dizilerini hızla saptıyor mu?|Does thermal-cycle copying rapidly detect low-copy pathogen sequences?
+MED1990-07 Sistematik deneme kayıtları bireysel yayın yanlılığını azaltıyor mu?|Do systematic trial registries reduce bias from single studies?
+MED1990-09 Endokrin tedavi reseptör pozitif tümörlerde nüksü düşürüyor mu?|Does endocrine therapy lower recurrence in receptor-positive tumours?
+MED1990-10 Fazla gen kopyası sayısı daha hızlı tümör nüksünü öngörüyor mu?|Does elevated gene copy count predict faster tumour recurrence?
+MED1990-11 Bağımsız komisyonlar küresel çiçek eradikasyonunu doğrulayabilir mi?|Can independent commissions verify global smallpox eradication?
+MED1990-12 Ağızdan tuz-glikoz çözeltisi akut ishal kayıplarını azaltıyor mu?|Does oral salt-glucose solution cut deaths from acute dehydration?
+PHY1975-03 Hadron çeşitliliği kesirli yüklü üç bileşenle sınıflanabilir mi?|Can hadron families be classified by fractional-charge constituents?
+PHY1975-04 Güçlü etkileşim yüksek enerjide zayıflayarak serbestlik veriyor mu?|Does strong coupling weaken at high energy to yield near freedom?
+PHY1975-05 İnce yalıtkandan geçen elektron çiftleri gerilimsiz akım taşıyor mu?|Do electron pairs tunnel across a thin barrier without voltage?
+PHY1975-06 Ölçek değişimi kritik noktada evrensel üsleri veriyor mu?|Does rescaling yield universal exponents at critical transitions?
+PHY1975-07 Lazer ve ısıl ışık foton sayım korelasyonunda ayrılıyor mu?|Do laser and thermal light differ in photon-count correlation?
+PHY1975-08 Yerel gizli modeller kuantum istatistikleriyle deneyde çelişiyor mu?|Do local hidden models conflict with quantum statistics in tests?
+PHY1975-09 Milikelvin basınç anomalisi yeni bir sıvı faza mı işaret ediyor?|Does the millikelvin pressure anomaly mark a new liquid phase?
+PHY1975-10 İki helyum izotopunun karışımı kelvin altında sürekli soğutuyor mu?|Does mixing two helium isotopes cool continuously below one kelvin?
+PHY1975-11 Saniye sezyum atom geçişine bağlandığında daha kararlı oluyor mu?|Is the second more stable when tied to a caesium atomic transition?
+PHY1975-12 Çevrede dolaşan atom saatleri göreli zaman farkı kaydediyor mu?|Do airborne atomic clocks register relativistic time differences?
+PHY1990-01 Katmanlı bakır oksit seramik soğukta sıfır direnç gösteriyor mu?|Does layered copper-oxide ceramic drop toward zero resistance?
+PHY1990-02 İyon ikamesi seramik geçiş sıcaklığını sıvı azot üstüne taşıyor mu?|Does ion substitution lift the ceramic transition above liquid nitrogen?
+PHY1990-03 Güçlü alanda iki boyutlu Hall direnci düz platolar çiziyor mu?|Does 2D Hall resistance form flat plateaus in a strong magnetic field?
+PHY1990-04 Ultra temiz arayüzde kesirli Hall platoları gözlemleniyor mu?|Are fractional Hall plateaus observed in ultra-clean interfaces?
+PHY1990-06 Esnek kolun sapması yalıtkan yüzeydeki atom kuvvetlerini ölçüyor mu?|Does cantilever deflection measure atomic forces on insulators?
+PHY1990-07 Proton-antiproton çarpışması ağır zayıf taşıyıcıları üretiyor mu?|Do proton-antiproton collisions produce heavy weak carriers?
+PHY1990-08 Hızlı değişen polarizörler yerel eşitsizliği ihlal etmeyi sürdürüyor mu?|Do rapidly switched polarisers keep violating the local inequality?
+PHY1990-09 Polarizasyon gradyanı atomları Doppler sınırının altına soğutuyor mu?|Does a polarisation gradient cool atoms below the Doppler limit?
+PHY1990-10 Lazer ve manyetik gradyan nötr atomları uzun süre hapsediyor mu?|Do lasers and a magnetic gradient trap neutral atoms for long spans?
+PHY1990-12 Yörüngedeki soğuk bolometre kozmik ışımanın sapmasını eliyor mu?|Does an orbital cold bolometer rule out background spectrum distortion?
+BIO2000-01 Rastgele dizi birleştirme tüm bakteri genomunu eksiksiz kurabilir mi?|Can random shotgun assembly reconstruct an entire bacterial genome?
+BIO2000-02 Çok hücreli bir hayvanın genomu kaç protein kodlayan gen içeriyor?|How many protein-coding genes lie in a multicellular animal genome?
+BIO2000-03 Hedefli tek gen ifadesi bacak ve antende ektopik göz başlatabilir mi?|Can targeted expression of one gene trigger ectopic eyes on limbs?
+BIO2000-04 Şaperon bozulması stres altında gizli biçim çeşitliliğini açıyor mu?|Does chaperone disruption uncover hidden trait variation under stress?
+BIO2000-05 Çift iplikli RNA eşleşen genin ifadesini özgül biçimde susturuyor mu?|Does double-stranded RNA specifically silence its matching gene?
+BIO2000-06 Işıyan bir protein ek madde olmadan canlı hücrede izlenebilir mi?|Can a glowing protein be tracked in live cells without added cofactors?
+BIO2000-07 Üç korunmuş gen çiçekli bitkilerin ortak soyağacını kurabilir mi?|Do three conserved genes establish a unified flowering-plant tree?
+BIO2000-08 Tekrarlı bölgeler içeren büyük bir böcek genomu rastgele birleşiyor mu?|Can a large insect genome with repeats assemble by random reads?
+BIO2000-11 Boşluklu profil araması uzak protein akrabalıklarını yakalıyor mu?|Does gapped profile search catch distant protein homologies?
+BIO2000-12 Otomatik çeviri ve çapraz bağlar protein kürasyon açığını kapatıyor mu?|Do automated entries and cross-links close the protein curation gap?
+BIO2010-01 İnsan genomu tahmini yüz bin gene mi yoksa çok daha azına mı sahip?|Does the human genome hold a hundred thousand genes or far fewer?
+BIO2010-02 Tek baz farklılıkları popülasyonlarda bloklar halinde mi kalıtılıyor?|Are single-base differences inherited in blocks across populations?
+BIO2010-03 Küresel ağ modeli hücre büyüme hızlarını deneyle tutarlı öngörüyor mu?|Does a global network model predict cell growth consistent with tests?
+BIO2010-04 Belirli ağ devre kalıpları rastgele ağlardan daha sık mı görülüyor?|Do specific circuit motifs occur far more often than in random nets?
+BIO2010-05 Kısa RNA parçaları bağışıklık tepkisi açmadan memeli genini susturuyor mu?|Do short RNA pieces silence mammal genes without immune trigger?
+BIO2010-06 Küçük kodlamayan RNA'lar tüm hayvan gruplarında korunuyor mu?|Are small non-coding RNAs conserved across animal lineages?
+BIO2010-07 Histon kuyruklarındaki kimyasal işaretler gen etkinliğini kodluyor mu?|Do chemical marks on histone tails encode gene activity states?
+BIO2010-08 Az sayıda faktör erişkin hücreyi çok yönlü hale döndürebiliyor mu?|Can a few factors return adult cells to a pluripotent state?
+BIO2010-10 Kısa bir mitokondri bölgesi türleri güvenilir biçimde ayırıyor mu?|Does a short mitochondrial stretch reliably distinguish species?
+BIO2010-12 Kırınım sınırı altındaki optik canlı sinir hücresinde çalışıyor mu?|Does sub-diffraction optics work inside living nerve cells?
+BIO2020-01 Mikroakışkan damlacıklar binlerce tek hücreyi ayrı barkodlayabiliyor mu?|Can microfluidic droplets separately barcode thousands of single cells?
+BIO2020-02 Açık standartlı bir hücre atlası organlar arası kıyaslamayı sağlıyor mu?|Does an open-standard cell atlas enable cross-organ comparison?
+BIO2020-03 Tek rehber RNA bakteriyel kesiciyi istenen DNA noktasına yönlendiriyor mu?|Does a single guide RNA steer a bacterial cutter to any DNA site?
+BIO2020-04 Kalıtsal genom düzenlemede güvenlik ve yönetişim sınırı nerede duruyor?|Where do safety and governance limits stand for germline editing?
+BIO2020-05 Yüksek kapsamlı eski DNA melezleşme izlerini kesin biçimde ayırıyor mu?|Does high-coverage ancient DNA resolve admixture traces clearly?
+BIO2020-06 Antik kemik dizileri kitlesel göçleri ve ilk nesil melezleri gösteriyor mu?|Do ancient bones reveal mass migrations and first-generation hybrids?
+BIO2020-09 Doğrudan elektron algılayıcı kristal olmadan atomik yapı veriyor mu?|Do direct electron detectors give atomic maps without crystals?
+BIO2020-10 Dikkat tabanlı model kör yarışmada deneysel doğruluğa yaklaşıyor mu?|Does an attention model approach experimental accuracy in blind tests?
+BIO2020-11 Açık veri ilkeleri biyolojik arşivlerin yeniden kullanımını artırıyor mu?|Do open-data principles boost reuse of biological archives?
+BIO2020-12 Ortak veri şeması müze gözlemlerini tek küresel ağda birleştiriyor mu?|Does a shared schema merge museum logs into one global network?
+BIO2026-01 Tekrarlı sentromer bölgeleri eksiksiz uçtan uca birleştirilebilir mi?|Can repetitive centromere stretches be assembled end to end?
+BIO2026-02 Çizge tabanlı referans tek doğrusal diziden daha çok varyant yakalıyor mu?|Does a graph reference capture more variation than one linear genome?
+BIO2026-03 Açık tahmin veritabanı yapısal biyolojide deney darboğazını kırıyor mu?|Does an open prediction database ease structural experiment bottlenecks?
+BIO2026-04 Difüzyon modeli protein ve ligand komplekslerini birlikte öngörüyor mu?|Does a diffusion model jointly predict protein and ligand complexes?
+BIO2026-05 Ortak standartlı çoklu organ atlası teknik gürültüyü azaltıyor mu?|Does a unified multi-organ atlas cut technical batch noise?
+BIO2026-06 Mekansal omik katmanlar doku koordinat sistemini oluşturabiliyor mu?|Can spatial-omics layers establish a reference tissue coordinate map?
+BIO2026-09 İki yüzü aşkın memeli genomu ortak korunmuş bölgeleri gösteriyor mu?|Do over two hundred mammal genomes highlight shared conserved sites?
+BIO2026-10 Yüksek genomik kısıtlama yok oluş riskiyle anlamlı ilişki gösteriyor mu?|Does strong genomic constraint correlate with extinction risk?
+BIO2026-11 Yüksek etkili kanser deneylerinin ne kadarı bağımsız tekrarlanabiliyor?|What share of high-impact cancer tests replicate independently?
+BIO2026-12 Ön kayıtlı raporlar olumsuz sonuçların görünürlüğünü artırıyor mu?|Do registered reports raise the visibility of null results?
+CHE2000-02 Atık önleme ve atom ekonomisi tasarım kuralı olarak genellenebilir mi?|Can waste prevention and atom economy unify as design rules?
+CHE2000-03 Grafitik karbon ark boşalmasında kapalı sarmal tüpler oluşturuyor mu?|Does graphitic carbon form closed helical tubes in arc discharge?
+CHE2000-04 Dar boyut dağılımlı nanokristaller optik kaymayı nicel gösteriyor mu?|Do narrow-size nanocrystals show optical shifts quantitatively?
+CHE2000-05 Yüzey aktif miseller büyük gözenekli düzenli silikat kalıplıyor mu?|Do surfactant micelles template ordered large-pore silicates?
+CHE2000-06 Metal-organik çerçeve çözücü çıkınca çökmeden gözenekli kalıyor mu?|Does a metal-organic framework stay porous after solvent removal?
+CHE2000-07 Kesin değiş-tokuş katkısı yoğunluk fonksiyonelinde hatayı düşürüyor mu?|Does mixing exact exchange reduce error in density functionals?
+CHE2000-08 Parametresiz gradyan yaklaşımı katı ve yüzeyleri tutarlı veriyor mu?|Does a parameter-free gradient scheme treat solids and surfaces well?
+CHE2000-09 Rutenyum karbenleri hava ve su varlığında metatezi sürdürüyor mu?|Do ruthenium carbenes sustain metathesis in air and moisture?
+CHE2000-10 Küçük organik aminler metalsiz seçici kataliz sağlayabiliyor mu?|Can small organic amines drive selective catalysis without metals?
+CHE2000-12 Polianyonlu demir fosfat tersinir lityum alışverişi yapıyor mu?|Does polyanion iron phosphate exchange lithium reversibly?
+CHE2010-01 Bakır katalizi oda sıcaklığında tek izomerli halka birleşimi veriyor mu?|Does copper catalysis give single-isomer cycloaddition at room temp?
+CHE2010-02 Kısa tamamlayıcı zincirler uzun DNA iskeleyi kesin şekillere katlıyor mu?|Do short staple strands fold long DNA scaffolds into precise shapes?
+CHE2010-04 Tersinir kovalent bağ hafif elementlerden kristal ağ kurabilir mi?|Can reversible covalent bonds yield crystalline light networks?
+CHE2010-05 Molekülleri zamanda ayırmak kırınım sınırının altını gösteriyor mu?|Does separating emitters in time resolve detail below diffraction?
+CHE2010-06 Tek molekülle sonlandırılmış uç atomik bağ iskeletini çiziyor mu?|Does a molecule-terminated tip map atomic bond skeletons?
+CHE2010-07 Yüklü damlacıklar vakumsuz açık havada yüzey moleküllerini iyonluyor mu?|Do charged droplets ionise surface molecules directly in open air?
+CHE2010-08 Kılcal kanallı desenli kâğıt çoklu tanı testini pompasız çalıştırıyor mu?|Does patterned paper run multi-analyte bioassays without pumps?
+CHE2010-09 Olivin katottaki yüksek iletkenlik katkılama mı yoksa kalıntı mı kaynaklı?|Does high olivine conductivity stem from doping or carbon residue?
+CHE2010-10 Gözenekli karbon kafesi kükürt kaybını döngüler boyunca sınırlıyor mu?|Does a porous carbon host curb sulphur loss across cycles?
+CHE2010-12 Evrimsel arama deneysel girdi olmadan kararlı kristal buluyor mu?|Does evolutionary search find stable crystals without experimental input?
+CHE2020-01 Görünür ışık nikel döngüsünü tek elektron yoluna yönlendiriyor mu?|Does visible light steer nickel catalysis into a single-electron path?
+CHE2020-02 Farklı yüzeylere yüklenen katalizör su ayrıştırma verimini artırıyor mu?|Does facet-selective loading boost water-splitting quantum yield?
+CHE2020-05 Dört rotorlu molekül elektrik akımıyla metal yüzeyde düz ilerliyor mu?|Does a four-rotor molecule move linearly under tunnelling current?
+CHE2020-06 Kimyasal yakıt döngüsü sentetik halkayı tek yönde döndürebiliyor mu?|Can a chemical fuel cycle spin a synthetic ring in one direction?
+CHE2020-07 Katı delik iletkeni halojenür güneş hücresini kararlı kılıyor mu?|Does a solid hole conductor stabilise halide solar cells?
+CHE2020-08 Alkali gaz difüzyon arayüzü karbondioksit dönüşümünü seçici yapıyor mu?|Does an alkaline gas interface make CO2 reduction selective?
+CHE2020-09 Nanoboşluk rezonansı nanometre altı kimyasal harita veriyor mu?|Does nanogap resonance produce sub-nanometre chemical maps?
+CHE2020-10 Çok küçük toz kristalleri elektron kırınımıyla yapı çözüyor mu?|Do tiny powder nanocrystals yield structures by electron diffraction?
+CHE2020-11 Ağaç aramalı sinir ağları sentezi uzman rotalarına yaklaştırıyor mu?|Do tree-search neural nets match expert synthesis routes?
+CHE2020-12 Gezici robot optimizasyonu fotokataliz karışımını hızla buluyor mu?|Does mobile-robot optimisation speed up photocatalyst tuning?
+CHE2026-02 Difüzyon modeli çoklu özellik kısıtına uyan kristal üretiyor mu?|Does a diffusion model generate crystals meeting target bounds?
+CHE2026-03 Düşük sıcaklıklı bazik ortam florlu asit bağlarını kırabiliyor mu?|Can low-temperature alkaline media break fluorinated acid bonds?
+CHE2026-04 Poliamin bağlı çerçeve açık havada nemli döngülere dayanıyor mu?|Does a polyamine-lined framework survive humid open-air cycles?
+CHE2026-05 Hızlı hesaplamalı tarama yeni katı elektrolit adayı buluyor mu?|Does rapid computational screening uncover new solid electrolytes?
+CHE2026-07 Beş mutasyonlu enzim işlenmemiş plastik atığı parçalayabiliyor mu?|Can a five-mutation enzyme break down untreated plastic waste?
+CHE2026-08 Ardışık kataliz atık polietileni propilene seçici çeviriyor mu?|Does tandem catalysis selectively convert waste polyethylene to propene?
+CHE2026-09 Çok dilimli ters çözüm kalın örnekte mercek bulanıklığını aşıyor mu?|Does multislice inversion beat lens blur in thick samples?
+CHE2026-10 Gerilim darbesinin işareti tek molekül izomerini seçebiliyor mu?|Can the sign of a voltage pulse select a single-molecule isomer?
+CHE2026-11 Otonom sentezdeki yeni faz iddiaları bağımsız incelemeyi geçiyor mu?|Do novel phase claims from automated labs pass external review?
+CHE2026-12 Doğal dil tabanlı ajan deney komutlarını güvenilir planlıyor mu?|Does a language-based agent reliably plan laboratory commands?
+MAT2000-01 Abelyen monopol denklemleri dört manifoldların yapısını ayırıyor mu?|Do abelian monopole equations distinguish smooth 4-manifolds?
+MAT2000-02 Tüm yarı kararlı eliptik eğriler modüler formlarla eşleşiyor mu?|Do all semistable elliptic curves correspond to modular forms?
+MAT2000-05 Büyük rastgele matrisin en büyük özdeğeri hangi yasaya uyuyor?|Which limit law governs the largest eigenvalue of random matrices?
+MAT2000-06 Rastgele sürülen diferansiyel denklem kritik eğri limitini veriyor mu?|Does a randomly driven differential equation yield critical curves?
+MAT2000-07 Yerel kararlılaştırma simetrik olmayan iterasyonda salınımı kesiyor mu?|Does local stabilisation stop oscillation in nonsymmetric iteration?
+MAT2000-08 Öz-uyumlu engeller genel dışbükey optimizasyonda polinom zamanlı mı?|Are self-concordant barriers polynomial-time for convex problems?
+MAT2000-09 Ayna çiftler yüksek dereceli rasyonel eğri sayılarını öngörüyor mu?|Do mirror pairs predict counts of higher-degree rational curves?
+MAT2000-10 Büyük sporadik grubun boyutları modüler katsayılarla bağlı mı?|Are dimensions of the largest sporadic group tied to modular forms?
+MAT2000-11 Harita boyama ispatındaki vaka sayısı köklü biçimde indirgenebilir mi?|Can the case count in the map-colouring proof be sharply reduced?
+MAT2000-12 Eş kürelerin en yoğun paketlemesi kübik düzeni aşabilir mi?|Can the densest packing of equal spheres beat the cubic lattice?
+MAT2010-01 Cerrahili eğrilik akışı kapalı üç manifoldları sınıflayabilir mi?|Can curvature flow with surgery classify closed 3-manifolds?
+MAT2010-02 Özlü ön baskıdaki adımlar bağımsız denetimlerle tam kapanıyor mu?|Do independent audits fully close every step of the proof?
+MAT2010-03 Pozitif eğrilik operatörü her boyutta uzay formu zorluyor mu?|Does a positive curvature operator force space forms in all dimensions?
+MAT2010-04 Çeyrek sıkıştırmalı eğrilik egzotik küre olasılığını dışlıyor mu?|Does quarter-pinched curvature rule out exotic sphere structures?
+MAT2010-05 Kritik süzülme ölçek limitinde konformal değişmezlik gösteriyor mu?|Does critical percolation show conformal invariance in the limit?
+MAT2010-06 Rastgele yürüyüş ve eğri akışı aynı kesişim üslerini veriyor mu?|Do planar walks and curve flows share exact crossing exponents?
+MAT2010-09 Asal sayılar kümesi keyfi uzunlukta aritmetik diziler içeriyor mu?|Do the primes contain arbitrarily long arithmetic progressions?
+MAT2010-10 Taşıma uzayında entropi dışbükeyliği sentetik eğrilik tanımlıyor mu?|Does entropy convexity in transport space define synthetic curvature?
+MAT2010-11 Harita boyama teoremi aksiyomlardan başlayarak makineye doğrulandı mı?|Can the map-colouring theorem be machine-checked from axioms?
+MAT2010-12 Asal sayılar teoreminin temel ispatı biçimsel dilde yazılabilir mi?|Can the elementary prime-number proof be fully formalised?
+MAT2020-01 Küre paketleme eşitsizlikleri tam biçimsel çekirdekle denetleniyor mu?|Can sphere-packing inequalities be checked in a formal kernel?
+MAT2020-02 Tek mertebeli sonlu gruplar teoremi makine tarafından doğrulanabilir mi?|Can the odd-order group theorem be verified by a proof assistant?
+MAT2020-03 Gömülü her torusun enerjisi bilinen alt sınırın üstünde mi kalıyor?|Does every embedded torus stay above the conjectured energy bound?
+MAT2020-04 Sekiz boyutta özel kafes en yoğun küre paketlemesini veriyor mu?|Does a special lattice give optimal sphere packing in dimension 8?
+MAT2020-05 Yerel açılımlar tekil stokastik denklemleri iyi konulmuş yapıyor mu?|Do local expansions make singular stochastic PDEs well posed?
+MAT2020-06 Fourier paraçarpımları tekil stokastik denklemleri çözebiliyor mu?|Can Fourier paraproducts resolve singular stochastic PDEs?
+MAT2020-07 Üçte bir düzenlilik eşiğinin altında enerji korumayan akış var mı?|Do energy-dissipating flows exist below the one-third threshold?
+MAT2020-08 Sonlu enerjili viskoz zayıf çözümler her zaman tekil midir?|Are finite-energy viscous weak solutions always unique?
+MAT2020-11 Ayrık gözlemlenebilirler farklı örgülerde evrensel limite iniyor mu?|Do discrete observables converge to one universal limit across lattices?
+MAT2020-12 Düzgün kara delik çözümü doğrusal bozulmalar altında kararlı mı?|Is the static black-hole solution stable under linear perturbations?
+MAT2026-01 Güncel karmaşık bir cebir teoremi sıfır boşlukla derlenebilir mi?|Can a live complex algebra theorem compile with zero proof gaps?
+MAT2026-02 Milyon satırlık biçimsel kütüphane yeni sürüme kırılmadan taşınır mı?|Can a million-line formal library migrate cleanly to a new release?
+MAT2026-03 Yavaş dönen kara delik küçük bozulmalarda kararlı kalıyor mu?|Does a slowly spinning black hole stay stable under small changes?
+MAT2026-04 Sert küre çarpışmalarından uzun zamanlı akışkan yasası çıkıyor mu?|Do fluid laws emerge from colliding spheres over long times?
+MAT2026-06 Her yönde birim doğru içeren üç boyutlu kümenin boyutu üç müdür?|Does every 3D set holding unit segments in all directions have dimension 3?
+MAT2026-08 Köşegen boyama üst sınırında dördün altındaki taban kurulabilir mi?|Can a base strictly below four be proved for diagonal bounds?
+MAT2026-09 Dört boyutlu kritik spin modeli ölçek limitinde etkileşimsiz mi?|Is the critical 4D spin model non-interacting in the scaling limit?
+MAT2026-10 Rastgele arayüz büyümesi genel başlangıçta sabit noktaya gidiyor mu?|Does random interface growth hit a fixed point for general starts?
+MAT2026-11 Uzman yazımı açık problemler yapay akıl yürütmeyi ayırıyor mu?|Do expert unpublished problems separate machine reasoning levels?
+MAT2026-12 Biçimsel geometri ajanı yarışma düzeyinde eksiksiz çözüm kuruyor mu?|Can a formal geometry agent produce complete contest-level proofs?
+MED2000-01 Sistematik literatür değerlendirmesi klinik kararları iyileştiriyor mu?|Does systematic evidence appraisal improve clinical decisions?
+MED2000-03 Düzenli güncellenen derlemeler bilgi gecikmesini azaltıyor mu?|Do regularly updated reviews reduce clinical evidence lag?
+MED2000-05 Belirtece göre hasta seçimi antikor tedavi yanıtını yükseltiyor mu?|Does marker-based selection improve antibody treatment response?
+MED2000-06 Seçici kinaz engellemesi hedef hücreleri güvenle baskılıyor mu?|Does selective kinase blockade suppress target cells safely?
+MED2000-07 Balonla açılan stent yeniden daralma oranlarını düşürüyor mu?|Does a balloon-expanded stent lower vessel restenosis rates?
+MED2000-08 Damar içi yoldan yerleştirilen greft açık cerrahi riskini azaltıyor mu?|Does an intraluminal graft lower the risk of open aortic repair?
+MED2000-09 Kan oksijen farkı insan beynini radyoizotopsuz haritalıyor mu?|Does blood-oxygen contrast map human brain activity without tracers?
+MED2000-10 Tek oturumda birleşik tarama işlev ve anatomiyi hizalıyor mu?|Does a single-session combined scan align function with anatomy?
+MED2000-11 Güvenli işte görev derecesi sağlık gradyanı oluşturuyor mu?|Does job grade create a health gradient even in secure employment?
+MED2000-12 Çok göstergeli değerlendirme sağlık eşitsizliklerini görünür kılıyor mu?|Do multi-indicator metrics reveal hidden health inequalities?
+MED2010-01 İnsan genom taslağı bireysel varyasyon karşılaştırmasını açıyor mu?|Does the human genome draft unlock individual variant comparison?
+MED2010-02 İlaç öncesi genotip taraması ağır aşırı duyarlılığı önlüyor mu?|Does pre-therapy genotype screening prevent severe drug reactions?
+MED2010-03 Hedefli kinaz ilacı erken fazda güvenli yanıt veriyor mu?|Does a targeted kinase drug show safe response in early trials?
+MED2010-04 Tümör mutasyon profili tedaviye dramatik yanıtı öngörüyor mu?|Does a tumour mutation profile predict dramatic drug response?
+MED2010-05 Virüs benzeri parçacık aşısı öncül lezyonları azaltıyor mu?|Does a virus-like particle vaccine reduce precursor lesions?
+MED2010-06 Kamu-özel ortaklığı düşük maliyetli konjuge aşı üretebilir mi?|Can a public-private partnership deliver a low-cost conjugate vaccine?
+MED2010-08 Anonim arama eğilimleri resmi salgın bildirimini öngörüyor mu?|Do anonymous search trends anticipate official outbreak reports?
+MED2010-09 Atipik zatürree kümesinin etkeni yeni bir koronavirüs mü?|Is a novel coronavirus the cause of the atypical pneumonia cluster?
+MED2010-10 Geniş kapsamlı bildirim tüzüğü yeni salgınları erken yakalıyor mu?|Does a broad reporting treaty catch emerging outbreaks earlier?
+MED2010-11 Zorunlu ön kayıt gizli olumsuz klinik deneyleri görünür kılıyor mu?|Does mandatory pre-registration expose unpublished negative trials?
+MED2020-01 Bağışıklık freni blokajı farklı tümörlerde kalıcı yanıt veriyor mu?|Does checkpoint blockade yield durable responses across tumour types?
+MED2020-02 Yeniden yönlendirilen hücreler dirençli lösemide remisyon sağlıyor mu?|Do redirected cells yield remission in refractory leukaemia?
+MED2020-03 Salgın sırasında kümeli halka aşılama koruma kanıtlayabilir mi?|Can clustered ring vaccination prove protection during an outbreak?
+MED2020-04 Sivrisinek kaynaklı virüs doğum kusurlarıyla nedensel bağlı mı?|Is the mosquito-borne virus causally linked to birth defects?
+MED2020-05 Anne kanındaki kısa DNA parçaları kromozom oranını ölçüyor mu?|Do short DNA pieces in maternal blood measure chromosome ratios?
+MED2020-06 Tüm ekzom dizilemesi nadir hastalıklarda tanı oranını yükseltiyor mu?|Does whole-exome sequencing raise diagnosis rates in rare disease?
+MED2020-09 Geniş görüş alanlı tarayıcı tüm vücut kinetiğini tek çekimde alır mı?|Does a long-axis scanner capture whole-body kinetics in one pass?
+MED2020-10 Yüksek alanlı yedi tesla tarama klinik güvenlik sınırında kalıyor mu?|Does seven-tesla scanning stay within clinical safety limits?
+MED2020-11 Açık paylaşılan virüs dizisi uluslararası tanı yarışını hızlandırıyor mu?|Does an openly shared virus genome speed global test development?
+MED2020-12 Lipid nanopartiküllü haberci RNA aşısı faz üçte yüksek koruyor mu?|Does a lipid-nanoparticle mRNA vaccine protect strongly in phase 3?
+MED2026-01 Kısmi koruma sağlayan sıtma aşısı saha ölümlerini azaltıyor mu?|Does a partially protective malaria vaccine cut field mortality?
+MED2026-02 Ön-füzyon sabitli antijen yaşlılarda solunum enfeksiyonunu düşürüyor mu?|Does a stabilised antigen lower respiratory illness in older adults?
+MED2026-03 Çift hormon uyarımı uzun süreli kilo kaybını güvenli sağlıyor mu?|Does dual-hormone agonism sustain safe long-term weight loss?
+MED2026-04 Erken dönem antikor müdahalesi klinik diyabeti geciktirebiliyor mu?|Can early antibody intervention delay clinical diabetes onset?
+MED2026-05 Belirli rektum tümörlerinde tek başına blokaj ameliyatsız yeterli mi?|Is single-agent blockade enough without surgery in selected tumours?
+MED2026-06 Düşük belirteçli tümörler hedefli konjugat tedavisine yanıt veriyor mu?|Do low-marker tumours respond to targeted conjugate therapy?
+MED2026-07 Düzenlenmiş kök hücreler kalıtsal kan hastalığında kalıcı etki verir mi?|Do edited stem cells give lasting relief in inherited blood disease?
+MED2026-08 Kişiye özel baz düzenleyici tek nadir hastada güvenle çalışıyor mu?|Does a bespoke base editor work safely in a single rare patient?
+MED2026-11 Altı ayda bir enjeksiyon günlük hap uyum açığını kapatıyor mu?|Does a twice-yearly injection close the daily-pill adherence gap?
+MED2026-12 Açık dizi bilgisiyle bağımsız yerel mRNA aşısı üretilebilir mi?|Can a local mRNA vaccine be reproduced from open sequence data?
+PHY2000-01 Seyreltik atom buharı soğukta tek bir kuantum durumuna çöküyor mu?|Does dilute atomic vapour condense into one quantum state when cooled?
+PHY2000-02 İki bağımsız atom bulutu kesişince madde dalgası girişimi veriyor mu?|Do two atom clouds show matter-wave interference when overlapped?
+PHY2000-03 Yukarıdan ve aşağıdan gelen nötrinolar yön asimetrisi gösteriyor mu?|Do upward and downward neutrinos show directional asymmetry?
+PHY2000-04 Güneş nötrino akısı düşük enerji eşiğinde de eksik kalıyor mu?|Does the solar neutrino flux stay short at lower energy thresholds?
+PHY2000-06 Uzak süpernova parlaklıkları evrenin yavaşlamadığını mı gösteriyor?|Do distant supernova brightnesses show expansion is not slowing?
+PHY2000-07 Dolaşık foton ölçümü polarizasyon durumunu uzağa aktarabilir mi?|Can entangled-photon measurement transfer a polarisation state afar?
+PHY2000-08 Mantıksal bilgi dokuz birime kodlanınca hata düzeltilebilir mi?|Can errors be corrected when logical data is encoded in nine units?
+PHY2000-09 Kuantum noktasında asimetrik rezonans manyetik alanla kayıyor mu?|Does asymmetric resonance in a quantum dot shift with magnetic field?
+PHY2000-10 Karbon nanotüpler oda sıcaklığında basamaklı iletkenlik veriyor mu?|Do carbon nanotubes show stepwise conductance at room temperature?
+PHY2000-12 Faz kilitli lazer tarağı optik frekansları doğrudan sayabiliyor mu?|Can a phase-locked laser comb count optical frequencies directly?
+PHY2010-02 Tek atomluk karbon tabakada Hall platoları yarım tamsayılı mı?|Are Hall plateaus half-integer in a one-atom-thick carbon sheet?
+PHY2010-03 Güçlü spin-yörünge etkileşimi manyetik alansız kenar akımı verir mi?|Does strong spin-orbit coupling give zero-field edge currents?
+PHY2010-04 Üç boyutlu yalıtkan yüzeyinde tek sayılı Dirac konisi görünüyor mu?|Are odd numbers of Dirac cones seen on 3D insulator surfaces?
+PHY2010-05 İki farklı optik frekans tarağı yüksek hassasiyette örtüşüyor mu?|Do two independent optical frequency combs match to extreme precision?
+PHY2010-07 Tam gökyüzü mikrodalga haritası kozmik yoğunluk oranlarını ayırıyor mu?|Does full-sky microwave mapping separate cosmic density fractions?
+PHY2010-08 Galaksi dağılımında erken plazma ses dalgası izi bulunuyor mu?|Does the galaxy distribution show an early plasma sound-wave peak?
+PHY2010-09 Demir katmanlı bileşikler yüksek sıcaklıkta süperiletken oluyor mu?|Do layered iron compounds turn superconducting at high temperature?
+PHY2010-10 Soğuk fermiyon gazında molekül ile çift geçişi pürüzsüz mü?|Is the crossover from molecules to pairs smooth in cold fermions?
+PHY2010-11 Elmasta tek kusur spini oda sıcaklığında manyetik alan ölçüyor mu?|Does a single defect spin in diamond sense fields at room temperature?
+PHY2010-12 Sıkıştırılmış ışık dev interferometrede saçılma gürültüsünü düşürüyor mu?|Does squeezed light lower shot noise in large interferometers?
+PHY2020-01 Yüksek enerjili çarpışmada yeni skaler bozon sinyali çıkıyor mu?|Does a new scalar boson signal emerge in high-energy collisions?
+PHY2020-02 Ağır bozunmalarda beş kuarklı rezonans izi görünüyor mu?|Do five-quark resonance peaks appear in heavy-hadron decays?
+PHY2020-04 Kütleçekim dalgası ile gama patlaması aynı olaydan mı geliyor?|Do a gravitational wave and gamma burst come from the same merger?
+PHY2020-06 Galaksi merkezi yakınındaki yıldız göreli kırmızıya kayma gösteriyor mu?|Does a star near the galactic core show gravitational redshift?
+PHY2020-07 Bükülmüş çift karbon katmanında düz bant süperiletkenliği doğuyor mu?|Does flat-band superconductivity appear in twisted bilayer sheets?
+PHY2020-08 Manyetik katkılı ince film sıfır alanda kuantumlu Hall veriyor mu?|Does a magnetically doped film show quantised Hall at zero field?
+PHY2020-09 Sıcaklık korumalı kafes saati sistematik belirsizliği düşürüyor mu?|Does a shielded lattice clock lower total systematic uncertainty?
+PHY2020-10 Yükseklik farkları optik kafes saatleriyle santimetre altında ölçülür mü?|Can optical lattice clocks resolve height gaps below a centimetre?
+PHY2020-11 Büyük fotonik ağ klasik örneklemeyi aşan hızlanma sağlıyor mu?|Does a large photonic network outpace classical sampling?
+PHY2020-12 Helisel dalga kılavuzunda kenar ışığı kusurlardan geri sekiyor mu?|Does edge light scatter back from defects in helical waveguides?
+PHY2026-01 Sığ optik kafes çarpışma kaymalarını daha da azaltabiliyor mu?|Can a shallow optical lattice cut collision shifts even further?
+PHY2026-02 Katı kristaldeki çekirdek geçişi geri besleme döngüsüne kilitleniyor mu?|Can a nuclear transition in crystal lock to a feedback loop?
+PHY2026-03 On yıllık buz dedektörü verisi galaktik nötrino haritası veriyor mu?|Does ten-year ice-detector data resolve a galactic neutrino map?
+PHY2026-05 Gürültülü işlemcide sıfır gürültü ekstrapolasyonu güvenilir mi?|Is zero-noise extrapolation reliable on noisy quantum processors?
+PHY2026-06 Kod mesafesi büyüdükçe mantıksal hata oranı üstel düşüyor mu?|Does logical error drop exponentially as code distance grows?
+PHY2026-07 Hidrit örneğinde bildirilen direnç düşüşü bağımsız tekrarlanıyor mu?|Does the reported hydride resistance drop replicate independently?
+PHY2026-08 Bakır katkılı apatitteki manyetik tepki safsızlıktan mı doğuyor?|Does the magnetic signal in copper apatite come from impurities?
+PHY2026-10 İç kabuk uyarımı temiz attosaniye X-ışını lazer darbesi veriyor mu?|Does inner-shell pumping yield clean attosecond X-ray laser pulses?
+PHY2026-11 Uzun süreli müon ölçümü kuramla arasındaki farkı kapatıyor mu?|Does the final muon measurement close the gap with theory?
+PHY2026-12 Yüksek hassasiyetli yeni kütle ölçümü W bozonu gerilimini çözüyor mu?|Does a new precision mass measurement resolve the W-boson tension?

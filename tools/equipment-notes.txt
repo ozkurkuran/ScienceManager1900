@@ -1,0 +1,132 @@
+180001 Bakır ve çinko katmanları arasındaki tuzlu sıvı, devreden akım geçmesini sağlar.
+180002 Kısa kol, tartım sırasında salınımların daha çabuk durmasına yardımcı olur.
+180003 Köprü dengedeyken bilinmeyen direnç, diğer üç dirençten hesaplanır.
+180004 Küçük akımlar aynayı döndürür. Sapma, uzaktaki ışık lekesinden okunur.
+180005 Alevdeki örnekten gelen ışık, elementlere özgü çizgilere ayrılır.
+180006 Düşük basınçlı tüpte katottan çıkan ışınların yolu incelenir.
+180007 İçbükey yüzey, ışığı dalga boylarına ayırırken aynı zamanda odaklar.
+180008 Objektif, farklı renklerin odakları arasındaki farkı azaltır.
+180009 İki ayrı yol izleyen ışık demetleri yeniden birleşince girişim saçakları oluşur.
+180010 Yer hareketi, yatay sarkacın gövdeye göre konumunu değiştirir.
+180011 Tüpten çıkan X ışınları, farklı dokulardan farklı oranlarda geçer.
+180012 Elektron demetinin ekranda bıraktığı ışıklı nokta elektriksel değişimleri gösterir.
+190001 Yüklü parçacıkların geçtiği yerlerde küçük sıvı damlaları oluşur.
+190002 Alfa parçacıklarının gazda oluşturduğu elektrik darbeleri sayılır.
+190003 Akım taşıyan ince telin manyetik alandaki hareketi kaydedilir.
+190004 Damlacıkların elektrik alanındaki hareketi yüklerini hesaplamaya yarar.
+190005 Yandan aydınlatılan küçük parçacıklar karanlık zeminde ışık noktaları olarak görünür.
+190006 Diyot akımı doğrultur. Triyotta ek bir ızgara akımı denetler.
+190007 Isıtılan katottan yayılan elektronlar hedefe çarptığında X ışınları oluşur.
+190008 Kristalden saçılan X ışınlarının açıları atom düzlemleri arasındaki uzaklığı verir.
+190009 Hava, modelin çevresinden geçtikten sonra tünele geri döner.
+190010 Ağır bir kütle ile zemin arasındaki bağıl hareket büyütülerek kaydedilir.
+190011 Farklı kalınlıklardaki bloklar birleştirilerek referans uzunluk elde edilir.
+190012 Hareketli ayna, hızla değişen elektrik akımını ışıklı bir ize dönüştürür.
+191501 İyonlar kütle ve yük oranlarına göre farklı izler bırakır.
+191502 Hızlı dönüş, çözeltideki parçacıkların çökme hızlarını karşılaştırmayı sağlar.
+191503 Tüpteki gazın iyonlaşması sayılabilir bir elektrik darbesi üretir.
+191504 Elektrotlar kafa derisindeki potansiyel farklarını zamana göre kaydeder.
+191505 Mekanik düzenek, bir eğrinin integralini sürekli olarak izler.
+191506 Birbirine bağlı hesap birimleri birden fazla ara sonucu saklar.
+191507 Düzgün olmayan manyetik alan, atom demetini ayrı izlere böler.
+191508 Kristalden saçılan elektronların açısal dağılımı kırınım desenini verir.
+191509 Saçılan ışığın frekans kayması, moleküler titreşimler hakkında bilgi verir.
+191510 Tüplü voltmetre 300 kHz’e kadar alternatif gerilim ölçer. 1928 kataloğu 160 USD.
+191511 Kuvars titreşimi, düzenli zaman aralıkları üretmek için kullanılır.
+191512 Birden çok sarkacın hareketi karşılaştırılarak denizaltının hareketinden kaynaklanan hata azaltılır.
+193001 Yüklü parçacıklar her turda enerji kazanarak daha geniş bir yörüngeye geçer.
+193002 Hareketli bant, elektrik yükünü yüksek gerilim kubbesine taşır.
+193003 Düzeltici plaka, gökyüzünün geniş bir bölgesini tek karede görüntülemeyi sağlar.
+193004 İnce örnekten geçen elektronlar merceklerle görüntüye dönüştürülür.
+193005 Cam elektrottaki gerilim pH değerine çevrilir. 1935 fiyatı 195 USD.
+193006 Elektrik alanında ilerleyen bileşenlerin sınırları optik olarak izlenir.
+193007 Üç inçlik ekran, gerilimin zamanla değişimini gösterir. Dönem fiyatı 64,95 USD.
+193008 Osilatörün çıkış genliğini bir ampul dengeler. Dönem fiyatı 54,40 USD.
+193009 Manyetik alan iyon demetini 60 derece saptırarak farklı kütleleri ayırır.
+193010 Rezonans boşlukları elektronların enerjisini mikrodalga enerjisine dönüştürür.
+193011 Kuvars prizma, örneğin soğurmasını ölçmek için dalga boyunu seçer. 1941 fiyatı 723 USD.
+193012 Programlanabilir hesap makineleri sayısal işlemleri bir dizi komutla yürütür.
+194601 Tetikleme, tekrarlanan sinyali ekranda sabitler. 1947 çıkış fiyatı 795 USD.
+194602 Dönen örnekteki çökelme optik olarak izlenir. Ek kayıttaki 1947 fiyatı 13.200 USD.
+194603 Manyetik alandaki çekirdeklerin radyo dalgalarına verdiği yanıt ölçülür.
+194604 Örneğin kızılötesi ışığı hangi frekanslarda soğurduğu kaydedilir.
+194605 Kolondan farklı zamanlarda çıkan bileşenler ısıl iletkenlikle saptanır. 1955 liste fiyatı 1.375 USD.
+194606 Beş metre çapındaki ayna, sönük gök cisimlerinden ışık toplar.
+194607 Bilimsel hesaplar için kayan noktalı işlemler donanımda yürütülür.
+194608 Yüklü parçacıklar sıvı içinde kabarcıklardan oluşan izler bırakır.
+194609 Proton demeti hızlandıkça manyetik alan yörüngeyi sabit tutacak şekilde ayarlanır.
+194610 Serbest atomların ışığı soğurma miktarı, element derişimini belirlemeye yarar.
+194611 Kristaldeki ışık parlamaları elektrik darbelerine çevrilir.
+194612 Saatin frekansı sezyum atomlarının enerji düzeyleri arasındaki geçişe göre ayarlanır.
+196101 Proton spektrumu 60 MHz’de kaydedilir. Ek kayıttaki 1961 fiyatı 23.750 USD.
+196102 Gaz karışımında helyumdan neona aktarılan enerji lazer ışığı üretir.
+196103 Programlanmış mekanik kol aynı taşıma hareketini tekrarlar.
+196104 Aynı komut kümesi farklı kapasitelerdeki bilgisayarlarda çalışır.
+196105 Yüzey boyunca gezdirilen elektron demeti, görüntüyü nokta nokta oluşturur.
+196106 Bilgisayar 12 bitlik sözcüklerle işlem yapar. Çıkış fiyatı 18.500 USD.
+196107 Zincirin ucundan sırayla ayrılan amino asitler tanımlanır.
+196108 Basınçlı sıvı, karışımı ayırma kolonundan geçirir.
+196109 Girişim kaydı Fourier dönüşümüyle kızılötesi spektruma çevrilir.
+196110 Işığın her pikselde oluşturduğu yük sırayla okuma devresine taşınır.
+196111 Farklı açılardan alınan X ışını ölçümleri bir kesit görüntüsünde birleştirilir.
+196112 Ters Polonya gösteriminde sayılar işlemden önce girilir. Liste fiyatı 395 USD.
+197601 Vektör işlemleri aynı hesabı bir sayı dizisine uygular.
+197602 Cam pipetle sınırlandırılan küçük bir zar bölgesinden geçen akım ölçülür.
+197603 Manyetik alan gradyanları, sinyalin vücuttaki konumunu kodlar.
+197604 Uç ile yüzey arasındaki tünelleme akımı, atom ölçeğindeki yükseklik farklarına duyarlıdır.
+197605 Yüzeyle etkileşim, ince bir kolun ucunu saptırır.
+197606 Otomatik sıcaklık geçişleri tekrarlanan çevrimlerin zamanlamasını düzenler.
+197607 Lazerle okunan dört renkli sinyal bilgisayara aktarılır. 1986 fiyatı 92.500 USD.
+197608 Zaman alanındaki sinyal, çekirdeklerin rezonans frekanslarına ayrılır.
+197609 Işık, sıvı reçineyi katman katman sertleştirir.
+197610 Ölçüm aygıtları bilgisayardan denetlenir ve veriler grafik olarak izlenir.
+197611 Devre deseni bir plaka üzerine adım adım aktarılır.
+197612 Atmosferin üzerindeki teleskop yeryüzündeki hava hareketlerinden etkilenmez.
+199101 Kılcal kanallardan gelen floresan sinyalleri paralel olarak okunur. | Kılcal DNA analizörü | Capillary DNA analyzer
+199102 Çip üzerindeki noktaların sinyal şiddetleri karşılaştırılır. | DNA mikrodizisi | DNA microarray
+199103 Floresan sinyali her çevrimde kaydedilir. | Gerçek zamanlı PCR sistemi | Real-time PCR system
+199104 Kanın oksijenlenmesine bağlı sinyal değişiklikleri beyin haritasında gösterilir.
+199105 Lazerle soğutulan atom bulutunda ortak kuantum davranışı incelenir.
+199106 Duyarlı yüzeye devre deseni yansıtmak için morötesi ışık kullanılır. | UV litografi sistemi | UV lithography system
+199107 Birlikte hizalanan ayna parçaları büyük bir ışık toplama yüzeyi oluşturur.
+199108 Büyük açıklıklı teleskoplar tek başına veya birlikte gözlem yapabilir.
+199109 Lazer, metal tozunun seçilen bölgelerini birleştirir. | Lazerli metal yazıcı | Laser metal printer
+199110 İyonların uçuş süreleri kütle ve yük oranlarına göre değişir. | Uçuş zamanlı kütle spektrometresi | Time-of-flight mass spectrometer
+199111 X ışınları aynalara çok küçük açılarla çarparak odaklanır.
+199112 Paralel çalışan işlemciler büyük simülasyonların hesap yükünü paylaşır.
+200101 Karşılıklı ilerleyen parçacık demetleri dedektörlerin içinde çarpışır.
+200102 Çok sayıda kısa dizi aynı görüntü alanında okunur. | Optik genom dizileyici | Optical genome sequencer
+200103 Dizinin okunması sırasında oluşan ışık sinyalleri kaydedilir. | Işık algılamalı dizileyici | Luminescence sequencer
+200104 Elektrik alanında tutulan iyonların salınım frekansları ölçülür. | İyon tuzaklı kütle spektrometresi | Ion trap mass spectrometer
+200105 Dondurulmuş örnek elektron demetiyle görüntülenir. | Kriyo-elektron mikroskobu | Cryo-electron microscope
+200106 Mercek ile yüzey arasındaki sıvı, daha ince desenlerin aktarılmasını sağlar. | Daldırmalı litografi sistemi | Immersion lithography system
+200107 Grafik işlemci aynı işlemi çok sayıda veri üzerinde eş zamanlı yürütür. | Paralel hesaplama kartı | Parallel computing card
+200108 Yıldız parlaklığındaki düzenli düşüşler gezegen geçişlerine işaret edebilir.
+200109 Metal katmanlar lazer veya elektron demetiyle işlenir. | Metal toz yatağı yazıcısı | Metal powder bed printer
+200110 Süperiletken devrede iki enerji düzeyi bir kuantum biti olarak kullanılır.
+200111 Şamandıra yüzeye çıkarken farklı derinliklerdeki su özelliklerini kaydeder.
+200112 Kızılötesi ölçümler renkli görüntüyle eşleştirilir. Kasım 2010 çıkış fiyatı 149,99 USD. | Hareket izleme derinlik kamerası | Motion tracking depth camera
+201101 Aynalar aşırı morötesi ışığı devre desenine odaklar. | EUV litografi sistemi | EUV lithography system
+201102 Küçük bir gözenekten geçen molekül elektrik akımını değiştirir. | Taşınabilir nanogözenek dizileyici | Portable nanopore sequencer
+201103 Farklı akış hücreleri tek çalışmada okunabilen veri miktarını değiştirir. Mart 2017 liste fiyatı 985.000 USD. | Yüksek kapasiteli dizileyici | High-throughput sequencer
+201104 Birbirine dik iki koldaki ışık yollarının çok küçük uzunluk farkları ölçülür.
+201105 Uzak radyo teleskoplarının kayıtları birleştirilerek açısal çözünürlük artırılır.
+201106 Birbirine bağlı grafik işlemciler model eğitiminin hesap yükünü paylaşır. | Derin öğrenme sunucusu | Deep learning server
+201107 Bu kayıt matris işlemlerine ayrılmış donanımı ve kuantum devrelerini kapsar. | Matris ve kuantum işlemcileri | Matrix and quantum processors
+201108 Algılayıcı, elektronları önce ışığa dönüştürmeden kaydeder. | Doğrudan elektron dedektörü | Direct electron detector
+201109 Ölçümlere eklenen barkodlar tek tek hücreleri ayırt etmeyi sağlar. | Tek hücre analiz sistemi | Single-cell analysis system
+201110 Farklı zamanlarda ölçülen yıldız konumları uzaklık ve hareket hesaplarında kullanılır.
+201111 Buzun içine yerleştirilen algılayıcılar parçacık etkileşimlerinden gelen ışığı toplar.
+201112 Helyum izotoplarının karışması deney bölmesini mutlak sıfıra yakın sıcaklıklara soğutur. | Seyreltme soğutucusu | Dilution refrigerator
+202101 Bölümlü ana ayna, kızılötesi ışığı bilimsel aygıtlara yönlendirir.
+202102 Daha yüksek sayısal açıklık, birbirine yakın çizgilerin ayırt edilmesini sağlar. | Yüksek açıklıklı EUV sistemi | High-NA EUV system
+202103 Birden çok hızlandırıcı büyük matrisler üzerinde birlikte çalışır. | Yapay zekâ hızlandırıcı kümesi | AI accelerator cluster
+202104 İki akış hücresiyle tek çalışmanın veri çıktısı 16 terabaza ulaşabilir. Liste fiyatı 1.250.000 USD. | Çift akış hücreli dizileyici | Dual flow cell sequencer
+202105 Dört hücre paralel çalışır ve uzun okumalar yerleşik işlemcide değerlendirilir. Liste fiyatı 779.000 USD. | Uzun okuma dizileyicisi | Long-read sequencer
+202106 Farklı kütle analizörleri aynı sistemde tamamlayıcı ölçümler yapar. | Hibrit kütle spektrometresi | Hybrid mass spectrometer
+202107 Hesap düğümleri büyük bilimsel modelleri paralel olarak çözer.
+202108 Süperiletken kübitlerle hata düzeltme deneyleri yürütülür. | Süperiletken kuantum işlemci | Superconducting quantum processor
+202109 Robotik düzenek, malzeme deneylerinin sonuçlarını bir sonraki deneyin seçimine aktarır.
+202110 Galaksilerin biçimleri ve uzaklıkları evrenin büyük ölçekli yapısını incelemeye yarar.
+202111 Aynı gökyüzü alanları tekrar görüntülenerek değişen ve hareket eden kaynaklar aranır.
+202112 Manyetik alanlar, yüksek sıcaklıktaki plazmayı deney odasında tutar.

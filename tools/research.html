@@ -1,0 +1,64 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>ScienceManager1900 • Araştırma incelemesi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e9;color:#143044;font:15px/1.55 system-ui}header{background:#143044;color:#fff7e6;padding:20px 5%}main{width:90%;max-width:1300px;margin:auto}h1,h2{font-family:Georgia;margin:6px 0}small{color:#a85524}header small{color:#ffc793;letter-spacing:1px}details,article{background:#fffdf7;border:1px solid #dccfb9;padding:14px;margin:10px 0;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:bold}input,select,button{font:inherit;color:inherit;background:white;border:1px solid #b8ada0;border-radius:5px;padding:9px;max-width:100%}input{flex:1;min-width:200px}section{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}dt{color:#974821;font-weight:600}dd{margin:0 0 10px}button{cursor:pointer}code{font-size:12px}.bad{color:#a33d24}
+</style>
+<header><small>SCIENCEMANAGER1900 · YEREL İNCELEME</small><h1>Araştırma envanteri</h1><div id="stats"></div></header>
+<main><p>Bu kayıtlar tarihsel doğrulama bekliyor. Oyun puanları ve haber taslakları kurgusaldır. Kaynak kodu yalnız kendi dosyası içinde geçerlidir.</p>
+<details><summary>Dönem kapsamı ve eksikler</summary><div id="gaps"></div></details>
+<details><summary>İnceleme gerektiren dosyalar ve kopyalar</summary><div id="alerts"></div></details>
+<section><select aria-label="Dönem" id="scope"><option value="">Tüm dönemler</option></select><select aria-label="Durum" id="status"><option value="">Tüm durumlar</option><option value="pending">İnceleme bekliyor</option><option value="quarantine">Karantina</option></select><select aria-label="Tür" id="kind"><option value="">Tüm kayıtlar</option></select><input type="search" aria-label="Ara" id="query" placeholder="Ad, kimlik, kurum, anahtar kelime"></section>
+<p id="count"></p><div id="list"></div><button id="more">Daha fazla göster</button></main>
+<script>
+const db=__DATA__;
+const by=id=>document.getElementById(id)
+const put=(parent,tag,value)=>{const e=document.createElement(tag);e.textContent=value;parent.append(e);return e}
+const files=new Map(db.reports.map(r=>[r.digest,r]))
+const types={history:'Ana kayıt',knowledge:'Bilgi ağı',environment:'Dönem ortamı',balance:'Oyun puanları',news:'Haber taslağı',bibliography:'Kaynakça',topic:'Ek konu',discoveries:'Eski keşif kaydı',dependencies:'Bağımlılık',scientists:'Bilim insanı',instruments:'Cihaz',publications:'Yayın',journals:'Dergi',institutions:'Kurum',archive_device:'Arşiv cihazı',archive_journal:'Arşiv dergisi',archive_person:'Arşiv kişisi'}
+const state=s=>s==='pending'?'İnceleme bekliyor':'Karantina'
+by('stats').textContent=db.files+' dosya · '+db.unique+' farklı içerik · '+db.periods+' / '+db.expected+' dönem · '+db.entries.length+' kayıt satırı'
+put(by('gaps'),'p','Teslimi bulunmayan dönemler · '+db.missing.join(', '))
+put(by('alerts'),'p','Birden çok raporu olan dönemler · '+Object.keys(db.conflicts).join(', '))
+for(const r of db.reports)if(r.files.length>1||r.issues.length||db.conflicts[r.scope]){
+ const item=put(by('alerts'),'article','')
+ put(item,'b',r.files.join(' / '));put(item,'div',r.scope+' · '+state(r.status));put(item,'code',r.digest)
+ for(const issue of r.issues)put(item,'div',issue).className='bad'
+}
+for(const key of ['scope','kind']){
+ const values=key==='scope'?db.reports.map(r=>r.scope):db.entries.map(e=>e.kind)
+ for(const v of [...new Set(values)].sort())put(by(key),'option',types[v]||v).value=v
+}
+by('kind').value='history'
+const lower=s=>s.toLocaleLowerCase('tr').replaceAll('ı','i')
+let rows=[],shown=0
+function render(){
+ const list=by('list')
+ for(const e of rows.slice(shown,shown+40)){
+ const f=files.get(e.digest),v=e.body
+ const item=put(list,'details','')
+ put(item,'summary',e.id+' · '+(v.label||v.title||v.name_tr||v.headline||types[e.kind]||e.kind))
+ put(item,'small',state(f.status)+' · '+f.files[0]+' · Satır '+e.line)
+ put(item,'div',f.digest)
+ const dl=put(item,'dl','')
+ for(const [key,val] of Object.entries(v)){
+ put(dl,'dt',key)
+ put(dl,'dd',key==='scores'?val.map((n,i)=>db.fields[i]+' '+n).join(' · '):typeof val==='string'?val:JSON.stringify(val))
+ }
+ for(const src of e.refs)put(item,'p',src)
+ if(e.kind==='history'){
+ const button=put(item,'button','İlişkili kayıtları incele')
+ button.onclick=()=>{by('kind').value='';by('query').value=e.id;by('scope').value=f.scope;search()}
+ }
+ }
+ shown+=40;by('more').hidden=shown>=rows.length
+}
+function search(){
+ const term=lower(by('query').value)
+ rows=db.entries.filter(e=>{const r=files.get(e.digest);return (!by('kind').value||e.kind===by('kind').value)&&(!by('status').value||r.status===by('status').value)&&(!by('scope').value||r.scope===by('scope').value)&&(!term||lower(JSON.stringify(e)).includes(term))})
+ by('count').textContent=rows.length+' satır · Aynı kimlikli farklı teslimler ayrı gösterilir.'
+ by('list').replaceChildren();shown=0;render()
+}
+for(const id of ['query','kind','scope','status'])by(id).oninput=search
+by('more').onclick=render;search()
+</script></html>

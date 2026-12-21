@@ -1,0 +1,18 @@
+[
+  {"id": "EDU-01", "title": "Humboldt araştırma-eğitim modelinin küreselleşmesi|Humboldt model of teaching and research", "year": 1876, "fields": ["PHY", "MAT", "BIO", "CHE", "MED"], "speed": 55, "quality": 85, "cost": 70},
+  {"id": "EDU-02", "title": "Flexner Raporu ve tıp eğitiminin standartlaşması|Flexner Report and medical education", "year": 1910, "fields": ["MED"], "speed": 35, "quality": 90, "cost": 75},
+  {"id": "EDU-03", "title": "AAUP bildirgeleri, akademik özgürlük ve tenure|AAUP statements and tenure", "year": 1915, "fields": ["PHY", "MAT", "BIO", "CHE", "MED"], "speed": 40, "quality": 75, "cost": 60},
+  {"id": "EDU-04", "title": "PhD/DPhil doktora derecesinin standartlaşması|Standardisation of the doctorate", "year": 1900, "fields": ["PHY", "MAT", "BIO", "CHE", "MED"], "speed": 60, "quality": 82, "cost": 55},
+  {"id": "EDU-05", "title": "Kadınların araştırma üniversitelerine tam kabulü|Women’s admission to research universities", "year": 1920, "fields": ["PHY", "MAT", "BIO", "CHE", "MED"], "speed": 72, "quality": 80, "cost": 40},
+  {"id": "EDU-06", "title": "1933 Türkiye Üniversite Reformu|Turkish university reform", "year": 1933, "fields": ["PHY", "MAT", "BIO", "CHE", "MED"], "speed": 50, "quality": 78, "cost": 80},
+  {"id": "EDU-07", "title": "G.I. Bill (Askerlerin Yeniden Uyum Yasası)|GI Bill", "year": 1944, "fields": ["PHY", "MAT", "BIO", "CHE", "MED"], "speed": 88, "quality": 58, "cost": 85},
+  {"id": "EDU-08", "title": "Doktora sonrası (postdoc) sisteminin kurumsallaşması|Postdoctoral appointments", "year": 1950, "fields": ["PHY", "MAT", "BIO", "CHE", "MED"], "speed": 75, "quality": 74, "cost": 45},
+  {"id": "EDU-09", "title": "Ulusal Savunma Eğitim Yasası (NDEA) ve STEM dalgası|National Defense Education Act and STEM", "year": 1958, "fields": ["PHY", "MAT", "BIO", "CHE"], "speed": 84, "quality": 76, "cost": 82},
+  {"id": "EDU-10", "title": "Lisansüstü burs, mentorluk ve laboratuvar çıraklığı|Graduate fellowships and mentoring", "year": 1952, "fields": ["PHY", "MAT", "BIO", "CHE", "MED"], "speed": 58, "quality": 88, "cost": 62},
+  {"id": "EDU-11", "title": "Bologna Süreci ve Avrupa Yükseköğretim Alanı|Bologna Process", "year": 1999, "fields": ["PHY", "MAT", "BIO", "CHE", "MED"], "speed": 76, "quality": 70, "cost": 48},
+  {"id": "EDU-12", "title": "MIT OpenCourseWare ve açık eğitim kaynakları|MIT OpenCourseWare", "year": 2001, "fields": ["PHY", "MAT", "BIO", "CHE", "MED"], "speed": 82, "quality": 62, "cost": 25},
+  {"id": "EDU-13", "title": "Uluslararası öğrenci hareketliliği ve beyin göçü|International student mobility", "year": 2000, "fields": ["PHY", "MAT", "BIO", "CHE", "MED"], "speed": 80, "quality": 78, "cost": 65},
+  {"id": "EDU-14", "title": "MOOC patlaması (Coursera, edX ve Udacity)|Massive open online courses", "year": 2012, "fields": ["PHY", "MAT", "BIO", "CHE", "MED"], "speed": 92, "quality": 45, "cost": 30},
+  {"id": "EDU-15", "title": "Akademik kariyer krizi, geçici sözleşme ve açık bilim eğitimi|Short-term contracts and open science training", "year": 2010, "fields": ["PHY", "MAT", "BIO", "CHE", "MED"], "speed": 64, "quality": 72, "cost": 35},
+  {"id": "EDU-16", "title": "Üretken yapay zekânın eğitim ve araştırma becerilerine etkisi|Generative AI in education", "year": 2022, "fields": ["PHY", "MAT", "BIO", "CHE", "MED"], "speed": 95, "quality": 68, "cost": 50}
+]

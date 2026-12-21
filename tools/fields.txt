@@ -1,0 +1,313 @@
+# Fictional, concept-level titles for the 17 expansion fields.
+# One line per topic: report record ID, then "Türkçe|English". No names of people, firms or missions.
+AST-1900-1914-02 Yıldız tayfı ve parlaklık|Stellar spectra and luminosity
+AST-1900-1914-04 Değişen yıldızların dönemi|Periods of variable stars
+AST-1915-1929-01 Işığın kütleçekimle sapması|Light bent by gravity
+AST-1915-1929-06 Uzak bulutsuların kaçışı|Receding nebulae
+AST-1930-1945-04 Yıldızların enerji döngüsü|The stellar energy cycle
+AST-1930-1945-12 Genişleyen evren modelleri|Expanding universe models
+AST-1946-1960-06 Yıldızlarda ağır elementler|Heavy elements in stars
+AST-1946-1960-07 Sıcak başlangıç öngörüsü|A hot beginning predicted
+AST-1961-1975-03 Gökyüzünün fazla anten ısısı|Excess sky temperature
+AST-1961-1975-04 Kalıntı ışıma yorumu|Relic radiation reading
+AST-1976-1990-06 Süpernovadan nötrino çakması|Neutrino burst from a supernova
+AST-1976-1990-08 İkili pulsar ile kütleçekim testi|A binary pulsar gravity test
+AST-1991-2000-01 Arka plan ışımasında dalgalanma|Ripples in the background glow
+AST-1991-2000-05 İvmelenen genişleme|Accelerating expansion
+AST-2001-2010-01 Tüm gökyüzü ışıma haritası|An all-sky radiation map
+AST-2001-2010-05 Geçiş yapan ötegezegenler|Transiting exoplanets
+AST-2011-2020-01 Kütleçekim dalgası sinyali|A gravitational-wave signal
+AST-2011-2020-04 Çok habercili birleşme|A multi-messenger merger
+AST-2021-2026-05 Galaksi merkezinin gölgesi|Shadow of the galactic centre
+AST-2021-2026-10 Değişen karanlık enerji|Evolving dark energy
+GEO-1900-1914-02 Kayaçlarda radyoaktif saat|Radioactive clocks in rock
+GEO-1900-1914-07 Çekirdek ile manto sınırı|The core–mantle boundary
+GEO-1915-1929-03 Sayısal hava tahmini|Numerical weather forecasting
+GEO-1915-1929-12 Kıtaların kayması|Drifting continents
+GEO-1930-1945-03 Katı iç çekirdek|A solid inner core
+GEO-1930-1945-05 Gezegen ölçekli atmosfer dalgaları|Planetary atmospheric waves
+GEO-1946-1960-03 Karbonla yaş tayini|Carbon age dating
+GEO-1946-1960-10 Havadaki karbon dioksit eğrisi|The airborne carbon dioxide curve
+GEO-1961-1975-04 Küre üzerinde levhalar|Plates on a sphere
+GEO-1961-1975-10 Karbon dioksit ve ısı dengesi|Carbon dioxide and heat balance
+GEO-1976-1990-03 Kutupta ozon kaybı|Polar ozone loss
+GEO-1976-1990-04 Kutup bulutlarının kimyası|Polar cloud chemistry
+GEO-1991-2000-02 Çarpma kayaçlarının yaşı|Dating impact rocks
+GEO-1991-2000-03 Buz çekirdeğinde iklim sıçramaları|Climate jumps in ice cores
+GEO-2001-2010-01 Uydudan kütle değişimi|Mass change seen from orbit
+GEO-2001-2010-06 Uzun buz çekirdeği kaydı|A long ice-core record
+GEO-2011-2020-01 Deniz tabanının yer değiştirmesi|Seafloor displacement
+GEO-2011-2020-02 Fay zonunda sürtünme|Friction in a fault zone
+GEO-2021-2026-06 Çift frekanslı radar uydusu|A dual-frequency radar satellite
+GEO-2021-2026-08 Okyanus dolaşımında erken uyarı|Early warning in ocean circulation
+EEE-1900-1914-01 Termiyonik valf|Thermionic valve
+EEE-1900-1914-06 Havada korona boşalması|Corona discharge in air
+EEE-1915-1929-09 Simetrik bileşenler|Symmetrical components
+EEE-1915-1929-11 Geri beslemeli yükselteç|Feedback amplifier
+EEE-1930-1945-11 Silikonda eklem ve ışık akımı|A silicon junction and photocurrent
+EEE-1930-1945-12 Elektronik şifre çözücü|An electronic code breaker
+EEE-1946-1960-01 Katı hal yükselteci|Solid-state amplifier
+EEE-1946-1960-03 Bilginin ölçüsü|Measuring information
+EEE-1961-1975-08 Oda sıcaklığında yarı iletken lazer|Room-temperature semiconductor laser
+EEE-1961-1975-12 Paket anahtarlamalı ağ|Packet-switched network
+EEE-1976-1990-01 Çok büyük ölçekli devre tasarımı|Very-large-scale circuit design
+EEE-1976-1990-05 Fiber içinde yükseltme|Amplification inside fibre
+EEE-1991-2000-01 Yinelemeli çözülen kodlar|Iteratively decoded codes
+EEE-1991-2000-02 Seyrek eşlikli kodlar|Sparse parity codes
+EEE-2001-2010-03 Yüksek dielektrikli kapı|High-dielectric gate
+EEE-2001-2010-04 Yüzgeç biçimli transistör|Fin-shaped transistor
+EEE-2011-2020-02 Aşırı morötesi baskı|Extreme ultraviolet printing
+EEE-2011-2020-12 Sinir benzeri hızlandırıcı çip|Neuromorphic accelerator chip
+EEE-2021-2026-10 Uzun hatta kuantum anahtar|Quantum keys over long fibre
+EEE-2021-2026-11 Çok geniş bant aralıklı güç yongası|Ultra-wide-bandgap power chip
+MEC-1900-1914-07 Sınır tabakası|The boundary layer
+MEC-1900-1914-10 Nemli havanın hesabı|Moist air calculation
+MEC-1915-1929-05 Türbülanslı sürtünme|Turbulent friction
+MEC-1915-1929-06 Kanadın kaldırma çizgisi|Wing lifting line
+MEC-1930-1945-03 Geri beslemede kararlılık|Stability under feedback
+MEC-1930-1945-08 Ok açılı kanat|Swept wing
+MEC-1946-1960-05 Yapılarda enerji teoremleri|Energy theorems for structures
+MEC-1946-1960-06 Rijitlik matrisi|The stiffness matrix
+MEC-1961-1975-08 Serbest yüzeyli akış hesabı|Free-surface flow computation
+MEC-1961-1975-11 Yorulma çatlağının ilerlemesi|Fatigue crack growth
+MEC-1976-1990-05 Işıkla katman katman üretim|Layer-by-layer light curing
+MEC-1976-1990-12 Elmas uçla hassas tornalama|Diamond-tool precision turning
+MEC-1991-2000-05 Endüstriyel türbülans modelleri|Industrial turbulence models
+MEC-1991-2000-06 Akışkan ile yapının etkileşimi|Fluid–structure interaction
+MEC-2001-2010-03 Dinamik yürüyen robotlar|Dynamic walking robots
+MEC-2001-2010-07 Dişli fanlı motor|Geared fan engine
+MEC-2011-2020-06 Yumuşak eyleyiciler|Soft actuators
+MEC-2011-2020-07 İtkiyle dikey iniş|Propulsive vertical landing
+MEC-2021-2026-02 Çok malzemeli lazer eritme|Multi-material laser fusion
+MEC-2021-2026-11 Fizik bilgili sinir ağları|Physics-informed neural networks
+MSE-1900-1914-07 Kristalde X ışını girişimi|X-ray interference in crystals
+MSE-1900-1914-08 Kristal düzlemlerinden yansıma|Reflection from crystal planes
+MSE-1915-1929-01 Uzun zincirli moleküller|Long-chain molecules
+MSE-1915-1929-03 Katılarda kırılma enerjisi|Fracture energy in solids
+MSE-1930-1945-03 Kenar dislokasyonu|Edge dislocation
+MSE-1930-1945-04 Plastik şekil değişimi|Plastic deformation
+MSE-1946-1960-07 Tane boyutu ve dayanım|Grain size and strength
+MSE-1946-1960-08 Faz ayrışması|Phase separation
+MSE-1961-1975-08 Dönüşümle toklaşan seramik|Transformation-toughened ceramic
+MSE-1961-1975-11 Kemiğe bağlanan cam|Bone-bonding glass
+MSE-1976-1990-03 Seramikte süperiletkenlik|Superconductivity in a ceramic
+MSE-1976-1990-04 Sıvı azot üstünde süperiletken|Superconductor above liquid nitrogen
+MSE-1991-2000-01 Karbon tüpler|Carbon tubes
+MSE-1991-2000-06 Fosforesan ışık yayan katman|Phosphorescent light-emitting layer
+MSE-2001-2010-01 Tek atom kalınlığında karbon|Single-atom-thick carbon
+MSE-2001-2010-09 Negatif kırılma|Negative refraction
+MSE-2011-2020-02 Bükülmüş katmanlarda süperiletkenlik|Superconductivity in twisted layers
+MSE-2011-2020-03 Perovskit güneş hücresi|Perovskite solar cell
+MSE-2021-2026-01 Otonom malzeme keşfi|Autonomous materials discovery
+MSE-2021-2026-04 Altermanyetik spin ayrışması|Altermagnetic spin splitting
+CSE-1900-1914-05 Çözülebilirlik soruları|Questions of decidability
+CSE-1900-1914-08 Biçimsel mantık sistemi|A formal logic system
+CSE-1915-1929-05 Karar problemi|The decision problem
+CSE-1915-1929-06 Mantığın tamlığı|Completeness of logic
+CSE-1930-1945-01 Evrensel hesaplama makinesi|A universal computing machine
+CSE-1930-1945-10 Saklı program mimarisi|Stored-program architecture
+CSE-1946-1960-01 İlk saklı programlı bilgisayarlar|Early stored-program computers
+CSE-1946-1960-09 Sonlu durum makineleri|Finite-state machines
+CSE-1961-1975-07 Kanıt aramanın karmaşıklığı|Complexity of proof search
+CSE-1961-1975-08 Problemler arası indirgeme|Reductions between problems
+CSE-1976-1990-04 İndirgenmiş komut kümesi|Reduced instruction set
+CSE-1976-1990-07 Ağlar arası protokol|Internetwork protocol
+CSE-1991-2000-07 Bağlantı tabanlı sıralama|Link-based ranking
+CSE-1991-2000-11 Kuantum algoritmaları|Quantum algorithms
+CSE-2001-2010-02 Dağıtık veri işleme|Distributed data processing
+CSE-2001-2010-04 Grafik işlemcide genel hesaplama|General computing on graphics processors
+CSE-2011-2020-08 Spekülatif yürütme açıkları|Speculative execution flaws
+CSE-2011-2020-11 Kuantum üstünlüğü deneyi|A quantum advantage experiment
+CSE-2021-2026-07 Mantıksal kübit dizileri|Arrays of logical qubits
+CSE-2021-2026-08 Eşik altında hata düzeltme|Error correction below threshold
+AIM-1900-1914-09 Sinir sisteminin bütünleşmesi|Integration in the nervous system
+AIM-1900-1914-11 Sembolik akıl yürütme|Symbolic reasoning
+AIM-1915-1929-03 En yüksek olabilirlik|Maximum likelihood
+AIM-1915-1929-10 Stratejik oyunlar|Games of strategy
+AIM-1930-1945-01 Yapay nöron|The artificial neuron
+AIM-1930-1945-03 Hesaplanabilirlik|Computability
+AIM-1946-1960-01 Taklit oyunu|The imitation game
+AIM-1946-1960-02 Düşünen makineler programı|A thinking-machines programme
+AIM-1961-1975-11 Ters yönde türev alma|Reverse-mode differentiation
+AIM-1961-1975-12 Öğrenmenin kapasitesi|The capacity of learning
+AIM-1976-1990-02 Hatanın geri yayılımı|Error back-propagation
+AIM-1976-1990-08 Olasılıksal akıl yürütme|Probabilistic reasoning
+AIM-1991-2000-05 Uzun kısa süreli bellek|Long short-term memory
+AIM-1991-2000-06 Evrişimli ağlarla tanıma|Recognition with convolutional nets
+AIM-2001-2010-01 Katmanlı ön eğitim|Layer-wise pre-training
+AIM-2001-2010-07 Grafik işlemcide derin öğrenme|Deep learning on graphics processors
+AIM-2011-2020-04 Öz dikkat mimarisi|Self-attention architecture
+AIM-2011-2020-10 Protein yapısı tahmini|Protein structure prediction
+AIM-2021-2026-05 Biyomolekül kompleksleri|Biomolecular complexes
+AIM-2021-2026-06 Bilim için özel modeller|Specialised models for science
+NAN-1900-2026-01 Kolloid parçacıkları görmek|Seeing colloidal particles
+NAN-1900-2026-02 Aşağıda çok yer var|Plenty of room at the bottom
+NAN-1900-2026-03 Nano ölçekte işleme|Nanoscale machining
+NAN-1900-2026-04 Kuantum noktaları|Quantum dots
+NAN-1900-2026-05 Tünelleme mikroskobu|Tunnelling microscope
+NAN-1900-2026-06 Futbol topu biçimli karbon|Football-shaped carbon
+NAN-1900-2026-07 Atomik kuvvetle tarama|Atomic force scanning
+NAN-1900-2026-08 Tek tek atom dizmek|Placing atoms one by one
+NAN-1900-2026-09 Sarmal karbon tüpler|Helical carbon tubes
+NAN-1900-2026-10 Kaplı lipozom ilaç|Coated liposome drug
+NAN-1900-2026-11 Ulusal nano program|A national nanoscience programme
+NAN-1900-2026-12 Atom kalınlığında film|Atom-thin films
+NAN-1900-2026-13 DNA ile katlanan biçimler|Shapes folded from DNA
+NAN-1900-2026-14 İki boyutlu karbürler|Two-dimensional carbides
+NAN-1900-2026-15 Nanometre ölçekli baskı|Nanometre-scale printing
+NAN-1900-2026-16 Lipit nanoparçacık taşıyıcı|Lipid nanoparticle carrier
+NAN-1900-2026-17 Nano tabakalı transistör|Nanosheet transistor
+NAN-1900-2026-18 Otonom nanomalzeme laboratuvarı|Autonomous nanomaterials lab
+ENE-1900-2026-01 Buhar türbini ve şebeke|Steam turbine and grid
+ENE-1900-2026-02 Büyük ölçekli hidroelektrik|Large-scale hydropower
+ENE-1900-2026-03 Kontrollü zincir tepkimesi|A controlled chain reaction
+ENE-1900-2026-04 Şebekeye bağlı reaktör|A grid-connected reactor
+ENE-1900-2026-05 Silikon fotopil|Silicon photocell
+ENE-1900-2026-06 Güneş hücresinin verim sınırı|Solar cell efficiency limit
+ENE-1900-2026-07 Uzay için yakıt hücresi|Fuel cells for space
+ENE-1900-2026-08 Kombine çevrim|Combined cycle
+ENE-1900-2026-09 Ara katmanlı pil kimyası|Intercalation battery chemistry
+ENE-1900-2026-10 Açık deniz rüzgârı|Offshore wind
+ENE-1900-2026-11 Arka yüzü pasifleşmiş hücre|Rear-passivated cell
+ENE-1900-2026-12 Fosfat katotlu pil|Phosphate-cathode battery
+ENE-1900-2026-13 Perovskit ve tandem hücre|Perovskite and tandem cells
+ENE-1900-2026-14 Şebeke bataryası ve doğru akım hattı|Grid batteries and DC links
+ENE-1900-2026-15 Füzyon ateşlemesi|Fusion ignition
+ENE-1900-2026-16 Katı elektrolit ve sodyum pili|Solid electrolytes and sodium cells
+ENE-1900-2026-18 Veri merkezlerinin enerjisi|Energy for data centres
+BME-1900-2026-01 Kalbin elektrik kaydı|Recording the heart's electricity
+BME-1900-2026-02 Negatif basınçlı solunum|Negative-pressure breathing
+BME-1900-2026-03 Dönen tamburlu yapay böbrek|Rotating-drum artificial kidney
+BME-1900-2026-05 Oksijen ve glikoz elektrodu|Oxygen and glucose electrode
+BME-1900-2026-06 Vücut içi kalp pili|Implanted pacemaker
+BME-1900-2026-07 Düşük sürtünmeli kalça eklemi|Low-friction hip joint
+BME-1900-2026-08 Biyoaktif seramik|Bioactive ceramic
+BME-1900-2026-09 Kesitsel tarama|Cross-sectional scanning
+BME-1900-2026-10 Manyetik rezonansla görüntü|Imaging by magnetic resonance
+BME-1900-2026-11 Nabızdan oksijen ölçümü|Oxygen measured from the pulse
+BME-1900-2026-12 Çok kanallı işitme implantı|Multichannel hearing implant
+BME-1900-2026-13 Tam yapay kalp|Total artificial heart
+BME-1900-2026-14 Doku mühendisliği|Tissue engineering
+BME-1900-2026-17 Beyin-bilgisayar arayüzü|Brain–computer interface
+BME-1900-2026-18 Giyilebilir klinik algılayıcılar|Wearable clinical sensors
+AGR-1900-2026-01 Melez gücü|Hybrid vigour
+AGR-1900-2026-02 Havadan amonyak|Ammonia from air
+AGR-1900-2026-03 Traktör ve askı sistemi|Tractor and hitch
+AGR-1900-2026-04 Tarla deneylerinin tasarımı|Design of field trials
+AGR-1900-2026-05 Seçici yabancı ot ilacı|Selective herbicide
+AGR-1900-2026-06 Yarı cüce buğday|Semi-dwarf wheat
+AGR-1900-2026-07 Bitki doku kültürü|Plant tissue culture
+AGR-1900-2026-08 Damla sulama|Drip irrigation
+AGR-1900-2026-09 Yüksek verimli pirinç|High-yield rice
+AGR-1900-2026-10 Gen aktarılmış bitkiler|Transgenic plants
+AGR-1900-2026-11 Ticari gen değiştirilmiş ürünler|Commercial modified crops
+AGR-1900-2026-12 Vitaminle zenginleşmiş pirinç|Vitamin-enriched rice
+AGR-1900-2026-13 Hassas tarım|Precision agriculture
+AGR-1900-2026-14 Uzaktan bitki fenotipleme|Remote plant phenotyping
+AGR-1900-2026-15 Dikey tarım|Vertical farming
+AGR-1900-2026-16 Genom düzenlenmiş ürünler|Genome-edited crops
+AGR-1900-2026-17 Azot bağlayan mikroplar|Nitrogen-fixing microbes
+ENV-1900-2026-01 Ekosistem kavramı|The ecosystem concept
+ENV-1900-2026-02 Karbon dioksit ve ısınma|Carbon dioxide and warming
+ENV-1900-2026-03 Büyük kent sisi|A great city smog
+ENV-1900-2026-04 Sürekli atmosfer izleme|Continuous atmospheric monitoring
+ENV-1900-2026-05 Böcek ilacının ekolojik izi|Ecological trace of pesticides
+ENV-1900-2026-06 Işınım ve taşınım modeli|Radiation–convection model
+ENV-1900-2026-07 Asit yağmuru|Acid rain
+ENV-1900-2026-08 Ozonu yıkan gazlar|Ozone-depleting gases
+ENV-1900-2026-09 Ozon deliği|The ozone hole
+ENV-1900-2026-10 Ozonu koruma anlaşması|An ozone protection treaty
+ENV-1900-2026-11 Küresel iklim değerlendirmesi|A global climate assessment
+ENV-1900-2026-12 Buz çekirdeği arşivleri|Ice-core archives
+ENV-1900-2026-13 Okyanus asitlenmesi|Ocean acidification
+ENV-1900-2026-14 Mikroplastikler|Microplastics
+ENV-1900-2026-15 Gezegen sınırları|Planetary boundaries
+ENV-1900-2026-16 Aşırı hava olaylarının atfı|Attributing extreme weather
+ENV-1900-2026-17 Net sıfır ve karbon giderimi|Net zero and carbon removal
+ENV-1900-2026-18 Uydudan metan izleme|Methane tracked from orbit
+NEU-1900-2026-01 Nöron öğretisi|The neuron doctrine
+NEU-1900-2026-02 Sinaps ve refleks|Synapse and reflex
+NEU-1900-2026-03 Kabuğun hücre haritası|A cellular map of the cortex
+NEU-1900-2026-04 Kimyasal sinaptik iletim|Chemical synaptic transmission
+NEU-1900-2026-05 Beyin dalgaları|Brain waves
+NEU-1900-2026-06 Bedenin kabuktaki haritası|The body mapped on the cortex
+NEU-1900-2026-07 Birlikte ateşlenen hücreler|Cells that fire together
+NEU-1900-2026-08 Aksiyon potansiyeli modeli|An action potential model
+NEU-1900-2026-09 Bellek sistemleri|Memory systems
+NEU-1900-2026-10 Görsel alıcı alanlar|Visual receptive fields
+NEU-1900-2026-11 Yer ve ızgara hücreleri|Place and grid cells
+NEU-1900-2026-12 Uzun süreli güçlenme|Long-term potentiation
+NEU-1900-2026-13 Tek kanal kaydı|Single-channel recording
+NEU-1900-2026-14 Kan oksijeniyle beyin görüntüleme|Brain imaging by blood oxygen
+NEU-1900-2026-15 Işıkla sinir denetimi|Controlling neurons with light
+NEU-1900-2026-16 Bağlantı haritası ve organoidler|Connectome and organoids
+NEU-1900-2026-17 Yoğun kayıt ve konuşma protezi|Dense recording and speech prosthesis
+NEU-1900-2026-18 Tam beyin bağlantı haritası|A whole-brain wiring map
+PHA-1900-2026-01 Hedefe yönelik kemoterapi|Targeted chemotherapy
+PHA-1900-2026-02 Pankreas hormonu tedavisi|Pancreatic hormone therapy
+PHA-1900-2026-03 Küften antibiyotik|An antibiotic from mould
+PHA-1900-2026-04 Sülfa ilaçları|Sulfa drugs
+PHA-1900-2026-05 Randomize klinik deney|Randomised clinical trial
+PHA-1900-2026-06 Psikiyatrik ilaçlar|Psychiatric drugs
+PHA-1900-2026-07 Hormonal doğum kontrolü|Hormonal contraception
+PHA-1900-2026-08 İlaç güvenliği reformu|Drug safety reform
+PHA-1900-2026-09 Beta reseptör engelleyiciler|Beta-receptor blockers
+PHA-1900-2026-10 Tek kaynaklı antikorlar|Monoclonal antibodies
+PHA-1900-2026-11 Kolesterol sentezi engelleyiciler|Cholesterol synthesis inhibitors
+PHA-1900-2026-12 Kombine antiviral tedavi|Combination antiviral therapy
+PHA-1900-2026-13 Kinaz hedefli kanser ilacı|Kinase-targeted cancer drug
+PHA-1900-2026-14 Bağışıklık kontrol noktası|Immune checkpoint blockade
+PHA-1900-2026-15 Yeniden programlanan bağışıklık hücreleri|Reprogrammed immune cells
+PHA-1900-2026-16 Mesajcı RNA aşıları|Messenger RNA vaccines
+PHA-1900-2026-17 Bağırsak hormonu benzerleri|Gut hormone analogues
+PHA-1900-2026-18 Yapay zekâ ile ilaç keşfi|AI-assisted drug discovery
+PSY-1900-2026-01 Koşullu refleks|The conditioned reflex
+PSY-1900-2026-02 Zekâ ölçeği|An intelligence scale
+PSY-1900-2026-03 Algıda bütünlük|Wholeness in perception
+PSY-1900-2026-04 Davranışçı program|The behaviourist programme
+PSY-1900-2026-05 Bilişsel gelişim evreleri|Stages of cognitive development
+PSY-1900-2026-06 Gözlenmenin etkisi|The effect of being observed
+PSY-1900-2026-07 Renk-kelime girişimi|Colour–word interference
+PSY-1900-2026-08 Edimsel koşullanma|Operant conditioning
+PSY-1900-2026-09 Kısa süreli belleğin sınırı|The span of short-term memory
+PSY-1900-2026-10 Bağlanma|Attachment
+PSY-1900-2026-11 Gözlemle öğrenme|Learning by observation
+PSY-1900-2026-12 Otoriteye itaat ve araştırma etiği|Obedience and research ethics
+PSY-1900-2026-13 Bilişsel terapi|Cognitive therapy
+PSY-1900-2026-14 Sezgisel yargılar ve önyargılar|Heuristics and biases
+PSY-1900-2026-15 Tanı ölçütlerinin standardı|Standard diagnostic criteria
+PSY-1900-2026-16 Çalışma belleği|Working memory
+PSY-1900-2026-17 Tekrarlanabilirlik krizi|The replication crisis
+PSY-1900-2026-18 Dijital davranış verisi|Digital behavioural data
+AER-1900-2026-01 Kontrollü motorlu uçuş|Controlled powered flight
+AER-1900-2026-02 Roket denklemi|The rocket equation
+AER-1900-2026-03 Kanat yüzeyinde sınır tabaka|Boundary layer on a wing
+AER-1900-2026-04 Sıvı yakıtlı roket|Liquid-fuelled rocket
+AER-1900-2026-05 Basınçlı kabinli yolcu uçağı|Pressurised airliner
+AER-1900-2026-06 Jet itkisi ve ses hızı|Jet thrust and the speed of sound
+AER-1900-2026-07 Yörüngeye ilk uydu|First satellite in orbit
+AER-1900-2026-08 İnsanlı yörünge uçuşu|Crewed orbital flight
+AER-1900-2026-09 Aya insanlı iniş|Crewed lunar landing
+AER-1900-2026-10 Dış gezegenlere sonda|Probes to the outer planets
+AER-1900-2026-11 Yeniden kullanılan uzay aracı|Reusable spaceplane
+AER-1900-2026-12 Yörüngede teleskop|A telescope in orbit
+AER-1900-2026-13 Kalıcı uzay istasyonu|A permanent space station
+AER-1900-2026-14 Gezegen yüzeyinde gezgin|Rovers on another planet
+AER-1900-2026-15 Roketin dikey inişi|Vertical rocket landing
+AER-1900-2026-16 Kızılötesi uzay gözlemevi|Infrared space observatory
+AER-1900-2026-17 Gezegen savunması|Planetary defence
+AER-1900-2026-18 Ağır taşıyıcılar ve ticari yörünge|Heavy lift and commercial orbit
+INS-1900-2026-01 Sicim galvanometresi|String galvanometer
+INS-1900-2026-02 Sis odası|Cloud chamber
+INS-1900-2026-03 Kütle spektrografı|Mass spectrograph
+INS-1900-2026-04 Parçacık sayacı|Particle counter
+INS-1900-2026-05 Elektron mikroskobu|Electron microscope
+INS-1900-2026-06 Elektronik pH ölçer|Electronic pH meter
+INS-1900-2026-09 Atom saati|Atomic clock
+INS-1900-2026-10 Kromatografi|Chromatography
+INS-1900-2026-11 Yük bağlaşımlı görüntü algılayıcı|Charge-coupled image sensor
+INS-1900-2026-12 Uçla yüzey tarama|Probe surface scanning
+INS-1900-2026-15 Yörünge tuzaklı kütle ölçer|Orbital-trap mass analyser
+INS-1900-2026-16 Doğrudan elektron dedektörü|Direct electron detector
+INS-1900-2026-17 Kilometre ölçekli lazer girişimölçer|Kilometre-scale laser interferometer
+INS-1900-2026-18 Optik kafes saatleri|Optical lattice clocks

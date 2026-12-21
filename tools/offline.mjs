@@ -1,0 +1,35 @@
+import { readdirSync, statSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+const dir = "apps/web/dist/";
+function walk(rel) {
+  const out = [];
+  for (const name of readdirSync(join(dir, rel))) {
+    const next = rel + "/" + name;
+    if (statSync(join(dir, next)).isDirectory()) out.push(...walk(next));
+    else out.push("/" + next);
+  }
+  return out;
+}
+const assets = walk("assets");
+const list = ["/", "/index.html", ...assets];
+// The cache name changes with every build because hashed asset names change.
+const name = "sm-" + [...assets].sort().join(",").split("").reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261).toString(36);
+writeFileSync(
+  dir + "sw.js",
+  `
+const cache=${JSON.stringify(name)}
+self.oninstall=e=>e.waitUntil(caches.open(cache).then(c=>c.addAll(${JSON.stringify(list)})).then(()=>self.skipWaiting()))
+self.onactivate=e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('sm-')&&n!==cache).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))
+self.onfetch=e=>{
+  const r=e.request
+  if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return
+  if(r.mode==='navigate'){
+    // Page: network first so a new release is seen at once; the cached page keeps offline play working.
+    e.respondWith(fetch(r).then(res=>{const copy=res.clone();caches.open(cache).then(c=>c.put('/index.html',copy));return res}).catch(()=>caches.open(cache).then(c=>c.match('/index.html'))))
+    return
+  }
+  // Hashed assets never change: cache first.
+  e.respondWith(caches.open(cache).then(async c=>await c.match(r,{ignoreSearch:true,ignoreVary:true})||fetch(r)))
+}
+`,
+);

@@ -1,0 +1,403 @@
+/* Grafik "Yeni araştırma" (TU_A without the tutorial overlay). */
+.graphic .g-paper.g-board[data-desk="new-research"] {
+  padding: 0;
+  gap: 0;
+  min-height: 0;
+  background-color: #3a2618;
+  background-image: none;
+}
+.g-newres {
+  --nr-ink: #141b24;
+  --nr-paper: #fbf6e6;
+  --nr-card: #fffdf6;
+  --nr-line: #d6c9ad;
+  --nr-muted: #5b5346;
+  --nr-blue: #1f4e79;
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr) 400px;
+  gap: 12px;
+  box-sizing: border-box;
+  height: calc(100dvh - var(--head) - var(--rail) - var(--g-tabs-h, 52px));
+  padding: 0 24px 20px;
+  color: var(--nr-ink);
+  font-family: var(--font-sans);
+}
+.graphic .g-board .g-newres label,
+.graphic .g-board .g-newres .g-newres-select {
+  color: var(--nr-ink);
+}
+.graphic .g-board .g-newres .g-newres-select > span {
+  color: var(--nr-muted);
+}
+.g-newres-empty {
+  display: block;
+  height: auto;
+  padding: 24px;
+  color: var(--paper);
+}
+.g-newres > section {
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 6px;
+  background: var(--nr-paper);
+}
+.g-newres .g-eyebrow {
+  margin: 0;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--nr-muted);
+}
+.g-newres-muted {
+  color: var(--nr-muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+/* Offer card on ruled paper. */
+.g-newres > .g-newres-offer {
+  background-color: #fbf3df;
+  background-image: repeating-linear-gradient(0deg, transparent 0 24px, #efe2c2 24px 25px);
+  border: 1px solid #c9b48c;
+}
+.g-newres-offer h1 {
+  margin: 0;
+  font: 600 26px/1.15 var(--font-serif, "Source Serif 4", serif);
+  color: var(--nr-ink);
+}
+.g-newres-hypothesis {
+  margin: 0;
+  font: 400 17px/1.35 var(--font-serif, "Source Serif 4", serif);
+}
+.g-newres-h0,
+.g-newres-pilot {
+  margin: 0;
+  font-size: 12px;
+  color: var(--nr-muted);
+}
+.g-newres-pilot {
+  font-size: 13px;
+  color: var(--nr-ink);
+}
+.g-newres-select {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--nr-muted);
+}
+.g-newres-select select {
+  min-height: 36px;
+  border: 1px solid var(--nr-line);
+  border-radius: 6px;
+  background: var(--nr-card);
+  color: var(--nr-ink);
+  font: inherit;
+  font-size: 13px;
+  padding: 0 8px;
+}
+.g-newres-yield {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+  padding: 10px 12px;
+  background: var(--nr-card);
+  border: 1px solid var(--nr-line);
+  border-radius: 6px;
+}
+.g-newres-yield p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--nr-muted);
+}
+.g-newres .g-newres-yield-value {
+  font-size: 22px;
+  color: var(--nr-ink);
+}
+.g-newres-offer-tools {
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+  font-size: 13px;
+}
+.g-newres-offer-tools .btn {
+  min-height: 40px;
+}
+
+/* Method and device cards. */
+.g-newres fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+.g-newres-devices {
+  margin-top: 6px !important;
+}
+.g-newres-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.g-newres-list {
+  display: grid;
+  gap: 8px;
+}
+.g-newres-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid var(--nr-line);
+  border-radius: 8px;
+  background: var(--nr-card);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.g-newres-card:hover {
+  border-color: #9fb3c8;
+}
+.g-newres-card[data-on] {
+  border: 2px solid var(--nr-blue);
+  padding: 9px 11px;
+  background: #eef3f8;
+}
+.g-newres-card:focus-within {
+  outline: 3px solid #e2b866;
+  outline-offset: 2px;
+}
+.g-newres-card input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--nr-blue);
+  flex: none;
+}
+.g-newres-card-head {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.g-newres-card-head b,
+.g-newres-device-text b {
+  font-size: 14px;
+}
+.g-newres-factor {
+  font-size: 11px;
+}
+.g-newres-device {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+.g-newres-sprite {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: #1b2430;
+  border-radius: 4px;
+}
+.g-newres-sprite canvas {
+  image-rendering: auto;
+}
+.g-newres-device-text {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+.g-newres .compare {
+  font-size: 13px;
+}
+.g-newres .compare summary {
+  cursor: pointer;
+  color: var(--nr-blue);
+  font-weight: 600;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Control panel. */
+.g-newres-control header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.g-newres-control h2 {
+  margin: 0;
+  font: 600 20px var(--font-serif, "Source Serif 4", serif);
+  color: var(--nr-ink);
+}
+.g-newres-lead {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid var(--nr-line);
+  border-radius: 6px;
+  background: var(--nr-card);
+  font-size: 13px;
+}
+.g-newres-portrait {
+  width: 48px;
+  height: 64px;
+  flex: none;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.g-newres-portrait :is(canvas, img) {
+  image-rendering: auto;
+  max-width: 48px;
+  max-height: 64px;
+}
+.g-newres-rows {
+  margin: 0;
+  display: grid;
+}
+.g-newres-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid #e6dcc4;
+  font-size: 13px;
+}
+.g-newres-rows dt {
+  font-weight: 400;
+}
+.g-newres-rows dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+.g-newres [data-tone="danger"] {
+  color: #9b2c2c;
+}
+.g-newres [data-tone="warn"] {
+  color: #8a5a00;
+}
+.g-newres [data-tone="ok"] {
+  color: #2d5b33;
+}
+.g-newres .issues {
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+}
+.g-newres-actions {
+  margin-top: auto;
+  display: grid;
+  gap: 6px;
+}
+.g-newres-buttons {
+  display: flex;
+  gap: 8px;
+}
+.g-newres-start,
+.g-newres-draft {
+  min-height: 48px;
+  border-radius: 6px;
+  font: 600 15px var(--font-sans);
+  cursor: pointer;
+}
+.g-newres-start {
+  flex: 1;
+  border: 0;
+  background: var(--nr-blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.g-newres-start:hover:enabled {
+  background: #163a5c;
+}
+.g-newres-start:disabled,
+.g-newres-draft:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.g-newres .g-newres-start-runway {
+  display: none;
+  margin: 0;
+  font-size: 12px;
+}
+.g-newres-draft {
+  padding: 0 14px;
+  border: 1px solid #c9bda4;
+  background: var(--nr-card);
+  color: var(--nr-ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+.g-newres-draft:hover:enabled {
+  background: #f4ecd8;
+}
+.g-newres :is(.g-newres-start, .g-newres-draft):focus-visible {
+  outline: 3px solid #e2b866;
+  outline-offset: 2px;
+}
+
+/* Mobile: one column with a fixed start bar above the tab bar. */
+@media (max-width: 900px) {
+  .g-newres {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    padding: 0 10px 150px;
+  }
+  .g-newres > section {
+    overflow: visible;
+    padding: 14px;
+  }
+  .g-newres-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .g-newres-card {
+    min-height: 44px;
+  }
+  .g-newres-actions {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--rail) + env(safe-area-inset-bottom));
+    z-index: 20;
+    padding: 8px 10px;
+    background: var(--nr-paper);
+    border-top: 2px solid #c9b48c;
+    box-shadow: 0 -6px 16px #0004;
+  }
+  .g-newres-actions > p:last-child:not(.g-newres-start-runway) {
+    display: none;
+  }
+  .g-newres .g-newres-start-runway {
+    display: block;
+  }
+  .g-newres-select select,
+  .g-newres-offer-tools .btn {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-newres-card {
+    transition: none;
+  }
+}
+
+/* A topic that already has a project: guide instead of setup + control. */
+.g-newres > .g-newres-started {
+  grid-column: 2 / -1;
+}

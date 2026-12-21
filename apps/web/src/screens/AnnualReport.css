@@ -1,0 +1,72 @@
+.annual-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.annual-year-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.annual-year-picker select {
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 600;
+}
+
+.annual-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.annual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.annual-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.annual-details {
+  margin-top: 8px;
+}
+
+.annual-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.annual-decisions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.annual-decision-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border: 1px solid var(--line, #d6c9ad);
+  border-radius: 8px;
+}

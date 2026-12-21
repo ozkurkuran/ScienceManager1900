@@ -1,0 +1,228 @@
+import { advanceTo } from "./advance";
+import type { Halt } from "./src/game/advance";
+import {
+  createWorld,
+  projectView,
+  researchFields,
+  step,
+  serialize,
+  restore,
+  skippedOnRestore,
+  identity,
+  setDifficulty, setScenario, enableHistory,
+} from "../../packages/engine";
+import releases from "./src/releases.json";
+import { stopReason, crossed, type StopReason } from "./src/game/autosave";
+const version = releases[0].version;
+let w = createWorld(),
+  db: IDBDatabase;
+async function init() {
+  db = await new Promise<IDBDatabase>((resolve, reject) => {
+    const r = indexedDB.open("ScienceManager1900", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("game");
+    r.onsuccess = () => resolve(r.result);
+    r.onerror = reject;
+  });
+  await Promise.all(
+    slots.map(async (_, i) => {
+      const v = await read("slot:" + i);
+      slots[i] = v ? { ...JSON.parse(v), corrupt: !readable(await read("save:" + i)) } : null;
+    }),
+  );
+  const auto = await read("slot:auto");
+  backupSlot = auto ? { ...JSON.parse(auto), corrupt: !readable(await read("auto")) } : null;
+  const current = await read("current");
+  if (current) w = single(current);
+}
+/** Cheap integrity check: a save must parse and carry a pack and its history. */
+function readable(s: string | undefined) {
+  try {
+    const o = JSON.parse(s ?? "");
+    return typeof o?.pack === "string" && (Array.isArray(o.commands) || !!o.snapshot);
+  } catch {
+    return false;
+  }
+}
+function single(s: string) {
+  const world = restore(s);
+  if (world.human !== 1) throw Error();
+  return world;
+}
+function read(key: string) {
+  return new Promise<string>((resolve, reject) => {
+    const r = db.transaction("game").objectStore("game").get(key);
+    r.onsuccess = () => resolve(r.result);
+    r.onerror = reject;
+  });
+}
+function write(last: string) {
+  return new Promise<void>((resolve, reject) => {
+    const t = db.transaction("game", "readwrite"),
+      s = t.objectStore("game");
+    s.put(last, "previous");
+    s.put(serialize(w), "current");
+    t.oncomplete = () => resolve();
+    t.onabort = reject;
+  });
+}
+import type { Slot } from "../../packages/contracts";
+const slots: (Slot | null)[] = Array(10).fill(null);
+let backupSlot: Slot | null = null;
+/** Weeks between automatic backups (0 = off); set by the client's settings. */
+let backupEvery = 13;
+const slotEntry = (name: string): Slot => ({
+  version,
+  name: name.trim().slice(0, 40),
+  t: w.t,
+  science: !!w.science,
+  departments: researchFields(w.labs[0], w.departments),
+  papers: w.papers.filter((p) => !p.a).length,
+  cash: w.labs[0].cash,
+});
+function backup() {
+  const entry = slotEntry("");
+  return new Promise<void>((resolve, reject) => {
+    const tx = db.transaction("game", "readwrite"),
+      store = tx.objectStore("game");
+    store.put(serialize(w), "auto");
+    store.put(JSON.stringify(entry), "slot:auto");
+    tx.oncomplete = () => {
+      backupSlot = entry;
+      resolve();
+    };
+    tx.onabort = reject;
+  });
+}
+async function slotAction(i: number, name: string, remove = false) {
+  const entry = slotEntry(name);
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction("game", "readwrite"),
+      store = tx.objectStore("game");
+    if (remove) {
+      store.delete("save:" + i);
+      store.delete("slot:" + i);
+    } else {
+      store.put(serialize(w), "save:" + i);
+      store.put(JSON.stringify(entry), "slot:" + i);
+    }
+    tx.oncomplete = () => resolve();
+    tx.onabort = reject;
+  });
+  slots[i] = remove ? null : entry;
+}
+let blocked = false;
+let queue = Promise.resolve();
+self.onmessage = ({ data: c }) => {
+  queue = queue.then(async () => {
+    let stop = false,
+      error = false;
+    let halt:Halt|undefined;
+    const reasons = new Set<StopReason>();
+    const last = serialize(w);
+    try {
+      if (
+        ["saveSlot", "loadSlot", "deleteSlot"].includes(c.type) &&
+        (!Number.isInteger(c.i) || c.i < 0 || c.i >= 10)
+      )
+        throw Error("Slot");
+      if (
+        blocked &&
+        !["export", "undo", "new", "import", "loadSlot", "loadAuto", "config"].includes(c.type)
+      )
+        throw Error("Restore previous or import");
+      if (c.type === "init") await init();
+      else if (c.type === "config") {
+        if ([0, 4, 13, 52].includes(c.backup)) backupEvery = c.backup;
+      }
+      else if (c.type === "saveSlot" || c.type === "deleteSlot") {
+        if (c.type === "saveSlot" && slots[c.i] && !c.replace)
+          throw Error("Slot occupied");
+        await slotAction(c.i, c.name ?? "", c.type === "deleteSlot");
+        stop = true;
+      } else if (c.type === "export") {
+        postMessage({ file: blocked ? (await read("current")) || last : last });
+        return;
+      } else {
+        if (c.type === "loadSlot" || c.type === "loadAuto") {
+          try {
+            w = single(await read(c.type === "loadAuto" ? "auto" : "save:" + c.i));
+          } catch (e) {
+            const slot = c.type === "loadAuto" ? backupSlot : slots[c.i];
+            if (slot) slot.corrupt = true;
+            throw e;
+          }
+          stop = true;
+        } else if (c.type === "import") w = single(c.file);
+        else if (c.type === "undo") w = single(await read("previous"));
+        else if (c.type === "new") {
+          if (c.science && c.departments?.length !== 1)
+            throw Error("departments");
+          w = createWorld(c.seed, 1, c.science, c.science, c.departments);
+          if (c.identity !== undefined) w.identity = identity(c.identity);
+          if (w.campaign && (c.difficulty === 0 || c.difficulty === 2))
+            setDifficulty(w, c.difficulty);
+          if(w.campaign && c.scenario!==undefined){
+            setScenario(w,c.scenario);
+            if(c.historical!==false) enableHistory(w);
+          }
+        } else {
+          const seq = w.seq;
+          const from = w.t;
+          const wasLow = w.timeline?.[0]?.lowSince !== undefined;
+          if (c.type === "delegate") stop = true;
+          if (c.type==="skip") {
+            const result=advanceTo(w,c.goal??"event",c.q);
+            halt=result.halt;
+            for(const reason of result.reasons)reasons.add(reason);
+            stop=true;
+          } else {
+            step(w, c);
+            const v = projectView(w, 0);
+            const critical = v.lab.inbox.filter(
+              (e) =>
+                (e.id > seq || (e.arrival === v.t && e.t < v.t)) &&
+                e.score >= 90,
+            );
+            for (const e of critical) reasons.add(stopReason(e, v.lab.id));
+            if (!wasLow && v.timeline?.lowSince !== undefined) reasons.add("cash");
+            if (v.over) reasons.add("other");
+            if (reasons.size) stop = true;
+          }
+          if (backupEvery && w.human === 1 && crossed(from, w.t, backupEvery))
+            await backup();
+        }
+        if (
+          w.log.length > (w.campaign ? 20000 : 10000) ||
+          new Blob([serialize(w)]).size > 5000000
+        )
+          throw Error("Save limits");
+        await write(last);
+        blocked = false;
+      }
+    } catch {
+      if (c.type === "init") blocked = true;
+      w = restore(last);
+      error = true;
+      stop = true;
+    }
+    postMessage({
+      slots,
+      backup: backupSlot,
+      view: projectView(w, 0),
+      opening:{historical:!!w.labs[0].history,seed:w.seed, departments:w.departments},
+      halt:error?undefined:halt,
+      stop,
+      reasons: [...reasons],
+      error,
+      blocked,
+      adapted:
+        !error && ["init", "import", "undo", "loadSlot", "loadAuto"].includes(c.type)
+          ? skippedOnRestore(w)
+          : undefined,
+      reset:
+        !error && ["new", "import", "undo", "loadSlot", "loadAuto"].includes(c.type)
+          ? c.type
+          : undefined,
+    });
+  });
+};

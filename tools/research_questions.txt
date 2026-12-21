@@ -1,0 +1,63 @@
+AIM-1900-1914-01 AIM-1900-1914-02~Dizinin geçmişini hesaba katmak bir sonraki adımın tahminini iyileştirir mi?|Does accounting for earlier terms improve prediction of the next one?
+AIM-1900-1914-03 AIM-1900-1914-04~Daha az değişkenle gözlenen çeşitliliğin ne kadarı açıklanabilir?|How much of the observed variation can fewer variables explain?
+AIM-1900-1914-05 AIM-1915-1929-09 AIM-1946-1960-06 AIM-1991-2000-01 AIM-1991-2000-02 CSE-1900-1914-03~Daha çok hamleyi değerlendirmek aynı süre içinde kazanma oranını artırır mı?|Does considering more moves improve the win rate within the same time limit?
+AIM-1900-1914-07 AIM-1900-1914-08 AIM-1915-1929-06 AIM-1976-1990-10 AIM-2001-2010-08 AIM-2011-2020-07~Önceden kazanılan davranış yeni bir görevde de sürüyor mu?|Does the acquired behaviour persist on a new task?
+AIM-1946-1960-08 AIM-1961-1975-01 AIM-1961-1975-02 AIM-1991-2000-09 AIM-2001-2010-09 AIM-2011-2020-05 AIM-2011-2020-06 CSE-1946-1960-04 CSE-2021-2026-01~Bağlam kısaltılınca anlamı koruyan yanıtların oranı düşer mi?|Does shorter context reduce the share of responses that preserve meaning?
+AIM-1976-1990-04 AIM-1991-2000-03 AIM-1991-2000-04 AIM-2021-2026-11~Nadir örnekleri daha sık göstermek kaçırılan vakaları azaltır mı?|Does showing rare examples more often reduce missed cases?
+AIM-2011-2020-12~Toplam hata azalırken en az temsil edilen grupta hata artıyor mu?|As overall error falls, does it rise in the least represented group?
+AIM-1976-1990-06 CSE-1961-1975-02 CSE-1976-1990-06 CSE-2011-2020-12 CSE-2021-2026-10 CSE-2021-2026-12~Aynı işi başka bir ekibe devretmek için ne kadar ek emek gerekir?|How much extra work does transferring the same task to another team require?
+CSE-1900-1914-01 CSE-1900-1914-02 CSE-1900-1914-10 CSE-1915-1929-02 CSE-1915-1929-09 CSE-1915-1929-10 MEC-1946-1960-01~İşlem hızı yükseldikçe kayıt başına hata sayısı artar mı?|Does the error count per record rise at higher processing speeds?
+AIM-1930-1945-04 AIM-1961-1975-09 CSE-1900-1914-04 CSE-1900-1914-06 CSE-1900-1914-07 CSE-1915-1929-07 CSE-1915-1929-08 CSE-1930-1945-02 CSE-1930-1945-03 CSE-1930-1945-11 EEE-1961-1975-01~En küçük karşı örnek önerilen kuralın hangi sınırını gösterir?|What limit of the proposed rule does the smallest counterexample reveal?
+CSE-1991-2000-04 CSE-1991-2000-05 CSE-1991-2000-12 CSE-2001-2010-01 CSE-2011-2020-02 CSE-2021-2026-05 CSE-2021-2026-06 CSE-2021-2026-11~Kaynaklar paylaşıldığında en uzun bekleme süresi ne kadar artar?|How much does sharing resources increase the longest wait?
+CSE-2001-2010-06 CSE-2001-2010-08 CSE-2001-2010-09 CSE-2001-2010-10~Gecikmeli güncellemelerden sonra kopyalar yeniden aynı duruma geliyor mu?|Do replicas converge after delayed updates?
+CSE-1946-1960-03 CSE-1961-1975-01 CSE-1961-1975-04 CSE-1976-1990-10 CSE-2001-2010-11 CSE-2011-2020-03 CSE-2011-2020-05 CSE-2021-2026-09~Aynı girdi farklı sürümlerde aynı çıktıyı veriyor mu?|Does the same input produce the same output across versions?
+GEO-1900-1914-09 GEO-1930-1945-08 GEO-1946-1960-01 GEO-1961-1975-06 GEO-1976-1990-09 GEO-1991-2000-07 GEO-2011-2020-06 GEO-2021-2026-01 GEO-2021-2026-02~Tahmin hangi vadede son gözlemi tekrarlamaktan daha iyi sonuç vermiyor?|At what horizon does a forecast stop beating the last observation?
+GEO-1915-1929-05 GEO-1915-1929-06 GEO-1930-1945-10 GEO-1946-1960-04 GEO-1976-1990-11 GEO-1976-1990-12 GEO-1991-2000-04 GEO-2001-2010-11 GEO-2011-2020-04 GEO-2021-2026-07 AGR-1900-2026-18~Başlangıç yılı değişince uzun dönemli eğilimin yönü değişiyor mu?|Does shifting the starting year reverse the long-term trend?
+AST-1900-1914-01 AST-1930-1945-03 AST-1930-1945-05 AST-1946-1960-10~Bağımsız uzaklık tahmini yıldız modelinden çıkarılan değeri değiştirir mi?|Does an independent distance estimate change the value inferred from the stellar model?
+AST-1930-1945-11 AST-1976-1990-07 AST-1991-2000-04 AST-2001-2010-09~Bir sonraki gözlemde cismin konumu tahmin edilen aralığa düşer mi?|Does the next observed position fall inside the predicted range?
+AST-1915-1929-09 AST-1976-1990-03 AST-1976-1990-04 AST-1991-2000-08 AST-2001-2010-03 AST-2001-2010-04 AST-2021-2026-01~Yalnızca yakın cisimlerden çıkarılan ilişki uzak cisimlerde de görülüyor mu?|Does the relation inferred from nearby objects hold for distant ones?
+AIM-1991-2000-10 AST-1991-2000-12 AST-2011-2020-10 AST-2021-2026-11 GEO-1946-1960-06 GEO-1946-1960-09 GEO-2011-2020-07~Örtüşen bölgelerde iki bağımsız tarama kaç ortak özellik bulur?|How many features do two independent surveys agree on in overlapping areas?
+AST-1976-1990-11 EEE-1900-1914-03 EEE-1900-1914-08 EEE-1915-1929-04 EEE-1946-1960-12 EEE-1961-1975-05 EEE-1961-1975-06 EEE-1991-2000-04 EEE-2011-2020-03 EEE-2011-2020-10 EEE-2021-2026-09~Uzaklık arttığında sinyal hangi noktada arka plandan ayırt edilemez oluyor?|At what distance does the signal become indistinguishable from the background?
+CSE-2011-2020-10 EEE-1976-1990-09 EEE-2001-2010-02 EEE-2011-2020-07~Yoğun saatlerde iletim süresindeki değişim ne kadar büyüyor?|How much does transmission time vary at peak load?
+EEE-1915-1929-10 EEE-1961-1975-09 EEE-1991-2000-10 EEE-2001-2010-12 EEE-2011-2020-05 EEE-2021-2026-08 EEE-2021-2026-12 MEC-1915-1929-01~Yük aniden değiştiğinde çıkış ne kadar sürede dengeleniyor?|How long does the output take to settle after a sudden load change?
+CSE-1976-1990-11 EEE-1961-1975-03 EEE-1976-1990-02 EEE-1991-2000-11 EEE-2021-2026-05~Sıcaklık değişince aynı işlemin gecikmesi ne kadar değişiyor?|How much does temperature affect the delay of the same operation?
+GEO-1900-1914-12 GEO-1915-1929-07 GEO-1930-1945-02 GEO-1961-1975-03 GEO-1961-1975-12 GEO-1976-1990-05 GEO-2001-2010-07 GEO-2011-2020-10 GEO-2021-2026-10~En yakın istasyon dışarıda kalınca tahmini konum ne kadar kayıyor?|How far does the estimated location shift without the nearest station?
+GEO-1900-1914-10 GEO-1930-1945-06 GEO-1946-1960-11 GEO-1991-2000-12~Mevsimsel farklar çıkarıldığında aynı akış deseni görülüyor mu?|Does the same flow pattern remain after seasonal differences are removed?
+MEC-1930-1945-12 MEC-1946-1960-10 MSE-1946-1960-11 MSE-2021-2026-07~Hasarın ilk izleri farklı örneklerde aynı bölgede mi beliriyor?|Do the first signs of damage appear in the same region across samples?
+MEC-1915-1929-04 MEC-1915-1929-12 MSE-1900-1914-03 MSE-1900-1914-04 MSE-1900-1914-05 MSE-1900-1914-06 MSE-1915-1929-05 MSE-1930-1945-05 MSE-1930-1945-06 MSE-1946-1960-12 MSE-1961-1975-04 MSE-1976-1990-12 MSE-2001-2010-03 MSE-2001-2010-04 MSE-2001-2010-12 MSE-2011-2020-12 MSE-2021-2026-08~Isıl geçmişi farklı örneklerin dayanım farkı ölçüm hatasını aşıyor mu?|Does the strength difference between samples with different thermal histories exceed measurement error?
+MEC-1900-1914-03 MEC-1900-1914-04 MEC-1915-1929-07 MEC-1915-1929-08 MEC-1961-1975-06 MEC-1976-1990-07 MEC-2011-2020-11 MEC-2021-2026-09~Devir arttıkça verim hangi noktada düşmeye başlıyor?|At what speed does efficiency begin to fall as rotation increases?
+MEC-1915-1929-10 MEC-1930-1945-09 MEC-1991-2000-09 MEC-2011-2020-10 MEC-2021-2026-07 MEC-2021-2026-08 MEC-2021-2026-10 MSE-1991-2000-08~Isı yükü iki katına çıktığında denge sıcaklığı ne kadar değişir?|How much does doubling the heat load shift the equilibrium temperature?
+MEC-1900-1914-01 MEC-1930-1945-05 MEC-1946-1960-11 MEC-1961-1975-12 MEC-1976-1990-01 MEC-2001-2010-09 MEC-2011-2020-03 MEC-2021-2026-03 MEC-2021-2026-06~En yavaş aşamadaki beklemeyi azaltmak toplam çıktıyı artırır mı?|Does cutting delays at the slowest stage raise total output?
+MEC-1961-1975-03 MEC-1961-1975-04 MEC-1961-1975-07 MEC-1976-1990-03 MEC-2021-2026-01~Daha ince bir gösterim boyut hatasını ne kadar azaltır?|How much does a finer representation reduce dimensional error?
+ASTO~Gözlem süresini uzatmak daha sönük ayrıntıları ortaya çıkarıyor mu?|Do longer exposures reveal fainter features?
+ASTT~Aynı gök bölgesi başka bir zamanda taranınca aynı sinyal seçilebiliyor mu?|Can the signal be recovered on a later scan of the same patch of sky?
+ASTD~Gözlem hatası hesaba katılınca iki gök modeli hâlâ ayırt edilebilir mi?|Can the two astronomical models still be distinguished after allowing for observation error?
+ASTS~Aygıtın kendi gürültüsü çıkarılınca gökyüzünden gelen sinyal kalıyor mu?|Does a signal from the sky remain after subtracting instrument noise?
+GEOG~En uzak saha noktaları dışarıda bırakılırsa bölgesel yorum değişiyor mu?|Does excluding the most distant sites change the regional interpretation?
+GEOT~İstasyonlar arasındaki zaman farkı kaynağın yerini belirlemeye yetiyor mu?|Are timing differences between stations enough to locate the source?
+GEOC~Model geçmişteki gözlemleri hangi zaman aralığında en iyi açıklıyor?|Over which interval does the model best explain past observations?
+GEOM~Aynı bölgenin farklı örnekleri aynı jeolojik geçmişi mi gösteriyor?|Do different samples from the region indicate the same geological history?
+AIMC~Bilinen örneklerdeki başarı daha önce görülmemiş durumlara aktarılıyor mu?|Does performance on familiar cases carry over to unseen ones?
+AIMD~Aykırı gözlemler çıkarıldığında karar değişiyor mu?|Does removing outliers change the decision?
+AIMR~Görevin başlangıç koşulları değişince sistem yardım almadan uyum sağlayabilir mi?|Can the system adapt to new starting conditions without assistance?
+AIMS~Yanıtın başladığı eşik tekrarlı denemelerde aynı mı?|Is the response threshold stable across repeated trials?
+CSEC~Girdi büyüdükçe ilk darboğaz bellek mi yoksa işlem süresi mi oluyor?|As input grows, does memory or execution time become the first bottleneck?
+CSES~Ardışık işlemler hızlandığında ilk hatalı çıktı ne zaman görülüyor?|When does the first incorrect output appear as operations speed up?
+CSED~Aynı işi daha az adımda yapmak sonuçta kayba yol açıyor mu?|Does doing the same job in fewer steps change the result?
+EEET~Alıcı yönünün değişmesi güvenilir kapsama alanını ne kadar daraltıyor?|How far does changing receiver orientation reduce reliable coverage?
+EEES~Giriş düzeyi yükseldikçe çıkış hangi noktada bozulmaya başlıyor?|At what input level does the output begin to distort?
+EEEP~Sürekli kullanımda enerji kaybı en çok hangi yükte artıyor?|Under sustained use, which load increases energy loss the most?
+EEEF~Tek üretim partisindeki birimlerin ne kadarı aynı elektriksel sınırları karşılıyor?|What fraction of units in one batch meet the same electrical limits?
+EEEO~İletim sırasında ışık kaybı dalga boyuna ne kadar bağlı?|How strongly does light loss in transmission depend on wavelength?
+MECB~Uzun kullanım sonunda mekanik sapma ilk ölçüme göre artıyor mu?|Does mechanical deviation grow from its initial value after extended use?
+MECR~Tekrarlı hareketlerde hız artışı konum doğruluğunu ne kadar düşürüyor?|How much does higher speed reduce positioning accuracy in repeated motion?
+MECH~Sabit yükte sıcaklık kararlı bir değere ulaşıyor mu?|Does temperature stabilise under a constant load?
+MECC~Modelin boyutları değiştiğinde hesaplanan sonuç gerçek ölçümle uyuşuyor mu?|Does the computed result match measurements after resizing the model?
+MECW~Aynı akış koşullarında biçim değişikliği sürüklemeyi azaltıyor mu?|Does changing the shape reduce drag under identical flow conditions?
+MECL~Üretim yönü değişince parçanın en zayıf bölgesi değişiyor mu?|Does build orientation shift the weakest region of the part?
+MSEM~Örnekler arasındaki fark aynı örneğin içindeki değişimden büyük mü?|Is variation between specimens greater than variation within a specimen?
+MSEK~Daha yüksek büyütmede görülen yapı komşu bölgelerde de bulunuyor mu?|Does the structure seen at higher magnification recur in adjacent regions?
+MSEH~Isı kaynağı kaldırılınca malzeme başlangıçtaki özelliklerine dönüyor mu?|Does the material recover its original properties once the heat source is removed?
+MSES~Ölçülen değişim malzemeden mi yoksa algılayıcının sürüklenmesinden mi kaynaklanıyor?|Is the observed change due to the material or to sensor drift?
+MSEF~Küçük yapı farklılıkları elektriksel davranışı ne ölçüde değiştiriyor?|How strongly do small structural differences alter electrical behaviour?
+MSEC~Hesaplanan özellikler bağımsız bir malzeme veri kümesinde doğrulanıyor mu?|Do independent materials data confirm the predicted properties?

@@ -1,0 +1,50 @@
+{
+  "name": "sciencemanager1900",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "changelog": "node tools/changelog.mjs",
+    "dev": "vite apps/web --host 127.0.0.1 --strictPort",
+    "dev:rooms": "node tools/rooms.mjs",
+    "build": "vite build apps/web && node tools/offline.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --dir tests .test.ts && python -B tools/test_catalog.py && python -B tools/test_science.py && python -B tools/test_research_tables.py",
+    "pretest:e2e": "npm run build",
+    "test:e2e": "playwright test",
+    "preview": "vite preview apps/web --host 127.0.0.1 --port 4173 --strictPort",
+    "archive:build": "python -B tools/coverage_archive.py",
+    "archive:check": "python -B tools/coverage_archive.py --check",
+    "science:sync": "python -B tools/science.py",
+    "science:program": "python -B tools/program.py",
+    "balance": "tsx tools/balance.ts 500 validation --check",
+    "simulate": "tsx tools/simulate.ts"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.2",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260702.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "5.9",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.176.0"
+  }
+}

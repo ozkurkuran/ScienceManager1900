@@ -1,0 +1,710 @@
+AIM-1900-1914-01 D Bağımlı diziler|Dependent sequences
+AIM-1900-1914-02 D Metin geçişleri|Text transitions
+AIM-1900-1914-03 D Ana bileşenler|Principal components
+AIM-1900-1914-04 D Gizli faktörler|Latent factors
+AIM-1900-1914-05 R Satranç otomatı|Chess automaton
+AIM-1900-1914-06 R Mekanik seçim|Mechanical selection
+AIM-1900-1914-07 D Koşullu tepkiler|Conditioned responses
+AIM-1900-1914-08 D Ödül ve öğrenme|Reward and learning
+AIM-1900-1914-10 S Sinir eşikleri|Neural thresholds
+AIM-1900-1914-12 D Ölçek tutarlılığı|Scale consistency
+AIM-1915-1929-01 R Robot kavramı|Robot concepts
+AIM-1915-1929-02 R Uzaktan denetim|Remote control
+AIM-1915-1929-04 D Olabilirlik oranı|Likelihood ratios
+AIM-1915-1929-05 D Algısal gruplama|Perceptual grouping
+AIM-1915-1929-06 D İçgörü ve öğrenme|Insight learning
+AIM-1915-1929-07 S Duyusal sinyaller|Sensory signals
+AIM-1915-1929-08 S Beyin dalgaları|Brain waves
+AIM-1915-1929-09 D Oyun stratejileri|Game strategies
+AIM-1915-1929-11 S Röle belleği|Relay memory
+AIM-1915-1929-12 S Çapraz anahtarlar|Crossbar switches
+AIM-1930-1945-02 D Ağ istatistikleri|Network statistics
+AIM-1930-1945-04 D Biçimsel hesap|Formal computation
+AIM-1930-1945-05 R Hedef ve geri bildirim|Goal feedback
+AIM-1930-1945-06 D Zaman serileri|Time series
+AIM-1930-1945-07 D Doğrusal ayrım|Linear separation
+AIM-1930-1945-08 D Karar kuralları|Decision rules
+AIM-1930-1945-09 R Servo tepkisi|Servo response
+AIM-1930-1945-10 S Geri besleme kararlılığı|Feedback stability
+AIM-1930-1945-11 S Döngüsel sinir ağları|Recurrent circuits
+AIM-1930-1945-12 D Çağrışımsal erişim|Associative retrieval
+AIM-1946-1960-03 D Birlikte etkinleşme|Coactivation
+AIM-1946-1960-04 C Öğrenen eşik|Learned thresholds
+AIM-1946-1960-05 C Simgesel çıkarım|Symbolic inference
+AIM-1946-1960-06 C Dama stratejileri|Checkers strategies
+AIM-1946-1960-07 C Simgesel listeler|Symbolic lists
+AIM-1946-1960-08 C Otomatik çeviri|Machine translation
+AIM-1946-1960-09 R Denetim döngüleri|Control loops
+AIM-1946-1960-10 R Özerk hareket|Autonomous motion
+AIM-1946-1960-11 D Aşamalı kararlar|Sequential decisions
+AIM-1946-1960-12 D Durum politikaları|State policies
+AIM-1961-1975-01 C Diyalog kalıpları|Dialogue patterns
+AIM-1961-1975-02 C Mekânsal dil|Spatial language
+AIM-1961-1975-03 C Sezgisel rota|Heuristic routing
+AIM-1961-1975-04 R Robot planlama|Robot planning
+AIM-1961-1975-05 D Tek katman sınırları|Single layer limits
+AIM-1961-1975-06 D Araştırma beklentileri|Research expectations
+AIM-1961-1975-07 C Kimyasal örüntüler|Chemical patterns
+AIM-1961-1975-08 C Uzman görüşü|Expert judgement
+AIM-1961-1975-09 C Mantık programlama|Logic programming
+AIM-1961-1975-10 C Üç boyutlu algı|Spatial perception
+AIM-1976-1990-01 C Ağ belleği|Network memory
+AIM-1976-1990-03 C Konum değişmezliği|Position invariance
+AIM-1976-1990-04 C El yazısı tanıma|Handwriting recognition
+AIM-1976-1990-05 C Kural tabanlı yapılandırma|Rule configuration
+AIM-1976-1990-06 D Uzman sistem maliyeti|Expert system costs
+AIM-1976-1990-07 D Olasılıksal çıkarım|Probabilistic inference
+AIM-1976-1990-09 C Zamansal farklar|Temporal differences
+AIM-1976-1990-10 C Gecikmeli ödüller|Delayed rewards
+AIM-1976-1990-11 R Tepkisel robotlar|Reactive robots
+AIM-1976-1990-12 C Karar ağaçları|Decision trees
+AIM-1991-2000-01 C Tavla öğrenimi|Backgammon learning
+AIM-1991-2000-02 C Satranç araması|Chess search
+AIM-1991-2000-03 D Sınıflandırma marjı|Classification margins
+AIM-1991-2000-04 C Çekirdek sınıflandırıcılar|Kernel classifiers
+AIM-1991-2000-07 C Uyarlamalı topluluklar|Adaptive ensembles
+AIM-1991-2000-08 C Rastgele ağaçlar|Random trees
+AIM-1991-2000-09 C Çeviri olasılıkları|Translation probabilities
+AIM-1991-2000-10 R Konum ve haritalama|Location and mapping
+AIM-1991-2000-11 R Gezgin yönlendirme|Rover navigation
+AIM-1991-2000-12 R Sosyal robotlar|Social robots
+AIM-2001-2010-02 C Görüntü sınıfları|Image classes
+AIM-2001-2010-03 C Orman tahminleri|Forest predictions
+AIM-2001-2010-04 C Konu modelleme|Topic modelling
+AIM-2001-2010-05 R Arazi sürüşü|Off-road driving
+AIM-2001-2010-06 R Şehir içi sürüş|Urban driving
+AIM-2001-2010-08 C Paralel öğrenme|Parallel learning
+AIM-2001-2010-09 C Öbek çevirisi|Phrase translation
+AIM-2001-2010-10 C Soru yanıtlama|Question answering
+AIM-2001-2010-11 R Temizlik rotaları|Cleaning routes
+AIM-2001-2010-12 R Derinlik algısı|Depth perception
+AIM-2011-2020-01 C Derin görsel ağlar|Deep vision networks
+AIM-2011-2020-02 C Üretici rekabet|Generative competition
+AIM-2011-2020-03 C Sözcük uzayı|Word space
+AIM-2011-2020-05 C Çift yönlü bağlam|Bidirectional context
+AIM-2011-2020-06 C Dil modeli ölçeği|Language model scale
+AIM-2011-2020-07 C Derin ödül tahmini|Deep reward prediction
+AIM-2011-2020-08 C Öz oyun|Self play
+AIM-2011-2020-09 C Yapı tahmin puanları|Structure prediction scores
+AIM-2011-2020-11 R Sürüş çevikliği|Driving agility
+AIM-2011-2020-12 D Algoritmik adalet|Algorithmic fairness
+AIM-2021-2026-01 C İnsan geri bildirimi|Human feedback
+AIM-2021-2026-02 C Çıkarım bütçesi|Inference budget
+AIM-2021-2026-03 C Görsel difüzyon|Image diffusion
+AIM-2021-2026-04 C Çok kipli temsil|Multimodal representation
+AIM-2021-2026-07 C Plan ve eylem|Planning and action
+AIM-2021-2026-08 C Ajan arayüzleri|Agent interfaces
+AIM-2021-2026-09 R Görsel robot komutları|Visual robot commands
+AIM-2021-2026-10 R Elektrikli insansılar|Electric humanoids
+AIM-2021-2026-11 D Risk sınıfları|Risk categories
+AIM-2021-2026-12 C Hesaplama ölçeği|Compute scaling
+AST-1900-1914-01 O Yıldız boyutları|Stellar sizes
+AST-1900-1914-03 O Değişen yıldızlar|Variable stars
+AST-1900-1914-05 O Güney tayfları|Southern spectra
+AST-1900-1914-06 O Tayf dizileri|Spectral sequences
+AST-1900-1914-07 O Güneş lekeleri|Sunspots
+AST-1900-1914-08 O Ayna çapı|Mirror diameter
+AST-1900-1914-09 O Kalsiyum çizgileri|Calcium lines
+AST-1900-1914-10 O Bulutsu soğurması|Nebular absorption
+AST-1900-1914-11 O Zodyak ışığı|Zodiacal light
+AST-1900-1914-12 D Işık yolu|Light paths
+AST-1915-1929-02 O Tutulma geometrisi|Eclipse geometry
+AST-1915-1929-03 O Küme uzaklıkları|Cluster distances
+AST-1915-1929-04 D Bulutsu ölçeği|Nebular scale
+AST-1915-1929-05 O Sarmal parlaklıkları|Spiral luminosities
+AST-1915-1929-07 D Isıl iyonlaşma|Thermal ionisation
+AST-1915-1929-08 O Kütle ve ışınım|Mass and radiation
+AST-1915-1929-09 D Evren modelleri|Cosmic models
+AST-1915-1929-10 D Uzaklık ve hız|Distance and velocity
+AST-1915-1929-11 O Büyük aynalar|Large mirrors
+AST-1915-1929-12 O Yoğun yıldızlar|Dense stars
+AST-1930-1945-01 T Göksel radyo dalgaları|Celestial radio waves
+AST-1930-1945-02 T Çanak odaklama|Dish focusing
+AST-1930-1945-03 D Yıldız enerjisi|Stellar energy
+AST-1930-1945-05 D Cüce yıldız kütlesi|Dwarf star mass
+AST-1930-1945-06 O Patlama kalıntıları|Explosion remnants
+AST-1930-1945-07 O Küme hızları|Cluster velocities
+AST-1930-1945-08 O Küme kütleleri|Cluster masses
+AST-1930-1945-09 O Geniş alan fotoğrafı|Wide field imaging
+AST-1930-1945-10 O Güneş tacı|Solar corona
+AST-1930-1945-11 O Dış gezegen taraması|Outer planet survey
+AST-1946-1960-01 T Hidrojen çizgisi|Hydrogen line
+AST-1946-1960-02 T Sarmal kollar|Spiral arms
+AST-1946-1960-03 T Radyo fazı|Radio phase
+AST-1946-1960-04 O Radyo kaynakları|Radio counterparts
+AST-1946-1960-05 D Yıldızlarda karbon|Stellar carbon
+AST-1946-1960-08 T Kaynak sayımları|Source counts
+AST-1946-1960-09 O Derin gözlem|Deep observation
+AST-1946-1960-10 O Yıldız kuşakları|Stellar populations
+AST-1946-1960-11 O Ay yüzeyi|Lunar surface
+AST-1946-1960-12 D Güneş plazması|Solar plasma
+AST-1961-1975-01 O Uzak nesne tayfları|Distant spectra
+AST-1961-1975-02 D Etkin çekirdekler|Active nuclei
+AST-1961-1975-05 T Düzenli radyo atımları|Radio pulses
+AST-1961-1975-06 D Yıldız dönüşü|Stellar rotation
+AST-1961-1975-07 S Göksel X ışınları|Cosmic X-rays
+AST-1961-1975-08 S Çift sistem kütlesi|Binary mass
+AST-1961-1975-09 O Disk dönmesi|Disc rotation
+AST-1961-1975-10 O Sarmal kütle dağılımı|Spiral mass distribution
+AST-1961-1975-11 T Uzun taban çizgisi|Long baselines
+AST-1961-1975-12 O Morötesi çizgiler|Ultraviolet lines
+AST-1976-1990-01 O Sayısal gökyüzü|Digital skies
+AST-1976-1990-02 O Soğutmalı algılayıcılar|Cooled detectors
+AST-1976-1990-03 D Erken genişleme|Early expansion
+AST-1976-1990-04 O Gökada dağılımı|Galaxy distribution
+AST-1976-1990-05 O Patlama öncülleri|Stellar progenitors
+AST-1976-1990-07 T Yörünge kaybı|Orbital decay
+AST-1976-1990-09 O Yörüngede görüntüleme|Orbital imaging
+AST-1976-1990-10 T Mikrodalga tayfı|Microwave spectrum
+AST-1976-1990-11 T Anten dizileri|Antenna arrays
+AST-1976-1990-12 T Hızlı radyo atımları|Fast pulsations
+AST-1991-2000-02 T Arka plan haritaları|Background maps
+AST-1991-2000-03 T Atım zamanlaması|Pulse timing
+AST-1991-2000-04 O Yıldız salınımları|Stellar wobble
+AST-1991-2000-06 O Uzak patlamalar|Distant explosions
+AST-1991-2000-07 O Derin alanlar|Deep fields
+AST-1991-2000-08 O Erken gökadalar|Early galaxies
+AST-1991-2000-09 S Gama dağılımı|Gamma distribution
+AST-1991-2000-10 O Optik artçı ışık|Optical afterglow
+AST-1991-2000-11 O Uyarlamalı optik|Adaptive optics
+AST-1991-2000-12 O Sayısal gök taraması|Digital sky survey
+AST-2001-2010-02 T Mikrodalga kutuplanması|Microwave polarisation
+AST-2001-2010-03 O Kırmızı gökadalar|Red galaxies
+AST-2001-2010-04 C Gökada güç tayfı|Galaxy power spectrum
+AST-2001-2010-06 O Çoklu geçişler|Multiple transits
+AST-2001-2010-07 O Kızılötesi gezegen izi|Infrared planet traces
+AST-2001-2010-08 S X ışını kümeleri|X-ray clusters
+AST-2001-2010-09 O Merkez yıldız yörüngesi|Central star orbit
+AST-2001-2010-10 O Çoklu yıldız hareketi|Multiple stellar motions
+AST-2001-2010-11 O Gezegen sınıfları|Planet classes
+AST-2001-2010-12 T Kısa radyo parlamaları|Short radio bursts
+AST-2011-2020-02 S Dalga kaynakları|Wave sources
+AST-2011-2020-03 S Çift yıldız sinyalleri|Binary star signals
+AST-2011-2020-05 T Çekirdek gölgesi|Core shadow
+AST-2011-2020-06 C Ufuk görüntüleme|Horizon imaging
+AST-2011-2020-07 T Hassas arka plan|Precision background
+AST-2011-2020-08 O Uzaklık merdiveni|Distance ladder
+AST-2011-2020-09 O Yıldız konumları|Stellar positions
+AST-2011-2020-10 O Geçiş taraması|Transit surveys
+AST-2011-2020-11 O Yaşanabilir kuşaklar|Habitable zones
+AST-2011-2020-12 S Kozmik parçacıklar|Cosmic particles
+AST-2021-2026-01 O Uzak gökada çizgileri|Distant galaxy lines
+AST-2021-2026-02 O İlk ışık tayfları|First light spectra
+AST-2021-2026-03 O Gezegen atmosferleri|Planet atmospheres
+AST-2021-2026-04 O Atmosfer molekülleri|Atmospheric molecules
+AST-2021-2026-06 T Merkez kutuplanması|Core polarisation
+AST-2021-2026-07 T Zamanlama artıkları|Timing residuals
+AST-2021-2026-08 T Atım ağı karşılaştırması|Pulsar array comparison
+AST-2021-2026-09 O Akustik ölçekler|Acoustic scales
+AST-2021-2026-11 O Uzay taraması|Space survey
+AST-2021-2026-12 O Değişken gökyüzü|Changing skies
+CSE-1900-1914-01 D Kayıt makineleri|Recording machines
+CSE-1900-1914-02 D Kart algılama|Card sensing
+CSE-1900-1914-03 R Satranç denetimi|Chess control
+CSE-1900-1914-04 R Mekanik mantık|Mechanical logic
+CSE-1900-1914-06 D Aritmetik temeller|Arithmetic foundations
+CSE-1900-1914-07 D Mantıksal tipler|Logical types
+CSE-1900-1914-09 D Tuşlu toplama|Keyed addition
+CSE-1900-1914-10 D Yazıcılı hesap|Printing calculators
+CSE-1900-1914-11 S Adımlı santral|Stepping exchanges
+CSE-1900-1914-12 S Motorlu santral|Motor exchanges
+CSE-1915-1929-01 D Hesap hizmetleri|Computing services
+CSE-1915-1929-02 D Kart yoğunluğu|Card density
+CSE-1915-1929-03 D Sürekli integral|Continuous integration
+CSE-1915-1929-04 D Mekanik denklemler|Mechanical equations
+CSE-1915-1929-07 D Mantık bileşenleri|Logic elements
+CSE-1915-1929-08 D Birleşim kuralları|Combinatory rules
+CSE-1915-1929-09 D Bilimsel kartlar|Scientific cards
+CSE-1915-1929-10 D Mekanik çizelgeler|Mechanical tabulation
+CSE-1915-1929-11 S Yazıcı kodları|Teleprinter codes
+CSE-1915-1929-12 D Bilgi ölçüsü|Information measures
+CSE-1930-1945-02 D Tanımlanabilirlik|Definability
+CSE-1930-1945-03 S Anahtarlama mantığı|Switching logic
+CSE-1930-1945-04 S Röle devreleri|Relay circuits
+CSE-1930-1945-05 D İkili mekanizma|Binary mechanism
+CSE-1930-1945-06 S Programlı röleler|Programmed relays
+CSE-1930-1945-07 S Elektronik hesap|Electronic calculation
+CSE-1930-1945-08 D Sıralı hesap|Sequential calculation
+CSE-1930-1945-09 S Elektronik hız|Electronic speed
+CSE-1930-1945-11 D Program gösterimi|Program notation
+CSE-1930-1945-12 S Uzaktan hesap|Remote computation
+CSE-1946-1960-02 C Ticari hesap|Commercial computing
+CSE-1946-1960-03 C Derleyici verimi|Compiler efficiency
+CSE-1946-1960-04 C Dil kuralları|Language syntax
+CSE-1946-1960-05 S Çekirdek bellek|Core memory
+CSE-1946-1960-06 S Katı hal hesaplama|Solid state computing
+CSE-1946-1960-07 S Disk erişimi|Disk access
+CSE-1946-1960-08 C Toplu işler|Batch jobs
+CSE-1946-1960-10 D Yol maliyeti|Path costs
+CSE-1946-1960-11 C Gerçek zamanlı işlem|Real time processing
+CSE-1946-1960-12 C İş verisi dilleri|Business languages
+CSE-1961-1975-01 C Mimari uyumluluk|Architecture compatibility
+CSE-1961-1975-02 D Yazılım maliyeti|Software costs
+CSE-1961-1975-03 C Zaman paylaşımı|Time sharing
+CSE-1961-1975-04 C Taşınabilir kod|Portable code
+CSE-1961-1975-05 D İlişkisel veri|Relational data
+CSE-1961-1975-06 C Sorgu dili|Query language
+CSE-1961-1975-09 R İşaretleme aygıtı|Pointing devices
+CSE-1961-1975-10 C Grafik arayüz|Graphical interface
+CSE-1961-1975-11 C Ağlar arası aktarım|Internetwork transfer
+CSE-1961-1975-12 S Yerel ağlar|Local networks
+CSE-1976-1990-01 C Ev bilgisayarları|Home computers
+CSE-1976-1990-02 C Açık mimari|Open architecture
+CSE-1976-1990-03 C Vektör işlemleri|Vector operations
+CSE-1976-1990-05 C Ortak derleme|Shared builds
+CSE-1976-1990-06 D Yazılım lisansları|Software licensing
+CSE-1976-1990-08 C Ad çözümleme|Name resolution
+CSE-1976-1990-09 C Nesne modelleri|Object models
+CSE-1976-1990-10 C Sorgu uyumluluğu|Query compatibility
+CSE-1976-1990-11 S Geometri işlemcileri|Geometry processors
+CSE-1976-1990-12 C Disk dizileri|Disk arrays
+CSE-1991-2000-01 C Bağlantılı belgeler|Linked documents
+CSE-1991-2000-02 C Grafik tarayıcılar|Graphical browsers
+CSE-1991-2000-03 C Açık çekirdekler|Open kernels
+CSE-1991-2000-04 C Web sunucuları|Web servers
+CSE-1991-2000-05 C Sanal makineler|Virtual machines
+CSE-1991-2000-06 C Betik dilleri|Scripting languages
+CSE-1991-2000-08 C Bağlantı sıralama|Link ranking
+CSE-1991-2000-09 S Grafik hızlandırma|Graphics acceleration
+CSE-1991-2000-10 C Kurumsal işletim|Enterprise systems
+CSE-1991-2000-12 C Sanallaştırma|Virtualisation
+CSE-2001-2010-01 C Bulut kaynakları|Cloud resources
+CSE-2001-2010-03 S Çok çekirdekli işlem|Multicore processing
+CSE-2001-2010-05 D Yazılım yinelemeleri|Software iterations
+CSE-2001-2010-06 C Dağıtık sürümleme|Distributed versioning
+CSE-2001-2010-07 C Mobil işletim|Mobile systems
+CSE-2001-2010-08 C Dağıtık depolama|Distributed storage
+CSE-2001-2010-09 D Ortak kayıt defteri|Shared ledgers
+CSE-2001-2010-10 C Kayıt eşzamanlama|Ledger synchronisation
+CSE-2001-2010-11 C Derleyici katmanları|Compiler layers
+CSE-2001-2010-12 C Web etkileşimi|Web interaction
+CSE-2011-2020-01 C Uygulama yalıtımı|Application isolation
+CSE-2011-2020-02 C Küme yönetimi|Cluster management
+CSE-2011-2020-03 C Sürüm uyumluluğu|Version compatibility
+CSE-2011-2020-04 C Tür denetimi|Type checking
+CSE-2011-2020-05 C Taşınabilir yürütme|Portable execution
+CSE-2011-2020-06 C Olay tabanlı işlem|Event processing
+CSE-2011-2020-07 S Açık komut kümeleri|Open instruction sets
+CSE-2011-2020-09 C Akış işleme|Stream processing
+CSE-2011-2020-10 S Depolama gecikmesi|Storage latency
+CSE-2011-2020-12 D Standart seçim süreci|Standards selection
+CSE-2021-2026-01 C Kod tamamlama|Code completion
+CSE-2021-2026-02 C Yazılım asistanları|Software assistants
+CSE-2021-2026-03 S Birleşik bellek|Unified memory
+CSE-2021-2026-04 S Sayısal hassasiyet|Numerical precision
+CSE-2021-2026-05 C Sunucu profilleri|Server profiles
+CSE-2021-2026-06 C Bellek havuzları|Memory pools
+CSE-2021-2026-09 C Standart geçişi|Standards migration
+CSE-2021-2026-10 D Standart çeşitliliği|Standards diversity
+CSE-2021-2026-11 C İş yükü yalıtımı|Workload isolation
+CSE-2021-2026-12 D Yazılım kökeni|Software provenance
+EEE-1900-1914-02 S Tüplü yükseltme|Tube gain
+EEE-1900-1914-03 T Uzak telgraf|Long range telegraphy
+EEE-1900-1914-04 P Sürekli dalga üretimi|Continuous waves
+EEE-1900-1914-05 P Hat yalıtımı|Line insulation
+EEE-1900-1914-07 S Hat bobinleri|Line coils
+EEE-1900-1914-08 S Telefon yükselteci|Telephone amplifiers
+EEE-1900-1914-09 S Nokta temas|Point contacts
+EEE-1900-1914-10 S Kristal algılama|Crystal detection
+EEE-1900-1914-11 P Buharlı doğrultma|Vapour rectification
+EEE-1900-1914-12 P Motor karakteristiği|Motor curves
+EEE-1915-1929-01 S Geri beslemeli alıcı|Feedback receivers
+EEE-1915-1929-02 T Frekans karıştırma|Frequency mixing
+EEE-1915-1929-03 T Radyo yayın alanı|Broadcast range
+EEE-1915-1929-04 T Yönlü kısa dalga|Shortwave beams
+EEE-1915-1929-05 S Tüplü osilatör|Tube oscillators
+EEE-1915-1929-06 T Yan bantlar|Sidebands
+EEE-1915-1929-07 R Mekanik tarama|Mechanical scanning
+EEE-1915-1929-08 S Elektronik görüntü|Electronic imaging
+EEE-1915-1929-10 P Şebeke kararlılığı|Grid stability
+EEE-1915-1929-12 S Kristal zamanlama|Crystal timing
+EEE-1930-1945-01 T Radyo yankısı|Radio echoes
+EEE-1930-1945-02 T Mikrodalga boşlukları|Microwave cavities
+EEE-1930-1945-03 T Frekans modülasyonu|Frequency modulation
+EEE-1930-1945-04 T Yayın gürültüsü|Broadcast noise
+EEE-1930-1945-05 S Döngü kararlılığı|Loop stability
+EEE-1930-1945-06 S Faz ve zayıflama|Phase and loss
+EEE-1930-1945-07 S Kamera tüpleri|Camera tubes
+EEE-1930-1945-08 S Satır eşzamanlama|Line synchronisation
+EEE-1930-1945-09 P Denetimli doğrultma|Controlled rectification
+EEE-1930-1945-10 P Elektrot dağılımı|Electrode grading
+EEE-1946-1960-02 F Eklem yükselteci|Junction gain
+EEE-1946-1960-04 S Darbe kodları|Pulse codes
+EEE-1946-1960-05 F Devre küçültme|Circuit scaling
+EEE-1946-1960-06 F Düzlemsel devreler|Planar circuits
+EEE-1946-1960-07 S Renk uyumluluğu|Colour compatibility
+EEE-1946-1960-08 S Denizaltı kabloları|Undersea cables
+EEE-1946-1960-09 F Katmanlı anahtarlar|Layered switches
+EEE-1946-1960-10 P Katı hal doğrultma|Solid state rectifiers
+EEE-1946-1960-11 S Manyetik bellek|Magnetic memory
+EEE-1946-1960-12 T Pasif uydu bağlantısı|Passive satellite links
+EEE-1961-1975-01 F Tamamlayıcı mantık|Complementary logic
+EEE-1961-1975-02 F Devre yoğunluğu|Circuit density
+EEE-1961-1975-03 F Tek yonga işlem|Single chip processing
+EEE-1961-1975-04 F İşlemci veri genişliği|Processor word size
+EEE-1961-1975-05 T Aktif uydu bağlantısı|Active satellite links
+EEE-1961-1975-06 T Uydu kapasitesi|Satellite capacity
+EEE-1961-1975-07 O Lif kayıpları|Fibre losses
+EEE-1961-1975-09 P Anahtarlamalı besleme|Switching supplies
+EEE-1961-1975-10 P Doğru akım iletimi|DC transmission
+EEE-1961-1975-11 F Kapı hizalama|Gate alignment
+EEE-1976-1990-02 F İşaret işlemcileri|Signal processors
+EEE-1976-1990-03 T Analog hücreler|Analogue cells
+EEE-1976-1990-04 T Sayısal hücreler|Digital cells
+EEE-1976-1990-06 O Kıtalar arası lifler|Intercontinental fibre
+EEE-1976-1990-07 P Yalıtımlı kapılar|Insulated gates
+EEE-1976-1990-08 P Tork denetimi|Torque control
+EEE-1976-1990-09 S Kablolu ağ hızı|Wired throughput
+EEE-1976-1990-10 T Yayılı tayf|Spread spectrum
+EEE-1976-1990-11 F Programlı kapılar|Programmable gates
+EEE-1976-1990-12 S Örnekleme hatası|Sampling error
+EEE-1991-2000-03 T Hücresel uyum|Cellular compatibility
+EEE-1991-2000-04 T Kısa menzil|Short range radio
+EEE-1991-2000-05 T Kablosuz ağlar|Wireless networks
+EEE-1991-2000-06 S Çok tonlu iletim|Multitone links
+EEE-1991-2000-07 O Dalga boyu çoklama|Wavelength multiplexing
+EEE-1991-2000-08 O Optik yükseltme|Optical gain
+EEE-1991-2000-09 F Geniş bant aralığı|Wide band gaps
+EEE-1991-2000-10 P Güneş şebekesi|Solar grid coupling
+EEE-1991-2000-11 F Bakır bağlantılar|Copper interconnects
+EEE-1991-2000-12 F Yonga ivmeölçerleri|Chip accelerometers
+EEE-2001-2010-01 T Mobil geniş bant|Mobile broadband
+EEE-2001-2010-02 T Hücresel gecikme|Cell latency
+EEE-2001-2010-05 P Karbür anahtarlar|Carbide switches
+EEE-2001-2010-06 F Nitrür kapılar|Nitride gates
+EEE-2001-2010-07 P Faz ölçümü|Phasor measurement
+EEE-2001-2010-08 P Modüler çeviriciler|Modular converters
+EEE-2001-2010-09 F İnce film filtreler|Thin film filters
+EEE-2001-2010-10 T Konum duyarlılığı|Position sensitivity
+EEE-2001-2010-11 O Katı hal aydınlatma|Solid state lighting
+EEE-2001-2010-12 P Temassız güç|Contactless power
+EEE-2011-2020-01 F Çok yüzlü kapılar|Multigate devices
+EEE-2011-2020-03 T Milimetre dalgaları|Millimetre waves
+EEE-2011-2020-04 T Yeni radyo çerçeveleri|Radio frames
+EEE-2011-2020-05 P Araç güç elektroniği|Vehicle power systems
+EEE-2011-2020-06 P Nitrür güç devreleri|Nitride power circuits
+EEE-2011-2020-07 S Ağ veri hızı|Network throughput
+EEE-2011-2020-08 O Tutarlı optik|Coherent optics
+EEE-2011-2020-09 T Alçak yörünge ağı|Low orbit networks
+EEE-2011-2020-10 T Düz antenler|Flat antennas
+EEE-2011-2020-11 T Düşük güç ağları|Low power networks
+EEE-2021-2026-01 F Nanoşerit kapılar|Nanosheet gates
+EEE-2021-2026-02 F Arka yüz beslemesi|Backside power
+EEE-2021-2026-03 T Gelecek radyo hedefleri|Future radio targets
+EEE-2021-2026-04 T Ayarlanabilir yüzeyler|Tunable surfaces
+EEE-2021-2026-05 F Yonga bağlantı standardı|Chiplet interfaces
+EEE-2021-2026-06 O Paket içi fotonik|Packaged photonics
+EEE-2021-2026-07 P Evirici uyumluluğu|Inverter compatibility
+EEE-2021-2026-08 P Çift yönlü şarj|Bidirectional charging
+EEE-2021-2026-09 T Uydu ve telefon|Satellite handsets
+EEE-2021-2026-12 P Veri merkezi beslemesi|Data centre supply
+GEO-1900-1914-01 M Kayaç yaşları|Rock ages
+GEO-1900-1914-03 G Kıta hareketi|Continental motion
+GEO-1900-1914-04 G Dağ kuşakları|Mountain belts
+GEO-1900-1914-05 G Çekirdek dalgaları|Core waves
+GEO-1900-1914-06 G Kabuk sınırı|Crust boundary
+GEO-1900-1914-08 G Dalga varışları|Wave arrivals
+GEO-1900-1914-09 D Hava dinamiği|Weather dynamics
+GEO-1900-1914-10 D Okyanus dolaşımı|Ocean circulation
+GEO-1900-1914-11 G Yerçekimi eğimi|Gravity gradient
+GEO-1900-1914-12 G Sismik yankılar|Seismic echoes
+GEO-1915-1929-01 G Siklon yapıları|Cyclone structures
+GEO-1915-1929-02 G Cephe evrimi|Front evolution
+GEO-1915-1929-04 D Girdap enerjisi|Vortex energy
+GEO-1915-1929-05 D Yörünge iklimi|Orbital climate
+GEO-1915-1929-06 G Eski iklim izleri|Past climates
+GEO-1915-1929-07 G Sismik kırılma|Seismic refraction
+GEO-1915-1929-08 G Yansıma katmanları|Reflecting strata
+GEO-1915-1929-09 T İyonosfer yankıları|Ionosphere echoes
+GEO-1915-1929-10 T Radyo yükseklikleri|Radio altitudes
+GEO-1915-1929-11 G Deniz gravimetrisi|Marine gravity
+GEO-1930-1945-01 G Yerel büyüklük|Local magnitude
+GEO-1930-1945-02 G Derin depremler|Deep earthquakes
+GEO-1930-1945-04 G İç çekirdek|Inner core
+GEO-1930-1945-06 G Üst hava akımları|Upper air currents
+GEO-1930-1945-07 G Sonda ağları|Sounding networks
+GEO-1930-1945-08 D Tahmin ufku|Forecast horizon
+GEO-1930-1945-09 M Element dağılımı|Element distribution
+GEO-1930-1945-10 D Buzul döngüleri|Glacial cycles
+GEO-1930-1945-11 G Akustik derinlik|Acoustic depth
+GEO-1930-1945-12 G Yer manyetizması|Geomagnetism
+GEO-1946-1960-01 C Sayısal hava tahmini|Numerical forecasting
+GEO-1946-1960-02 C Katmanlı atmosfer|Layered atmosphere
+GEO-1946-1960-04 M İzotop iklim kaydı|Isotope climate record
+GEO-1946-1960-05 G Okyanus sırtları|Ocean ridges
+GEO-1946-1960-06 G Deniz tabanı haritası|Seafloor mapping
+GEO-1946-1960-07 G Kalıcı mıknatıslanma|Remanent magnetism
+GEO-1946-1960-08 G Kutup eğrileri|Polar paths
+GEO-1946-1960-09 G Ortak yer gözlemi|Joint Earth surveys
+GEO-1946-1960-11 C Dolaşım modeli|Circulation model
+GEO-1946-1960-12 G Manto geçişleri|Mantle transitions
+GEO-1961-1975-01 G Okyanus tabanı hareketi|Seafloor motion
+GEO-1961-1975-02 G Manyetik şeritler|Magnetic stripes
+GEO-1961-1975-03 G Fay geometrisi|Fault geometry
+GEO-1961-1975-05 C Düzensiz akış|Irregular flow
+GEO-1961-1975-06 C Tahmin sınırları|Prediction limits
+GEO-1961-1975-07 G Deniz sondajı|Marine drilling
+GEO-1961-1975-08 G Tuz tabakaları|Salt layers
+GEO-1961-1975-09 G Buz çekirdekleri|Ice cores
+GEO-1961-1975-11 O Uydu ışınımı|Satellite radiance
+GEO-1961-1975-12 G Sismograf ağları|Seismograph networks
+GEO-1976-1990-01 M İridyum izleri|Iridium traces
+GEO-1976-1990-02 M Kuvars dokusu|Quartz texture
+GEO-1976-1990-05 G Sismik moment|Seismic moment
+GEO-1976-1990-06 C Dünya iç modeli|Earth interior model
+GEO-1976-1990-07 T Levha hızları|Plate velocities
+GEO-1976-1990-08 T Jeodezik faz|Geodetic phase
+GEO-1976-1990-09 C Okyanus tahmini|Ocean forecasts
+GEO-1976-1990-10 C Gecikmeli salınım|Delayed oscillations
+GEO-1976-1990-11 C İklim ağ çözünürlüğü|Climate grid resolution
+GEO-1976-1990-12 D İklim değerlendirmeleri|Climate assessments
+GEO-1991-2000-01 G Krater kayıtları|Crater records
+GEO-1991-2000-04 G Kar birikimi|Snow accumulation
+GEO-1991-2000-05 T Uydu yüksekliği|Satellite altimetry
+GEO-1991-2000-06 G Deniz seviyesi|Sea level
+GEO-1991-2000-07 C Topluluk tahminleri|Ensemble forecasts
+GEO-1991-2000-08 C Veri özümseme|Data assimilation
+GEO-1991-2000-09 T Yüzey kayması|Ground displacement
+GEO-1991-2000-10 T Volkan çökmesi|Volcanic subsidence
+GEO-1991-2000-11 G Çekirdek dönüşü|Core rotation
+GEO-1991-2000-12 G Okyanus profilleri|Ocean profiles
+GEO-2001-2010-02 G Buz kütle dengesi|Ice mass balance
+GEO-2001-2010-03 G Şamandıra kapsamı|Float coverage
+GEO-2001-2010-04 G Okyanus ısısı|Ocean heat
+GEO-2001-2010-05 M Eski buz örnekleri|Ancient ice samples
+GEO-2001-2010-07 G Kıtasal sismoloji|Continental seismology
+GEO-2001-2010-08 G Yavaş kayma|Slow slip
+GEO-2001-2010-09 G Büyük kırılmalar|Major ruptures
+GEO-2001-2010-10 G Dalga uyarı süresi|Wave warning time
+GEO-2001-2010-11 C İklim senaryoları|Climate scenarios
+GEO-2001-2010-12 G Çağ sınırları|Epoch boundaries
+GEO-2011-2020-03 C Aşırı olay olasılığı|Extreme event likelihood
+GEO-2011-2020-04 C İklim modelleri|Climate models
+GEO-2011-2020-05 C Atmosfer arşivleri|Atmospheric archives
+GEO-2011-2020-06 C Öğrenen hava modelleri|Learned weather models
+GEO-2011-2020-07 T Uydu radar taraması|Radar surveys
+GEO-2011-2020-08 O Yüzey görüntüleri|Surface images
+GEO-2011-2020-09 O Lif titreşimleri|Fibre vibrations
+GEO-2011-2020-10 G Denizaltı sarsıntıları|Seabed tremors
+GEO-2011-2020-11 G Derin manto|Deep mantle
+GEO-2011-2020-12 G Batık kıta kabuğu|Submerged crust
+GEO-2021-2026-01 C Çizge hava modeli|Graph weather models
+GEO-2021-2026-02 C Olasılıksal hava ağı|Weather ensembles
+GEO-2021-2026-03 T Su yüksekliği|Water elevation
+GEO-2021-2026-04 G Karasal su döngüsü|Land water cycle
+GEO-2021-2026-05 T Radar sürekliliği|Radar continuity
+GEO-2021-2026-07 D Isınma eğilimleri|Warming trends
+GEO-2021-2026-09 O Denizaltı lifleri|Undersea fibres
+GEO-2021-2026-10 C Sarsıntı sınıfları|Tremor classes
+GEO-2021-2026-11 G Uzun dönemli dönüş|Long term rotation
+GEO-2021-2026-12 M Lityum dağılımı|Lithium distribution
+MEC-1900-1914-01 B Montaj akışı|Assembly flow
+MEC-1900-1914-02 D İş zamanlaması|Work timing
+MEC-1900-1914-03 H Ardışık türbinler|Tandem turbines
+MEC-1900-1914-04 H Dikey türbinler|Vertical turbines
+MEC-1900-1914-05 B Hafif motorlar|Light engines
+MEC-1900-1914-06 B Gemi tahriki|Ship propulsion
+MEC-1900-1914-08 W Kapalı hava akışı|Closed airflow
+MEC-1900-1914-09 H Nem denetimi|Humidity control
+MEC-1900-1914-11 B Boyut mastarları|Length gauges
+MEC-1900-1914-12 B Kesme hızı|Cutting speed
+MEC-1915-1929-01 B Yüksek irtifa gücü|Altitude power
+MEC-1915-1929-02 B Motor vuruntusu|Engine knock
+MEC-1915-1929-03 B Şerit haddeleme|Strip rolling
+MEC-1915-1929-04 M Gemi kaynakları|Hull welding
+MEC-1915-1929-07 B Kanat açıları|Blade angles
+MEC-1915-1929-08 B Su türbini ölçeği|Turbine scale
+MEC-1915-1929-09 H Basınç kabı standartları|Vessel standards
+MEC-1915-1929-10 H Santrifüj soğutma|Centrifugal cooling
+MEC-1915-1929-11 D Kalite sınırları|Quality limits
+MEC-1915-1929-12 M Çelik sürünmesi|Steel creep
+MEC-1930-1945-01 W Jet verimi|Jet efficiency
+MEC-1930-1945-02 W Radyal akış|Radial flow
+MEC-1930-1945-04 R Servo hassasiyeti|Servo precision
+MEC-1930-1945-05 B Modüler gemi montajı|Modular ship assembly
+MEC-1930-1945-06 B Sac şekillendirme|Sheet forming
+MEC-1930-1945-07 W Eksenel sıkıştırma|Axial compression
+MEC-1930-1945-09 H Soğutucu seçimi|Refrigerant selection
+MEC-1930-1945-10 M Gözenekli yalıtım|Porous insulation
+MEC-1930-1945-11 S Ultrasonik kusur taraması|Ultrasonic inspection
+MEC-1930-1945-12 D Yorulma birikimi|Fatigue accumulation
+MEC-1946-1960-01 R Kartlı konumlama|Card positioning
+MEC-1946-1960-02 R Kapalı çevrim freze|Closed loop milling
+MEC-1946-1960-03 W Yolcu jeti menzili|Jet range
+MEC-1946-1960-04 W Sesaltı sürükleme|Transonic drag
+MEC-1946-1960-07 H Çift basınç çevrimi|Dual pressure cycle
+MEC-1946-1960-08 H Buhar üretimi|Steam generation
+MEC-1946-1960-09 M Temas sürtünmesi|Contact friction
+MEC-1946-1960-10 B Aşınma izi|Wear tracks
+MEC-1946-1960-11 R Fabrika otomasyonu|Factory automation
+MEC-1946-1960-12 B Yük aktarımı|Cargo transfer
+MEC-1961-1975-01 R Robot çevrimi|Robot cycle
+MEC-1961-1975-02 R Kol serbestliği|Arm mobility
+MEC-1961-1975-03 C Etkileşimli çizim|Interactive drafting
+MEC-1961-1975-04 C Eğri yüzeyler|Curved surfaces
+MEC-1961-1975-05 W Fan akış oranı|Fan bypass ratio
+MEC-1961-1975-06 B Türbin milleri|Turbine shafts
+MEC-1961-1975-07 C Sonlu eleman ağı|Finite element mesh
+MEC-1961-1975-09 B Sürekli döküm|Continuous casting
+MEC-1961-1975-10 B Hassas delme|Precision drilling
+MEC-1961-1975-12 D Üretim kuyrukları|Production queues
+MEC-1976-1990-01 R Montaj esnekliği|Assembly compliance
+MEC-1976-1990-02 R Altı eksenli hareket|Six axis motion
+MEC-1976-1990-03 C Masaüstü çizim|Desktop drafting
+MEC-1976-1990-04 C Parametrik katılar|Parametric solids
+MEC-1976-1990-06 L Toz sinterleme|Powder sintering
+MEC-1976-1990-07 W Üç kanatlı rotor|Three blade rotor
+MEC-1976-1990-08 H Birleşik çevrim|Combined cycle
+MEC-1976-1990-09 R Fren geri bildirimi|Brake feedback
+MEC-1976-1990-10 R Etkin süspansiyon|Active suspension
+MEC-1976-1990-11 B Açılı yüzey ölçümü|Angular probing
+MEC-1991-2000-01 L Katmanlı yığma|Layer deposition
+MEC-1991-2000-02 L Metal toz yatağı|Metal powder beds
+MEC-1991-2000-03 B Hızlı kesim titreşimi|Cutting vibration
+MEC-1991-2000-04 R Çok eksenli işleme|Multiaxis machining
+MEC-1991-2000-07 P Karma tahrik|Hybrid propulsion
+MEC-1991-2000-08 B Kayış aktarımı|Belt transmission
+MEC-1991-2000-09 H Kapalı çevrim soğutma|Closed loop cooling
+MEC-1991-2000-10 H Sıcak gaz çevrimi|Hot gas cycle
+MEC-1991-2000-11 F Mikro ivme algısı|Micro acceleration
+MEC-1991-2000-12 W Tren aerodinamiği|Train aerodynamics
+MEC-2001-2010-01 L Lazerle katmanlama|Laser layering
+MEC-2001-2010-02 L Demetle ergitme|Beam melting
+MEC-2001-2010-04 R Birlikte çalışan kollar|Collaborative arms
+MEC-2001-2010-05 W Deniz rüzgârı|Offshore wind
+MEC-2001-2010-06 P Dişlisiz tahrik|Direct drive
+MEC-2001-2010-08 M Kompozit fanlar|Composite fans
+MEC-2001-2010-09 C Fabrika benzetimi|Factory simulation
+MEC-2001-2010-10 C Sistem modelleri|System models
+MEC-2001-2010-11 H Mikrokanal ısı akışı|Microchannel heat
+MEC-2001-2010-12 M Kompozit kaplar|Composite vessels
+MEC-2011-2020-01 L Katmanlı seri üretim|Additive batches
+MEC-2011-2020-02 C Hafif yapı tasarımı|Light structures
+MEC-2011-2020-03 R Bağlantılı üretim|Connected production
+MEC-2011-2020-04 C Sayısal ikizler|Digital twins
+MEC-2011-2020-05 R Bacaklı denge|Legged balance
+MEC-2011-2020-08 H Yoğun gaz çevrimi|Dense gas cycles
+MEC-2011-2020-09 H Batarya sıcaklığı|Battery temperature
+MEC-2011-2020-10 H Çok yollu ısı akışı|Thermal routing
+MEC-2011-2020-11 W Büyük rotor yükleri|Large rotor loads
+MEC-2011-2020-12 B Büyük parça dökümü|Large castings
+MEC-2021-2026-01 L Desteksiz geometri|Self supporting geometry
+MEC-2021-2026-03 R Ortak montaj|Shared assembly
+MEC-2021-2026-04 R İnsansı hareket|Humanoid motion
+MEC-2021-2026-05 B Döküm presi ölçeği|Press scale
+MEC-2021-2026-06 B Paralel araç montajı|Parallel assembly
+MEC-2021-2026-07 H Yonga soğutma|Chip cooling
+MEC-2021-2026-08 H Daldırma soğutma|Immersion cooling
+MEC-2021-2026-09 W Açık deniz rotorları|Offshore rotors
+MEC-2021-2026-10 H Tuğla ısı deposu|Brick heat stores
+MEC-2021-2026-12 H Hava yakalama modülleri|Air capture modules
+MSE-1900-1914-01 M Fenolik reçineler|Phenolic resins
+MSE-1900-1914-02 H Reçine ısıl davranışı|Resin heat response
+MSE-1900-1914-03 M Krom nikel çelikleri|Chrome nickel steels
+MSE-1900-1914-04 M Çelik sertliği|Steel hardness
+MSE-1900-1914-05 M Alaşım yaşlanması|Alloy ageing
+MSE-1900-1914-06 M Hafif alaşımlar|Light alloys
+MSE-1900-1914-09 H Cam genleşmesi|Glass expansion
+MSE-1900-1914-10 P Porselen yalıtımı|Porcelain insulation
+MSE-1900-1914-11 M Tel sünekliği|Wire ductility
+MSE-1900-1914-12 M Yapay kauçuk|Synthetic rubber
+MSE-1915-1929-02 M Polimer zincirleri|Polymer chains
+MSE-1915-1929-04 B Çok eksenli gerilme|Multiaxial stress
+MSE-1915-1929-05 K Çelik faz geçişi|Steel phases
+MSE-1915-1929-06 K Kristal simetrisi|Crystal symmetry
+MSE-1915-1929-07 M Plastik esnekliği|Plastic flexibility
+MSE-1915-1929-08 M Zincir boyutu|Chain length
+MSE-1915-1929-09 M Sinterlenmiş bağlar|Sintered bonds
+MSE-1915-1929-10 H Seramik fazları|Ceramic phases
+MSE-1915-1929-11 M Yüzey korozyonu|Surface corrosion
+MSE-1915-1929-12 M Oksit kaplamalar|Oxide coatings
+MSE-1930-1945-01 M Sentetik lifler|Synthetic fibres
+MSE-1930-1945-02 M Florlu yüzeyler|Fluorinated surfaces
+MSE-1930-1945-05 M Nikel sertleşmesi|Nickel hardening
+MSE-1930-1945-06 H Türbin alaşımları|Turbine alloys
+MSE-1930-1945-07 M Cam lifleri|Glass fibres
+MSE-1930-1945-08 M Polyester dayanımı|Polyester strength
+MSE-1930-1945-09 M Titanyum saflığı|Titanium purity
+MSE-1930-1945-10 P Seramik kutuplanması|Ceramic polarisation
+MSE-1930-1945-11 M Elastomer ömrü|Elastomer lifetime
+MSE-1930-1945-12 K Metal kusurları|Metal defects
+MSE-1946-1960-01 M Bölgesel saflık|Zone purity
+MSE-1946-1960-02 F Kristal saflığı|Crystal purity
+MSE-1946-1960-03 M Polietilen yoğunluğu|Polyethylene density
+MSE-1946-1960-04 K Zincir yönelimi|Chain orientation
+MSE-1946-1960-05 K Grafit kristalleri|Graphite crystals
+MSE-1946-1960-06 M Epoksi lifleri|Epoxy fibres
+MSE-1946-1960-09 S Basınca duyarlı seramik|Pressure ceramics
+MSE-1946-1960-10 H Cam kristallenmesi|Glass crystallisation
+MSE-1946-1960-11 B Plastik darbe dayanımı|Plastic impact strength
+MSE-1946-1960-12 M Kaplama alaşımları|Cladding alloys
+MSE-1961-1975-01 M Aramid dayanımı|Aramid strength
+MSE-1961-1975-02 B Karbon lif yükleri|Carbon fibre loads
+MSE-1961-1975-03 H Şekil geri kazanımı|Shape recovery
+MSE-1961-1975-04 K Alaşım örgüsü|Alloy lattice
+MSE-1961-1975-05 S Düzensiz mıknatıslar|Disordered magnets
+MSE-1961-1975-06 K Metalik cam yapısı|Metallic glass structure
+MSE-1961-1975-07 H Isıya dayanıklı seramik|Heat resistant ceramics
+MSE-1961-1975-09 K Tek kristal kusurları|Single crystal defects
+MSE-1961-1975-10 H Yönlü katılaşma|Directional solidification
+MSE-1961-1975-12 K İnce film dokusu|Thin film texture
+MSE-1976-1990-01 S Polimer iletkenliği|Polymer conductivity
+MSE-1976-1990-02 S Yalıtım geçişleri|Insulation transitions
+MSE-1976-1990-05 K Kristal kırınımı|Crystal diffraction
+MSE-1976-1990-06 D Periyodik olmayan düzen|Aperiodic order
+MSE-1976-1990-07 K Karbon kümeleri|Carbon clusters
+MSE-1976-1990-08 M Katı karbon kafesleri|Solid carbon cages
+MSE-1976-1990-09 P Elektrot çevrimleri|Electrode cycles
+MSE-1976-1990-10 H Sıcak polimer dayanımı|Hot polymer strength
+MSE-1976-1990-11 B Kompozit gövde|Composite airframes
+MSE-1976-1990-12 M Hafif lityum alaşımları|Light lithium alloys
+MSE-1991-2000-02 M Nanotüp takviyesi|Nanotube reinforcement
+MSE-1991-2000-03 K Kalın metalik cam|Bulk metallic glass
+MSE-1991-2000-04 M Çok bileşenli camlar|Multicomponent glasses
+MSE-1991-2000-05 F Polimer yarı iletkenler|Polymer semiconductors
+MSE-1991-2000-07 H Refrakter kaplamalar|Refractory coatings
+MSE-1991-2000-08 H Isıl bariyerler|Thermal barriers
+MSE-1991-2000-09 O Fotonik bantlar|Photonic bands
+MSE-1991-2000-10 S Isı ve elektrik|Thermoelectric response
+MSE-1991-2000-11 F Atomik film kalınlığı|Atomic films
+MSE-1991-2000-12 M Uyaran ve şişme|Responsive swelling
+MSE-2001-2010-02 K Tek katman esnekliği|Monolayer elasticity
+MSE-2001-2010-03 M Eş oranlı alaşımlar|Equiatomic alloys
+MSE-2001-2010-04 K Nanoyapılı alaşımlar|Nanostructured alloys
+MSE-2001-2010-05 M Kapsüllü onarım|Capsule repair
+MSE-2001-2010-06 M Tekrarlı onarım|Repeated repair
+MSE-2001-2010-07 M Gözenekli depolama|Porous storage
+MSE-2001-2010-08 K Gözenek hacmi|Pore volume
+MSE-2001-2010-10 O Kuantum nokta ışığı|Quantum dot emission
+MSE-2001-2010-11 B Hafif gövde yükleri|Light airframe loads
+MSE-2001-2010-12 H Çelik ısıl çevrimi|Steel heat cycles
+MSE-2011-2020-01 K İki boyutlu karbürler|Layered carbides
+MSE-2011-2020-04 P İyon hareketi|Ion mobility
+MSE-2011-2020-05 C Malzeme veri taraması|Materials databases
+MSE-2011-2020-06 C Sanal malzeme seçimi|Virtual screening
+MSE-2011-2020-07 H İtki seramikleri|Propulsion ceramics
+MSE-2011-2020-08 M Seramik kompozitler|Ceramic composites
+MSE-2011-2020-09 H Yeniden şekillendirme|Reshaping
+MSE-2011-2020-10 M Döngüsel polimerler|Circular polymers
+MSE-2011-2020-11 L Hafif kafesler|Light lattices
+MSE-2011-2020-12 K Çelikte hidrojen|Hydrogen in steel
+MSE-2021-2026-02 C Üretici malzeme modelleri|Generative materials
+MSE-2021-2026-03 D Manyetik simetri|Magnetic symmetry
+MSE-2021-2026-05 S Katmanlı nikel oksitler|Layered nickel oxides
+MSE-2021-2026-06 S Hidrit doğrulaması|Hydride replication
+MSE-2021-2026-07 B Soğukta kırılma|Cold fracture
+MSE-2021-2026-08 H Düşük karbonlu çelik|Low carbon steel
+MSE-2021-2026-09 M Seçici geri kazanım|Selective recovery
+MSE-2021-2026-10 M Alternatif polimerler|Alternative polymers
+MSE-2021-2026-11 P Katı elektrolitler|Solid electrolytes
+MSE-2021-2026-12 F Geniş aralıklı oksitler|Wide gap oxides
+AGR-1900-2026-18 C İklim ve verim tahmini|Climate and yield
+BIO-1976-1990-08 G Tropikal tür çeşitliliği|Tropical diversity
+BME-1900-2026-04 B Dolaşım benzetimi|Flow simulation
+BME-1900-2026-15 S Sürekli ölçüm sapması|Continuous sensor drift
+BME-1900-2026-16 R Hassas robot hareketi|Precision motion
+ENE-1900-2026-17 H Modüler santral ölçeği|Modular plant scale
+INS-1900-2026-07 O Tayf ölçüm doğruluğu|Spectral accuracy
+INS-1900-2026-08 S Tetikleme kararlılığı|Trigger stability
+INS-1900-2026-13 O Uzunluk referansları|Length references
+INS-1900-2026-14 F Mikro algılayıcılar|Microsensors

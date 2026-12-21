@@ -1,0 +1,663 @@
+/* ScienceManager1900 · Grafik v4 UX layer
+ * Loaded after theme.css. Only presentation: one surface language (dark glass boards,
+ * light glass papers), a readable context rail, an even dock and consistent focus.
+ * Scoped under .graphic, so Metin mode is untouched. No circumflex letters.
+ */
+
+.graphic {
+  /* Old wood tokens now resolve to slate glass so every desk board matches v4. */
+  --wood: #18212c;
+  --wood-dark: #121922;
+  --wood-edge: #2a3646;
+  --wood-line: #3b4a5d;
+  --ux-page-x: 20px;
+  --ux-gap: 18px;
+  --ux-surface-dark: rgba(12, 17, 24, 0.74);
+  --ux-surface-line: rgba(255, 255, 255, 0.09);
+  --ux-text-on-dark: #e8ecf1;
+  --ux-muted-on-dark: #aeb8c5;
+  --ux-focus: #e2b866;
+}
+
+/* ---------- Focus and motion ---------- */
+.graphic :is(a, button, select, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ux-focus);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .graphic *,
+  .graphic *::before,
+  .graphic *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Top bar: quieter secondary items ---------- */
+.graphic .g-top .g-version {
+  opacity: 0.55;
+  font-size: 10px;
+}
+.graphic .g-top .g-version:hover,
+.graphic .g-top .g-version:focus-visible {
+  opacity: 1;
+}
+
+/* ---------- Dock: even pills, no dividers, aligned labels ---------- */
+.graphic .g-desk > :is(a, .g-desk-slot, button) {
+  border-left: 0;
+}
+.graphic :is(.g-desk > .g-desk-link, .g-desk-slot > .g-desk-link, .g-desk > .g-desk-menu) {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 46px;
+  margin: 1px;
+  padding: 4px 6px;
+  border-radius: 22px;
+  color: var(--ux-muted-on-dark);
+  box-shadow: none;
+  line-height: 1.1;
+}
+.graphic .g-desk-slot {
+  flex: 1 1 0;
+  align-self: stretch;
+  align-items: stretch;
+}
+.graphic .g-desk-slot > .g-desk-link {
+  width: 100%;
+}
+.graphic :is(.g-desk > .g-desk-link, .g-desk-slot > .g-desk-link, .g-desk > .g-desk-menu):hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ux-text-on-dark);
+}
+.graphic .g-desk > a.g-desk-link[aria-current],
+.graphic .g-desk .g-desk-link[data-current] {
+  background: var(--v4-gold);
+  color: var(--v4-ink);
+  box-shadow: none;
+  font-weight: 600;
+}
+.graphic .g-desk .g-desk-link > b {
+  top: 3px;
+  left: calc(50% + 4px);
+  background: var(--v4-gold);
+  color: var(--v4-ink);
+  box-shadow: 0 0 0 2px rgba(10, 14, 20, 0.9);
+}
+.graphic .g-desk .g-desk-link[aria-current] > b,
+.graphic .g-desk .g-desk-link[data-current] > b {
+  background: var(--v4-ink);
+  color: var(--v4-gold);
+  box-shadow: none;
+}
+
+/* ---------- Page frame: same outer margins on every screen ---------- */
+.graphic .g-spread {
+  grid-template-columns: clamp(260px, 22vw, 320px) minmax(0, 1fr);
+  gap: var(--ux-gap);
+  padding: 4px var(--ux-page-x) 20px;
+  align-items: start;
+}
+.graphic .g-work > .shared-outlet > .g-paper {
+  margin: 4px var(--ux-page-x) 20px;
+}
+.graphic .g-paper {
+  padding: 26px 32px;
+}
+.graphic .g-paper > * {
+  max-width: 1180px;
+}
+
+/* ---------- Context rail: a compact summary card, not a second page ---------- */
+.graphic .g-rail {
+  position: sticky;
+  top: 72px;
+  padding: 18px;
+  gap: 12px;
+  color: var(--v4-ink);
+  max-height: calc(100dvh - 72px - 90px);
+  overflow: auto;
+}
+.graphic .g-rail > :is(h2, h3) {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: var(--v4-muted);
+  font-family: var(--font-sans, "IBM Plex Sans", sans-serif);
+  font-weight: 600;
+  text-transform: none;
+}
+.graphic .g-rail > :is(h2, h3) svg {
+  width: 18px;
+  height: 18px;
+  color: var(--v4-amber);
+}
+.graphic .g-rail .g-amount {
+  color: var(--v4-ink);
+  font-size: 28px;
+  line-height: 1.1;
+}
+.graphic .g-rail p {
+  color: var(--v4-muted);
+  margin: 0;
+}
+.graphic .g-rail .g-note {
+  background: #fff;
+  color: var(--v4-ink);
+  border: 1px solid var(--v4-border);
+  border-left: 4px solid var(--v4-gold);
+  border-radius: 12px;
+  box-shadow: none;
+  padding: 12px 14px;
+}
+.graphic .g-rail :is(.g-slip, .g-volume) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  color: var(--v4-blue);
+  border: 1px solid var(--v4-border);
+  border-left: 1px solid var(--v4-border);
+  border-radius: 12px;
+  box-shadow: none;
+  font-weight: 600;
+  text-decoration: none;
+}
+.graphic .g-rail :is(.g-slip, .g-volume)::after {
+  content: "→";
+  margin-left: auto;
+  color: var(--v4-muted);
+}
+.graphic .g-rail :is(.g-slip, .g-volume):hover {
+  border-color: var(--v4-blue);
+  background: #f4f8fc;
+}
+.graphic .g-rail .g-ledger > div {
+  border-top-color: var(--v4-border);
+}
+.graphic .g-rail .g-ledger small {
+  color: var(--v4-muted);
+}
+.graphic .g-rail :is(.g-pages button, .g-network button, .g-slots a) {
+  background: #fff;
+  color: var(--v4-ink);
+  border: 1px solid var(--v4-border-strong);
+  border-radius: 10px;
+}
+.graphic .g-rail .g-network button[aria-pressed="true"] {
+  border-color: var(--v4-blue);
+  color: var(--v4-blue);
+  box-shadow: inset 0 0 0 1px var(--v4-blue);
+}
+.graphic .g-rail .g-network strong {
+  padding: 10px;
+  border-bottom-color: var(--v4-gold);
+}
+.graphic .g-rail .g-slots a {
+  padding: 8px 10px;
+  text-decoration: none;
+}
+.graphic .g-rail .ux-map {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #102234;
+}
+.graphic .g-rail .ux-scene {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #0e141d;
+}
+
+/* ---------- Desk boards: dark glass on the section backdrop ---------- */
+.graphic .g-paper.g-board,
+.graphic .g-board[data-desk="research"],
+.graphic .g-board[data-desk="staff"],
+.graphic .g-board[data-desk="finance"] {
+  margin: 4px var(--ux-page-x) 20px;
+  background: var(--ux-surface-dark);
+  background-image: none;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--ux-surface-line);
+  border-radius: 18px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34);
+  color: var(--ux-text-on-dark);
+  min-height: 0;
+}
+.graphic .g-board > .page-header p,
+.graphic .g-board .field,
+.graphic .g-board label {
+  color: var(--ux-muted-on-dark);
+}
+.graphic .g-board > .page-header .btn:not(.btn-primary) {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ux-text-on-dark);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.graphic .g-board > .page-header .btn:not(.btn-primary):hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.graphic .g-board > .page-header select {
+  background: #fff;
+  border-color: var(--v4-border-strong);
+  border-radius: 10px;
+}
+.graphic .g-board .inbox-filters {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--ux-surface-line);
+  border-radius: 14px;
+  box-shadow: none;
+}
+.graphic .g-board .inbox-filters button {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--ux-surface-line);
+  border-radius: 10px;
+  color: var(--ux-text-on-dark);
+}
+.graphic .g-board .inbox-filters button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.graphic .g-board .inbox-filters button[aria-pressed="true"] {
+  background: rgba(226, 184, 102, 0.16);
+  border-color: var(--v4-gold);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .graphic {
+    --ux-page-x: 10px;
+  }
+  .graphic .g-spread {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px var(--ux-page-x) 12px;
+  }
+  .graphic .g-rail {
+    position: static;
+    max-height: none;
+    padding: 12px 14px;
+  }
+  .graphic .g-paper {
+    padding: 16px;
+  }
+  .graphic .g-paper.g-board {
+    border-radius: 14px;
+  }
+}
+
+/* ---------- Remaining wood surfaces inside boards ---------- */
+.graphic .g-board[data-desk="new-research"].g-paper {
+  background: var(--ux-surface-dark);
+}
+.graphic .g-bench,
+.graphic .g-archive,
+.graphic .g-era,
+.graphic .g-staff-stats > div,
+.graphic .g-lit-preprints,
+.graphic .g-lit-tradeoff {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--ux-surface-line);
+  border-radius: 14px;
+}
+.graphic .g-cork {
+  background-color: rgba(255, 255, 255, 0.04);
+  background-image: none;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+}
+.graphic .g-shelf {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
+}
+.graphic .g-archive-filters button,
+.graphic .g-filter button {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  color: var(--ux-text-on-dark);
+}
+.graphic .g-archive-filters button[aria-pressed="true"],
+.graphic .g-filter button[aria-pressed="true"] {
+  background: #fbfaf7;
+  color: var(--v4-ink);
+}
+.graphic :is(.g-staff-frame, .g-file-face) :is(canvas, img),
+.graphic .g-archive-face,
+.graphic .g-applicant-face,
+.graphic .g-tour-head img,
+.graphic .gc-portrait {
+  border: 1px solid var(--v4-border-strong);
+  border-radius: 12px;
+}
+.graphic .gm-page {
+  --wood: #18212c;
+}
+
+/* ---------- Rail links must stay readable over older rules ---------- */
+.graphic .g-spread .g-rail :is(.g-slip, .g-volume) {
+  color: var(--v4-blue);
+  background: #fff;
+  border-left-width: 1px;
+}
+
+/* ---------- Stat tiles: never break a label mid-word ---------- */
+.graphic .g-paper .stats > * {
+  flex: 1 1 150px;
+  min-width: 140px;
+}
+.graphic .g-paper .stats :is(.label, small, dt) {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: auto;
+}
+
+/* ---------- Staff desk: slate glass tokens, 3D busts ---------- */
+.graphic .g-staff {
+  --staff-panel: rgba(255, 255, 255, 0.04);
+  --staff-card: #fbfaf7;
+  --staff-frame: #eef1f5;
+  --staff-rule: #dfe4ea;
+  --staff-light: #dfe3e8;
+  --staff-tab: rgba(255, 255, 255, 0.08);
+}
+.graphic .ux-bust {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 40%, #e9edf2, #b9c3cf);
+}
+
+/* Boards fill the viewport above the dock so short desks do not float:
+   window minus top bar, dock reserve, 44 px tab row and the board's 24 px
+   vertical margin. Extra specificity beats desk.css whatever the load order. */
+:root .graphic .g-work > .shared-outlet > .g-paper.g-board {
+  min-height: calc(100dvh - var(--head) - var(--rail) - 44px - 24px);
+}
+@media (max-width: 760px) {
+  :root .graphic .g-work > .shared-outlet > .g-paper.g-board {
+    min-height: calc(100dvh - var(--head) - var(--rail) - 46px - 24px);
+  }
+}
+/* The device market fills the stage exactly; the 24 px board margin and its
+   1 px borders come off its fixed height. */
+@media (min-width: 901px) {
+  :root .graphic .gm-page {
+    height: calc(100dvh - var(--head) - var(--rail) - 44px - 26px - env(safe-area-inset-bottom));
+  }
+  /* Workshop: the page fits the stage and the maintenance table scrolls inside. */
+  .graphic[data-screen="/devices/workshop"] .g-spread > .g-paper {
+    max-height: calc(100dvh - var(--head) - var(--rail) - 44px - 24px);
+  }
+  .graphic[data-screen="/devices/workshop"] .g-spread > .g-paper > .card {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+  .graphic[data-screen="/devices/workshop"] .g-spread > .g-paper .table-wrap {
+    flex: 0 1 auto;
+    min-height: 120px;
+    overflow: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Stretch rail and paper to the column width; no sideways scroll. */
+  .graphic .g-spread {
+    align-items: stretch;
+  }
+  .graphic .g-spread > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* Phone dock: icons for every slot, a label only on the current one.
+   Hidden labels stay in the accessibility tree (visually clipped, not removed). */
+@media (max-width: 640px) {
+  .graphic :is(.g-desk > .g-desk-link, .g-desk-slot > .g-desk-link, .g-desk > .g-desk-menu) {
+    padding: 4px 2px;
+    min-width: 0;
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+  .graphic :is(.g-desk > .g-desk-link, .g-desk-slot > .g-desk-link):not([aria-current]):not([data-current]) > span,
+  .graphic .g-desk .g-desk-menu > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .graphic :is(.g-desk > .g-desk-link, .g-desk-slot > .g-desk-link):is([aria-current], [data-current]) {
+    flex: 1.9 1 0;
+    flex-direction: row;
+    gap: 5px;
+  }
+  .graphic .g-desk .g-desk-link:is([aria-current], [data-current]) > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* ---------- Tablets (iPad and Android, portrait and small landscape) ---------- */
+.graphic .v4-lab-stage,
+.graphic .v4-live-host {
+  max-width: 100%;
+}
+.graphic .v4-live-host {
+  overflow: hidden;
+}
+@media (min-width: 761px) and (max-width: 1199px) {
+  /* Top bar fits on one line: shorter labels, icon-only secondary buttons. */
+  .graphic .g-top {
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .graphic .g-top .g-version {
+    display: none;
+  }
+  .graphic .g-top .g-cash > .g-stat:last-child,
+  .graphic .g-top .g-decisions > span,
+  .graphic .g-top .g-week-button > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .graphic .g-top .g-clock {
+    gap: 3px;
+  }
+  .graphic .g-top .g-clock button {
+    min-width: 36px;
+    padding-inline: 6px;
+  }
+  .graphic .g-top .g-end {
+    padding-inline: 10px;
+  }
+  .graphic .g-top .mode-choice.mini button {
+    padding: 0 6px;
+  }
+  /* Dock: all slots stay, labels shrink instead of wrapping. */
+  .graphic :is(.g-desk > .g-desk-link, .g-desk-slot > .g-desk-link, .g-desk > .g-desk-menu) {
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+  .graphic :is(.g-desk > .g-desk-link, .g-desk-slot > .g-desk-link) > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+}
+@media (min-width: 761px) and (max-width: 1023px) {
+  /* Portrait tablets: the next-step button shortens and the runway (shown on Money) steps aside,
+     so the language and interface switches stay on screen. */
+  .graphic .g-top .g-runway-top {
+    display: none;
+  }
+  .graphic .g-top .g-next {
+    max-width: 104px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .graphic .g-top .g-next span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 761px) and (max-width: 819px) {
+  /* iPad mini portrait: as on phones, the top bar leaves the next step out. */
+  .graphic .g-top .g-clock .g-next {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (max-width: 1023px) {
+  /* Portrait tablets: lab scene above the journal, full width, page scrolls. */
+  .graphic .scene-desk {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+  .graphic .scene-desk > .observatory {
+    min-height: 0;
+    overflow: visible;
+  }
+  .graphic .scene-journal {
+    max-height: none;
+  }
+  .graphic .v4-lab-stage,
+  .graphic .v4-lab-stage > img.v4-lab-img {
+    min-height: 360px;
+    max-height: 56vh;
+  }
+  /* Context rail moves above the page as a compact card. */
+  .graphic .g-spread {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .graphic .g-rail {
+    position: static;
+    max-height: none;
+  }
+}
+/* Touch devices: comfortable targets, no hover-only affordances. */
+@media (pointer: coarse) {
+  .graphic .g-tabs a,
+  .graphic .g-top :is(button, a.g-cash) {
+    min-height: 44px;
+  }
+  .graphic .g-tabs a {
+    padding-inline: 14px;
+  }
+}
+
+/* ---------- Painted lab: stage keeps the render's 960:736 shape so pins sit on objects ---------- */
+.graphic .v4-lab-stage {
+  aspect-ratio: 960 / 736;
+  width: min(100%, calc(68vh * 960 / 736));
+  min-height: 0;
+  margin-inline: auto;
+}
+.graphic .v4-lab-stage > img.v4-lab-img {
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+}
+.graphic .v4-pin-pos-0 { left: 55%; top: 43%; }
+.graphic .v4-pin-pos-1 { left: 30%; top: 47%; }
+.graphic .v4-pin-pos-2 { left: 39%; top: 39%; }
+.graphic .v4-pin-pos-3 { left: 62%; top: 44%; }
+.graphic .v4-pin-pos-4 { left: 55%; top: 61%; }
+.graphic .v4-pin-pos-5 { left: 69%; top: 52%; }
+.graphic .v4-person-pos-0 { left: 51%; top: 34%; }
+.graphic .v4-person-pos-1 { left: 49%; top: 52%; }
+.graphic .v4-person-pos-2 { left: 37%; top: 35%; }
+.graphic .v4-person-pos-3 { left: 50%; top: 45%; }
+/* The fallback image sits inside the live host: fill it so the render and the pins share one frame. */
+.graphic .v4-lab-stage > .v4-live-host > img.v4-lab-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 760px) {
+  /* Phones: badges above and the selection tray below the scene, so nothing covers the room.
+     The host and the pins share the scene cell, which keeps the render's shape. */
+  .graphic .v4-lab-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "hud" "legend" "scene" "tray";
+    width: 100%;
+    aspect-ratio: auto;
+    min-height: 0;
+    max-height: none;
+  }
+  .graphic .v4-lab-stage > .v4-live-host {
+    grid-area: scene;
+    aspect-ratio: 960 / 736;
+    height: auto;
+    min-height: 0;
+  }
+  .graphic .v4-lab-stage > .v4-lab-pins {
+    grid-area: scene;
+    position: relative;
+    inset: auto;
+  }
+  .graphic .v4-lab-stage > .v4-lab-hud {
+    grid-area: hud;
+    position: static;
+    flex-wrap: wrap;
+    padding: 10px 10px 6px;
+  }
+  .graphic .v4-lab-stage > .v4-lab-legend {
+    grid-area: legend;
+    position: static;
+    justify-self: start;
+    margin: 0 10px 8px;
+  }
+  .graphic .v4-lab-stage > .v4-lab-tray {
+    grid-area: tray;
+    position: static;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0;
+    padding: 8px 10px 10px;
+  }
+  .graphic .v4-lab-stage .v4-live-ctl {
+    bottom: 10px;
+    right: 10px;
+  }
+  /* The room is small here: device pins keep only their number (the tray names them). */
+  .graphic .v4-lab-stage .v4-pin {
+    min-height: 26px;
+    padding: 2px 9px;
+    font-size: 11.5px;
+  }
+  .graphic .v4-lab-stage .v4-pin[data-kind="device"] > span + span {
+    display: none;
+  }
+}

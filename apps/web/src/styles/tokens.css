@@ -1,0 +1,112 @@
+/* ScienceManager1900 design tokens (from docs/design canvas). Do not scatter hex values in components. */
+:root {
+  /* Dark surfaces */
+  --dark-top: #141b24;
+  --dark-nav: #1b2430;
+  --dark-raised: #1f2a37;
+  --dark-border: #3a4757;
+  --dark-text: #d6dce4;
+  --dark-muted: #9aa6b4;
+  --scene-bg: #15202c;
+
+  /* Paper surfaces */
+  --paper: #f4efe4;
+  --card: #fbf8f1;
+  --input: #fffdf8;
+  --sunken: #f1eadb;
+  --sunken-2: #ede5d4;
+  --border: #ddd3bf;
+  --border-strong: #bfb29a;
+  --divider: #e4dbc8;
+
+  /* Text */
+  --text: #1f1b16;
+  --text-2: #3d362c;
+  --muted: #5f5648;
+
+  /* Actions */
+  --primary: #1f4e79;
+  --primary-hover: #183f63;
+  --select-tint: #eef3f8;
+  --info-tint: #e1eaf3;
+  --brass: #e2b866;
+  --rust: #b4532a;
+  --rust-hover: #9a4522;
+
+  /* Status chips: text on tint */
+  --danger: #9b2c2c;
+  --danger-tint: #f6e1dc;
+  --warning: #7a4e0e;
+  --warning-tint: #f5e9d2;
+  --success: #2f6b3a;
+  --success-tint: #e3eedf;
+  --info: #1f4e79;
+  --neutral: #5f5648;
+  --neutral-tint: #ece6d8;
+
+  /* Type */
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --fs-h1: 32px;
+  --fs-card-title: 19px;
+  --fs-body: 14.5px;
+  --fs-label: 12px;
+  --fs-input: 15px;
+
+  /* Shape */
+  --radius: 8px;
+  --card-pad: 20px;
+  --gap: 16px;
+  --touch: 44px;
+  --topbar-h: 72px;
+  --sidenav-w: 248px;
+  --tabbar-h: 64px;
+
+  --duration-fast: 120ms;
+  --focus-ring: 0 0 0 3px #e2b866;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --fs-h1: 23px;
+    --fs-card-title: 17px;
+    --fs-body: 15px;
+    --fs-input: 16px; /* prevents iOS zoom */
+    --radius: 11px;
+    --card-pad: 14px;
+    --gap: 12px;
+  }
+}
+
+/* Accessibility settings */
+html.large-text {
+  --fs-body: 17px;
+  --fs-label: 13.5px;
+  --fs-card-title: 21px;
+  --fs-input: 17px;
+}
+html.high-contrast {
+  --paper: #ffffff;
+  --card: #ffffff;
+  --border: #6b6253;
+  --border-strong: #3d362c;
+  --divider: #8a806f;
+  --text-2: #1f1b16;
+  --muted: #3d362c;
+  --dark-muted: #d6dce4;
+}
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,220 @@
+# Cihaz çizimleri
+
+Her cihaz modelinin kendi silüeti olup olmadığı. Liste `npx tsx tools/device-art-checklist.ts` ile üretilir;
+işaret, `hasDeviceShape` sonucudur. Durum: **215 / 215** çizili.
+
+- [x] 0 · – · Prizma tezgâhı
+- [x] 1 · – · İndüksiyon bobini
+- [x] 2 · – · Hassas fotometre
+- [x] 3 · – · Akım köprüsü
+- [x] 4 · – · İkiz spektrograf
+- [x] 5 · – · Diferansiyel ölçer
+- [x] 6 · – · Lazer girişimölçer
+- [x] 7 · – · Sayısal veri toplayıcı
+- [x] 8 · – · Işık mikroskobu
+- [x] 9 · – · Ultrasantrifüj
+- [x] 10 · – · Elektron mikroskobu
+- [x] 11 · – · Otomatik DNA dizileyici
+- [x] 12 · – · Röntgen tüpü
+- [x] 13 · – · Elektroensefalograf
+- [x] 14 · – · Bilgisayarlı tomograf
+- [x] 15 · – · MR tarayıcı
+- [x] 16 · – · Mekanik hesap makinesi
+- [x] 17 · – · Diferansiyel analizör
+- [x] 18 · – · Bilimsel bilgisayar
+- [x] 19 · – · Süperbilgisayar
+- [x] 20 · – · pH metre
+- [x] 21 · – · Spektrofotometre
+- [x] 22 · – · NMR spektrometresi
+- [x] 23 · – · Sıvı kromatografı (HPLC)
+- [x] 24 · – · X-ışını spektrometresi
+- [x] 25 · – · Kızılötesi spektrofotometre
+- [x] 26 · – · CCD kamera
+- [x] 27 · – · Taramalı tünelleme mikroskobu
+- [x] 28 · – · Lazer soğutma düzeneği
+- [x] 29 · – · Parçacık sayacı
+- [x] 30 · – · Geiger–Müller sayacı
+- [x] 31 · – · Sektör kütle spektrometresi
+- [x] 32 · – · Atomik saat
+- [x] 33 · – · Süperiletken kübit düzeneği
+- [x] 34 · – · Kuantum işlemci
+- [x] 35 · – · Karanlık alan ultramikroskobu
+- [x] 36 · – · Serum elektroforez cihazı
+- [x] 37 · – · Analitik ultrasantrifüj
+- [x] 38 · – · Protein dizileyici
+- [x] 39 · – · Patch-clamp yükselteci
+- [x] 40 · – · PCR termal döngüleyici
+- [x] 41 · – · DNA mikrodizisi
+- [x] 42 · – · Yeni nesil dizileyici
+- [x] 43 · – · Kriyo-elektron mikroskobu
+- [x] 44 · – · Tek hücre analiz sistemi
+- [x] 45 · – · Uzun okuma dizileyici
+- [x] 46 · – · Sıcak katotlu röntgen tüpü
+- [x] 47 · – · Gama sayacı
+- [x] 48 · – · Klinik laboratuvar bilgisayarı
+- [x] 49 · – · İşlevsel MR (fMRI)
+- [x] 50 · – · Gerçek zamanlı PCR (qPCR)
+- [x] 51 · – · Taşınabilir dizileyici
+- [x] 52 · – · Klinik proteomik analizörü
+- [x] 53 · – · Programlanabilir hesap makinesi
+- [x] 54 · – · Ana bilgisayar
+- [x] 55 · – · Bilimsel cep hesap makinesi
+- [x] 56 · – · Paralel süperbilgisayar
+- [x] 57 · – · GPU hesaplama kartı
+- [x] 58 · – · Derin öğrenme sistemi
+- [x] 59 · – · Eksa ölçekli süperbilgisayar
+- [x] 60 · – · Kütle spektrografı
+- [x] 61 · – · Atomik absorpsiyon spektrometresi
+- [x] 62 · – · Gaz kromatografı
+- [x] 63 · – · FT-IR spektrometresi
+- [x] 64 · – · Yüksek alanlı FT-NMR
+- [x] 65 · – · MALDI-TOF kütle spektrometresi
+- [x] 66 · – · Orbitrap kütle spektrometresi
+- [x] 67 · – · Otonom kimya laboratuvarı
+- [x] 68 · – · Doğrudan elektron dedektörü
+- [x] 69 · – · Gelişmiş lazer interferometresi
+- [x] 70 · – · Programlanabilir robot kol
+- [x] 71 · – · Fotolitografi tarayıcısı
+- [x] 72 · – · Mikrofabrikasyon platformu
+- [x] 73 · – · Hata düzeltmeli kuantum işlemci
+- [x] 74 · – · Taramalı elektron mikroskobu
+- [x] 75 · – · Kişisel bilgisayar
+- [x] 76 · – · Abbe refraktometresi
+- [x] 77 · – · Hesap cetveli
+- [x] 78 · – · Kapiler elektrometre
+- [x] 79 · – · Kohlrausch iletkenlik köprüsü
+- [x] 80 · – · Aynalı galvanometre
+- [x] 81 · – · Kimograf
+- [x] 82 · – · Telli galvanometre
+- [x] 180001 · 1800 · Volta pili
+- [x] 180002 · 1800 · Kısa kollu analitik terazi
+- [x] 180003 · 1800 · Wheatstone köprüsü
+- [x] 180004 · 1800 · Thomson aynalı galvanometresi
+- [x] 180005 · 1800 · Bunsen–Kirchhoff spektroskobu
+- [x] 180006 · 1800 · Crookes–Hittorf katot ışını tüpü
+- [x] 180007 · 1800 · Rowland içbükey kırınım ağı
+- [x] 180008 · 1800 · Zeiss apokromatik mikroskop objektifi
+- [x] 180009 · 1800 · Michelson interferometresi
+- [x] 180010 · 1800 · Milne yatay sarkaçlı sismograf
+- [x] 180011 · 1800 · Röntgen X-ışını tüpü (modifiye Crookes tüpü)
+- [x] 180012 · 1800 · Braun katot ışını tüpü (osiloskop)
+- [x] 190001 · 1900 · Wilson sis odası
+- [x] 190002 · 1900 · Rutherford–Geiger alfa parçacık sayacı
+- [x] 190003 · 1900 · Einthoven sicim galvanometresi
+- [x] 190004 · 1900 · Millikan yağ damlası düzeneği
+- [x] 190005 · 1900 · Yarık aydınlatmalı ultramikroskop
+- [x] 190006 · 1900 · Fleming termiyonik diyot ve Audion triyot tüpü
+- [x] 190007 · 1900 · Coolidge sıcak katotlu X-ışını tüpü
+- [x] 190008 · 1900 · Bragg X-ışını spektrometresi
+- [x] 190009 · 1900 · Göttingen kapalı çevrim rüzgar tüneli
+- [x] 190010 · 1900 · Wiechert ters sarkaçlı astatik sismograf
+- [x] 190011 · 1900 · Johansson mastar blokları
+- [x] 190012 · 1900 · Duddell elektromanyetik osilografı
+- [x] 191501 · 1915 · Aston Kütle Spektrografı
+- [x] 191502 · 1915 · Svedberg Ultrasantrifüjü
+- [x] 191503 · 1915 · Geiger–Müller Sayacı (Tüpü)
+- [x] 191504 · 1915 · Hans Berger EEG Düzeneği (Siemens Çift Bobinli Galvanometre)
+- [x] 191505 · 1915 · Vannevar Bush Sürekli / Çarpım İntegrafı
+- [x] 191506 · 1915 · Brunsviga Trinks-Triplex Mekanik Hesap Makinesi
+- [x] 191507 · 1915 · Stern–Gerlach Fırın ve Manyetik Alan Düzeneği
+- [x] 191508 · 1915 · Davisson–Germer Elektron Kırınım Düzeneği
+- [x] 191509 · 1915 · Raman Kuvars Spektrografı ve Cıva Ark Düzeneği
+- [x] 191510 · 1915 · General Radio Type 426-A Termiyonik Voltmetre
+- [x] 191511 · 1915 · Marrison–Horton Kuvars Kristal Osilatör Saat
+- [x] 191512 · 1915 · Vening Meinesz Denizaltı Sarkaç Gravimetresi
+- [x] 193001 · 1930 · Lawrence Siklotronu
+- [x] 193002 · 1930 · Van de Graaff Elektrostatik Jeneratörü
+- [x] 193003 · 1930 · Schmidt Kamerası (Geniş Alan Teleskobu)
+- [x] 193004 · 1930 · Ruska–Knoll Elektron Mikroskobu ve Siemens Übermikroskop
+- [x] 193005 · 1930 · Beckman Model G pH Metre
+- [x] 193006 · 1930 · Tiselius Elektroforez Cihazı
+- [x] 193007 · 1930 · DuMont Ticari Katot Işınlı Osiloskop (Type 164)
+- [x] 193008 · 1930 · HP Model 200A Ses Osilatörü
+- [x] 193009 · 1930 · Nier 60° Sektör Kütle Spektrometresi
+- [x] 193010 · 1930 · Boşluklu Magnetron
+- [x] 193011 · 1930 · Beckman DU Spektrofotometre
+- [x] 193012 · 1930 · Zuse Z3 ve ENIAC Hesaplama Makineleri
+- [x] 194601 · 1946 · Tektronix Type 511 osiloskop
+- [x] 194602 · 1946 · Spinco Model E analitik ultrasantrifüj
+- [x] 194603 · 1946 · Varian HR-30 / HR-40 NMR spektrometresi
+- [x] 194604 · 1946 · PerkinElmer Model 21 IR spektrofotometre
+- [x] 194605 · 1946 · PerkinElmer Model 154 Vapor Fractometer (Gaz kromatografisi)
+- [x] 194606 · 1946 · Palomar 200 inç Hale teleskopu
+- [x] 194607 · 1946 · IBM 704 bilimsel bilgisayar
+- [x] 194608 · 1946 · Kabarcık odası (Bubble chamber)
+- [x] 194609 · 1946 · Bevatron proton sinkrotronu
+- [x] 194610 · 1946 · Atomik absorpsiyon spektroskopu (AAS)
+- [x] 194611 · 1946 · Sintilasyon sayacı (NaI(Tl) kristalli)
+- [x] 194612 · 1946 · Sezyum I atomik saati
+- [x] 196101 · 1961 · Varian A-60 NMR Spektrometresi
+- [x] 196102 · 1961 · Helyum-Neon (He-Ne) Gaz Lazeri (632,8 nm sürekli dalga)
+- [x] 196103 · 1961 · Unimate Endüstriyel Robot Kolu
+- [x] 196104 · 1961 · IBM System/360 Ana Bilgisayar Ailesi
+- [x] 196105 · 1961 · Cambridge Stereoscan Mk I Taramalı Elektron Mikroskobu (SEM)
+- [x] 196106 · 1961 · DEC PDP-8 Minibilgisayarı
+- [x] 196107 · 1961 · Edman Otomatik Protein Sekanslayıcısı (Sequenator / Beckman Model 890)
+- [x] 196108 · 1961 · Yüksek Performanslı Sıvı Kromatografisi (HPLC) ve Waters M6000 Pompası
+- [x] 196109 · 1961 · Digilab FTS-14 FT-IR Spektrometresi
+- [x] 196110 · 1961 · CCD (Yük Bağlaşımlı Cihaz) Görüntü Sensörü
+- [x] 196111 · 1961 · EMI Mark I CT (Bilgisayarlı Tomografi) Tarayıcı
+- [x] 196112 · 1961 · HP-35 Taşınabilir Bilimsel Hesap Makinesi
+- [x] 197601 · 1976 · Cray-1 süperbilgisayar
+- [x] 197602 · 1976 · Patch-clamp amplifikatör (Neher-Sakmann ve EPC-7)
+- [x] 197603 · 1976 · Tam vücut MRI tarayıcı (Indomitable ve GE Signa 1,5 T)
+- [x] 197604 · 1976 · Taramalı tünelleme mikroskobu (STM)
+- [x] 197605 · 1976 · Atomik kuvvet mikroskobu (AFM)
+- [x] 197606 · 1976 · DNA Thermal Cycler (PCR termal döngüleyici)
+- [x] 197607 · 1976 · ABI 370A otomatik DNA sekanslayıcı
+- [x] 197608 · 1976 · Yüksek alan FT-NMR spektrometre (Bruker AM-500)
+- [x] 197609 · 1976 · SLA-1 stereolitografi 3B yazıcı
+- [x] 197610 · 1976 · IBM PC 5150 ve LabVIEW 1.0 otomasyon ekosistemi
+- [x] 197611 · 1976 · GCA 4800 DSW fotolitografi stepper
+- [x] 197612 · 1976 · Hubble Uzay Teleskobu
+- [x] 199101 · 1991 · Kılcal DNA analizörü
+- [x] 199102 · 1991 · DNA mikrodizisi
+- [x] 199103 · 1991 · Gerçek zamanlı PCR sistemi
+- [x] 199104 · 1991 · fMRI (BOLD kontrastlı işlevsel MRG)
+- [x] 199105 · 1991 · Lazer soğutmalı BEC düzeneği
+- [x] 199106 · 1991 · UV litografi sistemi
+- [x] 199107 · 1991 · W. M. Keck I ve II Teleskopları
+- [x] 199108 · 1991 · Very Large Telescope (VLT UT1 Antu)
+- [x] 199109 · 1991 · Lazerli metal yazıcı
+- [x] 199110 · 1991 · Uçuş zamanlı kütle spektrometresi
+- [x] 199111 · 1991 · Chandra X-ışını Gözlemevi
+- [x] 199112 · 1991 · ASCI Red süperbilgisayar
+- [x] 200101 · 2001 · Büyük Hadron Çarpıştırıcısı (LHC)
+- [x] 200102 · 2001 · Optik genom dizileyici
+- [x] 200103 · 2001 · Işık algılamalı dizileyici
+- [x] 200104 · 2001 · İyon tuzaklı kütle spektrometresi
+- [x] 200105 · 2001 · Kriyo-elektron mikroskobu
+- [x] 200106 · 2001 · Daldırmalı litografi sistemi
+- [x] 200107 · 2001 · Paralel hesaplama kartı
+- [x] 200108 · 2001 · Kepler Uzay Teleskobu
+- [x] 200109 · 2001 · Metal toz yatağı yazıcısı
+- [x] 200110 · 2001 · Süperiletken transmon kübit deney düzeneği
+- [x] 200111 · 2001 · Argo otonom profilleme okyanus şamandırası
+- [x] 200112 · 2001 · Hareket izleme derinlik kamerası
+- [x] 201101 · 2011 · EUV litografi sistemi
+- [x] 201102 · 2011 · Taşınabilir nanogözenek dizileyici
+- [x] 201103 · 2011 · Yüksek kapasiteli dizileyici
+- [x] 201104 · 2011 · Advanced LIGO kütleçekim dalgası gözlemevi
+- [x] 201105 · 2011 · Event Horizon Telescope (EHT) küresel VLBI ağı
+- [x] 201106 · 2011 · Derin öğrenme sunucusu
+- [x] 201107 · 2011 · Matris ve kuantum işlemcileri
+- [x] 201108 · 2011 · Doğrudan elektron dedektörü
+- [x] 201109 · 2011 · Tek hücre analiz sistemi
+- [x] 201110 · 2011 · Gaia astrometri uzay gözlemevi
+- [x] 201111 · 2011 · IceCube nötrino gözlemevi
+- [x] 201112 · 2011 · Seyreltme soğutucusu
+- [x] 202101 · 2021 · James Webb Uzay Teleskobu (JWST)
+- [x] 202102 · 2021 · Yüksek açıklıklı EUV sistemi
+- [x] 202103 · 2021 · Yapay zekâ hızlandırıcı kümesi
+- [x] 202104 · 2021 · Çift akış hücreli dizileyici
+- [x] 202105 · 2021 · Uzun okuma dizileyicisi
+- [x] 202106 · 2021 · Hibrit kütle spektrometresi
+- [x] 202107 · 2021 · Frontier (ORNL) ve El Capitan (LLNL)
+- [x] 202108 · 2021 · Süperiletken kuantum işlemci
+- [x] 202109 · 2021 · LBNL A-Lab otonom malzeme laboratuvarı
+- [x] 202110 · 2021 · Euclid Uzay Teleskobu
+- [x] 202111 · 2021 · Vera C. Rubin Gözlemevi (LSST)
+- [x] 202112 · 2021 · JET (DTE3) ve SPARC füzyon deney düzenekleri

@@ -1,0 +1,53 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bilim arşivi · Yerel inceleme</title>
+<style>
+body{background:#f6f2e9;color:#1d3939;max-width:980px;margin:3rem auto;padding:0 1rem;font:16px/1.5 system-ui}
+h1{font: bold 2.3rem Georgia}label{display:block} input,select,button{font:inherit;padding:.6rem;max-width:100%;margin:.25rem 0;border:1px solid #80958d;border-radius:6px}
+input{width:min(90%,34rem)}details{margin:.4rem 0;background:white;padding:.8rem;overflow-wrap:anywhere}
+summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}button{background:#14544e;color:white}small{color:#426961}
+</style>
+<small>SCIENCE MANAGER 1900 · YEREL İNCELEME</small>
+<h1>Araştırma arşivi</h1>
+<p id="stats"></p>
+<label>İnceleme listesi <select id="group"></select></label>
+<label>Kimlik, dosya adı veya metin <input id="search" type="search"></label>
+<p id="note"></p><p id="status" role="status"></p><main></main><button id="more">Devamını göster</button>
+<script>
+const {audit,catalog,rows,supplements}=/*DATA*/;
+const el=id=>document.getElementById(id), lists=new Map(), records=new Map(catalog.records.map(r=>[r.id,r]));
+const byId=new Map();
+for(const r of rows){
+ if(!byId.has(r.key)) byId.set(r.key,[]);
+ byId.get(r.key).push(r);
+}
+el('stats').textContent=Object.keys(audit.files).length+' dosya · '+rows.length+' tablo kaydı · '+supplements.length+' fizik eki satırı. Kaynak eşleşmesi tarihsel doğruluğu garanti etmez.';
+lists.set('Yeni kariyer projeleri',audit.projects.map(a=>[a.id+' · '+a.year+' · '+a.topic.split('|')[0],a]));
+lists.set('Kariyer adayları',audit.candidates.map(a=>[a.id+' · '+(a.year??'Tarih incelenecek')+' · '+records.get(a.id).title,a]));
+lists.set('Dizindeki tüm kayıtlar',catalog.records.map(r=>[r.id+' · '+r.title,r]));
+lists.set('Bağlantısız kaynaklar',audit.unused.map(k=>[k,byId.get(k)]));
+lists.set('Dosyalar',Object.entries(audit.files).map(([name,r])=>[r.role+' · '+name,r]));
+lists.set('Fizik ekleri',supplements.map(r=>[r.line+' · '+Object.values(r.data)[0],r]));
+for(const r of rows){
+ if(!lists.has(r.table))lists.set(r.table,[]);
+ lists.get(r.table).push([r.key+' · '+r.row.file,r.row]);
+}
+for(const [k,v] of lists)el('group').add(new Option(k+' ('+v.length+')',k));
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ı','i');
+let limit=40;
+function render(){
+ const group=el('group').value, query=fold(el('search').value.trim());
+ el('note').textContent=group==='Kariyer adayları'?'Yıl, rapor dönemindeki ilk olaydan iki yıl önceye göre hesaplanan öneridir. mapped ve pending alanları ön koşul metnindeki açık kimlikleri gösterir. Soru, cihaz ve denge incelemesi gerekir.':'';
+ const list=lists.get(group).filter(row=>!query||fold(JSON.stringify(row)).includes(query));
+ const main=document.querySelector('main');main.replaceChildren();
+ for(const [label,value] of list.slice(0,limit)){
+ const d=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('pre');
+ s.textContent=label;
+ const related=value.id&&records.has(value.id)?byId.get(value.id):null;
+ p.textContent=JSON.stringify(related?[value,...related]:value,null,2);
+ d.append(s,p);main.append(d);
+ }
+ el('status').textContent=list.length+' sonuç';el('more').hidden=limit>=list.length;
+}
+el('group').onchange=el('search').oninput=()=>{limit=40;render()};
+el('more').onclick=()=>{limit+=40;render()};render();
+</script></html>

@@ -1,0 +1,390 @@
+/* Grafik tutorial: one guide panel + one spotlight (TU_A–TU_C, TU_M1, HO_B). */
+.g-tour-veil {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 9000;
+  overflow: hidden;
+  pointer-events: none;
+}
+.g-tour-ring {
+  position: absolute;
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 4px #e2b866,
+    0 0 0 9999px rgba(8, 12, 18, 0.66);
+  transition: left 0.2s, top 0.2s, width 0.2s, height 0.2s;
+}
+/* What to click pulses: a gold wave leaves the ring. Shadows only, so the target never moves. */
+.g-tour-veil[data-click] .g-tour-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  animation: g-tour-ping 1.3s ease-out infinite;
+}
+@keyframes g-tour-ping {
+  0% {
+    box-shadow: 0 0 0 4px rgba(255, 214, 130, 0.95);
+  }
+  100% {
+    box-shadow: 0 0 0 22px rgba(255, 214, 130, 0);
+  }
+}
+/* The ring already marks the target; keep the Metin outline for unringed targets. */
+.graphic .lesson-focus.g-tour-ringed {
+  outline: none !important;
+  box-shadow: none !important;
+  animation: none;
+}
+.graphic .lesson-focus:not(.g-tour-ringed) {
+  outline: 3px solid #e2b866 !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px rgba(226, 184, 102, 0.3);
+  animation: g-tour-glow 1.3s ease-in-out infinite;
+}
+@keyframes g-tour-glow {
+  0%,
+  100% {
+    outline-offset: 2px;
+    box-shadow:
+      0 0 0 6px rgba(226, 184, 102, 0.3),
+      0 0 10px 4px rgba(255, 214, 130, 0.2);
+  }
+  50% {
+    outline-offset: 5px;
+    box-shadow:
+      0 0 0 10px rgba(255, 214, 130, 0.65),
+      0 0 28px 14px rgba(255, 214, 130, 0.55);
+  }
+}
+
+.g-tour-callout {
+  position: fixed;
+  z-index: 9500;
+  box-sizing: border-box;
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  background: #e2b866;
+  color: #141b24;
+  border-radius: 8px;
+  font: 400 13px/1.45 var(--font-sans);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+.g-tour-callout[hidden] {
+  display: none;
+}
+/* A clickable target's callout nudges toward it. */
+.g-tour-callout[data-click] {
+  animation: g-tour-nudge 1.3s ease-in-out infinite;
+}
+.g-tour-callout[data-side="left"] {
+  --nudge: 6px 0;
+}
+.g-tour-callout[data-side="right"] {
+  --nudge: -6px 0;
+}
+.g-tour-callout[data-side="top"] {
+  --nudge: 0 6px;
+}
+.g-tour-callout[data-side="bottom"] {
+  --nudge: 0 -6px;
+}
+@keyframes g-tour-nudge {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: var(--nudge, 0 0);
+  }
+}
+.g-tour-callout::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: 9px solid transparent;
+}
+.g-tour-callout[data-side="left"]::after {
+  left: 100%;
+  top: calc(var(--arrow) - 9px);
+  border-left-color: #e2b866;
+}
+.g-tour-callout[data-side="right"]::after {
+  right: 100%;
+  top: calc(var(--arrow) - 9px);
+  border-right-color: #e2b866;
+}
+.g-tour-callout[data-side="top"]::after {
+  top: 100%;
+  left: calc(var(--arrow) - 9px);
+  border-top-color: #e2b866;
+}
+.g-tour-callout[data-side="bottom"]::after {
+  bottom: 100%;
+  left: calc(var(--arrow) - 9px);
+  border-bottom-color: #e2b866;
+}
+
+.g-tour {
+  position: fixed;
+  z-index: 10000;
+  box-sizing: border-box;
+  width: 380px;
+  max-height: calc(100dvh - var(--head, 56px) - var(--rail, 76px) - 30px);
+  overflow: auto;
+  background: #141b24;
+  color: #e8e2d4;
+  border: 2px solid #e2b866;
+  border-radius: 10px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
+  font: 400 13px/1.5 var(--font-sans);
+}
+.g-tour-head {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  background: #1f2a38;
+}
+.g-tour-head img {
+  width: 48px;
+  height: 64px;
+  image-rendering: auto;
+  border: 2px solid #8a6a44;
+  flex: none;
+}
+.g-tour-head div {
+  flex: 1;
+  display: grid;
+}
+.g-tour-head small {
+  font-size: 11px;
+  color: #a9b4c2;
+}
+.g-tour-head b {
+  font-size: 14px;
+  color: #f4efe4;
+}
+.g-tour button {
+  font: inherit;
+  cursor: pointer;
+}
+.g-tour-toggle {
+  width: 36px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  border: 1px solid #33425a;
+  background: #1b2430;
+  color: #e8e2d4;
+}
+.g-tour-strip {
+  display: flex;
+  gap: 3px;
+  padding: 8px 12px 0;
+}
+.g-tour-strip span {
+  flex: 1;
+  height: 5px;
+  border-radius: 2px;
+  background: #33425a;
+}
+.g-tour-strip span[data-state="done"] {
+  background: #6fae6f;
+}
+.g-tour-strip span[data-state="now"] {
+  background: #e2b866;
+}
+.g-tour[data-collapsed] .g-tour-strip {
+  padding-bottom: 10px;
+}
+.g-tour-body {
+  padding: 10px 14px 12px;
+}
+.g-tour-body h2 {
+  margin: 0;
+  font: 600 16px var(--font-sans);
+  color: #e2b866;
+}
+.g-tour-body p {
+  margin: 4px 0 8px;
+}
+.g-tour-status {
+  font-size: 12px;
+  color: #c8d3df;
+}
+.g-tour-status .research-timing {
+  display: inline;
+}
+.g-tour-wait {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px dashed #5b6b80;
+  border-radius: 6px;
+  color: #f4efe4;
+}
+.g-tour-week {
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #1f2a38;
+  font-size: 12px;
+}
+.g-tour-week b[data-tone="danger"] {
+  color: #f08a7e;
+}
+.g-tour-week b[data-tone="ok"] {
+  color: #9fd39f;
+}
+.g-tour-seal {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 2px solid #e2b866;
+  border-radius: 999px;
+  color: #e2b866;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.g-tour[data-step="7"] {
+  border-width: 3px;
+}
+.g-tour-actions {
+  display: grid;
+  gap: 6px;
+}
+.g-tour-actions:empty {
+  display: none;
+}
+.g-tour .g-tour-primary,
+.g-tour .g-tour-guide .btn {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: #1f4e79;
+  color: #fff;
+  font-weight: 600;
+}
+.g-tour .g-tour-primary:hover,
+.g-tour .g-tour-guide .btn:hover:enabled {
+  background: #2a6296;
+}
+.g-tour .g-tour-guide .btn:disabled {
+  opacity: 0.6;
+}
+.g-tour-guide[hidden] {
+  display: none;
+}
+.g-tour .lesson-focus {
+  outline: 3px solid #e2b866 !important;
+  outline-offset: 2px;
+  animation: g-tour-glow 1.3s ease-in-out infinite;
+}
+.g-tour-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid #33425a;
+  display: grid;
+  gap: 5px;
+}
+.g-tour-list li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  color: #7b8796;
+}
+.g-tour-list li > span {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  box-sizing: border-box;
+  border-radius: 9px;
+  border: 2px solid currentColor;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+}
+.g-tour-list li[data-state="done"] {
+  color: #8fc98f;
+}
+.g-tour-list li[data-state="now"] {
+  color: #f4efe4;
+  font-weight: 600;
+}
+.g-tour-list li[data-state="now"] > span {
+  background: #e2b866;
+  border-color: #e2b866;
+  color: #141b24;
+}
+.g-tour-goal {
+  font-size: 12px;
+  color: #c8d3df;
+}
+.g-tour-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+.g-tour-foot button {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid #5b6b80;
+  background: transparent;
+  color: #f4efe4;
+  font-size: 13px;
+}
+.g-tour-foot button:hover {
+  background: #1f2a38;
+  border-color: #e2b866;
+}
+.g-tour :focus-visible {
+  outline: 3px solid #e2b866;
+  outline-offset: 2px;
+}
+
+/* Mobile: compact card above the tab bar, no checklist. */
+.g-tour[data-mobile] {
+  width: auto;
+  max-height: 46dvh;
+}
+.g-tour[data-mobile] .g-tour-head {
+  background: transparent;
+  padding-bottom: 4px;
+}
+.g-tour[data-mobile] .g-tour-foot {
+  margin-top: 8px;
+}
+.g-tour[data-mobile] :is(.g-tour-toggle, .g-tour-foot button) {
+  min-height: 44px;
+  min-width: 44px;
+}
+.g-tour[data-mobile] .g-tour-status {
+  display: none;
+}
+.g-tour[data-mobile] .g-tour-body p {
+  margin: 2px 0 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g-tour-ring {
+    transition: none;
+  }
+  .g-tour-veil[data-click] .g-tour-ring::after,
+  .g-tour-callout[data-click],
+  .graphic .lesson-focus:not(.g-tour-ringed),
+  .g-tour .lesson-focus {
+    animation: none;
+  }
+}

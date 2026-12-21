@@ -1,0 +1,313 @@
+# Research question shown for each expansion topic. Key: field + report end
+# year + record number (unique per record). One line: KEY Soru?|Question?
+AST1914-02 Yıldızların renk sınıfı parlaklıklarıyla birlikte mi değişiyor?|Does a star's colour class change together with its brightness?
+AST1914-04 Değişen yıldızların dönemi parlaklıklarını mı ele veriyor?|Does a variable star's period reveal its true brightness?
+AST1929-01 Güneşin yakınından geçen yıldız ışığı yolundan sapıyor mu?|Is starlight passing near the Sun deflected from its path?
+AST1929-06 Uzak bulutsular uzaklıkla artan bir hızla mı kaçıyor?|Do distant nebulae recede faster the farther away they are?
+AST1945-04 Yıldızların enerjisini bir çekirdek döngüsü mü sağlıyor?|Does a nuclear cycle supply the energy of stars?
+AST1945-12 Evrenin genişlemesi tek bir modelle tutarlı biçimde açıklanabiliyor mu?|Can the universe's expansion be described consistently by one model?
+AST1960-06 Ağır elementlerin bolluğu yıldız içi tepkimelerle uyuşuyor mu?|Do heavy-element abundances match reactions inside stars?
+AST1960-07 Sıcak bir başlangıç bugüne kalan bir ışıma bırakmış olabilir mi?|Could a hot beginning have left radiation behind until today?
+AST1975-03 Antendeki fazla ısı her yönden eşit mi geliyor?|Does the antenna's excess heat arrive equally from every direction?
+AST1975-04 Her yönden gelen zayıf ışıma erken evrenin kalıntısı mı?|Is the faint radiation from all directions a relic of the early universe?
+AST1990-06 Yıldız patlamasından gelen nötrinolar ışıktan önce mi ulaşıyor?|Do neutrinos from a stellar explosion arrive before its light?
+AST1990-08 İkili pulsarın yörüngesi öngörülen hızda mı daralıyor?|Does the binary pulsar's orbit shrink at the predicted rate?
+AST2000-01 Arka plan ışımasında ölçülebilir sıcaklık dalgalanmaları var mı?|Does the background radiation hold measurable temperature ripples?
+AST2000-05 Uzak patlamalar genişlemenin hızlandığını mı gösteriyor?|Do distant explosions show that the expansion is speeding up?
+AST2010-01 Tüm gökyüzü haritası evrenin yaşını ve içeriğini daraltıyor mu?|Does an all-sky map narrow the universe's age and contents?
+AST2010-05 Yıldız ışığındaki düzenli sönükleşmeler gezegen geçişi mi?|Are regular dips in starlight caused by passing planets?
+AST2020-01 İki uzak dedektör aynı kütleçekim dalgasını yakalıyor mu?|Do two distant detectors catch the same gravitational wave?
+AST2020-04 Aynı birleşme hem dalga hem ışıkla izlenebiliyor mu?|Can the same merger be followed in both waves and light?
+AST2026-05 Galaksi merkezindeki gölge öngörülen boyutta mı?|Is the shadow at the galactic centre the predicted size?
+AST2026-10 Karanlık enerjinin etkisi zaman içinde değişiyor mu?|Does the effect of dark energy change over time?
+GEO1914-02 Kayaçlardaki bozunma ürünleri güvenilir bir yaş veriyor mu?|Do decay products in rocks give a reliable age?
+GEO1914-07 Deprem dalgaları belirli bir derinlikte ani bir sınıra mı çarpıyor?|Do earthquake waves meet a sharp boundary at a certain depth?
+GEO1929-03 Hava durumu yalnız hesapla önceden bulunabilir mi?|Can the weather be forecast by calculation alone?
+GEO1929-12 Kıyı şekilleri ve fosiller kıtaların hareket ettiğini mi gösteriyor?|Do coastlines and fossils show that continents move?
+GEO1945-03 Çekirdeğin en iç kısmı katı mı?|Is the innermost part of the core solid?
+GEO1945-05 Üst atmosferde gezegen boyunda dalgalar dolaşıyor mu?|Do planet-sized waves travel through the upper atmosphere?
+GEO1960-03 Organik kalıntılardaki karbon yaşı doğru tahmin ediyor mu?|Does carbon in organic remains estimate age correctly?
+GEO1960-10 Havadaki karbon dioksit yıldan yıla düzenli artıyor mu?|Does airborne carbon dioxide rise steadily from year to year?
+GEO1975-04 Yerkabuğu küre üzerinde dönen katı levhalar gibi mi hareket ediyor?|Does the crust move like rigid plates turning on a sphere?
+GEO1975-10 Karbon dioksit artışı yüzey sıcaklığını ne kadar yükseltir?|How much does rising carbon dioxide warm the surface?
+GEO1990-03 Kutup baharında ozon beklenenden hızlı mı azalıyor?|Does polar spring ozone fall faster than expected?
+GEO1990-04 Kutup bulutlarının yüzeyleri ozonu yıkan tepkimeleri hızlandırıyor mu?|Do polar cloud surfaces speed up ozone-destroying reactions?
+GEO2000-02 Çarpma kayaçlarının yaşı bir yok oluş sınırıyla örtüşüyor mu?|Does the age of impact rocks match an extinction boundary?
+GEO2000-03 Buz katmanları iklimin birkaç yılda sıçradığını mı gösteriyor?|Do ice layers show the climate jumping within a few years?
+GEO2010-01 Yörüngedeki uydular yeraltı suyu kaybını ölçebiliyor mu?|Can orbiting satellites measure lost groundwater?
+GEO2010-06 Uzun buz çekirdeği iklim döngülerinin sürdüğünü gösteriyor mu?|Does a long ice core show the climate cycles continuing?
+GEO2020-01 Büyük depremde deniz tabanı ne kadar yer değiştirdi?|How far did the seafloor move in the great earthquake?
+GEO2020-02 Fay zonundaki sürtünme kaymanın büyüklüğünü açıklıyor mu?|Does friction in the fault zone explain the size of the slip?
+GEO2026-06 İki frekanslı radar yüzey suyunu daha doğru haritalıyor mu?|Does dual-frequency radar map surface water more accurately?
+GEO2026-08 Okyanus dolaşımında bir kırılma noktasının erken işaretleri var mı?|Are there early signs of a tipping point in ocean circulation?
+EEE1914-01 Isıtılmış katottan geçen akım tek yönde mi kalıyor?|Does current through a heated cathode flow one way only?
+EEE1914-06 Hat geriliminin hangi değerinde havada boşalma başlıyor?|At what line voltage does discharge into the air begin?
+EEE1929-09 Dengesiz üç fazlı sistem simetrik parçalarına ayrılabilir mi?|Can an unbalanced three-phase system be split into symmetric parts?
+EEE1929-11 Çıkışın bir kısmını geri vermek yükselteci kararlı kılıyor mu?|Does feeding part of the output back make an amplifier stable?
+EEE1945-11 Silikon eklemi ışık altında akım üretiyor mu?|Does a silicon junction produce current under light?
+EEE1945-12 Elektronik devreler şifre çözmeyi elle yapılandan hızlı yapabilir mi?|Can electronic circuits break ciphers faster than by hand?
+EEE1960-01 Katı bir kristal vakum tüpünün yerini alabilir mi?|Can a solid crystal take the place of a vacuum tube?
+EEE1960-03 Bir kanaldan geçebilecek bilgi miktarı ölçülebilir mi?|Can the amount of information a channel carries be measured?
+EEE1975-08 Yarı iletken lazer oda sıcaklığında sürekli çalışabilir mi?|Can a semiconductor laser run continuously at room temperature?
+EEE1975-12 Veriyi paketlere bölmek ağı daha dayanıklı kılıyor mu?|Does splitting data into packets make a network more robust?
+EEE1990-01 Yüz binlerce transistörlü devre düzenli kurallarla tasarlanabilir mi?|Can circuits with hundreds of thousands of transistors follow regular design rules?
+EEE1990-05 Işık fiberin içinde dönüştürülmeden yükseltilebilir mi?|Can light be amplified inside the fibre without conversion?
+EEE2000-01 Yinelemeli çözme kanal sınırına ne kadar yaklaşıyor?|How close does iterative decoding come to the channel limit?
+EEE2000-02 Seyrek eşlik denetimleri pratik hızda hata düzeltebilir mi?|Can sparse parity checks correct errors at practical speed?
+EEE2010-03 Yeni kapı yalıtkanı sızıntıyı azaltırken hızı koruyor mu?|Does a new gate insulator cut leakage while keeping speed?
+EEE2010-04 Kanalı yüzgeç biçiminde sarmak transistörü küçültmeyi sürdürüyor mu?|Does wrapping the channel as a fin keep transistors shrinking?
+EEE2020-02 Aşırı morötesi ışık seri üretimde yeterince ince desen basabilir mi?|Can extreme ultraviolet light print fine enough patterns in production?
+EEE2020-12 Sinir benzeri çipler aynı işi daha az enerjiyle yapabilir mi?|Can neuromorphic chips do the same work with less energy?
+EEE2026-10 Kuantum anahtar uzun fiber hatlarda güvenli kalıyor mu?|Do quantum keys stay secure over long fibre links?
+EEE2026-11 Çok geniş bant aralıklı yonga yüksek gerilimde verimli mi?|Is an ultra-wide-bandgap chip efficient at high voltage?
+MEC1914-07 Yüzeye yakın ince bir katman sürtünmenin tamamını mı taşıyor?|Does a thin layer near the surface carry all of the friction?
+MEC1914-10 Nemli havanın davranışı hesapla güvenilir biçimde bulunabilir mi?|Can the behaviour of moist air be calculated reliably?
+MEC1929-05 Türbülanslı akışta sürtünme hıza nasıl bağlı?|How does friction depend on speed in turbulent flow?
+MEC1929-06 Kanadın kaldırma kuvveti açıklığı boyunca nasıl dağılıyor?|How is a wing's lift distributed along its span?
+MEC1945-03 Geri beslemeli bir sistem hangi kazançta kararsızlaşıyor?|At what gain does a feedback system become unstable?
+MEC1945-08 Geriye açılı kanat yüksek hızda direnci azaltıyor mu?|Does a swept-back wing reduce drag at high speed?
+MEC1960-05 Enerji ilkeleri karmaşık yapıların çözümünü kolaylaştırıyor mu?|Do energy principles simplify solving complex structures?
+MEC1960-06 Bir yapı küçük parçaların rijitliğinden hesaplanabilir mi?|Can a structure be computed from the stiffness of small pieces?
+MEC1975-08 Serbest yüzeyli akış sayısal olarak izlenebilir mi?|Can free-surface flow be tracked numerically?
+MEC1975-11 Yorulma çatlağı her yükte öngörülebilir bir adımla mı büyüyor?|Does a fatigue crack grow by a predictable step under each load?
+MEC1990-05 Işıkla sertleşen reçine katman katman parça üretebilir mi?|Can light-cured resin build a part layer by layer?
+MEC1990-12 Elmas uçlu tornalama ayna kalitesinde yüzey verebilir mi?|Can diamond-tool turning give a mirror-quality surface?
+MEC2000-05 Basit türbülans modelleri endüstriyel akışları yeterince doğru öngörüyor mu?|Do simple turbulence models predict industrial flows accurately enough?
+MEC2000-06 Akış ile esnek yapı birlikte çözüldüğünde titreşim öngörülebiliyor mu?|Can vibration be predicted when flow and flexible structure are solved together?
+MEC2010-03 Robot yürüyüşü düşmeyi kontrol ederek dengede kalabilir mi?|Can a walking robot stay balanced by controlling its fall?
+MEC2010-07 Dişli kutusuyla yavaşlatılan fan motoru daha az yakıt harcıyor mu?|Does a fan slowed by a gearbox make an engine burn less fuel?
+MEC2020-06 Yumuşak malzemeler sert motorların işini yapabilir mi?|Can soft materials do the work of rigid motors?
+MEC2020-07 Bir roket itkisiyle güvenle dikey inebilir mi?|Can a rocket land vertically and safely on its own thrust?
+MEC2026-02 Tek parçada farklı metaller lazerle kusursuz birleştirilebilir mi?|Can different metals be fused flawlessly in one laser-built part?
+MEC2026-11 Fizik yasalarını bilen sinir ağları az veriyle doğru tahmin yapıyor mu?|Do neural networks that know physical laws predict well from little data?
+MSE1914-07 X ışınları kristalden geçerken düzenli bir desen oluşturuyor mu?|Do X-rays form a regular pattern on passing through a crystal?
+MSE1914-08 Kristal düzlemleri X ışınını belirli açılarda mı yansıtıyor?|Do crystal planes reflect X-rays only at certain angles?
+MSE1929-01 Kauçuk ve selüloz çok uzun zincirli moleküllerden mi oluşuyor?|Are rubber and cellulose made of very long chain molecules?
+MSE1929-03 Katılar kuramsal dayanımlarından neden çok önce kırılıyor?|Why do solids break long before their theoretical strength?
+MSE1945-03 Kristaldeki çizgi kusurları kolay kaymayı açıklıyor mu?|Do line defects in a crystal explain easy slip?
+MSE1945-04 Metal kalıcı şekil değiştirirken içinde ne hareket ediyor?|What moves inside a metal as it deforms permanently?
+MSE1960-07 Daha küçük taneler metali daha dayanıklı yapıyor mu?|Do smaller grains make a metal stronger?
+MSE1960-08 Karışım soğurken kendiliğinden iki faza ayrılıyor mu?|Does a mixture separate into two phases on its own as it cools?
+MSE1975-08 Çatlak ucunda faz dönüşümü seramiği toklaştırıyor mu?|Does a phase change at the crack tip toughen a ceramic?
+MSE1975-11 Bazı camlar kemiğe kimyasal olarak bağlanabilir mi?|Can certain glasses bond chemically to bone?
+MSE1990-03 Bir oksit seramik düşük sıcaklıkta direncini yitiriyor mu?|Does an oxide ceramic lose its resistance at low temperature?
+MSE1990-04 Süperiletkenlik sıvı azot sıcaklığının üstünde sürebilir mi?|Can superconductivity persist above liquid-nitrogen temperature?
+MSE2000-01 Karbon tüplerin elektriksel davranışı sarılış biçimine mi bağlı?|Does the electrical behaviour of carbon tubes depend on how they are rolled?
+MSE2000-06 Fosforesan katman ışık yayan aygıtın verimini artırıyor mu?|Does a phosphorescent layer raise a light-emitting device's efficiency?
+MSE2010-01 Tek atom kalınlığındaki karbon kararlı kalıp akım taşıyabilir mi?|Can single-atom-thick carbon stay stable and carry current?
+MSE2010-09 Yapay bir yapı ışığı ters yönde kırabilir mi?|Can an artificial structure bend light the opposite way?
+MSE2020-02 Katmanlar arasındaki küçük bir açı süperiletkenlik doğuruyor mu?|Does a small twist between layers give rise to superconductivity?
+MSE2020-03 Perovskit kristali ucuz ve verimli güneş hücresi yapabilir mi?|Can a perovskite crystal make a cheap and efficient solar cell?
+MSE2026-01 Otonom bir laboratuvar yeni malzemeyi insandan hızlı bulabilir mi?|Can an autonomous lab find a new material faster than people?
+MSE2026-04 Net mıknatıslığı olmayan kristalde spinler ayrışabiliyor mu?|Can spins split in a crystal with no net magnetisation?
+CSE1914-05 Her matematik sorusunun mekanik bir çözüm yolu var mı?|Does every mathematical question have a mechanical way to solve it?
+CSE1914-08 Matematiğin tamamı birkaç biçimsel kurala indirgenebilir mi?|Can all of mathematics be reduced to a few formal rules?
+CSE1929-05 Bir önermenin kanıtlanabilirliğine genel bir yöntemle karar verilebilir mi?|Can a general method decide whether a statement is provable?
+CSE1929-06 Mantık sistemindeki her doğru önerme kanıtlanabilir mi?|Is every true statement in the logical system provable?
+CSE1945-01 Tek bir makine başka her makinenin hesabını yapabilir mi?|Can a single machine carry out the computation of any other?
+CSE1945-10 Programı veriyle aynı bellekte tutmak makineyi esnek kılıyor mu?|Does keeping the program in the same memory as data make a machine flexible?
+CSE1960-01 Saklı programlı ilk makineler güvenilir biçimde çalışabiliyor mu?|Can the first stored-program machines run reliably?
+CSE1960-09 Sonlu sayıda durumla hangi dilleri tanıyabiliriz?|Which languages can be recognised with finitely many states?
+CSE1975-07 Bir kanıtı bulmak onu denetlemekten temelde daha mı zor?|Is finding a proof fundamentally harder than checking one?
+CSE1975-08 Pek çok zor problem birbirine dönüştürülebilir mi?|Can many hard problems be transformed into one another?
+CSE1990-04 Daha basit komutlar işlemciyi gerçekten hızlandırıyor mu?|Do simpler instructions actually make a processor faster?
+CSE1990-07 Farklı ağlar ortak bir protokolle tek ağ gibi çalışabilir mi?|Can different networks act as one through a shared protocol?
+CSE2000-07 Sayfalar arasındaki bağlantılar önemi ölçebilir mi?|Can links between pages measure importance?
+CSE2000-11 Kuantum algoritması bir problemi klasikten hızlı çözebilir mi?|Can a quantum algorithm solve a problem faster than a classical one?
+CSE2010-02 Büyük veri ucuz makinelere bölünerek güvenle işlenebilir mi?|Can big data be processed reliably by splitting it across cheap machines?
+CSE2010-04 Grafik işlemcileri genel hesaplamalarda işlemciyi geçebilir mi?|Can graphics processors outrun the CPU on general computation?
+CSE2020-08 Spekülatif yürütme gizli veriyi dışarı sızdırıyor mu?|Does speculative execution leak secret data?
+CSE2020-11 Kuantum işlemci klasik bilgisayarın yapamadığı bir görevi bitirebilir mi?|Can a quantum processor finish a task a classical computer cannot?
+CSE2026-07 Mantıksal kübitler dizi halinde hatasız işlem yapabilir mi?|Can logical qubits operate in arrays without errors?
+CSE2026-08 Hata düzeltme kübit sayısı arttıkça hatayı azaltıyor mu?|Does error correction reduce errors as qubits are added?
+AIM1914-09 Sinir sistemi refleksleri tek bir bütün olarak mı düzenliyor?|Does the nervous system coordinate reflexes as one whole?
+AIM1914-11 Akıl yürütme semboller üzerinde kurallarla yapılabilir mi?|Can reasoning be done by rules acting on symbols?
+AIM1929-03 Verileri en olası kılan değer en iyi tahmin mi?|Is the value that makes the data most likely the best estimate?
+AIM1929-10 Oyunlarda her iki taraf için en iyi strateji hesaplanabilir mi?|Can the best strategy for both sides of a game be computed?
+AIM1945-01 Basit eşik birimleri mantık işlemlerini taklit edebilir mi?|Can simple threshold units imitate logical operations?
+AIM1945-03 Hangi işlevler mekanik bir yöntemle hesaplanabilir?|Which functions can be computed by a mechanical method?
+AIM1960-01 Bir makinenin düşünüp düşünmediği konuşarak sınanabilir mi?|Can a conversation test whether a machine thinks?
+AIM1960-02 Öğrenme ve akıl yürütme makinede programlanabilir mi?|Can learning and reasoning be programmed into a machine?
+AIM1975-11 Türevler hesap boyunca geriye doğru verimli biçimde alınabilir mi?|Can derivatives be taken efficiently backwards through a computation?
+AIM1975-12 Bir öğrenme makinesinin ne kadar şey öğrenebileceği sınırlı mı?|Is there a limit to how much a learning machine can learn?
+AIM1990-02 Hata geriye yayılarak çok katmanlı ağ eğitilebilir mi?|Can a multilayer network be trained by passing the error backwards?
+AIM1990-08 Belirsiz bilgiyle olasılık ağları üzerinden akıl yürütülebilir mi?|Can uncertain knowledge be reasoned with through probability networks?
+AIM2000-05 Bir ağ uzun dizilerdeki bağlantıları unutmadan öğrenebilir mi?|Can a network learn links across long sequences without forgetting?
+AIM2000-06 Evrişimli ağlar el yazısını güvenle tanıyabilir mi?|Can convolutional networks reliably recognise handwriting?
+AIM2010-01 Katman katman ön eğitim derin ağların öğrenmesini kolaylaştırıyor mu?|Does layer-wise pre-training make deep networks easier to train?
+AIM2010-07 Grafik işlemciler derin ağ eğitimini kat kat hızlandırıyor mu?|Do graphics processors speed up deep network training many times over?
+AIM2020-04 Yalnız dikkate dayalı bir mimari dizileri daha iyi işleyebilir mi?|Can an architecture built only on attention handle sequences better?
+AIM2020-10 Bir ağ amino asit dizisinden protein yapısını öngörebilir mi?|Can a network predict protein structure from the amino-acid sequence?
+AIM2026-05 Modeller birden çok biyomolekülün birlikte nasıl durduğunu öngörebilir mi?|Can models predict how several biomolecules sit together?
+AIM2026-06 Bilime özel modeller genel modellerden daha doğru sonuç veriyor mu?|Do science-specific models give more accurate results than general ones?
+NAN2026-01 Işığın göremeyeceği kadar küçük parçacıklar saçılmalarıyla görülebilir mi?|Can particles too small for light to resolve be seen by their scattering?
+NAN2026-02 Atomları tek tek düzenleyerek yeni aygıtlar yapılabilir mi?|Could new devices be built by arranging atoms one by one?
+NAN2026-03 Malzeme nanometre hassasiyetiyle işlenebilir mi?|Can material be machined to nanometre precision?
+NAN2026-04 Kristalin boyutu küçüldükçe yaydığı renk değişiyor mu?|Does the colour a crystal emits change as it gets smaller?
+NAN2026-05 Tünelleme akımı yüzeydeki tek atomları gösterebilir mi?|Can a tunnelling current show single atoms on a surface?
+NAN2026-06 Buharlaşan karbon kapalı kafes molekülleri oluşturuyor mu?|Does vaporised carbon form closed cage molecules?
+NAN2026-07 Bir ucun hissettiği kuvvet yalıtkan yüzeyleri haritalayabilir mi?|Can the force felt by a tip map insulating surfaces?
+NAN2026-08 Atomlar bir uçla tek tek taşınıp dizilebilir mi?|Can atoms be moved and placed one by one with a tip?
+NAN2026-09 Karbon atomları sarmal tüpler halinde kendiliğinden diziliyor mu?|Do carbon atoms arrange themselves into helical tubes?
+NAN2026-10 Kaplanmış lipozomlar ilacı kanda daha uzun taşıyor mu?|Do coated liposomes carry a drug longer in the blood?
+NAN2026-11 Ulusal bir program nanobilimi hızlandırabilir mi?|Can a national programme speed up nanoscience?
+NAN2026-12 Atom kalınlığındaki bir film kararlı kalıp elektrik iletebilir mi?|Can an atom-thin film stay stable and conduct electricity?
+NAN2026-13 DNA iplikleri istenen biçimlere katlanabilir mi?|Can DNA strands be folded into chosen shapes?
+NAN2026-14 Katmanlı kristallerden iki boyutlu metal karbürler ayrılabilir mi?|Can two-dimensional metal carbides be peeled from layered crystals?
+NAN2026-15 Nanometre ölçekli desenler seri üretimde basılabilir mi?|Can nanometre-scale patterns be printed in mass production?
+NAN2026-16 Lipit nanoparçacıklar kırılgan molekülleri hücreye ulaştırabilir mi?|Can lipid nanoparticles deliver fragile molecules into cells?
+NAN2026-17 Üst üste nano tabakalar transistörü küçültmeyi sürdürebilir mi?|Can stacked nanosheets keep transistors shrinking?
+NAN2026-18 Otonom bir laboratuvar yeni nanomalzemeyi kendi sentezleyebilir mi?|Can an autonomous lab synthesise a new nanomaterial by itself?
+ENE2026-01 Buhar türbini pistonlu makineden daha verimli elektrik üretebilir mi?|Can a steam turbine make electricity more efficiently than a piston engine?
+ENE2026-02 Değişken su akışında hangi türbin verimli kalıyor?|Which turbine stays efficient as water flow changes?
+ENE2026-03 Zincirleme bölünme tepkimesi kontrol altında sürdürülebilir mi?|Can a fission chain reaction be sustained under control?
+ENE2026-04 Bir reaktör şebekeye düzenli elektrik verebilir mi?|Can a reactor supply steady electricity to the grid?
+ENE2026-05 Silikon hücre güneş ışığını kullanışlı verimle elektriğe çevirebilir mi?|Can a silicon cell turn sunlight into electricity at a useful efficiency?
+ENE2026-06 Tek eklemli bir güneş hücresinin verimi nerede sınırlanıyor?|Where is the efficiency of a single-junction solar cell capped?
+ENE2026-07 Yakıt hücresi uzay aracına hem güç hem su sağlayabilir mi?|Can a fuel cell give a spacecraft both power and water?
+ENE2026-08 Gaz ve buhar türbinlerini birleştirmek verimi artırıyor mu?|Does combining gas and steam turbines raise efficiency?
+ENE2026-09 Lityum iyonları katmanlar arasına girip çıkarak enerji depolayabilir mi?|Can lithium ions store energy by moving in and out between layers?
+ENE2026-10 Açık denizdeki rüzgâr türbinleri karadakilerden fazla üretiyor mu?|Do offshore wind turbines produce more than those on land?
+ENE2026-11 Hücrenin arka yüzünü pasifleştirmek kayıpları azaltıyor mu?|Does passivating a cell's rear surface cut losses?
+ENE2026-12 Fosfat katot pili daha güvenli ve uzun ömürlü kılıyor mu?|Does a phosphate cathode make a battery safer and longer-lived?
+ENE2026-13 İki hücreyi üst üste koymak tek hücre sınırını aşabilir mi?|Can stacking two cells beat the single-cell limit?
+ENE2026-14 Şebeke bataryaları ve doğru akım hatları dalgalı üretimi dengeleyebilir mi?|Can grid batteries and DC links balance variable generation?
+ENE2026-15 Füzyon hedefi verilen enerjiden fazlasını açığa çıkarabilir mi?|Can a fusion target release more energy than it receives?
+ENE2026-16 Katı elektrolit ve sodyum pillerde lityumun yerini alabilir mi?|Can solid electrolytes and sodium replace lithium in batteries?
+ENE2026-18 Veri merkezlerinin artan enerji talebi şebekeyi nasıl etkiliyor?|How does rising data-centre demand affect the grid?
+BME2026-01 Kalbin elektriksel etkinliği vücut yüzeyinden kaydedilebilir mi?|Can the heart's electrical activity be recorded from the body surface?
+BME2026-02 Göğüs çevresindeki negatif basınç solunumu sürdürebilir mi?|Can negative pressure around the chest keep breathing going?
+BME2026-03 Kan bir zar üzerinden temizlenerek böbreğin işi yapılabilir mi?|Can blood be cleaned across a membrane to do the kidney's work?
+BME2026-05 Elektrot kandaki oksijeni ve glikozu doğrudan ölçebilir mi?|Can an electrode measure oxygen and glucose in blood directly?
+BME2026-06 Vücuda yerleştirilen bir pil kalp ritmini sürdürebilir mi?|Can a device placed inside the body keep the heart's rhythm?
+BME2026-07 Düşük sürtünmeli malzemeler yapay kalçayı uzun ömürlü kılıyor mu?|Do low-friction materials make an artificial hip last longer?
+BME2026-08 Biyoaktif seramik kemikle doğrudan kaynaşabilir mi?|Can a bioactive ceramic fuse directly with bone?
+BME2026-09 Çok açıdan alınan ölçümler vücudun kesit görüntüsünü verebilir mi?|Can readings from many angles give a cross-section of the body?
+BME2026-10 Manyetik alan ve radyo dalgaları dokuyu görüntüleyebilir mi?|Can magnetic fields and radio waves image tissue?
+BME2026-11 Nabzın ışık soğurumu kandaki oksijeni gösterebilir mi?|Can light absorbed by the pulse reveal blood oxygen?
+BME2026-12 Çok kanallı implant konuşmayı anlaşılır kılabilir mi?|Can a multichannel implant make speech understandable?
+BME2026-13 Mekanik bir kalp hastayı aylarca yaşatabilir mi?|Can a mechanical heart keep a patient alive for months?
+BME2026-14 Bir iskele üzerinde canlı doku büyütülebilir mi?|Can living tissue be grown on a scaffold?
+BME2026-17 Beyin sinyalleri bir imleci doğrudan yönetebilir mi?|Can brain signals steer a cursor directly?
+BME2026-18 Giyilebilir algılayıcılar klinik düzeyde uyarı verebilir mi?|Can wearable sensors give clinical-grade warnings?
+AGR2026-01 Saf hatların melezi ebeveynlerinden daha verimli mi?|Is a cross of pure lines more productive than its parents?
+AGR2026-02 Havadaki azot sanayi ölçeğinde gübreye çevrilebilir mi?|Can nitrogen from the air be turned into fertiliser at industrial scale?
+AGR2026-03 Hafif traktör ve askı sistemi tarla işini hızlandırıyor mu?|Do a light tractor and hitch speed up field work?
+AGR2026-04 Rastgele düzenlenen parseller deneme sonuçlarını güvenilir kılıyor mu?|Do randomised plots make trial results reliable?
+AGR2026-05 Bir kimyasal yalnız yabancı otları öldürüp ürünü koruyabilir mi?|Can a chemical kill only the weeds and spare the crop?
+AGR2026-06 Kısa saplı buğday daha çok gübreyle yatmadan daha çok verim verir mi?|Does short-stemmed wheat yield more with fertiliser without falling over?
+AGR2026-07 Tek bir bitki hücresinden bütün bir bitki yetiştirilebilir mi?|Can a whole plant be grown from a single plant cell?
+AGR2026-08 Damla damla sulama aynı ürünü daha az suyla verir mi?|Does drip watering give the same crop with less water?
+AGR2026-09 Yarı cüce pirinç verimi kat kat artırabilir mi?|Can semi-dwarf rice multiply yields?
+AGR2026-10 Yabancı bir gen bitkiye aktarılıp kalıtılabilir mi?|Can a foreign gene be transferred to a plant and inherited?
+AGR2026-11 Gen değiştirilmiş ürünler tarlada beklenen faydayı sağlıyor mu?|Do modified crops deliver the expected benefit in the field?
+AGR2026-12 Pirinç tanesinde vitamin öncüsü üretilebilir mi?|Can a vitamin precursor be made in the rice grain?
+AGR2026-13 Konuma göre değişen uygulama girdi kullanımını azaltıyor mu?|Does site-specific application cut input use?
+AGR2026-14 Uzaktan ölçülen yansıma bitki sağlığını gösterebilir mi?|Can remotely measured reflectance show plant health?
+AGR2026-15 Kapalı katlı tarım tarlaya göre verimli olabilir mi?|Can indoor stacked farming match the field in productivity?
+AGR2026-16 Genom düzenleme yabancı gen eklemeden yeni özellik verebilir mi?|Can genome editing add a trait without inserting foreign genes?
+AGR2026-17 Mikroplar bitkinin azot gübresi ihtiyacını azaltabilir mi?|Can microbes reduce a plant's need for nitrogen fertiliser?
+ENV2026-01 Canlılar ve çevreleri tek bir sistem olarak incelenebilir mi?|Can living things and their surroundings be studied as one system?
+ENV2026-02 Artan karbon dioksit ölçülen ısınmayı açıklıyor mu?|Does rising carbon dioxide explain the measured warming?
+ENV2026-03 Kent sisi ölüm oranlarını ne kadar artırıyor?|How much does city smog raise death rates?
+ENV2026-04 Uzak bir istasyon atmosferdeki küresel değişimi yakalayabilir mi?|Can a remote station capture global change in the atmosphere?
+ENV2026-05 Böcek ilaçları besin zincirinde birikiyor mu?|Do pesticides build up along the food chain?
+ENV2026-06 Basit bir ışınım-taşınım modeli yüzey sıcaklığını öngörebilir mi?|Can a simple radiation–convection model predict surface temperature?
+ENV2026-07 Yağmur suyu uzak bacalar yüzünden asitleşiyor mu?|Is rain turning acidic because of distant chimneys?
+ENV2026-08 Yapay gazlar üst atmosferde ozonu yıkabilir mi?|Can man-made gases destroy ozone in the upper atmosphere?
+ENV2026-09 Kutup ozonu her baharda belirgin biçimde azalıyor mu?|Does polar ozone drop markedly every spring?
+ENV2026-10 Uluslararası bir anlaşma ozonu yıkan gazları azaltabilir mi?|Can an international treaty cut ozone-destroying gases?
+ENV2026-11 Bilimsel kanıtlar küresel bir değerlendirmede birleştirilebilir mi?|Can scientific evidence be pooled into a global assessment?
+ENV2026-12 Buzdaki hava kabarcıkları geçmiş iklimi kaydediyor mu?|Do air bubbles in ice record past climate?
+ENV2026-13 Okyanus karbon dioksit emdikçe asitleşiyor mu?|Does the ocean turn acidic as it absorbs carbon dioxide?
+ENV2026-14 Plastik parçacıklar denizde ne kadar yaygın?|How widespread are plastic particles in the sea?
+ENV2026-15 Gezegen sistemleri için güvenli sınırlar tanımlanabilir mi?|Can safe limits be defined for the planet's systems?
+ENV2026-16 Bir aşırı hava olayının olasılığına insan etkisi ölçülebilir mi?|Can human influence on the odds of an extreme event be measured?
+ENV2026-17 Karbon giderimi net sıfıra ulaşmayı mümkün kılıyor mu?|Does carbon removal make net zero reachable?
+ENV2026-18 Uydular tek tek metan sızıntılarını bulabilir mi?|Can satellites find individual methane leaks?
+NEU2026-01 Sinir sistemi ayrı hücrelerden mi oluşuyor?|Is the nervous system made of separate cells?
+NEU2026-02 Refleksler hücreler arasındaki bağlantılarda mı düzenleniyor?|Are reflexes organised at the junctions between cells?
+NEU2026-03 Beyin kabuğu hücre yapısına göre bölgelere ayrılabilir mi?|Can the cortex be divided into areas by cell structure?
+NEU2026-04 Sinir uyarısı kimyasal bir maddeyle mi aktarılıyor?|Is the nerve signal passed on by a chemical substance?
+NEU2026-05 Kafatası üzerinden düzenli beyin dalgaları kaydedilebilir mi?|Can regular brain waves be recorded through the skull?
+NEU2026-06 Bedenin bölgeleri kabukta düzenli bir haritaya mı karşılık geliyor?|Do parts of the body correspond to an orderly map on the cortex?
+NEU2026-07 Birlikte etkinleşen hücreler arasındaki bağ güçleniyor mu?|Does the link between cells that fire together grow stronger?
+NEU2026-08 Sinir uyarısı iyon akımlarıyla nicel olarak açıklanabilir mi?|Can the nerve impulse be explained quantitatively by ion currents?
+NEU2026-09 Yeni anı oluşturmak belirli bir beyin bölgesine mi bağlı?|Does forming new memories depend on a particular brain region?
+NEU2026-10 Görme hücreleri belirli yönlerdeki çizgilere mi yanıt veriyor?|Do visual cells respond to lines at particular orientations?
+NEU2026-11 Beyin konumu düzenli bir hücre ağıyla mı kodluyor?|Does the brain encode position with a regular grid of cells?
+NEU2026-12 Kısa bir uyarı dizisi sinaptik bağı günlerce güçlendirebilir mi?|Can a brief burst of stimulation strengthen a synapse for days?
+NEU2026-13 Tek bir iyon kanalının açılıp kapanması ölçülebilir mi?|Can the opening and closing of a single ion channel be measured?
+NEU2026-14 Kandaki oksijen değişimi beyin etkinliğini gösterebilir mi?|Can changes in blood oxygen reveal brain activity?
+NEU2026-15 Işıkla belirli sinir hücreleri açılıp kapatılabilir mi?|Can specific neurons be switched on and off with light?
+NEU2026-16 Beyin bağlantıları haritalanıp laboratuvarda taklit edilebilir mi?|Can brain connections be mapped and mimicked in the lab?
+NEU2026-17 Yoğun kayıtlar konuşmayı beyin sinyalinden çözebilir mi?|Can dense recordings decode speech from brain signals?
+NEU2026-18 Bütün bir beynin bağlantı haritası çıkarılabilir mi?|Can the complete wiring map of a whole brain be traced?
+PHA2026-01 Bir boya türevi mikrobu seçerek öldürebilir mi?|Can a dye derivative kill a microbe selectively?
+PHA2026-02 Pankreas özütü kan şekerini kalıcı olarak düşürebilir mi?|Can a pancreatic extract lower blood sugar lastingly?
+PHA2026-03 Küften elde edilen madde enfeksiyonu iyileştirebilir mi?|Can a substance from mould cure an infection?
+PHA2026-04 Sentetik bir boya bakteriyel enfeksiyonu durdurabilir mi?|Can a synthetic dye stop a bacterial infection?
+PHA2026-05 Hastaları rastgele gruplara ayırmak tedavinin etkisini güvenilir gösteriyor mu?|Does randomly assigning patients show a treatment's effect reliably?
+PHA2026-06 Bir ilaç psikiyatrik belirtileri yatıştırabilir mi?|Can a drug calm psychiatric symptoms?
+PHA2026-07 Hormon hapı yumurtlamayı güvenle önleyebilir mi?|Can a hormone pill safely prevent ovulation?
+PHA2026-08 Sıkı denetim zararlı ilaçları piyasaya çıkmadan durdurabilir mi?|Can strict review stop harmful drugs before they reach the market?
+PHA2026-09 Belirli reseptörleri engellemek kalbin yükünü azaltıyor mu?|Does blocking certain receptors ease the heart's workload?
+PHA2026-10 Tek bir hücre soyundan özdeş antikorlar üretilebilir mi?|Can identical antibodies be made from a single cell line?
+PHA2026-11 Kolesterol sentezini engellemek kalp hastalığını azaltıyor mu?|Does blocking cholesterol synthesis reduce heart disease?
+PHA2026-12 İlaçları birleştirmek virüsün direnç kazanmasını önlüyor mu?|Does combining drugs keep a virus from gaining resistance?
+PHA2026-13 Tek bir hatalı enzimi hedeflemek kanseri durdurabilir mi?|Can targeting one faulty enzyme halt a cancer?
+PHA2026-14 Bağışıklık frenini kaldırmak tümöre karşı yanıtı güçlendiriyor mu?|Does releasing the immune brake strengthen the attack on tumours?
+PHA2026-15 Yeniden programlanan bağışıklık hücreleri kan kanserini temizleyebilir mi?|Can reprogrammed immune cells clear a blood cancer?
+PHA2026-16 Mesajcı RNA güvenle bağışıklık yanıtı oluşturabilir mi?|Can messenger RNA safely trigger an immune response?
+PHA2026-17 Bağırsak hormonu benzerleri kiloyu kalıcı olarak düşürebilir mi?|Can gut hormone analogues lower weight lastingly?
+PHA2026-18 Yapı tahmini ilaç adaylarını bulmayı hızlandırıyor mu?|Does structure prediction speed up finding drug candidates?
+PSY2026-01 Nötr bir uyarıcı tekrarla bir refleksi tetiklemeyi öğrenebilir mi?|Can a neutral stimulus learn to trigger a reflex through repetition?
+PSY2026-02 Çocukların zihinsel düzeyi standart görevlerle ölçülebilir mi?|Can a child's mental level be measured with standard tasks?
+PSY2026-03 Algı parçaların toplamından fazlasını mı görüyor?|Does perception see more than the sum of the parts?
+PSY2026-04 Davranış yalnız gözlenebilen tepkilerle açıklanabilir mi?|Can behaviour be explained through observable responses alone?
+PSY2026-05 Çocukların düşünmesi sabit evrelerden mi geçiyor?|Does children's thinking pass through fixed stages?
+PSY2026-06 İzlendiğini bilen çalışanların verimi değişiyor mu?|Does the output of workers who know they are watched change?
+PSY2026-07 Renk adını söylerken kelimenin anlamı karışıyor mu?|Does a word's meaning interfere with naming its ink colour?
+PSY2026-08 Ödül davranışın sıklığını şekillendirebilir mi?|Can reward shape how often a behaviour occurs?
+PSY2026-09 Kısa süreli bellek aynı anda kaç öğe tutabiliyor?|How many items can short-term memory hold at once?
+PSY2026-10 Bakım verene bağlanma biçimi davranışı öngörüyor mu?|Does the pattern of attachment to a caregiver predict behaviour?
+PSY2026-11 Çocuklar yetişkinleri izleyerek davranış öğreniyor mu?|Do children learn behaviour by watching adults?
+PSY2026-12 İnsanlar otorite istediğinde ne kadar ileri gidiyor?|How far do people go when an authority asks them to?
+PSY2026-13 Düşünce kalıplarını değiştirmek depresyonu hafifletiyor mu?|Does changing thought patterns ease depression?
+PSY2026-14 Belirsizlik altında insanlar kestirme yollarla mı yargılıyor?|Do people judge under uncertainty by mental shortcuts?
+PSY2026-15 Ortak ölçütler tanılar arasındaki uyumu artırıyor mu?|Do shared criteria raise agreement between diagnoses?
+PSY2026-16 Çalışma belleği ayrı alt sistemlerden mi oluşuyor?|Is working memory made of separate subsystems?
+PSY2026-17 Bilinen bulgular yeniden yapıldığında tekrarlanıyor mu?|Do known findings hold up when they are repeated?
+PSY2026-18 Dijital izler gerçek davranışı güvenilir biçimde yansıtıyor mu?|Do digital traces reflect real behaviour reliably?
+AER2026-01 Motorlu bir uçak havada denetimli olarak yönlendirilebilir mi?|Can a powered aircraft be steered under control in the air?
+AER2026-02 Roketin ulaşacağı hız yakıt oranından hesaplanabilir mi?|Can the speed a rocket reaches be calculated from its fuel ratio?
+AER2026-03 Kanadın üzerindeki ince katman kaldırmayı ve sürüklemeyi belirliyor mu?|Does the thin layer over a wing decide its lift and drag?
+AER2026-04 Sıvı yakıt katı barutun ötesinde itki sağlayabilir mi?|Can liquid fuel give more thrust than solid powder?
+AER2026-05 Basınçlı kabin yüksek irtifada güvenli yolcu taşımayı sağlar mı?|Does a pressurised cabin make high-altitude passenger flight safe?
+AER2026-06 Jet itkisiyle ses hızı güvenle aşılabilir mi?|Can the speed of sound be passed safely with jet thrust?
+AER2026-07 Bir roket yapay bir cismi yörüngeye oturtabilir mi?|Can a rocket place an artificial body in orbit?
+AER2026-08 Bir insan yörüngede dolaşıp güvenle dönebilir mi?|Can a person circle the Earth in orbit and return safely?
+AER2026-09 İnsanlar Aya inip geri dönebilir mi?|Can people land on the Moon and come back?
+AER2026-10 Bir sonda dış gezegenlere ulaşıp veri gönderebilir mi?|Can a probe reach the outer planets and send data back?
+AER2026-11 Uzay aracı tekrar tekrar kullanılabilir mi?|Can a spacecraft be flown again and again?
+AER2026-12 Atmosferin üstündeki bir teleskop daha keskin görüntü verir mi?|Does a telescope above the atmosphere give sharper images?
+AER2026-13 İnsanlar yörüngede kesintisiz yaşayıp çalışabilir mi?|Can people live and work in orbit without a break?
+AER2026-14 Başka bir gezegende uzaktan yönetilen gezgin uzun süre çalışabilir mi?|Can a remotely driven rover work for long on another planet?
+AER2026-15 Roketin ilk kademesi dikey inip yeniden kullanılabilir mi?|Can a rocket's first stage land vertically and fly again?
+AER2026-16 Uzaydaki kızılötesi gözlemevi en eski galaksileri görebilir mi?|Can an infrared observatory in space see the earliest galaxies?
+AER2026-17 Bir göktaşının yörüngesi çarpışmayla değiştirilebilir mi?|Can an asteroid's orbit be changed by an impact?
+AER2026-18 Ağır taşıyıcılar yörüngeye taşımayı ucuzlatıyor mu?|Do heavy-lift rockets make reaching orbit cheaper?
+INS2026-01 İnce bir tel kalbin zayıf akımlarını doğru kaydedebilir mi?|Can a fine wire record the heart's weak currents accurately?
+INS2026-02 Aşırı doymuş buhar parçacıkların izini görünür kılabilir mi?|Can supersaturated vapour make particle tracks visible?
+INS2026-03 Elektrik ve manyetik alan izotopları kütlelerine göre ayırabilir mi?|Can electric and magnetic fields sort isotopes by mass?
+INS2026-04 Bir tüp tek tek parçacıkları güvenle sayabilir mi?|Can a tube count individual particles reliably?
+INS2026-05 Elektron demeti ışık mikroskobunun sınırını aşabilir mi?|Can an electron beam beat the light microscope's limit?
+INS2026-06 Elektronik bir ölçer asitliği hızlı ve doğru okuyabilir mi?|Can an electronic meter read acidity quickly and accurately?
+INS2026-09 Atom geçişleri zamanı astronomik saatlerden kararlı ölçebilir mi?|Can atomic transitions keep time more steadily than astronomical clocks?
+INS2026-10 Karışımlar hareketli bir faz içinde bileşenlerine ayrılabilir mi?|Can mixtures be separated into components in a moving phase?
+INS2026-11 Yük bağlaşımlı bir yonga ışığı görüntüye çevirebilir mi?|Can a charge-coupled chip turn light into an image?
+INS2026-12 Yüzeyi tarayan bir uç atomik ayrıntıyı ölçebilir mi?|Can a tip scanning a surface measure atomic detail?
+INS2026-15 Yörüngeye hapsedilen iyonlar kütleyi çok hassas ölçebilir mi?|Can ions trapped in orbit measure mass very precisely?
+INS2026-16 Doğrudan elektron sayan dedektör biyomoleküllerin yapısını netleştiriyor mu?|Does a detector counting electrons directly sharpen biomolecular structures?
+INS2026-17 Kilometrelik kollar uzayda küçük bir esnemeyi ölçebilir mi?|Can kilometre-long arms measure a tiny stretch of space?
+INS2026-18 Optik saatler saniyenin tanımını değiştirecek kadar kararlı mı?|Are optical clocks stable enough to redefine the second?

@@ -1,0 +1,377 @@
+/* Grafik week summary: top-bar button and the popover/sheet it opens. */
+.g-week-button {
+  position: relative;
+}
+.g-top .g-week-button[aria-expanded="true"],
+.g-top .g-week-button:has(.g-week-dot) {
+  box-shadow: inset 0 0 0 1px #e2b866;
+  color: #e2b866;
+  background: #2b2416;
+}
+.g-week-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e2b866;
+  box-shadow: 0 0 0 2px #141b24;
+}
+
+.g-week-pop {
+  --wk-ink: #141b24;
+  --wk-muted: #5b5346;
+  --wk-paper: #fbf6e6;
+  --wk-card: #fffdf6;
+  --wk-line: #d6c9ad;
+  --wk-rule: #e6dcc4;
+  position: fixed;
+  z-index: 60;
+  box-sizing: border-box;
+  width: 420px;
+  max-height: calc(100dvh - var(--head, 56px) - var(--rail, 64px) - 16px);
+  display: flex;
+  flex-direction: column;
+  background: var(--wk-paper);
+  color: var(--wk-ink);
+  border: 1px solid #8a7a62;
+  border-top: 4px solid #e2b866;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.5);
+  padding: 12px 16px 14px;
+  font: 400 13px/1.4 "IBM Plex Sans", var(--font-sans, sans-serif);
+  white-space: normal;
+  animation: g-week-drop 160ms ease-out;
+}
+.g-week-pop[data-wide] {
+  width: 560px;
+}
+@keyframes g-week-drop {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-week-pop {
+    animation: none;
+  }
+}
+.g-week-pop :focus-visible {
+  outline: 3px solid #1f4e79;
+  outline-offset: 2px;
+}
+.g-week-pop b {
+  color: inherit;
+}
+.g-week-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.g-week-eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wk-muted);
+}
+.g-week-head h2 {
+  margin: 0;
+  font: 700 20px/1.2 "Source Serif 4", var(--font-serif, serif);
+}
+.g-week-pop button {
+  min-height: 36px;
+  border-radius: 6px;
+  padding: 0 14px;
+  font: 500 13px "IBM Plex Sans", var(--font-sans, sans-serif);
+  cursor: pointer;
+}
+.g-week-pop button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.g-week-close,
+.g-week-secondary {
+  border: 1px solid #c9bda4;
+  background: var(--wk-card);
+  color: var(--wk-ink);
+}
+.g-week-close {
+  width: 32px;
+  min-height: 32px !important;
+  padding: 0 !important;
+  font-size: 16px !important;
+  flex: none;
+}
+.g-week-primary {
+  border: 0;
+  background: #1f4e79;
+  color: #fff;
+  font-weight: 600 !important;
+}
+.g-week-primary:hover:enabled {
+  background: #173d60;
+}
+.g-week-secondary:hover,
+.g-week-close:hover {
+  background: #f3ead2;
+}
+.g-week-halt {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  background: #f6e3c4;
+  border-left: 4px solid #b4532a;
+}
+.g-week-money {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.g-week-cards {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+.g-week-card {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  background: var(--wk-card);
+  border: 1px solid var(--wk-line);
+  border-radius: 6px;
+}
+.g-week-card > span:first-child {
+  font-size: 11px;
+  color: var(--wk-muted);
+}
+.g-week-num {
+  font-family: "IBM Plex Mono", var(--font-mono, monospace);
+  font-size: 13px;
+}
+b.g-week-num {
+  font-size: 13px;
+  white-space: nowrap;
+}
+.g-week-card:first-child {
+  flex: 1.35;
+}
+.g-week-pop [data-tone="danger"] {
+  color: #9b2c2c;
+}
+.g-week-pop [data-tone="warn"] {
+  color: #8a5a00;
+}
+.g-week-pop .g-week-card [data-tone="ok"] {
+  color: #2d5b33;
+}
+.g-week-card a,
+.g-week-event a {
+  color: #1f4e79;
+  font-size: 12px;
+}
+.g-week-chart {
+  margin: 0;
+}
+.g-week-chart figcaption {
+  font-size: 11px;
+  color: var(--wk-muted);
+  margin-bottom: 2px;
+}
+.g-week-chart > div {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+  height: 76px;
+}
+.g-week-bar {
+  flex: 1;
+  min-width: 0;
+  max-width: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.g-week-bar small {
+  font: 10px "IBM Plex Mono", var(--font-mono, monospace);
+  color: var(--wk-muted);
+  white-space: nowrap;
+}
+.g-week-bar small:first-child {
+  color: inherit;
+}
+.g-week-bar i {
+  display: block;
+  width: 100%;
+  border-radius: 2px;
+  background: #c98a8a;
+}
+.g-week-bar[data-tone="ok"] i {
+  background: #8fb592;
+}
+.g-week-body {
+  overflow-y: auto;
+  min-height: 0;
+  margin-top: 8px;
+}
+.g-week-empty {
+  margin: 8px 0;
+  color: var(--wk-muted);
+}
+.g-week-events,
+.g-week-events ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.g-week-group h3 {
+  margin: 6px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wk-muted);
+}
+.g-week-event {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 9px 0;
+  border-top: 1px solid var(--wk-rule);
+}
+.g-week-icon {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: #1f4e79;
+  font: 700 13px "IBM Plex Mono", var(--font-mono, monospace);
+}
+.g-week-icon[data-tone="ok"] {
+  background: #2d5b33;
+}
+.g-week-icon[data-tone="danger"] {
+  background: #9b2c2c;
+}
+.g-week-icon[data-tone="warn"] {
+  background: #8a5a00;
+}
+.g-week-icon[data-tone="brown"] {
+  background: #8a6a44;
+}
+.g-week-icon[data-tone="muted"] {
+  background: #9a8f7c;
+}
+.g-week-pop .g-week-icon[data-tone] {
+  color: #fff;
+}
+.g-week-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.g-week-text > span {
+  color: var(--wk-muted);
+}
+.g-week-event a {
+  white-space: nowrap;
+  align-self: center;
+}
+.g-week-body .career-bar {
+  margin-top: 8px;
+}
+.g-week-next {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  background: #efe6cf;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.g-week-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.g-week-foot label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--wk-muted);
+}
+.g-week-foot input {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.g-week-foot > span {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+
+/* Mobile: a modal sheet that drops from under the top bar. */
+.g-week-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  background: rgb(20 27 36 / 0.55);
+}
+.g-week-pop[data-sheet] {
+  left: 0;
+  right: 0;
+  width: auto;
+  max-height: calc(100dvh - var(--head, 52px) - var(--rail, 66px) - 8px);
+  border-inline: 0;
+  border-radius: 0 0 16px 16px;
+  padding: 14px 14px 16px;
+  font-size: 15px;
+}
+.g-week-pop[data-sheet] .g-week-head h2 {
+  font-size: 19px;
+}
+.g-week-pop[data-sheet] button,
+.g-week-pop[data-sheet] .g-week-close {
+  min-height: 44px !important;
+}
+.g-week-pop[data-sheet] .g-week-close {
+  width: 44px;
+}
+.g-week-pop[data-sheet] .g-week-event a,
+.g-week-pop[data-sheet] .g-week-card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}
+.g-week-pop[data-sheet] .g-week-foot {
+  flex-wrap: wrap;
+}
+.g-week-pop[data-sheet] .g-week-foot label {
+  min-height: 44px;
+  flex-basis: 100%;
+}
+.g-week-pop[data-sheet] .g-week-foot > span {
+  flex: 1;
+}
+.g-week-pop[data-sheet] .g-week-foot > span button {
+  flex: 1;
+}
+.g-week-pop[data-sheet] .g-week-foot > span .g-week-primary {
+  flex: 1.6;
+}

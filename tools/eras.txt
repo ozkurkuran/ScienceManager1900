@@ -1,0 +1,99 @@
+1915 1929
+PHY02 Tutulma fotoğrafları|Eclipse plates
+PHY10 Işığın saçılması|Scattered light
+BIO09 Mevsim ve çiçeklenme|Seasons and flowering
+BIO12 Hayvan toplulukları|Animal communities
+CHE01 Bağ modelleri|Bond models
+CHE05 Uzun molekül zincirleri|Long molecular chains
+MED04 Toplum sağlığı kayıtları|Community health records
+MED08 Optik muayene arşivi|Optical examination archive
+MAT09 Örnekleme hatası|Sampling error
+MAT10 Olabilirlik oranları|Likelihood ratios
+1930 1945
+PHY05 Yarı iletken akımı|Semiconductor current
+PHY12 Gökyüzünde radyo gürültüsü|Celestial radio noise
+BIO07 Ekosistem sınırları|Ecosystem boundaries
+BIO08 Besin ağlarında enerji|Energy in food webs
+CHE01 Molekül simetrisi|Molecular symmetry
+CHE03 Lif dayanıklılığı|Fibre strength
+MED08 Sağlık hizmetlerine erişim|Healthcare access
+MED09 Araştırma etiği arşivi|Research ethics archive
+MAT11 Karar kuramı|Decision theory
+MAT12 Risk ve strateji|Risk and strategy
+1946 1960
+PHY01 Kristal yükselteçler|Crystal amplifiers
+PHY10 Eşfazlı ışık|Coherent light
+BIO09 Orman enerji bütçesi|Forest energy budget
+BIO10 Ekolojik nişler|Ecological niches
+CHE01 Tayf kaymaları|Spectral shifts
+CHE12 Rastlantısal örnekleme|Random sampling
+MED02 Kalp sağlığı kohortları|Heart health cohorts
+MED03 Sağlık kurumları ağı|Health institution network
+MAT03 Doğrusal optimizasyon|Linear optimisation
+MAT05 Rastlantısal süreçler|Stochastic processes
+1961 1975
+PHY01 Kozmik arka plan|Cosmic background
+PHY02 Düzenli radyo sinyalleri|Periodic radio signals
+BIO09 Ada tür zenginliği|Island species richness
+BIO10 Yaşam alanı büyüklüğü|Habitat area
+CHE03 Katı elektrolitler|Solid electrolytes
+CHE06 Tayf çözümleme|Spectrum analysis
+MED01 Kesit görüntüleri|Cross-sectional images
+MED11 Etik kurul kararları|Ethics board decisions
+MAT01 Kaotik yörüngeler|Chaotic orbits
+MAT09 Dayanıklı kestirim|Robust estimation
+1976 1990
+PHY05 Yüzey haritaları|Surface maps
+PHY11 Yıldız patlamaları|Stellar explosions
+BIO00 Kıyı kuşları sayımı|Coastal bird counts
+BIO00 Sulak alan çeşitliliği|Wetland diversity
+CHE01 Karbon kafesleri|Carbon cages
+CHE03 İletken filmler|Conductive films
+MED01 Manyetik görüntüler|Magnetic images
+MED08 Klinik yayın yanlılığı|Clinical reporting bias
+MAT01 Fraktal boyut|Fractal dimension
+MAT11 Yeniden örnekleme|Resampling
+1991 2000
+PHY05 Uzak gökadaların parlaklığı|Distant galaxy luminosity
+PHY11 Fotonik desenler|Photonic patterns
+BIO09 Parçalı yaşam alanları|Fragmented habitats
+BIO10 Koruma öncelikleri|Conservation priorities
+CHE01 Malzeme verimliliği|Material efficiency
+CHE11 Boya tabanlı güneş hücreleri|Dye solar cells
+MED02 Araştırma raporlama kalitesi|Study reporting quality
+MED04 Toplu kanıt analizi|Pooled evidence
+MAT03 Düzlemde yörüngeler|Planar orbits
+MAT04 Çekici geometrisi|Attractor geometry
+2001 2010
+PHY01 İnce karbon katmanları|Thin carbon layers
+PHY06 Optik saat sapmaları|Optical clock drift
+BIO09 Ekosistem hizmetleri|Ecosystem services
+BIO11 Görüntü çözünürlüğü|Image resolution
+CHE03 Gözenekli kristaller|Porous crystals
+CHE11 Molekül etkileşim modelleri|Molecular interaction models
+MED07 Elektronik kayıt kalitesi|Electronic record quality
+MED12 Tekrarlanabilirlik incelemesi|Reproducibility review
+MAT07 Veri topolojisi|Data topology
+MAT08 Kalıcılık diyagramları|Persistence diagrams
+2011 2020
+PHY03 Uzay zaman titreşimleri|Spacetime oscillations
+PHY05 Radyo görüntüleri|Radio images
+BIO07 Gezegen sınırları|Planetary boundaries
+BIO08 Biyoçeşitlilik göstergeleri|Biodiversity indicators
+CHE03 Gözenekli sıvılar|Porous liquids
+CHE04 Güneş ısısı depolama|Solar heat storage
+MED07 Görüntü yorumlama hataları|Image interpretation errors
+MED08 Giyilebilir sensörler|Wearable sensors
+MAT09 Yanlış keşif denetimi|False discovery control
+MAT10 Örnekleme değişkenliği|Sampling variability
+2021 2026
+PHY04 Yıldız saatleri dizisi|Stellar clock array
+PHY09 Çok kısa ışık darbeleri|Ultrashort light pulses
+BIO07 Koruma alanları|Protected areas
+BIO08 Ekosistem risk dizini|Ecosystem risk index
+CHE01 Malzeme tahminleri|Material prediction
+CHE06 Sodyum hücre performansı|Sodium cell performance
+MED09 Tarama arşivlerinin tutarlılığı|Screening archive consistency
+MED10 Görüntü modelinde genelleme|Image model generalisation
+MAT05 Düzlem döşemeleri|Plane tilings
+MAT07 Rastgele yapılarda eşikler|Thresholds in random structures

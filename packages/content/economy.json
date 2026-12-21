@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "baseGrant": 0.81,
+  "competitiveGrant": 0.44,
+  "repBonus": 0.006,
+  "partnershipBonus": 0.035,
+  "baseSupport": 23000,
+  "reputationSupport": 500,
+  "awardWeak": 0.35,
+  "reviewRisk": 0.18,
+  "effortFactor": 2.25,
+  "policies": [
+    {
+      "reserve": 235000,
+      "start": 65000,
+      "expand": 0
+    },
+    {
+      "reserve": 222000,
+      "start": 35000,
+      "expand": 1
+    },
+    {
+      "reserve": 180000,
+      "start": 18000,
+      "expand": 2
+    }
+  ],
+  "launchSupport": 8000,
+  "tightPenalty": 0.14
+}

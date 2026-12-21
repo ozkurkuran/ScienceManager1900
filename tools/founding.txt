@@ -1,0 +1,500 @@
+# Fictional, concept-level titles for unused founding-field records (1900-2026).
+# One line per topic: report record ID, measurement mode (0 optical, 1 electrical, 2 analysis), then "Türkçe|English".
+# No names of people, institutions, firms, works, or eponyms.
+PHY-1900-1914-02 2 Hareketli cisimlerde ışık hızı|Speed of light in moving frames
+PHY-1900-1914-03 1 Kendiliğinden element dönüşümü|Spontaneous element transmutation
+PHY-1900-1914-04 0 İnce varaktan alfa saçılması|Alpha scattering off thin foil
+PHY-1900-1914-05 2 Helyumun sıvılaştırılması|Liquefaction of helium
+PHY-1900-1914-06 1 Soğukta kaybolan elektrik direnci|Vanishing resistance in the cold
+PHY-1900-1914-09 2 Yüzeye bitişik sürtünme tabakası|Friction layer along a surface
+PHY-1900-1914-10 2 Dolaşımdan doğan kaldırma kuvveti|Lift force from circulation
+PHY-1900-1914-11 1 Damlacıklarda temel elektrik yükü|Elementary charge on droplets
+PHY-1900-1914-12 1 Üç elektrotlu sinyal yükselteci|Three-electrode signal amplifier
+PHY-1915-1929-01 2 Eğri uzayda kütleçekim denklemleri|Gravity equations in curved space
+PHY-1915-1929-03 2 Gözlemlenebilir geçiş matrisleri|Matrices of observable transitions
+PHY-1915-1929-04 2 Eşzamanlı ölçümün temel sınırı|Fundamental limit of joint measure
+PHY-1915-1929-05 0 Tayf yarılması ve ikili durum|Spectral splitting and binary state
+PHY-1915-1929-06 2 Ayırt edilemez kuantum sayımı|Counting indistinguishable quanta
+PHY-1915-1929-07 2 Maddeye eşlik eden dalga boyu|Wavelength accompanying matter
+PHY-1915-1929-08 2 Göreli dalga ve spin denklemi|Relativistic wave and spin equation
+PHY-1915-1929-09 0 Hidrojen tayfında ince çizgiler|Fine lines in the hydrogen spectrum
+PHY-1915-1929-11 1 Nikel kristalinden elektron yansıması|Electron reflection from nickel
+PHY-1915-1929-12 1 Gaz dolu iyonlaşma sayacı|Gas-filled ionisation counter
+BIO-1900-1914-01 2 Melezlerde ayrık özellik geçişi|Discrete trait transmission in hybrids
+BIO-1900-1914-02 2 Kesikli kalıtım programı|Programme of discrete heredity
+BIO-1900-1914-03 2 Kalıtımın kromozom temelinde yeri|Chromosomal basis of heredity
+BIO-1900-1914-04 2 Doğrusal özellik bağlantı haritası|Linear trait linkage map
+BIO-1900-1914-05 0 Canlı hücre granüllerinin boyanması|Vital staining of cell granules
+BIO-1900-1914-06 0 Vücut dışında sinir lifi büyümesi|Nerve fibre growth outside the body
+BIO-1900-1914-07 2 Doğuştan metabolizma farklılığı|Inborn metabolic difference
+BIO-1900-1914-08 0 Enzim ve substrat hız dengesi|Enzyme–substrate rate balance
+BIO-1900-1914-09 2 Saf hatlarda seçilim denemesi|Selection trials in pure lines
+BIO-1915-1929-01 2 Sürekli özelliklerin ayrık kalıtımı|Discrete heredity of continuous traits
+BIO-1915-1929-02 2 Doğal seçilimin matematiksel hızı|Mathematical pace of selection
+BIO-1915-1929-03 2 Kromozomlarda doğrusal diziliş|Linear ordering on chromosomes
+BIO-1915-1929-04 0 Işınlarla kalıtsal değişim|Heritable change by radiation
+BIO-1915-1929-05 2 Gelişim evrelerinde evrim izleri|Evolutionary traces in development
+BIO-1915-1929-06 0 Embriyo eksenini yönlendiren doku|Tissue guiding the embryonic axis
+BIO-1915-1929-07 2 Enzim tepkimelerinde kararlı durum|Steady state in enzyme reactions
+BIO-1915-1929-08 0 Bir enzimin kristalleştirilmesi|Crystallisation of an enzyme
+BIO-1915-1929-10 0 Bitki ucunda taşınabilir büyüme|Diffusible growth from plant tips
+BIO-1915-1929-11 2 Bireysel türlerin topluluk düzeni|Community order of individual species
+CHE-1900-1914-02 0 Kuantumlanmış yörünge bağ modeli|Quantised orbit bond model
+CHE-1900-1914-03 2 Gerçek çözeltilerde etkin derişim|Effective concentration in solutions
+CHE-1900-1914-04 1 Çözeltide asitlik ölçeği ve tampon|Solution acidity scale and buffers
+CHE-1900-1914-07 0 Sütunda renkli pigment ayrımı|Column separation of plant pigments
+CHE-1900-1914-08 0 Yağ ve süt pigmentlerinin ayrımı|Separating milk and yolk pigments
+CHE-1900-1914-09 1 Üstel radyoaktif bozunma yasası|Exponential radioactive decay law
+CHE-1900-1914-10 1 Aynı yerde farklı atom kütleleri|Different masses at the same place
+CHE-1900-1914-11 2 Yüksek basınçta amonyak sentezi|High-pressure ammonia synthesis
+CHE-1900-1914-12 2 Katalizörle asit ve hidrojenleme|Catalytic oxidation and hydrogenation
+CHE-1915-1929-02 2 Çoklu bağlarda elektron paylaşımı|Electron sharing in multiple bonds
+CHE-1915-1929-03 2 Proton aktarımı ile asitlik tanımı|Acidity defined by proton transfer
+CHE-1915-1929-04 2 Elektron çifti alıcı ve vericiler|Electron-pair acceptors and donors
+CHE-1915-1929-06 0 Hidrojenlemeyle uzun zincir sınaması|Testing long chains by hydrogenation
+CHE-1915-1929-07 2 İki atomlu bağın dalga hesabı|Wave calculation of a diatomic bond
+CHE-1915-1929-08 0 Moleküle yayılan kuantum durumları|Quantum states across a molecule
+CHE-1915-1929-09 0 Organik kristallerde kırınım düzeni|Diffraction order in organic crystals
+CHE-1915-1929-10 0 İyonik kristalde yerleşim kuralları|Packing rules for ionic crystals
+CHE-1915-1929-11 1 Damlayan cıva elektrot eğrileri|Dropping mercury electrode curves
+CHE-1915-1929-12 2 Miligram altı element analizi|Sub-milligram elemental analysis
+MED-1900-1914-01 2 İnsan kanında kümeleşme grupları|Agglutination groups in human blood
+MED-1900-1914-02 2 Dörtlü kan uyumluluk sınıflaması|Four-group blood compatibility scheme
+MED-1900-1914-03 2 Serumda gizli enfeksiyon tepkimesi|Serum reaction for latent infection
+MED-1900-1914-04 2 Deri testiyle bağışıklık taraması|Skin test for immunity screening
+MED-1900-1914-06 2 Ses evreleriyle kan basıncı ölçümü|Blood pressure by arterial sound
+MED-1900-1914-07 2 Sarıhummanın böcekle bulaşma sınaması|Testing insect spread of yellow fever
+MED-1900-1914-08 2 Sınır ötesi salgın bildirim ağı|Cross-border epidemic notice network
+MED-1900-1914-09 2 Tekrarlayan zehirde aşırı şok|Severe shock on repeated venom dose
+MED-1900-1914-10 2 Yabancı maddeye değişmiş tepki|Altered reactivity to foreign agents
+MED-1915-1929-01 2 Pankreas özütüyle şeker düşürme|Lowering blood sugar with extract
+MED-1915-1929-02 0 Tiroid bezinden iyotlu kristal|Iodinated crystal from thyroid gland
+MED-1915-1929-03 2 Laboratuvarda kontrollü salgınlar|Controlled epidemics in the lab
+MED-1915-1929-05 2 Zayıflatılmış basille aşılama|Immunising with weakened bacilli
+MED-1915-1929-06 2 Isıyla etkisizleştirilmiş toksin aşısı|Heat-inactivated toxin vaccine
+MED-1915-1929-07 0 Hava dolu beyin boşlukları grafisi|Radiography of air-filled ventricles
+MED-1915-1929-09 2 Raşitizmi önleyen ikinci etken|A second factor preventing rickets
+MED-1915-1929-10 2 Yağda çözünen büyüme etkeni|A fat-soluble growth factor
+MED-1915-1929-11 2 Küresel salgın erken uyarı bürosu|Global epidemic early-warning bureau
+MED-1915-1929-12 2 Biyolojik ilaçlarda güç standardı|Potency standards for biological drugs
+MAT-1900-1914-03 2 Değer kümesini bölen integral|Integral partitioning the range
+MAT-1900-1914-04 2 Genel uzaylarda dış ölçü ölçütü|Outer measure criterion in spaces
+MAT-1900-1914-05 2 Üç boyutlu kürenin temel grubu|Fundamental group of the 3-sphere
+MAT-1900-1914-06 2 Sürekli dönüşümde boyut değişmezliği|Dimension invariance under maps
+MAT-1900-1914-07 2 Sonsuz determinant ve integral çözüm|Infinite determinants for integrals
+MAT-1900-1914-08 2 Soyut uzaklık ve limit uzayları|Abstract distance and limit spaces
+MAT-1900-1914-09 2 Öz-göndergeli küme çelişkisi|Self-referential set contradiction
+MAT-1900-1914-10 2 İyi-sıralama ve küme aksiyomları|Well-ordering and set axioms
+MAT-1900-1914-11 2 Frekans sapması uyum sınaması|Goodness-of-fit test for frequencies
+MAT-1900-1914-12 2 Küçük örneklemde ortalama hatası|Mean error in small samples
+MAT-1915-1929-01 2 Sürekli simetri ve korunum yasası|Continuous symmetry and conservation
+MAT-1915-1929-02 2 Sürekli grupların doğrusal temsili|Linear representations of groups
+MAT-1915-1929-03 2 Soyut halkalarda ideal ayrıştırması|Ideal decomposition in abstract rings
+MAT-1915-1929-04 2 Genel sayı cismi karşılıklılık yasası|General reciprocity in number fields
+MAT-1915-1929-05 2 Kapanış işlemiyle topoloji aksiyomu|Topology axioms via closure operator
+MAT-1915-1929-06 2 Topolojik uzayı metrikleştirme|Metrising a topological space
+MAT-1915-1929-07 2 Tam normlu uzayların aksiyomları|Axioms of complete normed spaces
+MAT-1915-1929-08 2 Normlu uzayda fonksiyonel genişletme|Extending functionals in normed spaces
+MAT-1915-1929-11 2 Birinci basamak sayılabilir modeller|Countable first-order models
+MAT-1915-1929-12 2 Birinci basamak mantıkta tamlık|First-order logic completeness
+BIO-1930-1945-01 2 Ayrık kalıtımda seçilim varyansı|Selection variance in discrete traits
+BIO-1930-1945-02 2 Doğal türlerde kromozom ayrışması|Chromosomal divergence in nature
+BIO-1930-1945-03 2 Mantar mutantlarında besin yolu|Nutrient pathways in fungal mutants
+BIO-1930-1945-04 2 Bakteri dönüşümünün kimyasal kimliği|Chemical nature of bacterial shift
+BIO-1930-1945-05 0 Manyetik mercekle ince görüntü|Fine imaging with magnetic lenses
+BIO-1930-1945-06 0 Doku hücrelerinin ince iç yapısı|Fine interior of cultured tissue cells
+BIO-1930-1945-09 2 Hayvan dokusunda oksijen tüketimi|Oxygen uptake in animal tissues
+BIO-1930-1945-10 2 Fosfat bağı enerji aktarımı|Energy transfer in phosphate bonds
+BIO-1930-1945-11 2 Kuşlarda tetikleyici sosyal işaret|Triggering social cues in birds
+BIO-1930-1945-12 2 Pekiştirme sıklığı ve davranış|Reinforcement rate and behaviour
+BIO-1946-1960-01 0 Nükleik asit baz oranları|Base ratios in nucleic acids
+BIO-1946-1960-02 0 Lif kristallerinin kırınım deseni|Diffraction pattern of fibre crystals
+BIO-1946-1960-03 2 Peptit omurgasında katlanma açıları|Folding angles in peptide backbones
+BIO-1946-1960-04 0 Zincir parçalarında amino asit sırası|Amino acid order in cleaved chains
+BIO-1946-1960-05 0 İnce kesitte hücre içi zar ağı|Intracellular membrane net in slices
+BIO-1946-1960-06 2 Santrifüjde asit enzim kesri|Acid enzyme fraction in centrifuge
+BIO-1946-1960-07 1 İşaretli fajda hücre içi aktarım|Labelled phage transfer into cells
+BIO-1946-1960-08 2 Ağır izotopla yoğunluk bantları|Density bands with heavy isotope
+BIO-1946-1960-11 2 Maket uyaranlara kalıplaşmış tepki|Fixed responses to model stimuli
+BIO-1946-1960-12 2 Aralıklı pekiştirme ve sönme hızı|Intermittent reward and extinction
+CHE-1930-1945-02 2 Molekül simetrisi ve bağ ölçüsü|Molecular symmetry and bond scale
+CHE-1930-1945-04 2 Yüksek basınçta etilen katılaşması|Solidifying ethylene at high pressure
+CHE-1930-1945-05 2 Karbon bağ açısı ve eşdeğerlik|Carbon bond angles and equivalence
+CHE-1930-1945-06 2 Tepkime aktivasyon yüzeyi hesabı|Reaction activation surface model
+CHE-1930-1945-07 0 Hidrojen tayfında ağır izotop çizgi|Heavy-isotope line in hydrogen spectra
+CHE-1930-1945-08 1 Dokuda izotop izleyici dengesi|Isotope tracer turnover in tissues
+CHE-1930-1945-09 0 İki sıvı fazda amino asit ayrımı|Amino acid partition in two liquids
+CHE-1930-1945-10 1 Elektrik alanında protein göçü|Protein migration in electric field
+CHE-1930-1945-11 0 Küçük molekül kristali kırınımı|Diffraction of a small-drug crystal
+CHE-1930-1945-12 0 Gaz fazında elektron saçılması|Electron scattering in the gas phase
+CHE-1946-1960-02 0 Çift ışınlı kızılötesi soğurma|Double-beam infrared absorption
+CHE-1946-1960-03 0 Gaz hareketli fazda bileşen ayrımı|Component split in gas mobile phase
+CHE-1946-1960-04 0 Kolonda otomatik renkli kayıt|Automated colour trace on a column
+CHE-1946-1960-05 2 Düşük basınçta düzenli polimer|Ordered polymer at normal pressure
+CHE-1946-1960-06 2 Sonlanmayan anyonik zincir büyümesi|Non-terminating anionic chain growth
+CHE-1946-1960-07 0 Kararlı demirli halka bileşiği|Stable iron-ring compound structure
+CHE-1946-1960-08 0 Kompleks iyon soğurma bantları|Absorption bands of complex ions
+CHE-1946-1960-09 0 Kristal geometriden sarmal kısıtı|Helical bounds from crystal geometry
+CHE-1946-1960-10 0 Çift lif kırınımında faz uyumu|Phase fit in paired fibre diffraction
+CHE-1946-1960-11 2 Matris tabanlı molekül özdeğeri|Matrix-based molecular eigenvalues
+MAT-1930-1945-01 2 Biçimsel aritmetikte karar sınırı|Decision limits in formal arithmetic
+MAT-1930-1945-02 2 Aritmetikte sonlu-üstü tutarlılık|Transfinite consistency of arithmetic
+MAT-1930-1945-03 2 Olasılığın ölçü kümesi aksiyomları|Measure axioms for probability
+MAT-1930-1945-04 2 Tutarlı bahis oranlarıyla olasılık|Probability via coherent betting
+MAT-1930-1945-05 2 Etkin hesaplamada karar sorunu|Decision problem in effective rules
+MAT-1930-1945-06 2 Soyut makinede hesaplanabilirlik|Computability on abstract machines
+MAT-1930-1945-07 2 Üç boyutlu akışta zayıf çözümler|Weak solutions for three-D flow
+MAT-1930-1945-08 2 Genelleştirilmiş türev gömme sınırı|Embedding bounds for weak derivatives
+MAT-1930-1945-09 2 Küreler arası çember lifli eşleme|Circle-fibred map between spheres
+MAT-1930-1945-10 2 Kapalı yüzeylerde içsel eğrilik|Intrinsic curvature on closed spaces
+MAT-1946-1960-01 2 Soyut kategoride homolojik cebir|Homological algebra in categories
+MAT-1946-1960-02 2 Evrensel özellik ve eşlenik yapı|Universal properties and adjoints
+MAT-1946-1960-04 2 Eşitsizlik kısıtlı uç değer şartı|Extremum rules under inequalities
+MAT-1946-1960-06 2 Koşullu beklenen değer yakınsaması|Convergence of conditional means
+MAT-1946-1960-07 2 Lifli uzaylarda homoloji dizisi|Homology sequence of fibred spaces
+MAT-1946-1960-08 2 Yedi kürede farklı düzgün yapı|Distinct smoothings on the 7-sphere
+MAT-1946-1960-09 2 Fark şemalarında kararlılık şartı|Stability rules for difference schemes
+MAT-1946-1960-10 2 Seyrek sistemlerde yinelemeli çözüm|Iterative solve of sparse systems
+MAT-1946-1960-11 2 Sürekli fonksiyonel olarak türev|Derivatives as continuous functionals
+MAT-1946-1960-12 2 Holomorf sınır değeri analizleri|Boundary values of holomorphic maps
+MED-1930-1945-01 2 İlaçlarda pazarlama öncesi güvenlik|Pre-market safety review for drugs
+MED-1930-1945-02 2 Çok merkezli kör karşılaştırma|Multicentre blinded comparison trial
+MED-1930-1945-03 2 Boya türevinde bakteri durdurma|Bacterial arrest by dye compounds
+MED-1930-1945-04 2 Küf süzüntüsünün sistemik etkisi|Systemic effect of mould filtrate
+MED-1930-1945-05 2 Soğutulmuş kanın hastane stoku|Cold storage of hospital blood stock
+MED-1930-1945-06 2 Ayrılmış plazmanın taşınması|Transport of separated blood plasma
+MED-1930-1945-07 2 Zayıflatılmış virüsle saha aşısı|Field vaccine from weakened virus
+MED-1930-1945-10 2 Onamsız uzun süreli hastalık izlemi|Unconsented long-term disease study
+MED-1930-1945-11 1 Sağ kalpte basınç ve akım ölçümü|Pressure and flow in the right heart
+MED-1930-1945-12 2 Akciğer akımını artıran damar bağı|Vessel shunt aiding lung blood flow
+MED-1946-1960-01 2 Rastgele atamalı klinik deneme|Randomly allocated clinical trial
+MED-1946-1960-04 2 Uzun süreli tüketim ve kanser hızı|Long-term habit and cancer rates
+MED-1946-1960-05 2 Etkisizleştirilmiş virüsle aşı|Vaccine from inactivated virus
+MED-1946-1960-06 2 Ağızdan verilen canlı virüs dozu|Oral dose of weakened live virus
+MED-1946-1960-07 2 Yenidoğanda yabancı doku uyumu|Foreign tissue acceptance in newborns
+MED-1946-1960-08 2 Özdeş ikizde böbrek aktarma|Kidney transfer in identical twins
+MED-1946-1960-09 1 Kalp dışı dolaşım pompası deneyi|Extracorporeal blood pump trial
+MED-1946-1960-10 1 Vücut içi elektrikli kalp uyarımı|Implanted electrical heart pacing
+MED-1946-1960-11 1 Radyoizotoplu hormon bağlanma testi|Radioisotope hormone binding assay
+MED-1946-1960-12 0 İnsan hücresinde kromozom sayımı|Chromosome count in human cells
+PHY-1930-1945-01 1 Berilyum ışınımında geri tepme|Recoil energy from beryllium rays
+PHY-1930-1945-02 1 Uranyum ışınlamasında yeni element|New elements in uranium irradiation
+PHY-1930-1945-03 2 Sürekli beta tayfı enerji dengesi|Energy balance in continuous beta rays
+PHY-1930-1945-04 2 Kısa menzilli çekirdek kuvveti|Short-range nuclear force model
+PHY-1930-1945-06 1 Silisyum külçesinde ışığa duyar akım|Light-sensitive current in silicon
+PHY-1930-1945-07 2 Negatif etkileşimli manyetik düzen|Antiparallel magnetic order model
+PHY-1930-1945-08 1 Dik alanda rezonans soğurulması|Resonance absorption in crossed fields
+PHY-1930-1945-09 1 Soğuk geçişte manyetik akı dışımı|Magnetic flux expulsion on cooling
+PHY-1930-1945-10 2 Dar kanalda dirençsiz sıvı akışı|Zero-resistance flow in thin channels
+PHY-1930-1945-11 0 Elektron demetiyle büyütme düzeneği|Magnification with an electron beam
+PHY-1946-1960-02 1 Tek kristalde katkı geçiş akımı|Doped-junction current in a crystal
+PHY-1946-1960-03 2 Soğukta çift elektron enerji aralığı|Low-temp paired-electron energy gap
+PHY-1946-1960-04 2 İkinci tür manyetik girdap düzeni|Vortex lattice in type-II magnets
+PHY-1946-1960-05 1 Hidrojen ince yapısında mikrodalga|Microwave shift in hydrogen fine lines
+PHY-1946-1960-06 2 Elektron manyetik moment düzeltmesi|Correction to electron magnetic moment
+PHY-1946-1960-07 1 Katı ve sıvıda çekirdek rezonansı|Nuclear resonance in solids and liquids
+PHY-1946-1960-08 1 Tek kristalde rezonans çizgi eni|Resonance line width in a single crystal
+PHY-1946-1960-09 1 Uyarılmış mikrodalga salınıcı|Stimulated microwave oscillator
+PHY-1946-1960-11 1 Reaktörde gecikmeli parçacık izi|Delayed coincidence trace at a reactor
+PHY-1946-1960-12 1 Polarize çekirdekte yayınım açısı|Emission angle from polarised nuclei
+BIO-1961-1975-01 2 Çerçeve kaymasında üçlü okuma|Triplet reading via frameshifts
+BIO-1961-1975-02 2 Sentetik RNA ile amino asit eşleme|Amino acid mapping on synthetic RNA
+BIO-1961-1975-03 2 Bakteride enzim üretim denetimi|Regulation of bacterial enzyme output
+BIO-1961-1975-04 2 Uzak bölgeyle enzim hız değişimi|Enzyme rate shift from distal binding
+BIO-1961-1975-05 2 Hücre içi organel ortakyaşam öneri|Organelle symbiosis origin proposal
+BIO-1961-1975-06 2 Dairesel organel DNA karşılaştırma|Circular organelle DNA comparison
+BIO-1961-1975-07 2 Molekül düzeyinde sabitlenme hızı|Fixation rate at the molecular level
+BIO-1961-1975-08 2 Amino asit değişim sıklığı analizi|Amino acid substitution analysis
+BIO-1961-1975-11 2 Embriyoda kimyasal konum gradiyenti|Chemical position gradient in embryos
+BIO-1961-1975-12 0 Kanat gelişiminde bölme sınırları|Compartment borders in wing growth
+BIO-1976-1990-01 2 Ribozomal RNA üçlü dal karşılaştırma|Three-branch ribosomal RNA tree
+BIO-1976-1990-02 2 Mitokondriyal DNA ile insan göç ağı|Human lineage tree from mtDNA
+BIO-1976-1990-03 2 Rastgele sürüklenme boş hipotezi|Neutral drift null hypothesis book
+BIO-1976-1990-04 2 İki parametreli baz değişim uzaklığı|Two-parameter base-change distance
+BIO-1976-1990-05 0 Embriyoda bölüm sayısı mutantları|Segment-number mutants in embryos
+BIO-1976-1990-06 2 Korunmuş gelişim anahtar dizisi|Conserved developmental switch motif
+BIO-1976-1990-07 2 Küresel tür zenginliği ölçüt çerçeve|Global species-richness framework
+BIO-1976-1990-09 2 Habitat parçalanması ve koruma alanı|Fragmented habitat conservation model
+BIO-1976-1990-10 2 Küçük toplulukta yok oluş eşiği|Extinction threshold in small groups
+BIO-1976-1990-11 1 Zincir kesiciyle baz sırası okuma|Base reading via chain termination
+BIO-1976-1990-12 2 Hücresiz DNA çoğaltma döngüsü|Cell-free DNA copying cycle
+CHE-1961-1975-01 2 Halka tepkimesinde orbital simetrisi|Orbital symmetry in ring reactions
+CHE-1961-1975-02 2 Düşük simetride halka topolojisi|Ring topology at low symmetry
+CHE-1961-1975-04 1 Organik yük aktarımı iletken kristal|Conducting organic charge crystal
+CHE-1961-1975-05 1 Gaz fazında yumuşak kütle iyonlaşma|Soft gas-phase mass ionisation
+CHE-1961-1975-07 2 Halkalı polieterde katyon seçiciliği|Cation selectivity in cyclic ethers
+CHE-1961-1975-08 2 Üç boyutlu kafeste seçici iyon bağı|Selective ion binding in 3D cages
+CHE-1961-1975-09 0 Besin zincirinde klorlu kalıntı izi|Chlorinated residue trace in food webs
+CHE-1961-1975-10 0 Deniz havasında halojenli gaz ölçümü|Halogenated gas trace over the sea
+CHE-1961-1975-11 2 Gauss tabanlı molekül hesabı paketi|Gaussian-basis molecular calculation
+CHE-1961-1975-12 2 Kütle tayfından otomatik yapı eleme|Automated structure pruning of spectra
+CHE-1976-1990-02 0 Karbon isinden kristal kafes ayrımı|Crystal cage fraction from carbon soot
+CHE-1976-1990-04 0 İnce polimer filmde elektrolüminesans|Electroluminescence in polymer films
+CHE-1976-1990-05 2 Kiral katalizle yüz seçici epoksitleme|Face-selective catalytic epoxidation
+CHE-1976-1990-06 2 Eksenel kiral ligandla hidrojenleme|Asymmetric hydrogenation with ligands
+CHE-1976-1990-07 1 Vakum aralığında tünelleme taraması|Vacuum-gap tunnelling surface scan
+CHE-1976-1990-08 1 Yalıtkan yüzeyde küçük kuvvet tarama|Small-force scan on insulator surfaces
+CHE-1976-1990-09 2 Kovalent olmayan seçici tanıma ilkesi|Non-covalent selective binding scheme
+CHE-1976-1990-10 2 Rijit halkada önceden kurulu boşluk|Pre-shaped cavity in rigid macrocycles
+CHE-1976-1990-11 1 Katmanlı sülfürde tersinir lityum|Reversible lithium in layered sulphide
+CHE-1976-1990-12 1 Katmanlı oksitte yüksek voltaj katot|High-voltage layered oxide cathode
+MAT-1961-1975-02 2 Aralık dönüşümünde periyot sırası|Period ordering in interval maps
+MAT-1961-1975-03 2 Yüksek boyutta düzlemsiz minimal koni|Non-planar minimal cones in high-D
+MAT-1961-1975-04 2 Bağlantı formundan ikincil değişmez|Secondary invariants from connections
+MAT-1961-1975-05 2 Eliptik operatör indeks eşitliği|Index equality for elliptic operators
+MAT-1961-1975-06 2 Tam kategoride yüksek K değişmezi|Higher K invariants of exact categories
+MAT-1961-1975-07 2 Ölçekli toplamların yol yakınsaması|Path convergence of scaled sums
+MAT-1961-1975-08 2 Sonsuz örgüde koşullu olasılık uyumu|Conditional measure compatibility
+MAT-1961-1975-10 2 Sansürlü sağkalımda orantılı tehlike|Proportional hazards in survival data
+MAT-1961-1975-11 2 Ayrılabilir uzayda yaklaşım karşıörnek|Approximation counterexample in spaces
+MAT-1961-1975-12 2 Operatör cebirinde modüler grup|Modular group on operator algebras
+MAT-1976-1990-02 2 Büzülme çekicisinde özbenzer ölçü|Self-similar measure of contractions
+MAT-1976-1990-03 2 Düzlemsel haritada dört renk sınırı|Four-colour bound for planar maps
+MAT-1976-1990-04 2 On mertebeli projektif düzlem araması|Search for order-10 projective planes
+MAT-1976-1990-05 2 Üç manifoldların sekiz geometri bölümü|Eight-geometry decomposition of 3-folds
+MAT-1976-1990-06 2 Operatör cebirinden düğüm polinomu|Knot polynomial from operator algebras
+MAT-1976-1990-07 2 Periyot ikiye katlanmada ölçek oranı|Scaling ratio in period doubling
+MAT-1976-1990-08 2 Tek parametreli yinelemede düzensizlik|Irregular orbits in one-parameter maps
+MAT-1976-1990-09 2 Zaman ve ölçekte dalgacık ayrıştırma|Time-scale wavelet decomposition
+MAT-1976-1990-10 2 Kompakt destekli dik dalgacık tabanı|Compactly supported wavelet bases
+MAT-1976-1990-12 2 Eksik veride yinelemeli olabilirlik|Iterative likelihood for missing data
+MED-1961-1975-02 0 Gradyanlı manyetik alan doku görüntüsü|Tissue imaging via magnetic gradients
+MED-1961-1975-03 1 Sürekli ritim izlemli koroner bakım|Monitored cardiac care unit trial
+MED-1961-1975-04 1 Balonlu akış yönlü akciğer kateteri|Flow-directed pulmonary balloon probe
+MED-1961-1975-05 2 Koroner tıkanıklıkta damar köprüsü|Vessel graft bypass for blocked hearts
+MED-1961-1975-06 1 Talep üzerine çalışan iç kalp pili|Demand-sensing implanted heart pacer
+MED-1961-1975-07 2 Diyaliz için deri altı damar bağı|Subcutaneous vessel link for dialysis
+MED-1961-1975-08 2 Doku uyumu ve bağışıklık baskılama|Tissue matching and immune suppression
+MED-1961-1975-09 2 Doku kültüründe zayıflatılmış kızamık|Attenuated measles vaccine from tissue
+MED-1961-1975-10 2 Temaslı çevresinde çember aşılama|Ring vaccination eradication strategy
+MED-1961-1975-12 2 İnsan araştırmasında etik kurul yasası|Ethics review law for human studies
+MED-1976-1990-02 0 Sürekli dönüşlü hacimsel tomografi|Continuous-rotation volume tomography
+MED-1976-1990-03 2 Bağışıklık çöküşünde retrovirüs izi|Retrovirus isolate in immune collapse
+MED-1976-1990-04 2 Mide biyopsisinde kıvrık basil kültürü|Curved bacillus culture from gastritis
+MED-1976-1990-05 2 Ölümsüz hatlardan tek tip antikor|Uniform antibodies from hybrid lines
+MED-1976-1990-06 2 Isıl döngülü tanısal DNA çoğaltma|Thermal-cycle diagnostic DNA copying
+MED-1976-1990-07 2 Klinik denemelerde sistematik kayıt|Systematic registry of clinical trials
+MED-1976-1990-09 2 Reseptörlü tümörde endokrin tedavi|Endocrine therapy for receptor tumours
+MED-1976-1990-10 2 Meme tümöründe gen kopya artışı|Gene copy increase in breast tumours
+MED-1976-1990-11 2 Küresel salgın yok oluş doğrulaması|Global epidemic eradication review
+MED-1976-1990-12 2 İshalde ağızdan tuz-glikoz çözeltisi|Oral salt-glucose solution for fluid
+PHY-1961-1975-03 2 Kesirli yüklü hadron alt yapı modeli|Fractional-charge hadron substructure
+PHY-1961-1975-04 2 Yüksek enerjide zayıflayan güçlü bağ|Weakening strong coupling at high energy
+PHY-1961-1975-05 1 İki süperiletken arası tünelleme|Pair tunnelling between superconductors
+PHY-1961-1975-06 2 Kritik geçişte ölçek değişmezliği|Scale invariance at critical transitions
+PHY-1961-1975-07 0 Lazer ışığında foton sayım korelasyonu|Photon-count correlation in laser light
+PHY-1961-1975-08 2 Yerel gizli değişken sınama sınırı|Testable bound on local hidden models
+PHY-1961-1975-09 2 Milikelvin sıvıda basınç anomalisi|Pressure anomaly in millikelvin liquid
+PHY-1961-1975-10 2 Kelvin altı sürekli seyreltme soğutma|Continuous sub-kelvin dilution cooling
+PHY-1961-1975-11 1 Sezyum geçişine dayalı zaman birimi|Time unit from caesium transition
+PHY-1961-1975-12 1 Uçaklarda atomik saat zaman farkı|Time gain on airborne atomic clocks
+PHY-1976-1990-01 1 Bakır oksit seramikte direnç düşüşü|Resistance drop in copper-oxide ceramic
+PHY-1976-1990-02 1 Sıvı azot üstünde seramik geçiş|Ceramic transition above liquid nitrogen
+PHY-1976-1990-03 1 İki boyutlu gazda düz Hall platoları|Flat Hall plateaus in 2D electron gas
+PHY-1976-1990-04 1 Çok temiz arayüzde kesirli platolar|Fractional plateaus in clean interfaces
+PHY-1976-1990-06 1 Esnek kolla atomlararası kuvvet tarama|Cantilever scan of interatomic forces
+PHY-1976-1990-07 1 Yüksek enerjide yüklü ve yüksüz bozon|Heavy weak carriers in collisions
+PHY-1976-1990-08 0 Hızlı değişen polarizörlü sınama|Test with rapidly switched polarisers
+PHY-1976-1990-09 0 Kesişen lazerlerle alt-Doppler soğutma|Sub-Doppler cooling in crossed lasers
+PHY-1976-1990-10 0 Lazer ve manyetik gradyanlı tuzak|Trap with lasers and magnetic gradient
+PHY-1976-1990-12 0 Yörüngede soğuk bolometre tayf ölçümü|Orbital cold bolometer spectrum scan
+BIO-1991-2000-01 2 Bakteri genomu rastgele dizileme|Random bacterial genome sequencing
+BIO-1991-2000-02 2 Çok hücreli canlı tam genom dizisi|Multicellular animal full genome
+BIO-1991-2000-03 2 Hedefli ifadeyle ektopik göz oluşumu|Ectopic eye growth by targeted gene
+BIO-1991-2000-04 2 Stres altında gizli biçim çeşitliliği|Hidden trait variation under stress
+BIO-1991-2000-05 2 Çift iplikli RNA ile gen susturma|Gene silencing by double-stranded RNA
+BIO-1991-2000-06 0 Canlı hücrede ışıyan protein belirteç|Glowing protein tag in living cells
+BIO-1991-2000-07 2 Üç gene dayalı çiçekli bitki ağacı|Three-gene flowering plant tree
+BIO-1991-2000-08 2 Büyük böcek genomu rastgele birleşim|Shotgun assembly of an insect genome
+BIO-1991-2000-11 2 Boşluklu dizi veritabanı araması|Gapped sequence database search
+BIO-1991-2000-12 2 Çapraz bağlı protein dizisi arşivi|Cross-linked protein sequence archive
+BIO-2001-2010-01 2 İnsan kalıtım taslağı ve gen sayımı|Human genome draft and gene count
+BIO-2001-2010-02 2 Popülasyonlarda varyasyon blokları|Variation block map across populations
+BIO-2001-2010-03 2 Küresel insan metabolizma ağı modeli|Global human metabolic network model
+BIO-2001-2010-04 2 Hücresel ağda tekrarlı devre kalıbı|Recurring motifs in gene networks
+BIO-2001-2010-05 2 Memeli hücresinde kısa RNA susturma|Short RNA silencing in mammal cells
+BIO-2001-2010-06 2 Korunmuş küçük düzenleyici RNA sınıfı|Conserved small regulatory RNA class
+BIO-2001-2010-07 2 Kromatin kuyruk işaretleme örüntüsü|Chromatin tail modification patterns
+BIO-2001-2010-08 2 Erişkin hücrede çok yönlü geri dönüş|Adult cell reprogramming to pluripotency
+BIO-2001-2010-10 2 Kısa mitokondri etiketiyle tür ayrımı|Species tagging via short mtDNA region
+BIO-2001-2010-12 0 Canlı sinir hücresinde ince görüntü|Sub-diffraction live neuron imaging
+BIO-2011-2020-01 0 Mikroakışkan damlacıkta tek hücre|Droplet barcoding of single cells
+BIO-2011-2020-02 2 Ortak açık insan hücre tipleri atlası|Shared open human cell-type atlas
+BIO-2011-2020-03 2 Rehber RNA ile hedefli DNA kesimi|RNA-guided targeted DNA cleavage
+BIO-2011-2020-04 2 Eşey hattı düzenleme risk yönetişimi|Germline editing risk governance
+BIO-2011-2020-05 2 Yüksek kapsamlı eski insan genomları|High-coverage archaic human genomes
+BIO-2011-2020-06 2 Antik göç haritası ve melez birey|Ancient migration map and F1 hybrid
+BIO-2011-2020-09 0 Dondurulmuş örnekte atomik yakın yapı|Near-atomic structure in frozen sample
+BIO-2011-2020-10 2 Kör yarışmada protein katlanma tahmini|Blind protein-folding benchmark leap
+BIO-2011-2020-11 2 Bulunabilir açık bilim veri ilkeleri|Findable open science data principles
+BIO-2011-2020-12 2 Açık lisanslı küresel tür gözlem ağı|Open-licence global species record net
+BIO-2021-2026-01 2 Uçtan uca kesintisiz insan genomu|End-to-end gapless human genome
+BIO-2021-2026-02 2 Çizge tabanlı çoklu insan referansı|Graph-based multi-genome reference
+BIO-2021-2026-03 2 Dikkat ağlarıyla protein yapı yayını|Published deep-learning fold prediction
+BIO-2021-2026-04 2 Çoklu biyomolekül kompleks tahmini|Multi-biomolecule complex prediction
+BIO-2021-2026-05 2 Çoklu organ tek hücre karşılaştırması|Multi-organ single-cell comparison
+BIO-2021-2026-06 2 Mekansal omik ilk taslak koleksiyonu|Spatial-omics first draft collection
+BIO-2021-2026-09 2 Geniş memeli genomu hizalama ağacı|Broad mammal genome alignment tree
+BIO-2021-2026-10 2 Korunmuş bölge ve yok oluş ilişkisi|Conserved regions and extinction risk
+BIO-2021-2026-11 2 Kanser deneylerinde tekrar oranları|Replication rates in cancer biology
+BIO-2021-2026-12 2 Ön kayıtlı raporlarda etki dağılımı|Outcome rates in registered reports
+CHE-1991-2000-02 2 Kaynakta atık önleme tasarım ölçütü|Source-level waste prevention rules
+CHE-1991-2000-03 0 Sarmal grafitik karbon nanotüpleri|Helical graphitic carbon nanotubes
+CHE-1991-2000-04 0 Dar dağılımlı yarıiletken nanokristal|Narrow-size semiconductor nanocrystals
+CHE-1991-2000-05 0 Sıvı kristal kalıplı düzenli gözenek|Liquid-crystal templated mesopores
+CHE-1991-2000-06 0 Isıya dayanıklı gözenekli metal ağ|Thermally stable porous metal network
+CHE-1991-2000-07 2 Kesin değiş-tokuşlu hibrit fonksiyonel|Hybrid functional with exact exchange
+CHE-1991-2000-08 2 Sadeleştirilmiş gradyan yaklaşımı|Simplified gradient approximation
+CHE-1991-2000-09 2 Havaya dayanıklı metatez katalizörü|Air-tolerant metathesis catalysts
+CHE-1991-2000-10 2 Metalsiz küçük molekül katalizörü|Metal-free small-molecule catalysis
+CHE-1991-2000-12 1 Polianyonlu olivin lityum katotu|Polyanion olivine lithium cathode
+CHE-2001-2010-01 2 Modüler bakır katalizli halka birleşim|Modular copper-catalysed cycloaddition
+CHE-2001-2010-02 0 Kısa parçalarla katlanmış DNA şekli|Folded DNA shapes via short strands
+CHE-2001-2010-04 0 Kristal gözenekli hafif kovalent ağ|Crystalline light covalent networks
+CHE-2001-2010-05 0 Zamanda ayrık tek molekül görüntü|Time-separated single-molecule imaging
+CHE-2001-2010-06 1 Özel uçlu mikroskopta bağ çözünürlüğü|Bond-resolved imaging with tuned tip
+CHE-2001-2010-07 1 Açık havada yüzeyden kütle iyonlaşma|Open-air surface mass ionisation
+CHE-2001-2010-08 0 Desenli kâğıtta ucuz çoklu test|Low-cost patterned-paper bioassays
+CHE-2001-2010-09 1 Olivin katotta iletkenlik tartışması|Conductivity debate in olivine cathodes
+CHE-2001-2010-10 1 Gözenekli karbona hapsedilmiş kükürt|Sulphur confined in porous carbon
+CHE-2001-2010-12 2 Evrimsel aramayla kristal yapı bulma|Evolutionary search for crystal phases
+CHE-2011-2020-01 0 Işık ve nikel ikili eşleşme katalizi|Dual light-and-nickel cross-coupling
+CHE-2011-2020-02 0 Yüksek verimli ışıkla su ayrıştırma|High-yield photocatalytic water split
+CHE-2011-2020-05 1 Yüzeyde yönlü dört rotorlu hareket|Directed four-rotor surface motion
+CHE-2011-2020-06 2 Kimyasal yakıtlı tek yönlü rotor|Chemically fuelled one-way rotor
+CHE-2011-2020-07 0 Katı hal halojenür güneş hücresi|Solid-state halide solar cell
+CHE-2011-2020-08 1 Alkali arayüzde karbondioksit çevrimi|CO2 conversion at alkaline interfaces
+CHE-2011-2020-09 0 Nanoboşlukta tek molekül saçılması|Single-molecule scattering in nanogaps
+CHE-2011-2020-10 0 Toz nanokristallerden elektron kırınım|Electron diffraction on powder grains
+CHE-2011-2020-11 2 Ağaç aramalı sentez yolu planlama|Tree-search synthesis route planning
+CHE-2011-2020-12 1 Gezici robotla otonom tepkime tarama|Mobile-robot autonomous reaction search
+CHE-2021-2026-02 2 Kısıtlı üretici kristal tasarım modeli|Constrained generative crystal design
+CHE-2021-2026-03 2 Düşük sıcaklıkta florlu asit yıkımı|Low-temp breakdown of fluorinated acids
+CHE-2021-2026-04 2 Açık havada kararlı gözenekli tutucu|Open-air stable porous gas sorbent
+CHE-2021-2026-05 2 Hızlı hesaplamalı katı elektrolit seç|Rapid computational electrolyte screen
+CHE-2021-2026-07 2 Plastik yıkımında enzim mühendisliği|Engineered enzyme for plastic breakdown
+CHE-2021-2026-08 2 Atık polietilenden propilen dönüşümü|Waste polyethylene to propylene route
+CHE-2021-2026-09 0 Çok dilimli yüksek çözünürlük kırınım|Multislice high-resolution diffraction
+CHE-2021-2026-10 1 Gerilim darbesiyle izomer seçiciliği|Voltage-pulse isomer selectivity
+CHE-2021-2026-11 2 Otonom sentezde faz doğrulama itirazı|Phase-claim dispute in autonomous labs
+CHE-2021-2026-12 2 Doğal dil ajanlı deney otomasyonu|Language-agent experiment automation
+MAT-1991-2000-01 2 Dört manifoldda abelyen monopol denklemi|Abelian monopole 4-manifold equations
+MAT-1991-2000-02 2 Eliptik eğri modülerliği ve büyük teorem|Elliptic modularity and last theorem
+MAT-1991-2000-05 2 Rastgele matris kenar özdeğer dağılımı|Random matrix edge eigenvalue law
+MAT-1991-2000-06 2 Brown hareketli konformal eğri ailesi|Brownian-driven conformal curve family
+MAT-1991-2000-07 2 Simetrik olmayan seyrek kararlı çözüm|Stable solve for nonsymmetric systems
+MAT-1991-2000-08 2 Öz-uyumlu engelli dışbükey algoritma|Self-concordant convex barrier bounds
+MAT-1991-2000-09 2 Ayna çiftlerle rasyonel eğri sayımı|Mirror pairs and rational curve counts
+MAT-1991-2000-10 2 Sporadik grup ve modüler katsayı bağı|Sporadic group and modular coefficients
+MAT-1991-2000-11 2 Harita boyamada indirgenmiş vaka ispatı|Reduced-case proof of map colouring
+MAT-1991-2000-12 2 Küre paketlemede yoğunluk sınırı ispatı|Density-bound proof for sphere packing
+MAT-2001-2010-01 2 Cerrahili akışla üç manifold sınıflama|Flow-with-surgery 3-manifold plan
+MAT-2001-2010-02 2 Üç küre varsayımının bağımsız denetimi|Independent audit of 3-sphere proof
+MAT-2001-2010-03 2 Pozitif eğrilik operatörlü uzay formları|Positive-curvature space forms
+MAT-2001-2010-04 2 Çeyrek sıkıştırmalı düzgün küre ispatı|Differentiable quarter-pinched spheres
+MAT-2001-2010-05 2 Kritik süzülmede konformal değişmezlik|Conformal invariance in percolation
+MAT-2001-2010-06 2 Düzlemsel rastgele yol kesişim üsleri|Planar random-path crossing exponents
+MAT-2001-2010-09 2 Asallarda keyfi uzun aritmetik diziler|Arbitrarily long prime progressions
+MAT-2001-2010-10 2 Optimal taşımada sentetik eğrilik|Synthetic curvature in transport spaces
+MAT-2001-2010-11 2 Harita boyamada tam biçimsel doğrulama|Machine-checked proof of map colouring
+MAT-2001-2010-12 2 Asal sayılar teoreminde biçimsel ispat|Formal proof of prime number theorem
+MAT-2011-2020-01 2 Küre paketleme sınırının biçimsel ispat|Formal proof of sphere packing bound
+MAT-2011-2020-02 2 Tek mertebe teoreminde makine doğrulama|Machine-checked odd-order theorem
+MAT-2011-2020-03 2 Torus enerji alt sınırının ispatı|Proof of torus energy lower bound
+MAT-2011-2020-04 2 Sekiz boyutta en yoğun küre paketleme|Optimal sphere packing in dimension 8
+MAT-2011-2020-05 2 Tekil stokastik denklemlerde düzenlilik|Regularity structures for singular PDEs
+MAT-2011-2020-06 2 Fourier tabanlı tekil denklem analizi|Fourier analysis of singular equations
+MAT-2011-2020-07 2 Sürtünmesiz akışta enerji kaybı eşiği|Energy-loss threshold in inviscid flow
+MAT-2011-2020-08 2 Viskoz zayıf çözümlerde tekil olmama|Non-uniqueness of viscous weak flows
+MAT-2011-2020-11 2 İki boyutlu kafeste evrensel sınır|Universality in 2D lattice spin models
+MAT-2011-2020-12 2 Kara delik çözümünün doğrusal kararlılık|Linear stability of static black holes
+MAT-2021-2026-01 2 Güncel cebir teoreminin biçimsel teyidi|Formal check of a live algebra theorem
+MAT-2021-2026-02 2 Büyük biçimsel kütüphane sürüm geçişi|Scaling a large formal proof library
+MAT-2021-2026-03 2 Yavaş dönen kara delik kararlılığı|Stability of slowly spinning black holes
+MAT-2021-2026-04 2 Parçacık sisteminden akışkan denklemi|Fluid equations from colliding spheres
+MAT-2021-2026-06 2 Üç boyutta birim doğru kümesi boyutu|Dimension of 3D unit-segment sets
+MAT-2021-2026-08 2 Köşegen boyama sayısında üstel düşüş|Exponential drop in diagonal Ramsey
+MAT-2021-2026-09 2 Dört boyut kritik spin modeli önemsizlik|Triviality of critical 4D spin models
+MAT-2021-2026-10 2 Rastgele arayüz büyüme sabit noktası|Fixed point of random interface growth
+MAT-2021-2026-11 2 Araştırma düzeyi matematik kıyaslaması|Research-level maths benchmark suite
+MAT-2021-2026-12 2 Biçimsel geometri ve akıl yürütme testi|Formal geometry reasoning evaluation
+MED-1991-2000-01 2 Klinik kararda sistematik kanıt ilkesi|Systematic evidence in clinic decisions
+MED-1991-2000-03 2 Güncellenen randomize derleme ağı|Updated network of systematic reviews
+MED-1991-2000-05 2 Reseptör seçicili antikor klinik onayı|Receptor-selected antibody approval
+MED-1991-2000-06 2 Hedef kinaz baskılama önklinik denemesi|Preclinical selective kinase blockade
+MED-1991-2000-07 2 Koroner stentte iki randomize karşılaşt|Two randomised coronary stent trials
+MED-1991-2000-08 2 Damar içinden aort grefti yerleştirme|Transfemoral aortic graft placement
+MED-1991-2000-09 0 Oksijen duyarlı beyin etkinlik haritası|Oxygen-sensitive brain activity map
+MED-1991-2000-10 0 Tek oturumda işlev ve anatomi taraması|Combined functional and anatomy scan
+MED-1991-2000-11 2 Görev derecesi ve sağlık gradyanı izlem|Job-grade health gradient cohort
+MED-1991-2000-12 2 Sağlık sistemlerinde beşli performans|Five-indicator health system ranking
+MED-2001-2010-01 2 İnsan genom taslağı ve varyasyon dizini|Human genome draft and variant index
+MED-2001-2010-02 2 İlaç duyarlılığında genotip ön taraması|Genotype screening before drug therapy
+MED-2001-2010-03 2 Hedefli kinaz ilacının erken klinik fazı|Early clinical trial of kinase drug
+MED-2001-2010-04 2 Tümör mutasyonu ve tedavi yanıt bağı|Tumour mutation and drug response link
+MED-2001-2010-05 2 Virüs benzeri parçacıkla kanser aşısı|Virus-like particle cancer vaccine
+MED-2001-2010-06 2 Bölgesel salgın için ucuz konjuge aşı|Low-cost conjugate vaccine for region
+MED-2001-2010-08 2 Arama sorgularıyla grip salgını tahmini|Flu-trend tracking from search queries
+MED-2001-2010-09 2 Yeni solunum koronavirüs izolasyonu|Isolation of novel respiratory virus
+MED-2001-2010-10 2 Uluslararası acil durum bildirim tüzüğü|International outbreak reporting treaty
+MED-2001-2010-11 2 Klinik deney ön kayıt zorunluluğu|Mandatory trial pre-registration rule
+MED-2011-2020-01 2 Bağışıklık freni blokajı klinik kanıtı|Clinical immune-checkpoint blockade
+MED-2011-2020-02 2 Yeniden yönlendirilmiş T hücresi deneyi|Redirected T-cell remission trial
+MED-2011-2020-03 2 Salgında kümeli halka aşılama denemesi|Clustered ring-vaccination field trial
+MED-2011-2020-04 2 Sivrisinek virüsü ve doğum kusuru bağı|Mosquito virus and birth-defect link
+MED-2011-2020-05 2 Anne kanında girişimsiz kromozom testi|Non-invasive maternal-blood screening
+MED-2011-2020-06 2 Klinik ekzom dizilemenin tanı verimi|Diagnostic yield of clinical exome
+MED-2011-2020-09 0 Tek çekimde tüm vücut metabolizma scan|Single-capture whole-body scan
+MED-2011-2020-10 0 Yedi tesla klinik baş-ekstremite MRG|Seven-tesla clinical imaging validation
+MED-2011-2020-11 2 Açık paylaşımlı yeni koronavirüs dizisi|Openly shared novel coronavirus genome
+MED-2011-2020-12 2 Lipid nanopartiküllü mRNA faz 3 deneme|Lipid-nanoparticle mRNA phase 3 trial
+MED-2021-2026-01 2 Çocukluk sıtmasında kısmi koruma aşısı|Partial-protection child malaria vaccine
+MED-2021-2026-02 2 Yapı hedefli solunum virüsü aşıları|Structure-guided respiratory vaccines
+MED-2021-2026-03 2 Çift hormon reseptörüyle kilo kaybı|Dual-receptor therapy for weight loss
+MED-2021-2026-04 2 Klinik öncesi diyabet geciktirme testi|Preclinical diabetes delay trial
+MED-2021-2026-05 2 Rektum tümöründe tek başına immünoterapi|Single-agent rectal tumour blockade
+MED-2021-2026-06 2 Düşük ifade sınıfında hedefli konjugat|Conjugate therapy for low-marker group
+MED-2021-2026-07 2 Ruhsatlı hücre içi genom düzenleme ilaç|Licensed cell-editing genetic therapy
+MED-2021-2026-08 2 Tek hastaya özel canlı baz düzenleme|Single-patient in vivo base editing
+MED-2021-2026-11 2 Altı ayda bir enjeksiyonla koruma testi|Twice-yearly injection prevention trial
+MED-2021-2026-12 2 Bağımsız bölgesel mRNA üretim denemesi|Independent regional mRNA lab build
+PHY-1991-2000-01 0 Seyreltik atom buharında yoğuşma|Condensation in dilute atomic vapour
+PHY-1991-2000-02 0 İki madde dalgasının girişim saçakları|Interference of two matter-wave clouds
+PHY-1991-2000-03 0 Su dedektöründe nötrino yön asimetrisi|Neutrino direction asymmetry in water
+PHY-1991-2000-04 0 Güneş kaynaklı nötrino enerji tayfı|Energy spectrum of solar neutrinos
+PHY-1991-2000-06 0 Uzak süpernovalardan evren parametreleri|Cosmic parameters from far supernovae
+PHY-1991-2000-07 0 Dolaşık fotonlarla durum aktarımı|State transfer via entangled photons
+PHY-1991-2000-08 2 Dekoheransa karşı dokuzlu hata kodu|Nine-qubit code against decoherence
+PHY-1991-2000-09 1 Kuantum noktasında fazlı girişim eğrisi|Phase-tuned interference in quantum dot
+PHY-1991-2000-10 1 Karbon nanotüpte basamaklı iletkenlik|Stepwise conductance in carbon nanotubes
+PHY-1991-2000-12 0 Lazer tarağıyla mutlak frekans ölçümü|Absolute optical frequency comb measure
+PHY-2001-2010-02 1 Grafende yarım tamsayı Hall platoları|Half-integer Hall plateaus in graphene
+PHY-2001-2010-03 1 İki boyutlu kuantum kuyuda kenar akımı|Edge currents in 2D quantum wells
+PHY-2001-2010-04 0 Üç boyutlu yalıtkanda yüzey konileri|Surface Dirac cones in 3D insulators
+PHY-2001-2010-05 0 İki optik frekans tarağı kıyaslaması|Comparing two optical frequency combs
+PHY-2001-2010-07 0 Tam gökyüzü mikrodalga haritalaması|Full-sky microwave anisotropy mapping
+PHY-2001-2010-08 0 Galaksi dağılımında akustik zirve|Acoustic peak in galaxy distributions
+PHY-2001-2010-09 1 Demir katmanlı bileşikte süperiletken|Layered iron-compound superconductivity
+PHY-2001-2010-10 0 Soğuk fermiyon çiftlerinde geçiş gözlemi|Crossover in ultracold fermion pairs
+PHY-2001-2010-11 0 Elmasta tek spinle manyetik haritalama|Single-spin magnetometry in diamond
+PHY-2001-2010-12 0 İnterferometrede sıkıştırılmış ışık|Squeezed light in laser interferometers
+PHY-2011-2020-01 1 Yüksek enerjide yeni skaler bozon izi|New scalar boson signal at high energy
+PHY-2011-2020-02 1 Beş kuarklı egzotik rezonans gözlemi|Five-quark exotic resonance observation
+PHY-2011-2020-04 0 Eşzamanlı dalga ve ışınım birleşmesi|Joint wave and radiation merger event
+PHY-2011-2020-06 0 Galaksi merkezinde kütleçekimsel kayma|Gravitational redshift near galaxy core
+PHY-2011-2020-07 1 Bükülü çift grafende düz bant fazı|Flat-band phase in twisted bilayer sheet
+PHY-2011-2020-08 1 Sıfır alanda kuantumlu Hall kenar akımı|Zero-field quantised Hall edge current
+PHY-2011-2020-09 0 Optik kafes saatinde yüksek kararlılık|High stability in optical lattice clocks
+PHY-2011-2020-10 0 Jeodezi düzeyi iterbiyum kafes saati|Geodesy-grade ytterbium lattice clock
+PHY-2011-2020-11 0 Fotonik ağda bozon örnekleme deneyi|Boson sampling in a photonic network
+PHY-2011-2020-12 0 Helisel dalga kılavuzunda kenar iletimi|Edge transmission in helical waveguides
+PHY-2021-2026-01 0 Sığ optik kafeste düşük belirsizlik|Low uncertainty in shallow lattice clock
+PHY-2021-2026-02 0 Katı hal çekirdek geçişi frekans kilidi|Feedback lock on nuclear transition
+PHY-2021-2026-03 0 Buz içi dedektörde galaktik nötrino izi|Galactic neutrino map in ice detector
+PHY-2021-2026-05 1 Gürültülü işlemcide hata ekstrapolasyon|Error extrapolation on noisy processors
+PHY-2021-2026-06 1 Yüzey kodu altında üstel hata düşüşü|Sub-threshold exponential error drop
+PHY-2021-2026-07 1 Hidrit süperiletkenlik iddiası denetimi|Audit of ambient hydride claim
+PHY-2021-2026-08 1 Bakırlı apatitte yalancı sinyal sınaması|Testing false signal in copper apatite
+PHY-2021-2026-10 0 Attosaniye sert X-ışını lazer darbesi|Attosecond hard X-ray laser pulses
+PHY-2021-2026-11 1 Müon anormal manyetik moment ölçümü|Final muon magnetic-moment measurement
+PHY-2021-2026-12 1 W bozonu kütle geriliminin sınanması|Precision test of W boson mass tension

@@ -1,0 +1,486 @@
+/* Graphic inbox: every news item looks like the paper it came on. Scoped to .graphic. */
+
+.graphic .g-board[data-desk="inbox"] .inbox {
+  align-items: start;
+}
+.graphic .g-board[data-desk="inbox"] .inbox-list {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  overflow-x: hidden;
+}
+.graphic .g-board[data-desk="inbox"] .inbox-list ul {
+  display: grid;
+  gap: 10px;
+  padding: 2px 6px 8px 2px;
+}
+.graphic .g-board[data-desk="inbox"] .inbox-list li {
+  border: 0;
+}
+.graphic .g-board[data-desk="inbox"] .inbox-row {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  text-align: left;
+}
+.graphic .g-board[data-desk="inbox"] .inbox-row > .row-top,
+.graphic .g-board[data-desk="inbox"] .inbox-row > .news-meta,
+.graphic .g-board[data-desk="inbox"] .inbox-row > .late-note,
+.graphic .g-board[data-desk="inbox"] .inbox-row > .g-envelope {
+  display: none;
+}
+.graphic .g-board[data-desk="inbox"] .inbox-row:hover:not(.on) .nd-card {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+.graphic .g-board[data-desk="inbox"] .inbox-row.on .nd-card {
+  outline: 3px solid var(--v4-gold, #e2b866);
+  outline-offset: 2px;
+}
+.graphic .g-board[data-desk="inbox"] .inbox-row.unread .nd-card::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #b4532a;
+  box-shadow: 0 0 0 3px rgba(180, 83, 42, 0.22);
+}
+.graphic .inbox-day {
+  margin: 8px 2px 0;
+  font: 600 11px/1.2 var(--font-mono, "IBM Plex Mono", monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #aeb8c5;
+}
+
+/* ---------- list cards ---------- */
+.nd-card {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  min-height: 84px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: #1f1a14;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  overflow: hidden;
+}
+.nd-text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.nd-meta {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #6b5f4e;
+  padding-right: 14px;
+}
+.nd-from {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.nd-card .inbox-title {
+  font: 600 15px/1.3 var(--font-serif, "Source Serif 4", Georgia, serif);
+  color: #1f1a14;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.nd-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  align-items: center;
+  font-size: 12px;
+  color: #6b5f4e;
+}
+.nd-urgent,
+.nd-late {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+.nd-urgent {
+  background: #f6dcd4;
+  color: #8a2a1c;
+}
+.nd-late {
+  background: #efe3c4;
+  color: #6b4a10;
+}
+
+/* letter: cream paper, postage stamp */
+.nd-letter {
+  background: linear-gradient(180deg, #fbf6ea, #f3ead5);
+  border: 1px solid #e3d6b6;
+}
+.nd-stamp {
+  flex: 0 0 46px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  align-self: start;
+  background: #fffaf0;
+  border: 2px dashed #fffaf0;
+  outline: 1px solid #c9b98f;
+  box-shadow: inset 0 0 0 3px var(--nd-ink);
+  color: var(--nd-ink);
+  border-radius: 3px;
+}
+.nd-stamp b {
+  font: 700 20px/1 var(--font-serif, Georgia, serif);
+}
+.nd-stamp small {
+  font: 600 9px/1 var(--font-mono, monospace);
+  margin-top: -6px;
+}
+
+/* telegram: buff slip with a printed band */
+.nd-telegram {
+  background: repeating-linear-gradient(0deg, #f3e2b4 0 22px, #efdca8 22px 23px);
+  border: 1px solid #d9c38a;
+  padding-top: 30px;
+}
+.nd-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 22px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  background: #8a2a1c;
+  color: #fbe9c4;
+  font: 700 11px/1 var(--font-mono, monospace);
+  letter-spacing: 0.3em;
+}
+.nd-telegram .inbox-title {
+  font: 600 13px/1.35 var(--font-mono, "IBM Plex Mono", monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* journal: white page with a coloured cover thumbnail */
+.nd-journal {
+  background: #ffffff;
+  border: 1px solid #dfe4ea;
+}
+.nd-cover {
+  flex: 0 0 46px;
+  height: 62px;
+  align-self: start;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  padding: 6px 0 4px;
+  border-radius: 2px 5px 5px 2px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0 4px, transparent 4px), var(--nd-ink);
+  color: #fdf6e3;
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.18);
+}
+.nd-cover b {
+  font: 700 22px/1 var(--font-serif, Georgia, serif);
+  align-self: center;
+}
+.nd-cover small {
+  font: 600 9px/1 var(--font-mono, monospace);
+  opacity: 0.85;
+}
+
+/* internal memo: typed sheet with institute letterhead */
+.nd-internal {
+  background: #fdfcf8;
+  border: 1px solid #e1e5ea;
+}
+.nd-letterhead {
+  flex: 0 0 6px;
+  border-radius: 3px;
+  background: linear-gradient(#e2b866, #b4532a);
+}
+
+/* ---------- opened documents ---------- */
+.graphic .nd-doc {
+  --nd-px: 40px;
+  --nd-py: 32px;
+  padding: var(--nd-py) var(--nd-px);
+  position: relative;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+}
+.graphic .nd-doc h2 {
+  overflow-wrap: anywhere;
+}
+.nd-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+.nd-dates > div {
+  padding: 8px 12px;
+  border: 2px solid #1f4e79;
+  border-radius: 6px;
+  color: #1f4e79;
+  transform: rotate(-0.6deg);
+}
+.nd-dates > div + div {
+  border-color: #2d5b33;
+  color: #2d5b33;
+  transform: rotate(0.8deg);
+}
+.nd-dates > .nd-dates-late {
+  border-color: #8a2a1c;
+  color: #8a2a1c;
+}
+.nd-dates dt {
+  font: 600 10px/1.2 var(--font-mono, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.nd-dates dd {
+  margin: 2px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* journal page */
+.graphic .nd-doc-journal {
+  background: #ffffff;
+  color: #141b24;
+  padding-top: 0;
+}
+.nd-masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: calc(-1 * var(--nd-py)) calc(-1 * var(--nd-px)) 0;
+  padding: 16px var(--nd-px) 10px;
+  border-bottom: 3px double var(--nd-ink);
+  color: var(--nd-ink);
+}
+.nd-mast-name {
+  font: 700 22px/1.1 var(--font-serif, Georgia, serif);
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+.nd-mast-issue {
+  font-size: 13px;
+}
+.nd-kicker {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  font: 600 11px/1.3 var(--font-mono, monospace);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a5a00;
+}
+.nd-byline {
+  margin: 4px 0 12px;
+  font-style: italic;
+  color: #5b6470;
+}
+.nd-abstract {
+  border-left: 3px solid #e2b866;
+  padding: 4px 0 4px 14px;
+  columns: 2 220px;
+  column-gap: 22px;
+}
+.nd-abstract h3 {
+  margin: 0 0 4px;
+  font: 600 11px/1.2 var(--font-mono, monospace);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5b6470;
+  column-span: all;
+}
+.nd-abstract p {
+  margin: 0;
+  font: 14px/1.55 var(--font-serif, Georgia, serif);
+}
+.nd-figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nd-figures li {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid #e1e5ea;
+  border-radius: 8px;
+  background: #f7f9fb;
+}
+.nd-figures b {
+  font-size: 20px;
+}
+.nd-figures span {
+  font-size: 11px;
+  color: #5b6470;
+}
+
+/* telegram form */
+.graphic .nd-doc-telegram {
+  background: repeating-linear-gradient(0deg, #f6e7bd 0 30px, #efdca8 30px 31px);
+  border: 1px solid #d9c38a;
+  color: #2a1f14;
+}
+.nd-tg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: calc(-1 * var(--nd-py)) calc(-1 * var(--nd-px)) 0;
+  padding: 10px var(--nd-px);
+  background: #8a2a1c;
+  color: #fbe9c4;
+  font: 700 14px/1 var(--font-mono, monospace);
+  letter-spacing: 0.35em;
+}
+.nd-tg-route {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: #6b4a2a;
+}
+.graphic .nd-doc-telegram .nd-tg-text {
+  font: 600 22px/1.45 var(--font-mono, "IBM Plex Mono", monospace);
+  letter-spacing: 0.02em;
+}
+.nd-stop {
+  color: #8a2a1c;
+}
+
+/* posted letter */
+.graphic .nd-doc-letter {
+  background: linear-gradient(180deg, #fbf6ea, #f4ecd8);
+}
+.nd-envelope {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 14px;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2d4b0;
+}
+.nd-postmark {
+  width: 74px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(31, 78, 121, 0.55);
+  border-radius: 50%;
+  color: rgba(31, 78, 121, 0.75);
+  font: 600 10px/1.2 var(--font-mono, monospace);
+  text-align: center;
+  transform: rotate(-12deg);
+}
+.nd-postmark span {
+  max-width: 56px;
+}
+.nd-doc-letter .nd-stamp {
+  flex-basis: auto;
+  width: 54px;
+  height: 66px;
+}
+
+/* internal memo */
+.graphic .nd-doc-memo {
+  background: #fdfcf8;
+  border-top: 8px solid #e2b866;
+}
+.nd-memo-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e1e5ea;
+}
+
+@media (max-width: 760px) {
+  .nd-card {
+    min-height: 0;
+  }
+  .nd-figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nd-abstract {
+    columns: 1;
+  }
+  .graphic .nd-doc {
+    --nd-px: 18px;
+    --nd-py: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nd-card {
+    transition: none;
+  }
+}
+
+/* Cards sit straight on the dark board: no paper frame around each row. */
+.graphic .g-board[data-desk="inbox"] .inbox-list,
+.graphic .g-board[data-desk="inbox"] .inbox-list.card {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.graphic .g-board[data-desk="inbox"] .inbox-list li {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+.nd-meta .mono {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.nd-telegram .nd-meta {
+  padding-right: 18px;
+}
+
+.graphic .g-board[data-desk="inbox"] .inbox-row,
+.graphic .g-board[data-desk="inbox"] .inbox-row.on,
+.graphic .g-board[data-desk="inbox"] .inbox-row:hover {
+  background: none;
+  border: 0;
+  padding: 0;
+  transform: none;
+  box-shadow: none;
+}
+.graphic .g-board[data-desk="inbox"] .message-preview {
+  max-height: calc(100dvh - var(--head, 56px) - 130px);
+  overflow: auto;
+  padding: 4px 8px 12px 4px;
+}
+.graphic .nd-doc-journal .nd-masthead {
+  margin-top: 0;
+  padding-top: 14px;
+}
+.nd-doc-journal .nd-figures b {
+  font-size: 17px;
+}

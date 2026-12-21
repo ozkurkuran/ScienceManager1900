@@ -1,0 +1,116 @@
+# Researchers for the ten fields that have no SCI report yet, taken from the
+# contributors of the field's history records. One line: REPORT-ID|Name.
+# A name already in scientists.json adds the field to that profile instead.
+# The active window and the record's game title come from fields.json.
+NAN-1900-2026-01|Richard Adolf Zsigmondy
+NAN-1900-2026-02|Richard P. Feynman
+NAN-1900-2026-03|Norio Taniguchi
+NAN-1900-2026-04|Louis E. Brus
+NAN-1900-2026-06|Richard Smalley
+NAN-1900-2026-08|Donald M. Eigler
+NAN-1900-2026-09|Sumio Iijima
+NAN-1900-2026-12|Andre Geim
+NAN-1900-2026-13|Paul W. K. Rothemund
+NAN-1900-2026-14|Yury Gogotsi
+ENE-1900-2026-01|Charles Algernon Parsons
+ENE-1900-2026-02|Viktor Kaplan
+ENE-1900-2026-03|Enrico Fermi
+ENE-1900-2026-05|Daryl M. Chapin
+ENE-1900-2026-06|Hans J. Queisser
+ENE-1900-2026-09|M. Stanley Whittingham
+ENE-1900-2026-11|Martin A. Green
+ENE-1900-2026-12|John B. Goodenough
+ENE-1900-2026-13|Tsutomu Miyasaka
+ENE-1900-2026-16|Shinichi Komaba
+BME-1900-2026-01|Willem Einthoven
+BME-1900-2026-02|Philip Drinker
+BME-1900-2026-03|Willem J. Kolff
+BME-1900-2026-05|Leland C. Clark Jr.
+BME-1900-2026-06|Rune Elmqvist
+BME-1900-2026-07|John Charnley
+BME-1900-2026-08|Larry L. Hench
+BME-1900-2026-11|Takuo Aoyagi
+BME-1900-2026-12|Graeme M. Clark
+BME-1900-2026-14|Robert Langer
+BME-1900-2026-17|Leigh R. Hochberg
+AGR-1900-2026-01|George Harrison Shull
+AGR-1900-2026-02|Carl Bosch
+AGR-1900-2026-04|Ronald A. Fisher
+AGR-1900-2026-06|Norman Borlaug
+AGR-1900-2026-07|Folke Skoog
+AGR-1900-2026-08|Simcha Blass
+AGR-1900-2026-09|Henry Beachell
+AGR-1900-2026-10|Marc Van Montagu
+AGR-1900-2026-12|Ingo Potrykus
+AGR-1900-2026-16|Caixia Gao
+ENV-1900-2026-01|Arthur G. Tansley
+ENV-1900-2026-02|Guy Stewart Callendar
+ENV-1900-2026-04|Charles David Keeling
+ENV-1900-2026-05|Rachel Carson
+ENV-1900-2026-07|Gene E. Likens
+ENV-1900-2026-08|F. Sherwood Rowland
+ENV-1900-2026-09|Joseph Farman
+ENV-1900-2026-13|Ken Caldeira
+ENV-1900-2026-14|Richard C. Thompson
+ENV-1900-2026-15|Johan Rockström
+ENV-1900-2026-16|Myles R. Allen
+NEU-1900-2026-01|Santiago Ramón y Cajal
+NEU-1900-2026-02|Charles Scott Sherrington
+NEU-1900-2026-03|Korbinian Brodmann
+NEU-1900-2026-04|Otto Loewi
+NEU-1900-2026-05|Hans Berger
+NEU-1900-2026-06|Wilder Penfield
+NEU-1900-2026-07|Donald O. Hebb
+NEU-1900-2026-08|Alan L. Hodgkin
+NEU-1900-2026-09|Brenda Milner
+NEU-1900-2026-10|Torsten N. Wiesel
+NEU-1900-2026-11|May-Britt Moser
+NEU-1900-2026-12|Timothy V. P. Bliss
+NEU-1900-2026-13|Erwin Neher
+NEU-1900-2026-14|Seiji Ogawa
+NEU-1900-2026-15|Karl Deisseroth
+NEU-1900-2026-16|Madeline A. Lancaster
+PHA-1900-2026-01|Paul Ehrlich
+PHA-1900-2026-02|Frederick Banting
+PHA-1900-2026-03|Howard Florey
+PHA-1900-2026-04|Gerhard Domagk
+PHA-1900-2026-05|Austin Bradford Hill
+PHA-1900-2026-06|Henri Laborit
+PHA-1900-2026-07|Gregory Pincus
+PHA-1900-2026-08|Frances Oldham Kelsey
+PHA-1900-2026-09|James W. Black
+PHA-1900-2026-10|César Milstein
+PHA-1900-2026-11|Akira Endo
+PHA-1900-2026-13|Brian J. Druker
+PHA-1900-2026-14|Tasuku Honjo
+PHA-1900-2026-15|Carl H. June
+PHA-1900-2026-16|Katalin Karikó
+PSY-1900-2026-01|Ivan Petrovich Pavlov
+PSY-1900-2026-02|Alfred Binet
+PSY-1900-2026-03|Max Wertheimer
+PSY-1900-2026-04|John B. Watson
+PSY-1900-2026-05|Jean Piaget
+PSY-1900-2026-07|J. Ridley Stroop
+PSY-1900-2026-08|B. F. Skinner
+PSY-1900-2026-09|George A. Miller
+PSY-1900-2026-10|Mary Ainsworth
+PSY-1900-2026-11|Albert Bandura
+PSY-1900-2026-13|Aaron T. Beck
+PSY-1900-2026-14|Daniel Kahneman
+PSY-1900-2026-16|Alan D. Baddeley
+PSY-1900-2026-17|Brian Nosek
+AER-1900-2026-01|Wilbur Wright
+AER-1900-2026-02|Konstantin Tsiolkovsky
+AER-1900-2026-03|Ludwig Prandtl
+AER-1900-2026-04|Robert H. Goddard
+AER-1900-2026-06|Frank Whittle
+AER-1900-2026-07|Sergei Korolev
+INS-1900-2026-02|Charles T. R. Wilson
+INS-1900-2026-03|Francis William Aston
+INS-1900-2026-04|Hans Geiger
+INS-1900-2026-05|Ernst Ruska
+INS-1900-2026-06|Arnold O. Beckman
+INS-1900-2026-09|Louis Essen
+INS-1900-2026-10|Archer J. P. Martin
+INS-1900-2026-11|Willard S. Boyle
+INS-1900-2026-15|Alexander Makarov

@@ -1,0 +1,310 @@
+/* Grafik device market on phones (CZ_M1–M4). */
+@media (max-width: 900px) {
+  .gm-page {
+    background: var(--paper);
+    min-height: calc(100dvh - var(--head) - var(--rail) - 44px);
+  }
+  .gm-mtop {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #2b1c12;
+    color: #f4efe4;
+  }
+  .gm-mtop > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .gm-mtop h1 {
+    font-size: 24px;
+  }
+  .gm-mtop .mono {
+    color: var(--gold);
+    font-size: 12px;
+  }
+  .gm-segments {
+    display: flex;
+    padding: 3px;
+    border-radius: 8px;
+    background: var(--ink-3);
+  }
+  .gm-segments > * {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #c9d2dc;
+    font: 500 14px var(--font-sans);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .gm-segments [aria-selected="true"] {
+    background: #f4efe4;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .gm-page .gm-segments a {
+    color: #c9d2dc;
+  }
+  .gm-page:is([data-view="details"], [data-view="offers"]) .gm-mtop {
+    display: none;
+  }
+  .gm-stage {
+    display: block;
+    padding: 0;
+  }
+  .gm-stage > * {
+    border-radius: 0;
+  }
+  .gm-shelf,
+  .gm-page:not([data-view="catalogue"]) .gm-catalogue,
+  .gm-page:not([data-view="details"]) .gm-detail {
+    display: none;
+  }
+  .gm-page[data-view="offers"] .gm-purchase,
+  .gm-page[data-view="owned"] .gm-owned-page {
+    display: flex;
+  }
+  .gm-catalogue {
+    background: var(--paper);
+    padding: 12px 14px;
+  }
+  .gm-catalogue-head {
+    display: none;
+  }
+  .gm-filters .market-filters {
+    flex-wrap: wrap;
+  }
+  .gm-filters label:first-child {
+    flex: 1 1 100%;
+  }
+  .gm-filters label:not(:first-child) {
+    flex: 1 1 30%;
+  }
+  .gm-filters :is(input, select) {
+    height: 44px;
+  }
+  .gm-chip-btn {
+    min-height: 44px;
+  }
+  .gm-legend {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .gm-results {
+    overflow: visible;
+  }
+  .gm-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gm-card {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    grid-template-areas: "art copy price" "art badges price";
+    align-items: center;
+    column-gap: 12px;
+    padding: 10px;
+  }
+  .gm-card-art {
+    grid-area: art;
+    width: 64px;
+    height: 64px;
+    border-radius: 4px;
+  }
+  .gm-card .gm-badges {
+    position: static;
+    grid-area: badges;
+  }
+  .gm-card-copy {
+    grid-area: copy;
+    padding: 0;
+  }
+  .gm-card-copy strong {
+    font-size: 16px;
+  }
+  .gm-card-price {
+    grid-area: price;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 0;
+  }
+  .gm-card-price b {
+    font-size: 16px;
+  }
+  .gm-mhead {
+    position: sticky;
+    top: var(--head);
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 6px 10px;
+    background: #2b1c12;
+    color: #f4efe4;
+  }
+  .gm-mhead > :is(b, h2) {
+    flex: 1;
+    min-width: 0;
+    font: 600 16px var(--font-sans);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .gm-mhead .mono {
+    color: var(--gold);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .gm-back {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--ink-line);
+    border-radius: 6px;
+    background: var(--ink-3);
+    color: #f4efe4;
+    cursor: pointer;
+  }
+  .gm-detail {
+    overflow: visible;
+  }
+  .gm-scrollable {
+    display: block;
+  }
+  .gm-hero {
+    overflow: visible;
+    padding: 12px 14px;
+  }
+  .gm-hero-art {
+    width: 120px;
+    height: 132px;
+  }
+  .gm-hero-copy h2 {
+    font-size: 24px;
+  }
+  .gm-tabs {
+    padding: 0 8px;
+  }
+  .gm-tabs [role="tab"] {
+    height: 44px;
+    padding: 0 10px;
+  }
+  .gm-panel {
+    overflow: visible;
+  }
+  .gm-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gm-buy {
+    position: sticky;
+    bottom: calc(var(--rail) + env(safe-area-inset-bottom));
+    z-index: 4;
+  }
+  .gm-buy-boxes {
+    display: none;
+  }
+  .gm-buy-mobile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .gm-buy-mobile > span {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 4px;
+    font-size: 12px;
+  }
+  .gm-buy-mobile b {
+    font-size: 16px;
+  }
+  .gm-buy-mobile .gm-runway {
+    flex-basis: 100%;
+  }
+  .gm-buy-mobile .gm-btn {
+    min-height: 44px;
+    flex: none;
+  }
+  .gm-purchase,
+  .gm-owned-page {
+    flex-direction: column;
+    background: var(--paper);
+  }
+  .gm-purchase-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+  }
+  .gm-source {
+    min-height: 56px;
+  }
+  .gm-purchase-bar {
+    position: sticky;
+    bottom: calc(var(--rail) + env(safe-area-inset-bottom));
+    display: flex;
+    gap: 10px;
+    padding: 10px 14px;
+    border-top: 2px solid #8a7a62;
+    background: #f3ecdc;
+  }
+  .gm-purchase-bar .gm-btn {
+    flex: 1;
+    min-height: 48px;
+  }
+  .gm-purchase-bar .gm-btn:last-child {
+    flex: 1.6;
+  }
+  .gm-owned-page {
+    gap: 10px;
+    padding: 14px;
+  }
+  .gm-owned-sum {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .gm-owned-page .gm-unit {
+    background: var(--paper-2);
+    border-color: var(--line);
+  }
+  .gm-owned-page .gm-unit-copy {
+    color: var(--muted);
+  }
+  .gm-owned-page .gm-unit-copy strong {
+    color: var(--ink);
+    font: 600 18px var(--font-serif);
+  }
+  .gm-owned-page .gm-unit-state {
+    padding-inline-start: 10px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .gm-owned-page .gm-unit-state a {
+    color: var(--blue);
+  }
+  .gm-owned-page .gm-unit-actions .gm-btn {
+    min-height: 44px;
+    flex: 1 1 45%;
+  }
+  .gm-owned-page > a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .gm-unit-head {
+    min-height: 44px;
+  }
+}
+
