@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.58.2",
+    "name": [
+      "Yeni kariyer levhası",
+      "New career nameplate"
+    ],
+    "releasedAt": "2026-12-21T15:08:36+03:00",
+    "changes": [
+      [
+        "Grafik kariyer kurulumunda kurum levhası cephe görselinin altında ortalanır. Uzun kurum ve kurucu adları birden fazla satıra yayılır.",
+        "In graphical career setup, the institute nameplate is centered below the facade image. Long institute and founder names wrap to fit."
+      ]
+    ]
+  },
+  {
     "version": "1.58.1",
     "name": [
       "Açık kaynak sürümü",

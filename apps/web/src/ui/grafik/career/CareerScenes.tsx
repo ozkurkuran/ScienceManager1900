@@ -68,19 +68,20 @@ export function DeviceSprite({ models }: { models: number[] }) {
 export function FacadeScene({ lab, founder }: { lab: string; founder: string }) {
   const { pick, lang } = useI18n();
   return (
-    <div className="gc-facade v4-nk-facade">
-      <img
-        src={v4FacadeScene(true)}
-        alt={pick("Enstitu dis cephesi|Institute exterior facade")}
-      />
+    <>
+      <div className="v4-nk-facade">
+        <img
+          src={v4FacadeScene(true)}
+          alt={pick("Enstitü dış cephesi|Institute exterior facade")}
+        />
+      </div>
       <BrassPlate
         lab={lab}
         founder={founder}
         lang={lang}
-        className="v4-nk-plate-pos"
-        label={pick("Kapi levhasi|Door plate")}
+        label={pick("Kapı levhası|Door plate")}
       />
-    </div>
+    </>
   );
 }
 

@@ -676,12 +676,6 @@
   flex-wrap: wrap;
 }
 
-.graphic .v4-nk-plate-pos {
-  left: 50%;
-  top: 48%;
-  transform: translate(-50%, -50%);
-}
-
 .graphic .v4-nk-sprite {
   display: inline-flex;
   width: 56px;

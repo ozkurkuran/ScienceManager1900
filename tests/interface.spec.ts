@@ -63,6 +63,31 @@ test("career setup starts below the header and fills a tall viewport", async ({ 
   await steps.getByRole("button", { name: "İleri" }).click();
   expect((await steps.boundingBox())!.y).toBeLessThan(80);
   await expect(flow.getByRole("heading", { name: "Kurumun ve dünyan" })).toBeVisible();
+
+  const lab = "Çamlıca Araştırma Merkezi";
+  const founder = "Ö".repeat(40);
+  await page.locator("#lab-name").fill(lab);
+  await page.locator("#founder-name").fill(founder);
+  const scene = flow.locator(".gc-scene-2");
+  const plate = scene.getByRole("figure", { name: "Kapı levhası" });
+  await expect(plate).toContainText(lab);
+  await expect(plate).toContainText(founder);
+
+  for (const { width, height } of [
+    { width: 1239, height: 1260 },
+    { width: 940, height: 600 },
+  ]) {
+    await page.setViewportSize({ width, height });
+    const bounds = (await scene.boundingBox())!;
+    const facade = (await scene.getByRole("img").boundingBox())!;
+    const sign = (await plate.boundingBox())!;
+    const note = (await scene.locator(".gc-note").boundingBox())!;
+    expect(sign.x).toBeGreaterThanOrEqual(bounds.x);
+    expect(sign.x + sign.width).toBeLessThanOrEqual(bounds.x + bounds.width);
+    expect(sign.y).toBeGreaterThanOrEqual(facade.y + facade.height);
+    expect(sign.y + sign.height).toBeLessThanOrEqual(note.y);
+    expect(note.y + note.height).toBeLessThanOrEqual(height);
+  }
 });
 
 test("clicking the device sprite and holding the week button give visible feedback", async ({ page }) => {

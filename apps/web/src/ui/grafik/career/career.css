@@ -256,11 +256,10 @@
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), inset 0 0 0 1px #f6dc9a;
   color: #2b1c12;
 }
-.gc-art .gc-plate {
-  position: absolute;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: 440px;
+.gc-scene-2 > .gc-plate {
+  flex: none;
+  align-self: center;
+  max-width: min(100%, 440px);
 }
 .gc-plate strong {
   display: block;
@@ -273,6 +272,7 @@
   display: block;
   margin-top: 4px;
   font: 12px var(--font-mono);
+  overflow-wrap: anywhere;
 }
 
 /* Certificate */

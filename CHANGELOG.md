@@ -4,6 +4,19 @@
 
 <!-- apps/web/src/releases.json üzerinden npm run changelog ile üretilir. -->
 
+## v1.58.2 · Yeni kariyer levhası
+
+2026-12-21 15:08:36+03:00
+
+- Grafik kariyer kurulumunda kurum levhası cephe görselinin altında ortalanır. Uzun kurum ve kurucu adları birden fazla satıra yayılır.
+
+<details>
+<summary>English · New career nameplate</summary>
+
+- In graphical career setup, the institute nameplate is centered below the facade image. Long institute and founder names wrap to fit.
+
+</details>
+
 ## v1.58.1 · Açık kaynak sürümü
 
 2026-12-21 11:52:41+03:00
