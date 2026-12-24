@@ -6,11 +6,11 @@ import {
   researchFields,
   step,
   serialize,
-  restore,
   skippedOnRestore,
   identity,
   setDifficulty, setScenario, enableHistory, setLegacy,
 } from "../../packages/engine";
+import { dropCheckpoints, keepCheckpoint, openCareer } from "./checkpoints";
 import releases from "./src/releases.json";
 import { pausesTime, stopReason, crossed, type StopReason } from "./src/game/autosave";
 import { challengeFor, HORIZON } from "./src/features/returning/challenge";
@@ -31,7 +31,7 @@ async function init() {
   const auto = await read("slot:auto");
   backupSlot = auto ? { ...JSON.parse(auto), corrupt: !readable(await read("auto")) } : null;
   const current = await read(CURRENT_SAVE);
-  if (current) w = single(current);
+  if (current) w = await single(current);
   unsaved = !current;
 }
 /** Cheap integrity check: a save must parse and carry a pack and its history. */
@@ -43,8 +43,10 @@ function readable(s: string | undefined) {
     return false;
   }
 }
-function single(s: string) {
-  const world = restore(s);
+/** Opens a saved career and tells the page how far a long replay has come. */
+const open = (s: string) => openCareer(db, s, (done) => postMessage({ loading: done }));
+async function single(s: string) {
+  const world = await open(s);
   if (world.human !== 1) throw Error();
   return world;
 }
@@ -161,15 +163,15 @@ self.onmessage = ({ data: c }) => {
       } else {
         if (c.type === "loadSlot" || c.type === "loadAuto") {
           try {
-            w = single(await read(c.type === "loadAuto" ? "auto" : "save:" + c.i));
+            w = await single(await read(c.type === "loadAuto" ? "auto" : "save:" + c.i));
           } catch (e) {
             const slot = c.type === "loadAuto" ? backupSlot : slots[c.i];
             if (slot) slot.corrupt = true;
             throw e;
           }
           stop = true;
-        } else if (c.type === "import") w = single(c.file);
-        else if (c.type === "undo") w = single(await read("previous"));
+        } else if (c.type === "import") w = await single(c.file);
+        else if (c.type === "undo") w = await single(await read("previous"));
         else if (c.type === "new") {
           if (c.science && c.departments?.length !== 1)
             throw Error("departments");
@@ -216,13 +218,18 @@ self.onmessage = ({ data: c }) => {
           new Blob([serialize(w)]).size > 5000000
         )
           throw Error("Save limits");
-        await write(last, !isReading(c));
+        try {
+          await write(last, !isReading(c));
+        } catch {
+          await dropCheckpoints(db); // Perhaps the storage is full.
+          await write(last, !isReading(c));
+        }
         unsaved = false;
         blocked = false;
       }
     } catch {
       if (c.type === "init") blocked = true;
-      w = restore(last);
+      w = await open(last);
       error = true;
       stop = true;
     }
@@ -246,5 +253,7 @@ self.onmessage = ({ data: c }) => {
           ? c.type
           : undefined,
     });
+    // After the reply, so that nobody waits for it.
+    await keepCheckpoint(db, w);
   });
 };

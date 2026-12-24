@@ -1,5 +1,6 @@
 import type {Goal,Halt} from "./advance";
 import type {Start} from "../../../../packages/contracts";
+import { claimCareer } from "./careerLock";
 import { resetSeen } from "./read";
 import { weeklyProgress, type WeeklyProgress } from "./weeklyProgress";
 import { ALL_PAUSES, shouldPause, type PauseOn, type StopReason } from "./autosave";
@@ -43,6 +44,8 @@ export type SystemStatus =
 
 type Opening={historical?:boolean;seed:string;departments?:number[];legacy?:Legacy};
 type Reply = {
+  /** Share of a long career replayed so far; comes before the actual reply. */
+  loading?: number;
   opening?:Opening;
   halt?:Halt;
   slots?: (Slot | null)[];
@@ -74,6 +77,10 @@ export type Game = {
   adapted: number;
   clearAdapted: () => void;
   view?: View;
+  /** Share of a long career replayed so far, 0 to 1. */
+  loading?: number;
+  /** The career is open in another tab, which is the one that saves. */
+  isElsewhere: boolean;
   weekReport?: WeeklyProgress;
   acts: Command[];
   room: string | null;
@@ -148,6 +155,8 @@ export function GameProvider({
   const [isBusy, setBusy] = useState(true);
   const [hasError, setError] = useState(false);
   const [isBlocked, setBlocked] = useState(false);
+  const [loading, setLoading] = useState<number>();
+  const [isElsewhere, setElsewhere] = useState(false);
   const [revision, setRevision] = useState(0);
   const [isReady, setReady] = useState(false);
   const [lastSaved, setSaved] = useState(false);
@@ -158,6 +167,8 @@ export function GameProvider({
   blockedRef.current = onBlocked;
 
   const receive = useCallback((r: Reply) => {
+    if (r.loading !== undefined) return setLoading(r.loading);
+    setLoading(undefined);
     setBusy(false);
     if (r.slots) setSlots(r.slots);
     if (r.backup !== undefined) setBackup(r.backup);
@@ -220,13 +231,37 @@ export function GameProvider({
   );
 
   useEffect(() => {
-    if (worker) worker.onmessage = ({ data }) => receive(data as Reply);
-    send({ type: "init" });
+    if (!worker) {
+      send({ type: "init" });
+      return;
+    }
+    worker.onmessage = ({ data }) => receive(data as Reply);
+    const lose = () => {
+      worker.terminate(); // It must not write over what the other tab saves.
+      setSpeed(0);
+      setElsewhere(true);
+    };
+    // A browser that refuses locks altogether (SecurityError) must still open the game.
+    void claimCareer(lose)
+      .catch(() => true)
+      .then((mine) => (mine ? send({ type: "init" }) : lose()));
   }, [receive, send]);
 
+  // After the first reply: "config" must not reach the worker before "init".
+  const isOpen = !!view;
   useEffect(() => {
-    if (worker) send({ type: "config", backup: backupEvery });
-  }, [backupEvery, send]);
+    if (worker && isOpen) send({ type: "config", backup: backupEvery });
+  }, [backupEvery, isOpen, send]);
+
+  // Ask the browser not to clear the saves when it needs room. Only once there is
+  // a career to keep: some browsers show a question.
+  const hasCareer = isOpen && !unsaved && !room;
+  useEffect(() => {
+    if (!hasCareer) return;
+    void (async () => {
+      if (!(await navigator.storage?.persisted?.())) await navigator.storage?.persist?.();
+    })().catch(() => {});
+  }, [hasCareer]);
 
   useEffect(() => {
     // Warn before saves start failing: under 10 MB free or over 90 % used.
@@ -287,6 +322,8 @@ export function GameProvider({
       adapted,
       clearAdapted: () => setAdapted(0),
       view,
+      loading,
+      isElsewhere,
       weekReport,
       acts: view ? legalActions(view) : [],
       room,
@@ -316,6 +353,8 @@ export function GameProvider({
     lowStorage,
     adapted,
     view,
+    loading,
+    isElsewhere,
     weekReport,
     isBusy,
     hasError,

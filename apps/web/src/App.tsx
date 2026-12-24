@@ -77,6 +77,7 @@ import { Goals } from "./screens/Goals";
 import { Start } from "./screens/Start";
 
 import { EmptyState } from "./components/ui";
+import { Elsewhere, Loading } from "./components/Opening";
 
 type Update = (p: Partial<Settings>) => void;
 
@@ -273,12 +274,8 @@ function Layout({ settings, update }: { settings: Settings; update: Update }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [g, queue, tutorial]);
 
-  if (!g.view || needsCareer)
-    return (
-      <div className="loading" role="status">
-        {g.hasError ? t("status.error") : t("status.loading")}
-      </div>
-    );
+  if (g.isElsewhere) return <Elsewhere />;
+  if (!g.view || needsCareer) return <Loading />;
   if (graphic && route === "/new")
     return (
       <GrafikNewCareer

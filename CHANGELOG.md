@@ -4,6 +4,25 @@
 
 <!-- apps/web/src/releases.json üzerinden npm run changelog ile üretilir. -->
 
+## v1.65.0 · Hızlı açılış ve güvenli kayıt
+
+2026-12-24 05:02:57+03:00
+
+- Uzun kariyerler hemen açılır: 2026'ya ulaşmış yoğun bir kariyer yaklaşık 20 saniye yerine 1 saniye içinde gelir. Oyunun kuralları değiştiğinde kariyer bir kez baştan hesaplanır ve ilerlemesi ekranda görünür.
+- Oyun aynı anda tek sekmede sürer; iki sekme artık birbirinin kaydını silmez. İkinci sekmede “Burada devam et” ile kariyeri oraya alabilirsiniz.
+- Oyun, tarayıcıdan kayıtlarınızı yer açmak için silmemesini ister. Bazı tarayıcılar bunun için izin sorabilir.
+- Araştırma merkezi ve raporlardaki “Araştırma dizini” düğmesi artık okunur.
+
+<details>
+<summary>English · Quick opening and safer saves</summary>
+
+- Long careers open at once: a busy career that has reached 2026 appears in about 1 second instead of 20. When the rules of the game change, the career is worked out again once, with its progress on screen.
+- The game runs in one tab at a time, so two tabs no longer overwrite each other's save. Choose “Continue here” in the second tab to move the career there.
+- The game asks the browser not to delete your saves when it needs room. Some browsers may ask for your permission.
+- The “Research index” button in the research centre and the reports is now readable.
+
+</details>
+
 ## v1.64.1 · Denge denetimi kurtarmayı sayar
 
 2026-12-24 04:29:36+03:00

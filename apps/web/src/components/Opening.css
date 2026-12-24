@@ -1,0 +1,21 @@
+.opening {
+  align-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+.opening :is(h1, p) {
+  margin: 0;
+  max-width: 34rem;
+  text-wrap: balance;
+}
+.opening h1 {
+  font-size: 1.5rem;
+}
+.opening p {
+  font: 400 1rem/1.5 var(--font-sans);
+}
+.opening progress {
+  width: min(20rem, 80vw);
+  accent-color: currentColor;
+}

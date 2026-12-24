@@ -2021,7 +2021,10 @@ export function serialize(w: World) {
 const MARKERS = ["environmentStart", "grantRetryStart", "renewalStart"] as const;
 type Marker = (typeof MARKERS)[number];
 
-export function restore(input: string): World {
+/** Commands replayed between two progress reports. */
+const PROGRESS_STEP = 100;
+
+export function restore(input: string, onProgress?: (done: number) => void): World {
   if (input.length > 5000000) throw Error("Size");
   let obj = JSON.parse(input);
   const campaign = Array.isArray(obj.commands);
@@ -2063,7 +2066,8 @@ export function restore(input: string): World {
       throw Error("Unsupported career rules");
   }
   let skipped = 0;
-  for (const [lab, command] of log) {
+  for (const [i, [lab, command]] of log.entries()) {
+    if (onProgress && i % PROGRESS_STEP === 0) onProgress(i / log.length);
     try {
       step(w, command, lab);
     } catch (e) {

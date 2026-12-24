@@ -6,6 +6,11 @@ import type { Lang } from "../../i18n";
  */
 export const systemPhrases: Partial<Record<Lang, Record<string, string>>> = {
   de: {
+    "Preparing your career · {n}": "Deine Karriere wird vorbereitet · {n}",
+    "After an update of the game, a long career is worked out again once. It opens quickly after that.": "Nach einer Aktualisierung des Spiels wird eine lange Karriere einmal neu berechnet. Danach öffnet sie sich schnell.",
+    "Your career is open in another tab": "Deine Karriere ist in einem anderen Tab geöffnet",
+    "The game runs in one tab, so that two do not write over the same save. If you continue here, the other tab stops; your progress is kept.": "Das Spiel läuft in einem Tab, damit nicht zwei denselben Spielstand überschreiben. Wenn du hier weiterspielst, hält der andere Tab an; dein Fortschritt bleibt erhalten.",
+    "Continue here": "Hier weiterspielen",
     "10 manual save slots": "10 manuelle Speicherplätze",
     "Every 13 weeks": "Alle 13 Wochen",
     "Every 4 weeks": "Alle 4 Wochen",
@@ -44,6 +49,11 @@ export const systemPhrases: Partial<Record<Lang, Record<string, string>>> = {
     "Difficulty": "Schwierigkeit",
   },
   fr: {
+    "Preparing your career · {n}": "Préparation de votre carrière · {n}",
+    "After an update of the game, a long career is worked out again once. It opens quickly after that.": "Après une mise à jour du jeu, une longue carrière est recalculée une fois. Elle s’ouvre ensuite rapidement.",
+    "Your career is open in another tab": "Votre carrière est ouverte dans un autre onglet",
+    "The game runs in one tab, so that two do not write over the same save. If you continue here, the other tab stops; your progress is kept.": "Le jeu tourne dans un seul onglet, pour que deux n’écrasent pas la même sauvegarde. Si vous continuez ici, l’autre onglet s’arrête ; votre progression est conservée.",
+    "Continue here": "Continuer ici",
     "10 manual save slots": "10 emplacements de sauvegarde manuelle",
     "Every 13 weeks": "Toutes les 13 semaines",
     "Every 4 weeks": "Toutes les 4 semaines",
@@ -82,6 +92,11 @@ export const systemPhrases: Partial<Record<Lang, Record<string, string>>> = {
     "Difficulty": "Difficulté",
   },
   es: {
+    "Preparing your career · {n}": "Preparando tu carrera · {n}",
+    "After an update of the game, a long career is worked out again once. It opens quickly after that.": "Tras una actualización del juego, una carrera larga se recalcula una vez. Después se abre rápido.",
+    "Your career is open in another tab": "Tu carrera está abierta en otra pestaña",
+    "The game runs in one tab, so that two do not write over the same save. If you continue here, the other tab stops; your progress is kept.": "El juego funciona en una sola pestaña, para que dos no sobrescriban la misma partida. Si continúas aquí, la otra pestaña se detiene; tu progreso se conserva.",
+    "Continue here": "Continuar aquí",
     "10 manual save slots": "10 ranuras de guardado manual",
     "Every 13 weeks": "Cada 13 semanas",
     "Every 4 weeks": "Cada 4 semanas",
@@ -120,6 +135,11 @@ export const systemPhrases: Partial<Record<Lang, Record<string, string>>> = {
     "Difficulty": "Dificultad",
   },
   nl: {
+    "Preparing your career · {n}": "Je carrière wordt voorbereid · {n}",
+    "After an update of the game, a long career is worked out again once. It opens quickly after that.": "Na een update van het spel wordt een lange carrière één keer opnieuw berekend. Daarna opent ze snel.",
+    "Your career is open in another tab": "Je carrière is geopend in een ander tabblad",
+    "The game runs in one tab, so that two do not write over the same save. If you continue here, the other tab stops; your progress is kept.": "Het spel draait in één tabblad, zodat er geen twee dezelfde opslag overschrijven. Als je hier verdergaat, stopt het andere tabblad; je voortgang blijft bewaard.",
+    "Continue here": "Hier verdergaan",
     "10 manual save slots": "10 handmatige opslagvakken",
     "Every 13 weeks": "Elke 13 weken",
     "Every 4 weeks": "Elke 4 weken",
@@ -158,6 +178,11 @@ export const systemPhrases: Partial<Record<Lang, Record<string, string>>> = {
     "Difficulty": "Moeilijkheidsgraad",
   },
   it: {
+    "Preparing your career · {n}": "Preparazione della carriera · {n}",
+    "After an update of the game, a long career is worked out again once. It opens quickly after that.": "Dopo un aggiornamento del gioco, una carriera lunga viene ricalcolata una volta. Poi si apre in fretta.",
+    "Your career is open in another tab": "La tua carriera è aperta in un’altra scheda",
+    "The game runs in one tab, so that two do not write over the same save. If you continue here, the other tab stops; your progress is kept.": "Il gioco funziona in una sola scheda, così due non sovrascrivono lo stesso salvataggio. Se continui qui, l’altra scheda si ferma; i tuoi progressi restano.",
+    "Continue here": "Continua qui",
     "10 manual save slots": "10 slot di salvataggio manuale",
     "Every 13 weeks": "Ogni 13 settimane",
     "Every 4 weeks": "Ogni 4 settimane",

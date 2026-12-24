@@ -216,7 +216,7 @@ export function ArchiveIndex() {
   }
   return (
     <>
-      <button type="button" className="g-lit-btn" onClick={show}>
+      <button type="button" className="btn g-lit-btn" onClick={show}>
         {title}
       </button>
       <dialog

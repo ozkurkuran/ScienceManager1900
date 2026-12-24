@@ -1,5 +1,31 @@
 [
   {
+    "version": "1.65.0",
+    "name": [
+      "Hızlı açılış ve güvenli kayıt",
+      "Quick opening and safer saves"
+    ],
+    "releasedAt": "2026-12-24T05:02:57+03:00",
+    "changes": [
+      [
+        "Uzun kariyerler hemen açılır: 2026'ya ulaşmış yoğun bir kariyer yaklaşık 20 saniye yerine 1 saniye içinde gelir. Oyunun kuralları değiştiğinde kariyer bir kez baştan hesaplanır ve ilerlemesi ekranda görünür.",
+        "Long careers open at once: a busy career that has reached 2026 appears in about 1 second instead of 20. When the rules of the game change, the career is worked out again once, with its progress on screen."
+      ],
+      [
+        "Oyun aynı anda tek sekmede sürer; iki sekme artık birbirinin kaydını silmez. İkinci sekmede “Burada devam et” ile kariyeri oraya alabilirsiniz.",
+        "The game runs in one tab at a time, so two tabs no longer overwrite each other's save. Choose “Continue here” in the second tab to move the career there."
+      ],
+      [
+        "Oyun, tarayıcıdan kayıtlarınızı yer açmak için silmemesini ister. Bazı tarayıcılar bunun için izin sorabilir.",
+        "The game asks the browser not to delete your saves when it needs room. Some browsers may ask for your permission."
+      ],
+      [
+        "Araştırma merkezi ve raporlardaki “Araştırma dizini” düğmesi artık okunur.",
+        "The “Research index” button in the research centre and the reports is now readable."
+      ]
+    ]
+  },
+  {
     "version": "1.64.1",
     "name": [
       "Denge denetimi kurtarmayı sayar",
