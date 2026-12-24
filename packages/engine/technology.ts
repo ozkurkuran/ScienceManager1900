@@ -100,8 +100,8 @@ export const canShare = (l: Lab, q: number) => {
 };
 export const isDesk = (model: number) =>
   model === 850 || generations.get(model)?.base === 850;
-export const marketFields = (model: number) =>
-  isDesk(model) ? undefined : techFields(model);
+export const marketFields = (model: number, year?: number) =>
+  isDesk(model) ? undefined : techFields(model, year);
 // A signal bench can record the calibration trace instead of a separate computation desk.
 export const isPreparation = (model: number) =>
   isDesk(model) || model === 852 || generations.get(model)?.base === 852;

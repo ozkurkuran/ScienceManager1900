@@ -211,5 +211,5 @@ for (const f of facilities) {
 }
 export const baseModel = (model: number) =>
   generations.get(model)?.base ?? model;
-export const techFields = (model: number) =>
-  facilityFields(generations.get(model)?.base ?? model);
+export const techFields = (model: number, year?: number) =>
+  facilityFields(generations.get(model)?.base ?? model, year);

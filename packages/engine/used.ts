@@ -63,7 +63,7 @@ export function usedOffers(
   const year = yearAt(t);
   const pool = marketInventory(l, year, science).filter((i) => {
     const report = equipment[i];
-    const areas = report?.areas ?? (l.technology ? techFields(i) : undefined);
+    const areas = report?.areas ?? (l.technology ? techFields(i, year) : undefined);
     return !areas || !departments || departments.some((d) => areas.includes(disciplines[d]));
   });
   if (!pool.length) return [];

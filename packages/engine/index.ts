@@ -504,7 +504,7 @@ export function legalActions(v: View, shopping = true, purchasesOnly = false, de
   if ((shopping || purchasesOnly) && l.devices.length + Number(!!l.council?.orders) < grid(l) ** 2)
     marketInventory(l, yearAt(t), !!v.science).forEach((i) => {
       const report = equipment[i];
-      const areas = (l.technology ? marketFields(i) : facilityFields(i)) ?? report?.areas;
+      const areas = (l.technology ? marketFields(i, yearAt(t)) : facilityFields(i)) ?? report?.areas;
       if (areas && v.departments && !v.departments.some(d => areas.includes(disciplines[d]))) return;
       const c = deviceCost(i, l, yearAt(t));
       if(shopping && v.edition===2&&l.id===0&&!l.council?.orders)
