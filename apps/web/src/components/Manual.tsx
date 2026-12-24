@@ -1,7 +1,9 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BookOpen, ChevronDown, ChevronUp } from "lucide-react";
 import { useI18n } from "../i18n";
 import { MANUALS } from "../locales/manual";
+import { navigate, useRouteParam } from "../router";
+import { useKept } from "./Listing";
 import { Card } from "./ui";
 import "../styles/manual.css";
 
@@ -9,10 +11,23 @@ export function Manual() {
   const { lang, t } = useI18n();
   const manual = MANUALS[lang];
   const [query, setQuery] = useState("");
-  const [selected, setSelected] = useState<string>("all");
-  const [openIds, setOpenIds] = useState<Set<string>>(
-    () => new Set(manual.sections.map((s) => s.id)),
+  // The chosen section is part of the address; which ones are unfolded lasts for the session.
+  const asked = useRouteParam("section");
+  const selected = manual.sections.some((s) => s.id === asked) ? asked! : "all";
+  const setSelected = (id: string) =>
+    navigate("/system/manual" + (id === "all" ? "" : "?section=" + id));
+  const [kept, keep] = useKept("manual.open");
+  const openIds = useMemo(
+    () => new Set(kept ? kept.split(",") : [manual.sections[0].id]),
+    [kept, manual.sections],
   );
+  const setOpenIds = (ids: Set<string>) => keep([...ids].join(",") || "none");
+  const [jump, setJump] = useState<string | null>(null);
+  useEffect(() => {
+    if (!jump) return;
+    document.getElementById("manual-" + jump)?.scrollIntoView({ block: "start" });
+    setJump(null);
+  }, [jump]);
 
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -47,12 +62,10 @@ export function Manual() {
   );
 
   const toggleSection = (id: string) => {
-    setOpenIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+    const next = new Set(openIds);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    setOpenIds(next);
   };
 
   const expandAll = () =>
@@ -60,15 +73,8 @@ export function Manual() {
   const collapseAll = () => setOpenIds(new Set());
 
   const jumpTo = (id: string) => {
-    setSelected("all");
-    setQuery("");
-    setOpenIds((prev) => new Set(prev).add(id));
-    requestAnimationFrame(() => {
-      document.getElementById("manual-" + id)?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    });
+    setOpenIds(new Set(openIds).add(id));
+    setJump(id);
   };
 
   return (
@@ -112,10 +118,7 @@ export function Manual() {
                 type="button"
                 className="manual-pill"
                 aria-pressed={selected === sec.id}
-                onClick={() => {
-                  setSelected(sec.id);
-                  setOpenIds((prev) => new Set(prev).add(sec.id));
-                }}
+                onClick={() => setSelected(sec.id)}
               >
                 {sec.title}
               </button>

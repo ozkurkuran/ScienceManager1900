@@ -46,6 +46,8 @@ const DESKS: Record<string, string> = {
   "/research/new": "new-research",
   "/literature": "literature",
 };
+/** Long record pages; when stacked, their rail would fill the first screen. */
+const RAIL_LAST = ["/career", "/honors", "/knowledge", "/publications", "/finance/funds"];
 const deskFor = (route: string) =>
   DESKS[route] ?? (/^\/research\/new\/\d+$/.test(route) ? "new-research" : undefined);
 export function Workspace({
@@ -63,6 +65,7 @@ export function Workspace({
   const { pick, t } = useI18n();
   const { view: v } = useView();
   const isMobile = useMedia(MOBILE_QUERY);
+  const stacked = useMedia("(max-width: 900px)");
   const { shows } = useStages();
   const board = boardFor(route);
   const panel = graphic && board === "Panel";
@@ -114,6 +117,13 @@ export function Workspace({
     graphic &&
     !desk &&
     !["Main", "Bina", "AnaMenu", "GelenKutusu", "Panel", "Proje", "CihazPazari"].includes(board);
+  // Where rail and page stack, these pages open with their own content; the shelf of shortcuts follows it.
+  const railLast = stacked && RAIL_LAST.includes(route);
+  const rail = spread && board !== "Panel" && (
+    <aside className="g-rail">
+      {research ? <ResearchBoard key={board} board={board} /> : <Collection key={board} board={board} />}
+    </aside>
+  );
   return (
     <div
       className={graphic ? (panel ? "g-fallback" : "g-work") : "shared-outlet"}
@@ -160,21 +170,14 @@ export function Workspace({
         </nav>
       )}
       <div className={spread ? "g-spread" : "shared-outlet"}>
-        {spread && board !== "Panel" && (
-          <aside className="g-rail">
-            {research ? (
-              <ResearchBoard key={board} board={board} />
-            ) : (
-              <Collection key={board} board={board} />
-            )}
-          </aside>
-        )}
+        {!railLast && rail}
         <div
           className={graphic ? (desk ? "g-paper g-board" : "g-paper") : "shared-outlet"}
           data-desk={desk}
         >
           {children}
         </div>
+        {railLast && rail}
       </div>
     </div>
   );

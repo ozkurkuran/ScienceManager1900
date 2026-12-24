@@ -63,13 +63,14 @@ import {
 import { Labs, Workshop } from "./screens/Labs";
 import { Market } from "./screens/Market";
 import { Finance, Funds, Staff } from "./screens/Institute";
+import { Knowledge } from "./screens/Knowledge";
+import { Career } from "./screens/Career";
 import {
-  Knowledge,
   Literature,
   Publications,
   Rivals,
 } from "./screens/ScienceWorld";
-import { Career, EndOfGame, NewCareer, System } from "./screens/System";
+import { EndOfGame, NewCareer, System } from "./screens/System";
 import { AnnualReport } from "./screens/AnnualReport";
 import { Academy, academyRoutes } from "./screens/Academy";
 import { Changelog } from "./screens/Changelog";

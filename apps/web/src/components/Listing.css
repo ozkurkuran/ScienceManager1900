@@ -1,0 +1,128 @@
+/* Section tabs and stepped lists shared by the long pages. */
+.section-tabs {
+  max-width: 100%;
+  scrollbar-width: thin;
+}
+.section-tabs .tab-link {
+  flex: none;
+  gap: 8px;
+}
+.tab-count {
+  min-width: 22px;
+  padding: 1px 6px;
+  border-radius: 11px;
+  background: var(--sunken);
+  color: var(--text-2);
+  font-size: 12px;
+  text-align: center;
+}
+.list-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px 14px;
+}
+.list-filters .field {
+  flex: 1 1 170px;
+  max-width: 320px;
+  min-width: 0;
+}
+.list-filters :is(input[type="search"], select) {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--touch);
+}
+.list-search {
+  min-height: var(--touch);
+}
+.list-search,
+.list-filters input[type="search"] {
+  padding: 0 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--input);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+}
+/* Long dates ("19 Ağustos 1929") stay on one line. */
+.timeline li {
+  grid-template-columns: 142px minmax(0, 1fr);
+}
+.list-more {
+  align-self: flex-start;
+  margin-top: 12px;
+}
+.fold-list {
+  display: flex;
+  flex-direction: column;
+}
+.fold-row {
+  min-width: 0;
+  border-bottom: 1px solid var(--divider);
+  overflow-wrap: anywhere;
+}
+.card .fold-row > summary,
+.fold-row > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--touch);
+  padding: 8px 2px;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+}
+.fold-row > summary::-webkit-details-marker {
+  display: none;
+}
+.fold-row > summary::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border: solid var(--muted);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+.fold-row[open] > summary::before {
+  transform: rotate(45deg);
+}
+.fold-row > summary:hover .fold-text strong {
+  text-decoration: underline;
+}
+.fold-text {
+  flex: 1;
+  min-width: 0;
+}
+.fold-text small {
+  display: block;
+  color: var(--muted);
+  font-size: max(12px, 0.86em);
+}
+.fold-row > summary .chip {
+  flex: none;
+  max-width: 45%;
+}
+.fold-body {
+  padding: 4px 2px 16px 21px;
+}
+@media (max-width: 600px) {
+  /* Every section stays in view instead of hiding past the edge. */
+  .section-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  .section-tabs .tab-link {
+    padding: 0 10px;
+  }
+  .timeline li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .fold-body {
+    padding-left: 2px;
+  }
+  .list-filters .field {
+    flex-basis: 130px;
+  }
+}

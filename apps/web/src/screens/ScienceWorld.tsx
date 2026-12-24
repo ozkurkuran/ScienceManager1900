@@ -9,16 +9,11 @@ import { b, demo } from "../../../../packages/content";
 import { useI18n } from "../i18n";
 import { Link, useRouteParam } from "../router";
 import { NextResearchLink } from "../components/Guide";
-import type { MessageKey } from "../messages";
-import type { Tone } from "../components/ui";
-import { contradicts, knowledgeStatus, supports, type KnowledgeStatus } from "../game/knowledge";
 import { useView } from "../game/client";
 import {
   citations,
   ownPapers,
   paperLevel,
-  priorityChain,
-  projectLevel,
   rivals,
   reviewTime,
 } from "../game/selectors";
@@ -29,7 +24,6 @@ import {
   EvidenceChip,
   KeyValue,
   PageHeader,
-  PriorityChain,
   StatTile,
 } from "../components/ui";
 import { ProjectStatus, useNames } from "./common";
@@ -136,12 +130,13 @@ export function CitationTrail({
   );
 }
 
-function PaperTable({ papers }: { papers: View["papers"] }) {
+/** `own` lists one institute's papers: the rows name the journal instead of the institute. */
+function PaperTable({ papers, own = false }: { papers: View["papers"]; own?: boolean }) {
   const { view: v } = useView();
   const { t, day, pick } = useI18n();
   const names = useNames();
   const [count, more] = useState(20);
-  const small = useMedia("(max-width: 850px)");
+  const small = useMedia("(max-width: 850px)") || own;
   const index = useMemo(() => citationIndex(v.papers), [v.papers]);
   const [failed, setFailed] = useState(false);
   const filtered = failed
@@ -196,7 +191,8 @@ function PaperTable({ papers }: { papers: View["papers"] }) {
         {list.map((r) => (
           <details key={r.a + "-" + r.q} className="paper-story">
             <summary>
-              <b>{names.topic(r.q)}</b> · {names.lab(r.a)} · {day(r.t)}{" "}
+              <b>{names.topic(r.q)}</b> · {own ? names.journal(r.j) : names.lab(r.a)} · {day(r.t)}
+              {own && <> · {t("pub.citations")} {total(r)}</>}{" "}
               <EvidenceChip level={paperLevel(r)} />
             </summary>
             <Report paper={r} />
@@ -344,7 +340,7 @@ export function Publications() {
       </Card>
       <Card title={t("pub.index")}>
         {own.length ? (
-          <PaperTable papers={[...own].reverse()} />
+          <PaperTable own papers={[...own].reverse()} />
         ) : (
           <EmptyState title={t("pub.none")} />
         )}
@@ -444,109 +440,6 @@ function LiteratureText() {
           <EmptyState title={t("lit.none")}>{t("lit.noneHint")}</EmptyState>
         )}
       </Card>
-    </>
-  );
-}
-
-/** Knowledge records: what this institute knows, with its status. */
-const KNOWLEDGE: Record<KnowledgeStatus, readonly [MessageKey, Tone]> = {
-  verified: ["know.verified", "success"],
-  public: ["know.public", "info"],
-  disputed: ["know.disputed", "warning"],
-  refuted: ["know.refuted", "danger"],
-  negative: ["know.negative", "neutral"],
-};
-const KNOWLEDGE_HINT: Record<"disputed" | "refuted" | "negative", string> = {
-  disputed: "Kurumlar farklı sonuçlar yayımladı; bağımsız bir tekrar soruyu çözebilir.|Institutes published conflicting results; an independent replication could settle it.",
-  refuted: "Sonradan çıkan bağımsız sonuçların çoğu ilk bulguyla çelişiyor.|Most later independent results contradict the first finding.",
-  negative: "Yayımlanan sonuçlar hipotezi desteklemiyor.|Published results do not support the hypothesis.",
-};
-
-export function Knowledge() {
-  const { view: v } = useView();
-  const { t, pick } = useI18n();
-  const names = useNames();
-  const topics = [
-    ...new Set([
-      ...v.lab.projects.map((p) => p.q),
-      ...v.papers.map((p) => p.q),
-      ...v.lab.inbox
-        .filter((n) => n.kind === "notice" && n.source !== v.lab.id)
-        .map((n) => n.q),
-    ]),
-  ];
-  return (
-    <>
-      <PageHeader
-        label={t("nav.world")}
-        title={t("nav.knowledge")}
-        purpose={t("know.purpose")}
-      />
-      {topics.length ? (
-        <div className="grid-cards">
-          {topics.map((q) => {
-            const own = v.lab.projects.find((p) => p.q === q);
-            const published = v.papers.filter((p) => p.q === q);
-            const record = knowledgeStatus(v, q);
-            const status = record
-              ? KNOWLEDGE[record]
-              : (own && own.status !== "active") ||
-                    v.lab.inbox.some(
-                      (n) =>
-                        n.q === q &&
-                        n.kind === "notice" &&
-                        n.source !== v.lab.id,
-                    )
-                  ? (["know.underReview", "warning"] as const)
-                  : (["know.instituteOnly", "neutral"] as const);
-            return (
-              <Card
-                key={q}
-                title={names.topic(q)}
-                action={<Chip tone={status[1]}>{t(status[0])}</Chip>}
-              >
-                <KeyValue
-                  rows={[
-                    [t("research.field"), names.field(q)],
-                    [
-                      t("know.ownWork"),
-                      own ? (
-                        <Link to={"/research/" + q}>
-                          <EvidenceChip level={projectLevel(v, own)} />
-                        </Link>
-                      ) : (
-                        "—"
-                      ),
-                    ],
-                    [
-                      t("know.papers"),
-                      <span className="mono">{published.length}</span>,
-                    ],
-                    ...(published.length
-                      ? [
-                          [
-                            pick("Destekleyen / karşı çıkan|Supporting / against"),
-                            <span className="mono">
-                              {published.filter(supports).length} / {published.filter(contradicts).length}
-                            </span>,
-                          ] as [string, React.ReactNode],
-                        ]
-                      : []),
-                  ]}
-                />
-                {record && record !== "public" && record !== "verified" && (
-                  <p className="hint">{pick(KNOWLEDGE_HINT[record])}</p>
-                )}
-                <PriorityChain chain={priorityChain(v, q)} self={v.lab.id} />
-              </Card>
-            );
-          })}
-        </div>
-      ) : (
-        <Card>
-          <EmptyState title={t("know.none")}>{t("know.noneHint")}</EmptyState>
-        </Card>
-      )}
     </>
   );
 }

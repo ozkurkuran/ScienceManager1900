@@ -9,6 +9,7 @@ import { ResearchComparison } from "./Comparison";
 import { installedSigma } from "../game/comparison";
 import { FieldArchive } from "../components/FieldArchive";
 import { CompactRow, useListLayout } from "../components/CompactRow";
+import { plainSearch, useKept, useSteps } from "../components/Listing";
 import { questionText, Report } from "./Reports";
 import { useEffect, useState, type ReactNode } from "react";
 import { ProjectWorkspace } from "../ui/grafik/ProjectWorkspace";
@@ -203,6 +204,12 @@ export function Proposals() {
     if (sort === "name") return labels.topic(a).localeCompare(labels.topic(b));
     return (v.lab.drafts?.[b]?.t ?? -1) - (v.lab.drafts?.[a]?.t ?? -1);
   });
+  const [query, setQuery] = useKept("proposals.query");
+  // The search field appears with a long list; a query kept from then must not hide a short one.
+  const long = open.length > 12;
+  const terms = long ? plainSearch(query).split(/\s+/).filter(Boolean) : [];
+  const found = open.filter((q) => terms.every((w) => plainSearch(labels.topic(q)).includes(w)));
+  const { shown, more } = useSteps(found, list ? 20 : 8, [sort, list, query].join("|"));
   return (
     <>
       <PageHeader
@@ -219,7 +226,17 @@ export function Proposals() {
         <>
           <div className="row" style={{ marginBottom: "0.75rem", flexWrap: "wrap", gap: "0.5rem", alignItems: "center", justifyContent: "space-between" }}>
             <span className="muted mono">{pick(`${open.length} açık teklif|${open.length} open proposals`)}</span>
-            <div className="row" style={{ gap: "0.5rem", alignItems: "center" }}>
+            <div className="row" style={{ gap: "0.5rem", alignItems: "center", flexWrap: "wrap" }}>
+              {long && (
+                <input
+                  type="search"
+                  className="list-search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={pick("Konu ara|Find a question")}
+                  aria-label={pick("Konu ara|Find a question")}
+                />
+              )}
               <label className="row" style={{ gap: "0.35rem", alignItems: "center" }}>
                 <span className="sr-only">{pick("Sırala|Sort")}</span>
                 <select
@@ -243,8 +260,13 @@ export function Proposals() {
               </button>
             </div>
           </div>
+          {!found.length && (
+            <p className="hint" role="status">
+              {pick("Bu süzgece uyan konu yok.|No question matches these filters.")}
+            </p>
+          )}
           <div className={list ? "record-list" : "grid-cards"}>
-            {open.map((q) => (
+            {shown.map((q) => (
               <CompactRow
                 key={q}
                 list={list}
@@ -256,6 +278,7 @@ export function Proposals() {
               </CompactRow>
             ))}
           </div>
+          {more}
         </>
       ) : (
         <Card>
