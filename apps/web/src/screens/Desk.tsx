@@ -57,6 +57,7 @@ import { startedAt } from "../game/selectors";
 import { inboxCategories, type InboxCategory } from "../game/design";
 import { UpcomingCard } from "../components/DesignCards";
 import { NextResearchLink } from "../components/Guide";
+import { ProjectTable } from "../components/ProjectTable";
 
 export function DecisionList({
   decisions,
@@ -150,10 +151,6 @@ export function Overview({
     })
     .slice(0, 4);
   const states = v.lab.devices.map((_, d) => deviceState(v, d));
-  const elapsed = (q: number) => {
-    const s = startedAt(v, q);
-    return s === null ? "—" : t("common.weeksShort", { n: v.t - s });
-  };
   const {pin:selected,selectPin:setSelected}=useInterface();
   return (
     <>
@@ -287,54 +284,7 @@ export function Overview({
             action={<Link to="/research">{t("nav.researchCenter")}</Link>}
           >
             {v.lab.projects.length ? (
-              <div className="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">{t("research.project")}</th>
-                      <th scope="col">{t("research.field")}</th>
-                      <th scope="col">{t("research.status")}</th>
-                      <th scope="col">{t("evidence.title")}</th>
-                      <th scope="col" className="num">
-                        {t("research.data")}
-                      </th>
-                      <th scope="col" className="num">
-                        {t("research.elapsed")}
-                      </th>
-                      <th scope="col" className="num">
-                        {pick("Haftalık|Weekly")}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {v.lab.projects.map((p) => (
-                      <tr key={p.q}>
-                        <th scope="row">
-                          <Link to={"/research/" + p.q}>
-                            {names.topic(p.q)}
-                          </Link>
-                        </th>
-                        <td>{names.field(p.q)}</td>
-                        <td>
-                          <ProjectStatus p={p} />
-                        </td>
-                        <td>
-                          <EvidenceChip level={projectLevel(v, p)} />
-                        </td>
-                        <td className="num mono">
-                          {t("research.readings", { n: p.data.length })}
-                        </td>
-                        <td className="num mono">
-                          {elapsed(p.q)}
-                        </td>
-                        <td className="num mono">
-                          {active(p) ? money(b.run) : "—"}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <ProjectTable />
             ) : (
               <EmptyState title={t("research.emptyTitle")} />
             )}

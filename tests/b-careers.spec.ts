@@ -17,6 +17,7 @@ test("B1–B7 Career Map, multi-field share plan, identity, and maintenance UI (
   await page.getByRole("button", { name: "Kariyeri başlat" }).click();
 
   await page.goto("/#/career");
+  await page.getByRole("link", { name: "Kurum ve yön" }).click();
   await expect(
     page.getByText("Bilimsel kariyer haritası, kimlik ve bakım"),
   ).toBeVisible();
@@ -29,6 +30,7 @@ test("B1–B7 Career Map, multi-field share plan, identity, and maintenance UI (
   await expect(page.getByText(/Hedef niyeti:/)).toBeVisible();
 
   // Open delegation card and toggle multi-field share plan
+  await page.getByRole("link", { name: "Genel bakış", exact: true }).click();
   await page.locator(".campaign-details summary").click();
   await page
     .getByRole("checkbox", { name: /Çoklu dal araştırma payı planı/ })
@@ -40,6 +42,7 @@ test("B1–B7 Career Map, multi-field share plan, identity, and maintenance UI (
   await page.goto("/#/system/settings");
   await page.getByRole("button", { name: "English", exact: true }).click();
   await page.goto("/#/career");
+  await page.getByRole("link", { name: "Institute and direction" }).click();
   await expect(
     page.getByText("Scientific career map, identity and maintenance"),
   ).toBeVisible();

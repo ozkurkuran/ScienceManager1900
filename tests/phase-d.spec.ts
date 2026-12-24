@@ -16,6 +16,7 @@ test("Phase D: create research group, toggle permissions, queue shared device, a
   await page.getByRole("button", { name: "Kariyeri başlat" }).click();
 
   await page.goto("/#/career");
+  await page.getByRole("link", { name: "Kurum ve yön" }).click();
   await expect(
     page.getByText("Kurumsal gelişim ve araştırma grupları"),
   ).toBeVisible();

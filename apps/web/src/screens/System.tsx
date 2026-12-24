@@ -3,11 +3,6 @@ import sansLicense from "@fontsource/ibm-plex-sans/LICENSE?raw";
 import serifLicense from "@fontsource/source-serif-4/LICENSE?raw";
 import iconLicense from "../../../../node_modules/lucide-react/LICENSE?raw";
 import { EndComparison, EndTimeline } from "../components/DesignCards";
-import { ReputationParts } from "../components/Reputation";
-import { ScientificCorrespondence } from "../components/ScientificCorrespondence";
-import { ResearchGroups } from "../components/ResearchGroups";
-import { InstitutionPanel } from "../components/InstitutionPanel";
-import { CareerMapPanel } from "../components/CareerMapPanel";
 import releases from "../releases.json";
 import { useState } from "react";
 import { starts, type Start } from "../../../../packages/contracts";
@@ -26,14 +21,13 @@ import { NewCareerExtras } from "../features/returning/NewCareerExtras";
 import { CareerFarewell } from "../features/returning/Farewell";
 import { SoundOptions } from "../features/returning/SoundControls";
 import { freshSeed, MAX_SEED, NAME_MAX, useNewCareer } from "../game/useNewCareer";
-import { ownPapers, citations, careerEnd } from "../game/selectors";
-import { CampaignCard, ScienceRecord } from "./Campaign";
+import { ownPapers, citations } from "../game/selectors";
+import { ScienceRecord } from "./Campaign";
 import type { Settings } from "../settings";
 import type { Slot } from "../../../../packages/contracts";
 import {
   Card,
   Chip,
-  EmptyState,
   KeyValue,
   PageHeader,
   Segmented,
@@ -41,100 +35,8 @@ import {
   Toggle,
 } from "../components/ui";
 import { StatusPill } from "../components/Shell";
-import { useKindLabel, useNames } from "./common";
 
 const MAX_IMPORT_BYTES = 5_000_000;
-
-export function Career() {
-  const { view: v } = useView();
-  const { t, day, pick } = useI18n();
-  const kind = useKindLabel();
-  const names = useNames();
-  const own = ownPapers(v);
-  const milestones = v.lab.inbox
-    .filter(
-      (n) =>
-        n.source === v.lab.id &&
-        [
-          "opened",
-          "published",
-          "funded",
-          "cited",
-          "installed",
-          "prize",
-          "expanded",
-          "succession",
-          "presented",
-          "accepted",
-        ].includes(n.kind),
-    )
-    .sort((a, z) => z.t - a.t);
-  return (
-    <>
-      <PageHeader
-        label={t("nav.career")}
-        title={t("nav.careerPage")}
-        purpose={t("career.purpose")}
-        actions={
-          <Link className="btn" to="/reports">
-            {t("nav.annualReport")}
-          </Link>
-        }
-      />
-      <div className="stats">
-        <StatTile label={t("stat.reputation")} value={v.lab.rep} />
-        {v.lab.institute && (
-          <StatTile
-            label={t("personal") + " · " + t("staff.founder")}
-            value={v.lab.institute.people[v.lab.institute.generation * 7].fame}
-          />
-        )}
-        {v.campaign && (
-          <StatTile
-            label={pick("Zorluk|Difficulty")}
-            value={pick(DIFFICULTIES[v.difficulty ?? 1][1])}
-          />
-        )}
-        <StatTile label={t("pub.published")} value={own.length} />
-        <StatTile
-          label={t("pub.citations")}
-          value={own.reduce((s, r) => s + citations(v, r.a, r.q), 0)}
-        />
-        <StatTile
-          label={t("career.verifications")}
-          value={own.filter((p) => p.verification).length}
-        />
-        <StatTile
-          label={t("career.remaining")}
-          value={t("common.weeks", { n: Math.max(0, careerEnd(v) - v.t) })}
-          note={t("career.endsOn", { date: day(careerEnd(v)) })}
-        />
-      </div>
-      <CareerFarewell />
-      <ReputationParts />
-      <ScientificCorrespondence />
-      <CareerMapPanel />
-      <InstitutionPanel />
-      <ResearchGroups />
-      <CampaignCard />
-      <ScienceRecord />
-      <Card title={t("career.history")}>
-        {milestones.length ? (
-          <ol className="timeline">
-            {milestones.map((n) => (
-              <li key={n.id}>
-                <span className="mono">{day(n.t)}</span> {kind.news(n.kind)}
-                {n.q >= 0 ? " · " + names.topic(n.q) : ""}
-              </li>
-            ))}
-          </ol>
-        ) : (
-          <EmptyState title={t("career.noHistory")} />
-        )}
-      </Card>
-    </>
-  );
-}
 
 function Slots() {
   const g = useGame();
