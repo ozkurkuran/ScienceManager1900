@@ -10,6 +10,7 @@ import { useShown } from "../game/useShown";
 import { useI18n } from "../i18n";
 import { setRouteParam, useRouteParam } from "../router";
 import { useMedia } from "../settings";
+import { RealPapersCard } from "../features/realpapers/RealPapers";
 import { LiteratureDesk } from "../ui/grafik/literature/LiteratureDesk";
 import type { View } from "../../../../packages/engine";
 import { useNames } from "./common";
@@ -209,6 +210,7 @@ function LiteratureText() {
         <WatchList />
         {archives}
         <Preprints />
+        <RealPapersCard />
         <Chronicle />
         <Journals papers={papers} />
         {papers.length ? (
@@ -239,7 +241,8 @@ function LiteratureText() {
             empty
           )}
           <Preprints />
-          <Chronicle />
+          <RealPapersCard />
+        <Chronicle />
           {paper && <Journals papers={papers} />}
           {archives}
         </div>

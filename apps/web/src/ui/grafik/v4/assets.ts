@@ -12,7 +12,7 @@ export function v4EraForYear(year: number): V4Era {
   return 1900;
 }
 
-const BASE = "/assets/v4/";
+const BASE = import.meta.env.BASE_URL + "assets/v4/";
 
 export type BackdropKey =
   | "desk"

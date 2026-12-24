@@ -3,18 +3,20 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { useI18n } from "../../../i18n";
 import { useMedia } from "../../../settings";
-import { useRouteParam } from "../../../router";
+import { setRouteParam, useRouteParam } from "../../../router";
 import { TopicBoard } from "./TopicBoard";
 import { JournalGuide } from "./JournalGuide";
+import { RealPapers } from "../../../features/realpapers/RealPapers";
 import { EraTimeline } from "./EraTimeline";
 import { ArchiveIndex } from "../../../components/ArchiveIndex";
 
-const VIEWS = ["topics", "journals", "era"] as const;
+const VIEWS = ["topics", "journals", "era", "real"] as const;
 type ViewId = (typeof VIEWS)[number];
 const LABELS: Record<ViewId, [string, string]> = {
   topics: ["Konu panosu|Topic board", "Konular|Topics"],
   journals: ["Dergi rehberi|Journal guide", "Dergiler|Journals"],
   era: ["Dönem ve tarih|Era and history", "Dönem|Era"],
+  real: ["Tarihten makaleler|Papers from history", "Gerçek|Real"],
 };
 const KEY = "sm1900.literature.view";
 
@@ -29,16 +31,21 @@ function readView(): ViewId {
   }
 }
 
-/** Grafik Literatür: three views around the player's questions; the page itself never scrolls. */
+/** Grafik Literatür: four views around the player's questions; the page itself never scrolls. */
 export function LiteratureDesk() {
   const { pick, t } = useI18n();
   const small = useMedia("(max-width: 760px)");
   const requestedPaper = useRouteParam("paper");
+  const requestedReal = useRouteParam("real");
   const [view, setView] = useState<ViewId>(() =>
-    requestedPaper ? "topics" : readView(),
+    requestedReal ? "real" : requestedPaper ? "topics" : readView(),
   );
   useEffect(() => {
-    if (requestedPaper) setView("topics");
+    if (requestedReal) setView("real");
+  }, [requestedReal]);
+  useEffect(() => {
+    // An address can name both on arrival: the real paper was opened last. Closing it must not switch views.
+    if (requestedPaper && !requestedReal) setView("topics");
   }, [requestedPaper]);
   const tabs = useRef<HTMLDivElement>(null);
   // Desktop: the view switch sits at the right end of the section's sub-tab row.
@@ -49,6 +56,8 @@ export function LiteratureDesk() {
   );
   function choose(next: ViewId) {
     setView(next);
+    // Without this the address would still name the paper of the view just left.
+    if (next !== "real" && requestedReal) setRouteParam("real", null);
     try {
       sessionStorage.setItem(KEY, next);
     } catch {
@@ -108,6 +117,8 @@ export function LiteratureDesk() {
           <TopicBoard small={small} />
         ) : view === "journals" ? (
           <JournalGuide small={small} />
+        ) : view === "real" ? (
+          <RealPapers small={small} />
         ) : (
           <EraTimeline small={small} />
         )}

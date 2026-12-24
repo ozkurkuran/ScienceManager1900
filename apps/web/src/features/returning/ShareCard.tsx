@@ -6,7 +6,7 @@ import { cardBlob, paintCard, SIZE, type Shape } from "./drawCard";
 import { copyText, saveImage, shareCard } from "./share";
 import "./share.css";
 
-export const siteAddress = () => location.origin.replace(/^https?:\/\//, "");
+export const siteAddress = () => (location.host + import.meta.env.BASE_URL).replace(/\/$/, "");
 
 const DONE = {
   shared: "Paylaşıldı.|Shared.",

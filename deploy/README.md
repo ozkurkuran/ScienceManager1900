@@ -7,3 +7,9 @@ Temiz bir commit üzerinde PowerShell 7.4+ ile `./deploy/publish.ps1 -Server my-
 Sayfaya dışarıdan bir ziyaretçi sayacı ekleniyorsa (örneğin Cloudflare Web Analytics) `default.conf` içindeki `Content-Security-Policy` onu engeller. İzin vermek için kendi `default.conf` dosyanıza `script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com;` ekleyin.
 
 Yeni sürümü almak için tüm oyun sekmelerini kapatıp tekrar açın. Her tarayıcı profili ayrı bir kariyer saklar. Kayıt ekranında JSON içe ve dışa aktarımı vardır.
+
+# GitHub Pages
+
+Oyun bütünüyle statiktir; sunucu kullanmadan GitHub Pages üzerinde de çalışır. `.github/workflows/pages.yml`, `main` dalına her gönderimde oyunu derleyip yayınlar. Depo ayarlarında **Pages → Source: GitHub Actions** seçili olmalıdır. `SITE_BASE` derleme değişkeni sitenin alt yolunu belirler (`/ScienceManager1900`); kendi alan adında veya VPS'te boş kalır.
+
+Kayıtlar tarayıcıda alan adına bağlı saklanır. Oyuncular bir adresten ötekine geçerken kariyerlerini kayıt ekranından JSON olarak dışa ve içe aktarmalıdır. Aynı alan adı GitHub Pages'e yönlendirilirse kayıtlar yerinde kalır.

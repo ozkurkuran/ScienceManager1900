@@ -15,7 +15,11 @@ function rulesFingerprint(): string {
   return hash.digest("hex").slice(0, 16);
 }
 
+/** "/" on a domain of its own; "/ScienceManager1900/" on GitHub Pages. */
+const base = (process.env.SITE_BASE ?? "").replace(/\/*$/, "") + "/";
+
 export default defineConfig({
+  base,
   define: { __RULES__: JSON.stringify(rulesFingerprint()) },
   server: { proxy: { "/room/": "http://127.0.0.1:8787" } },
 });

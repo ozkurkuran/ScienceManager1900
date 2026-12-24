@@ -4,6 +4,25 @@
 
 <!-- apps/web/src/releases.json üzerinden npm run changelog ile üretilir. -->
 
+## v1.69.0 · Tarihten makaleler
+
+2026-12-24 19:21:18+03:00
+
+- Literatür sayfasına gerçek bilim tarihinden 205 makale geldi. Planck’tan CRISPR’a, her makale kariyerinde gerçek yayın tarihinde belirir; tarihi gelmeyen görünmez.
+- Her makalenin başlığı ve kısa özeti oyunu oynadığın dilde, yedi dilde yazıldı. Yanında yazarları, dergisi, özgün başlığı ve makalenin kaydına bağlantı var.
+- Grafik görünümde makaleler döneminin baskısına benzeyen bir dergi sayfasında açılır. Dala göre süzebilir, istediğin on yıla atlayabilirsin.
+- Oyun artık GitHub Pages üzerinde de çalışabiliyor. Kayıtlar her adreste ayrı tutulur.
+
+<details>
+<summary>English · Papers from history</summary>
+
+- The Literature page now holds 205 real papers from the history of science. From Planck to CRISPR, each one appears in your career on its real publication date and stays hidden until then.
+- Every paper has its title and a short summary in the language you play in, in all seven languages, with its authors, journal, original title and a link to its record.
+- In the graphic view, papers open as a journal page set like the print of their time. You can filter by branch and jump to any decade.
+- The game can now also run on GitHub Pages. Careers are stored separately at each address.
+
+</details>
+
 ## v1.68.0 · Elli yıllık merak
 
 2026-12-24 12:41:21+03:00

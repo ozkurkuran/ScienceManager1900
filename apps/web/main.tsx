@@ -11,7 +11,7 @@ function enableOfflinePlay() {
     reloading = true;
     location.reload();
   });
-  void navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" });
+  void navigator.serviceWorker.register(import.meta.env.BASE_URL + "sw.js", { updateViaCache: "none" });
 }
 
 // "/" is the landing page and "/play" is the game. Old links that carry a
@@ -34,7 +34,7 @@ function onHash() {
   if (gameHash()) showGame();
 }
 const gameLink =
-  /^\/play\/?$/.test(location.pathname) || new URLSearchParams(location.search).has("room");
+  /\/play\/?$/.test(location.pathname) || new URLSearchParams(location.search).has("room");
 if (gameLink || gameHash()) showGame();
 else {
   addEventListener("hashchange", onHash);

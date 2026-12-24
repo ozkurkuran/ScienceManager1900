@@ -109,7 +109,7 @@ const worker: Worker | null = room
   : new Worker(new URL("../../worker.ts", import.meta.url), { type: "module" });
 
 /** "/play" is the public way in (see main.tsx); old "/#/..." links keep working as before. */
-const onPlayPath = /^\/play\/?$/.test(location.pathname);
+const onPlayPath = /\/play\/?$/.test(location.pathname);
 
 const SPEED_INTERVAL_MS = 1500;
 const LOW_STORAGE_BYTES = 10 * 1024 * 1024;

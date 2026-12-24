@@ -9,6 +9,7 @@ import { paperLevel } from "../../../game/selectors";
 import { paperKey } from "../../../game/citationIndex";
 import type { Paper } from "../../../../../../packages/contracts";
 import { DossierCard } from "./Dossier";
+import { RealPaperTeaser } from "../../../features/realpapers/RealPapers";
 import { PaperRecord } from "./PaperRecord";
 import { JournalCovers } from "./JournalGuide";
 import {
@@ -227,6 +228,7 @@ function Feed({
           {pick("En çok atıf|Most cited")}
         </button>
       </div>
+      <RealPaperTeaser />
       {filter === "failed" && (
         <p className="g-lit-note" role="status">
           {pick(

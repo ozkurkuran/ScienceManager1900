@@ -23,7 +23,7 @@ import type { Lang } from "./copy";
 type CopyKey = Exclude<keyof typeof COPY, "stages" | "stageAlt" | "eraAlt">;
 type Translate = (key: CopyKey) => string;
 
-const A = "/assets/v4/";
+const A = import.meta.env.BASE_URL + "assets/v4/";
 const ERA_IMG: Record<number, readonly [string, string]> = {
   1900: ["sc_lab1900.jpg", "sc_lab_m.jpg"],
   1955: ["sc_lab1955.jpg", "sc_lab1955_m.jpg"],
@@ -238,7 +238,7 @@ function Eras({ lang, t }: { lang: Lang; t: Translate }) {
 }
 
 export function Landing() {
-  const playHref = "/play";
+  const playHref = import.meta.env.BASE_URL + "play";
   const [lang, setLang] = useState<Lang>(landingLanguage);
   const [hasSave, setHasSave] = useState(false);
   useEffect(() => {

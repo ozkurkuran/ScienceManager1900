@@ -31,8 +31,8 @@ test("standalone launch manifest and offline icons", async ({
   });
   expect(manifest).toMatchObject({
     display: "standalone",
-    start_url: "/play#/start",
-    scope: "/",
+    start_url: "../play#/start",
+    scope: "../",
   });
 });
 
