@@ -52,7 +52,15 @@ export const yearAt = (t: number) => {
 };
 export const yearEnd = (year: number) =>
   Math.ceil((Date.UTC(year + 1, 0, 1) - start) / weekMs) - 1;
+/** End of the documented history, where a career finishes or goes on into the future. */
 export const lastWeek = yearEnd(2026);
+/** End of a career that went on. Everything after 2026 is fiction. */
+export const futureWeek = yearEnd(2100);
+type Horizon = { campaign?: boolean; future?: boolean };
+/** Last week of this career, set by the player's choice in 2026. */
+export const endWeek = (w: Horizon): number =>
+  w.future ? futureWeek : w.campaign ? lastWeek : b.end;
+export const endYear = (w: Horizon): number => (w.future ? 2100 : 2026);
 export const discipline = (q: number) => pilot[q].key.slice(0, 3);
 const era = (q: number) => eraInfo[q - originalCount];
 // Edition 2 dates topics and their prerequisites from the reports (see tools/timeline.py).

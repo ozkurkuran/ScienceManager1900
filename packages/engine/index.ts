@@ -128,6 +128,8 @@ import {
 export { scatter, staffPower, reviewCriteria, plannedWeeks, planRate, teamOutput } from "./planning";
 import {
   lastWeek,
+  endWeek,
+  endYear,
   yearEnd,
   yearAt,
   acceptance,
@@ -285,7 +287,7 @@ export const burn = (l: Lab) =>
 export function budgetPreview(v: View, weeks = 12) {
   const weekly = burn(v.lab);
   let cash = v.lab.cash;
-  const end = Math.min(v.t + weeks, v.campaign ? lastWeek : b.end);
+  const end = Math.min(v.t + weeks, endWeek(v));
   const rows = [];
   for (let t = v.t + 1; t <= end; t++) {
     let support = 0,
@@ -390,9 +392,10 @@ export function projectView(w: World, a: number, deciding = false, adminOnly = f
     over:
       w.labs.slice(0, w.human).some((h) => h.dead) ||
       l.dead ||
-      w.t >= (w.campaign ? lastWeek : b.end),
+      w.t >= endWeek(w),
     departments,
     campaign: w.campaign,
+    future: w.future,
     edition: w.edition,
     protocols: w.protocols,
     science: w.science,
@@ -475,7 +478,7 @@ export function legalActions(v: View, shopping = true, purchasesOnly = false, de
   add("week");
   add("subscribe");
   if (shopping && v.edition === 2 && l.id === 0) {
-    wingActions(l,t,lastWeek,add);
+    wingActions(l,t,endWeek(v),add);
     programActions(l,t,add);
     councilActions(v,add);
     const topicsToWatch=new Set([...available,...v.papers.map(p=>p.q),...l.projects.map(p=>p.q),...Object.keys(l.watching??{}).map(Number)]);
@@ -487,9 +490,9 @@ export function legalActions(v: View, shopping = true, purchasesOnly = false, de
       }
     }
   } else if (delegated && !!l.institution && v.edition === 2 && l.id === 0) {
-    wingActions(l, t, lastWeek, add);
+    wingActions(l, t, endWeek(v), add);
   }
-  academicActions(l, t, v.campaign ? lastWeek : b.end, add);
+  academicActions(l, t, endWeek(v), add);
   if (v.science)
     developmentActions(l, yearAt(t), t, v.departments, add);
   b.grant.forEach((_, i) => {
@@ -620,8 +623,13 @@ export function identity(x: unknown): Identity {
 export const MAX_DELEGATION_WEEKS = 10;
 export const LONG_DELEGATIONS = [52, 104, 260, 520] as const;
 export const INVESTMENT_INTERVAL = 52;
+/** In the last week of 2026 a living career may go on, once, to the end of 2100. */
+export const canGoOn = (v: View): boolean =>
+  !!v.campaign && !v.future && v.edition === 2 && v.lab.id === 0 && !v.lab.dead && v.t >= lastWeek;
 export function validateCommand(v: View, c: Command):boolean {
-  if (!c || typeof c !== "object" || Array.isArray(c) || v.over) return false;
+  if (!c || typeof c !== "object" || Array.isArray(c)) return false;
+  if (c.type === "future") return Object.keys(c).length === 1 && canGoOn(v);
+  if (v.over) return false;
   if (c.type === "history") return historyValid(v.lab,v.t,c);
   if (c.type === "correspond") return correspondenceValid(v, c);
   if (c.type === "group") return groupValid(v, c);
@@ -682,7 +690,7 @@ export function validateCommand(v: View, c: Command):boolean {
           c.x! <= 2)) &&
       Number.isInteger(c.i) &&
       c.i! >= 1900 &&
-      c.i! <= 2026 &&
+      c.i! <= endYear(v) &&
       yearEnd(c.i!) > v.t &&
       Number.isInteger(c.m) &&
       c.m! >= 0 &&
@@ -1230,7 +1238,7 @@ export function investment(v: View, actions: Command[], focus: number, strategy:
     return;
   // Shared facilities let small labs work without accumulating idle equipment.
   const future = explore
-    ? opportunities(yearEnd(Math.min(2026, year + 10)), v.papers, true).filter(
+    ? opportunities(yearEnd(Math.min(endYear(v), year + 10)), v.papers, true).filter(
         (q) =>
           researchFacility(q) && unlockYear(q, true) > year && l.openFields!.includes(fieldOf(q, true)),
       )
@@ -1662,7 +1670,7 @@ function advance(w: World, focus?: number, strategy = 1, invest = false, science
       const levy = reserveLevy(l.cash, l, yearAt(w.t));
       if (levy) book(w, l, "reserve", -levy);
       if (
-        [1915, 1930, 1946, 1961, 1976, 1991, 2001, 2011, 2021, 2026].includes(
+        [1915, 1930, 1946, 1961, 1976, 1991, 2001, 2011, 2021, 2026, 2027, 2041, 2071].includes(
           previousYear + 1,
         )
       )
@@ -1935,7 +1943,7 @@ export function step(w: World, c: Command = { type: "week" }, a = 0) {
     a < 0 ||
     a >= w.human ||
     (c?.type === "week" && Object.keys(c).length === 1
-      ? w.t >= (w.campaign ? lastWeek : b.end) ||
+      ? w.t >= endWeek(w) ||
         w.labs.slice(0, w.human).some((h) => h.dead)
       : !validateCommand(projectView(w, a), c))
   )
@@ -1960,6 +1968,7 @@ export function step(w: World, c: Command = { type: "week" }, a = 0) {
       }
     }
   } else if (c.type === "week") advance(w);
+  else if (c.type === "future") w.future = true;
   else {
     apply(w, w.labs[a], c);
     tidyFloor(w.labs[a],false);
@@ -2097,7 +2106,7 @@ const replaySkips = new WeakMap<World, number>();
 export const skippedOnRestore = (w: World) => replaySkips.get(w) ?? 0;
 
 export function autoWeek(w: World, strategy = 1) {
-  if (w.human !== 0 || w.t >= (w.campaign ? lastWeek : b.end))
+  if (w.human !== 0 || w.t >= endWeek(w))
     throw Error("AI worlds only");
   advance(w, undefined, strategy);
 }

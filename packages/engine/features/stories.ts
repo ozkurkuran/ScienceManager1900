@@ -1,6 +1,6 @@
 import type { Command, Lab, World } from "../../contracts";
 import type { View } from "../index";
-import { lastWeek, yearAt, yearEnd } from "../career";
+import { endWeek, yearAt, yearEnd } from "../career";
 import { member } from "../academy";
 import { random } from "../math";
 import type { Feature, FeatureHooks } from "./types";
@@ -132,9 +132,10 @@ function dueWeek(w: World, choice: StoryChoice, id: string) {
   if (choice.year !== undefined) return yearEnd(choice.year - 1) + 2;
   const [low, high] = choice.after!;
   const at = w.t + between(w, [low * 52, high * 52], "after", id, w.t);
-  if (at <= lastWeek) return at;
-  // The career ends in 2026: a last consequence still arrives if there is time.
-  return w.t + 26 < lastWeek ? between(w, [w.t + 20, lastWeek - 2], "late", id, w.t) : undefined;
+  const end = endWeek(w);
+  if (at <= end) return at;
+  // The career is about to end: a last consequence still arrives if there is time.
+  return w.t + 26 < end ? between(w, [w.t + 20, end - 2], "late", id, w.t) : undefined;
 }
 
 /** Returns false while a follow-up scene has to wait for another decision. */
@@ -178,7 +179,7 @@ function newStory(w: World, l: Lab, s: StoriesState, hooks: FeatureHooks) {
   if (w.t < STORY.first && !l.projects.some((p) => p.status === "published")) return;
   const year = yearAt(w.t);
   const options = storyCandidates(l, year, s.log);
-  if (!options.length || w.t + STORY.answer >= lastWeek) {
+  if (!options.length || w.t + STORY.answer >= endWeek(w)) {
     s.next = w.t + STORY.retry;
     return;
   }

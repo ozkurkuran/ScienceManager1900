@@ -313,6 +313,8 @@ export type World = {
   timeline?: Record<number, Timeline>;
   science?: true;
   campaign?: true;
+  /** The player chose to go on after 2026; the career then ends in 2100. */
+  future?: true;
   seed: string;
   human: number;
   t: number;

@@ -1,6 +1,6 @@
 import type { Command, Lab, Paper, World } from "../../contracts";
 import { b } from "../../content";
-import { lastWeek, yearAt, yearEnd } from "../career";
+import { futureWeek, lastWeek, yearAt, yearEnd } from "../career";
 import { incomeFactor } from "../edition";
 import { encourage } from "../operations";
 import { member } from "../academy";
@@ -35,7 +35,14 @@ export const chapterYears = [
   [1991, 2000],
   [2001, 2010],
   [2011, 2026],
+  [2027, 2040],
+  [2041, 2070],
+  [2071, 2100],
 ] as const;
+/** Chapters of a career that ends in 2026; the rest need the choice to go on. */
+export const HISTORY_CHAPTERS = 11;
+export const chapterCount = (w: { future?: boolean }): number =>
+  w.future ? chapterYears.length : HISTORY_CHAPTERS;
 
 /** Weeks until an unanswered choice takes the first goal on the list. */
 export const CHAPTER_DEFAULT = 8;
@@ -105,7 +112,10 @@ export type ChapterRecord = {
 /** Each era as a chapter: a chosen goal, a rival and a finale. */
 export type ChaptersState = { now?: ChapterNow; done: ChapterRecord[] };
 
-const lastWeekOf = (i: number) => Math.min(yearEnd(chapterYears[i][1]) + 1, lastWeek - 1);
+const lastWeekOf = (i: number) =>
+  Math.min(yearEnd(chapterYears[i][1]) + 1, (i < HISTORY_CHAPTERS ? lastWeek : futureWeek) - 1);
+/** The history and the future each end a career, so their last chapter runs to its end. */
+const isFinale = (i: number) => i === HISTORY_CHAPTERS - 1 || i === chapterYears.length - 1;
 
 /** Papers the player can read, reaching back to `since`; the same rule as the view. */
 function readable(w: World, since: number): Paper[] {
@@ -149,7 +159,7 @@ export function chapterProgress(
 
 /** The goal is reached, the end is near and another chapter follows: the player may close it. */
 export const chapterClosable = (now: ChapterNow | undefined, t: number): boolean =>
-  !!now && now.i < chapterYears.length - 1 && now.pick !== undefined && now.stage >= 3 && now.end - t <= CHAPTER_EARLY;
+  !!now && !isFinale(now.i) && now.pick !== undefined && now.stage >= 3 && now.end - t <= CHAPTER_EARLY;
 
 export const chapterChangeable = (now: ChapterNow | undefined, t: number): boolean =>
   !!now && now.stage < 3 && (now.pick === undefined || t < now.start + CHAPTER_CHANGE);
@@ -165,7 +175,7 @@ function chooseRival(w: World, papers: Paper[], last?: number): number {
 }
 
 function begin(w: World, l: Lab, s: ChaptersState, i: number, hooks: FeatureHooks): void {
-  if (i >= chapterYears.length) return;
+  if (i >= chapterCount(w)) return;
   const end = lastWeekOf(i);
   const history = readable(w, -1);
   s.now = {
@@ -240,9 +250,10 @@ function write(w: World, now: ChapterNow, duel: [number, number], hooks: Feature
 }
 
 /** The chapter a career joins now: the running one, or the next if it is nearly over. */
-export function chapterAt(t: number): number {
-  const i = chapterYears.findIndex((_, n) => lastWeekOf(n) - t >= SHORTEST);
-  return i < 0 ? chapterYears.length : i;
+export function chapterAt(t: number, future = false): number {
+  const count = chapterCount({ future });
+  const i = chapterYears.slice(0, count).findIndex((_, n) => lastWeekOf(n) - t >= SHORTEST);
+  return i < 0 ? count : i;
 }
 
 export const chapters: Feature = {
@@ -265,11 +276,13 @@ export const chapters: Feature = {
   week(w, l, hooks) {
     const s = l.features?.chapters;
     if (!s) {
-      if (!w.papers.some((p) => !p.a) || chapterAt(w.t) >= chapterYears.length) return;
+      if (!w.papers.some((p) => !p.a) || chapterAt(w.t, w.future) >= chapterCount(w)) return;
       const fresh: ChaptersState = { done: [] };
       l.features = { ...l.features, chapters: fresh };
-      return begin(w, l, fresh, chapterAt(w.t), hooks);
+      return begin(w, l, fresh, chapterAt(w.t, w.future), hooks);
     }
+    // The first week after the choice to go on opens the next chapter.
+    if (!s.now && w.future && w.t > lastWeek) begin(w, l, s, chapterAt(w.t, true), hooks);
     const now = s.now;
     if (!now) return;
     const papers = readable(w, Math.min(now.start, w.t - STANDINGS_WEEKS));

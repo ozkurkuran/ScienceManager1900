@@ -19,6 +19,9 @@ const THEMES: readonly (readonly [ChapterGoal[], ChapterGoal[], ChapterGoal[]])[
   [["fresh", "rigor"], ["breadth", "modern"], ["prize", "cited"]],
   [["priority", "top"], ["school", "breadth"], ["lead", "prize"]],
   [["verify", "fresh"], ["breadth", "modern"], ["prize", "lead"]],
+  [["priority", "rigor"], ["school", "modern"], ["cited", "lead"]],
+  [["fresh", "top"], ["breadth", "school"], ["prize", "lead"]],
+  [["verify", "priority"], ["modern", "school"], ["cited", "prize"]],
 ];
 
 /** What a determined lab manages in a year, and the smallest and largest sensible target. */
