@@ -5,6 +5,7 @@ import {
   pilot,
   originalCount,
   expansionStart,
+  futureStart,
   eraInfo,
   fields,
   disciplines,
@@ -103,6 +104,8 @@ export function opportunities(t: number, papers: Paper[], dated = false, expande
  * three-quarter speed. 0.6 keeps such starts near their pre-1.32 share (~15%).
  */
 export const MISSING_FOUNDATION_PENALTY = 0.6;
+/** After 2026 a question of the day counts for more than one left over from history. */
+const FUTURE_APPEAL = 0.4;
 const foundationMissing = (q: number, dated: boolean, known: Set<number>) => {
   const parent = parentOf(q, dated);
   return parent >= 0 && !known.has(parent);
@@ -422,7 +425,8 @@ export function careerDecision(
       (preference + response(q) + (best ? 0.3 * values[index] / best : 0) +
         0.8 * rivalry +
         race +
-        recent -
+        recent +
+        (q >= futureStart ? FUTURE_APPEAL : 0) -
         groundless +
         pilot[q].interest * 0.3 +
         experienceIn(field) * 0.009) /

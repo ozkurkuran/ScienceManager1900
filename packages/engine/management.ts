@@ -1,5 +1,5 @@
 import type { Lab, Paper, Project, Scientist } from "../contracts";
-import { b, pilot, futureStart } from "../content";
+import { b, pilot } from "../content";
 import { random } from "./math";
 
 // Compare options over one budget year. Include the whole salary commitment,
@@ -18,13 +18,11 @@ export function annualCost(
     Math.round(52 * risk * b.repair)
   );
 }
-/** After 2026 a question of the day counts for more than one left over from history. */
-const FUTURE_APPEAL = 2;
 export function projectValue(q: number, cost: number) {
   const topic = pilot[q];
   const work = Math.max(1, topic.effort * topic.review);
   return (
-    ((1 + topic.interest) * (q >= futureStart ? FUTURE_APPEAL : 1)) /
+    (1 + topic.interest) /
     Math.sqrt(work * Math.max(1, cost + topic.review * b.run))
   );
 }
