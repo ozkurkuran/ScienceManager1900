@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="docs/readme/banner.jpg" alt="Aynı laboratuvar 1900, 1955, 2020 ve 2041 yıllarında" width="100%">
+  <img src="docs/readme/banner.jpg" alt="Aynı laboratuvar 1900, 1955 ve 2020 yıllarında, yanında 2041’in Gelecek laboratuvarı" width="100%">
 </p>
 
 <h1 align="center">ScienceManager1900</h1>
 
 <p align="center">
-  <b>1900’de bir oda kirala. Bilimin iki yüz yılını yaşa.</b><br>
+  <b>1900’de bir oda kirala. Bilimin 127 yılını yaşa.</b><br>
   Tarayıcıda oynanan, açık kaynak bir bilim ve laboratuvar yönetimi oyunu.
 </p>
 
@@ -26,14 +26,16 @@
 
 ---
 
-Kiralık bir odada tek bir araştırmacıyla başlarsın. Bir soru seçer, cihaz alır, hafta hafta ölçüm toplar ve rakiplerinden önce yayımlamaya çalışırsın. Haberler dönemin izin verdiği hızda gelir; Berlin’den gelen bir telgraf, başka birinin senden önce davrandığını bir hafta geç söyleyebilir. Arşivden gerçek bilim insanlarını işe al, binanı kat kat büyüt ve küçük laboratuvarını 2100’e uzanan bir enstitüye dönüştür.
+Kiralık bir odada tek bir araştırmacıyla başlarsın. Bir soru seçer, cihaz alır, hafta hafta ölçüm toplar ve rakiplerinden önce yayımlamaya çalışırsın. Haberler dönemin izin verdiği hızda gelir; Berlin’den gelen bir telgraf, başka birinin senden önce davrandığını bir hafta geç söyleyebilir. Arşivden gerçek bilim insanlarını işe al, binanı kat kat büyüt ve küçük laboratuvarını 2026’ya ulaşan bir enstitüye dönüştür.
+
+Sonrasını merak ediyorsan Gelecek laboratuvarı ayrı bir mod olarak seni bekliyor: 2027–2100 arasında geçen 132 kurgusal senaryo.
 
 <table>
   <tr>
     <td align="center"><b>22</b><br>bilim dalı</td>
-    <td align="center"><b>1.518</b><br>araştırma sorusu</td>
-    <td align="center"><b>223</b><br>işe alınabilir gerçek bilim insanı</td>
-    <td align="center"><b>1900 → 2100</b><br>tek kariyer</td>
+    <td align="center"><b>1.622</b><br>araştırma sorusu</td>
+    <td align="center"><b>280+</b><br>işe alınabilir gerçek bilim insanı</td>
+    <td align="center"><b>1900 → 2026</b><br>tek kariyer</td>
   </tr>
 </table>
 
@@ -78,11 +80,11 @@ Sorular kendi dönemlerinde açılır. 1900’de bir fizikçi element dönüşü
 | Tıp | İnsan kanında kümeleşme grupları | Rastgele atamalı klinik deneme | Hedef kinaz baskılama önklinik denemesi | Çocukluk sıtmasında kısmi koruma aşısı |
 | Bilgisayar | Çözülebilirlik soruları | İlk saklı programlı bilgisayarlar | Bağlantı sıralama | Mantıksal kübit dizileri |
 
-Fizik, kimya, biyoloji, tıp, matematik ya da astronomiyle başlarsın. Yer bilimleri, malzeme, bilgisayar bilimleri, yapay zeka, nörobilim ve diğer dallar uzman aldıkça açılır. Sorular bilim tarihinden alınmıştır; oyundaki kurumlar, puanlar ve sonuçlar kurgusaldır.
+Fizik, kimya, biyoloji, tıp ya da matematikle başlarsın. Astronomi, yer bilimleri, malzeme, bilgisayar bilimleri, yapay zeka, nörobilim ve diğer dallar uzman aldıkça açılır. Sorular bilim tarihinden alınmıştır; oyundaki kurumlar, puanlar ve sonuçlar kurgusaldır.
 
 ## Gerçek bilim insanları, arşiv kartlarıyla
 
-Albert Einstein, Lise Meitner, Barbara McClintock, Alan Turing, Rosalind Franklin, Chien-Shiung Wu, Aziz Sancar ve 216 kişi daha kendi dönemlerinde iş ilanlarına başvurur. Onları ne üzerinde çalıştıklarını ve kimlerle işbirliği yaptıklarını anlatan arşiv kartlarıyla tanır, ekibine kimi alacağına karar verirsin.
+Albert Einstein, Lise Meitner, Barbara McClintock, Alan Turing, Rosalind Franklin, Chien-Shiung Wu, Aziz Sancar ve 270’ten fazla kişi daha kendi dönemlerinde iş ilanlarına başvurur. Onları ne üzerinde çalıştıklarını ve kimlerle işbirliği yaptıklarını anlatan arşiv kartlarıyla tanır, ekibine kimi alacağına karar verirsin.
 
 ## Kiralık odadan enstitüye
 

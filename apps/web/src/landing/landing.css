@@ -926,6 +926,9 @@
   font: 600 28px/1 var(--lp-mono);
   color: var(--lp-brass);
 }
+.lp-era-year small {
+  font-size: 14px;
+}
 
 /* Open source and platforms */
 .lp-open {

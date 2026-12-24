@@ -86,6 +86,33 @@ test.describe("landing page at /", () => {
     expect(gameRequests.some((path) => path.startsWith("/assets/App-"))).toBe(true);
   });
 
+  test("the page years follow the career, and the Future lab is labelled apart", async ({ browser }) => {
+    const context = await browser.newContext({ locale: "en-US", timezoneId: "Europe/Berlin", reducedMotion: "reduce" });
+    const page = await context.newPage();
+    await page.goto("/");
+    await expect(page.locator(".lp-clock")).toContainText("1900");
+    await page.getByRole("button", { name: "2041 · Future lab" }).click();
+    await expect(page.locator(".lp-era-year")).toHaveText("2041 · Future lab");
+    // Lazy images can still lengthen the page, so scroll again until the year settles.
+    await expect(async () => {
+      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      await expect(page.locator(".lp-clock")).toContainText("2026", { timeout: 500 });
+    }).toPass();
+    await expect(page.locator(".lp-end")).toContainText("Career 1900–2026 · Future lab 2027–2100");
+    await context.close();
+  });
+
+  test("switching language updates the head without duplicating its tags", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "TR" }).click();
+    await expect(page).toHaveTitle("ScienceManager1900 · Bilim ve laboratuvar yönetimi oyunu");
+    await expect(page.locator('meta[name="description"]')).toHaveCount(1);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /^1900’de/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+    await page.goto("/play");
+    await expect(page).toHaveTitle("ScienceManager1900");
+  });
+
   test("the landing has no horizontal overflow on a phone", async ({ browser }) => {
     const context = await browser.newContext({ viewport: { width: 360, height: 780 }, locale: "tr-TR" });
     const page = await context.newPage();

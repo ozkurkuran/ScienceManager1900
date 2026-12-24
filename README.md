@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="docs/readme/banner.jpg" alt="The same laboratory in 1900, 1955, 2020 and 2041" width="100%">
+  <img src="docs/readme/banner.jpg" alt="The same laboratory in 1900, 1955 and 2020, and the Future lab in 2041" width="100%">
 </p>
 
 <h1 align="center">ScienceManager1900</h1>
 
 <p align="center">
-  <b>Rent a room in 1900. Live through two centuries of science.</b><br>
+  <b>Rent a room in 1900. Live through 127 years of science.</b><br>
   An open-source science and laboratory management game that runs in your browser.
 </p>
 
@@ -26,14 +26,16 @@
 
 ---
 
-Start with one researcher in a rented room. Pick a question, buy instruments, take readings week by week and publish before your rivals do. News reaches you as slowly as the era allows, so a telegram from Berlin may tell you a week too late that someone else got there first. Hire real scientists from the archive, grow the building floor by floor, and turn a small laboratory into an institute that lasts to 2100.
+Start with one researcher in a rented room. Pick a question, buy instruments, take readings week by week and publish before your rivals do. News reaches you as slowly as the era allows, so a telegram from Berlin may tell you a week too late that someone else got there first. Hire real scientists from the archive, grow the building floor by floor, and turn a small laboratory into an institute that reaches 2026.
+
+Curious about what comes next? The Future lab is a separate mode with 132 fictional scenarios set between 2027 and 2100.
 
 <table>
   <tr>
     <td align="center"><b>22</b><br>branches of science</td>
-    <td align="center"><b>1,518</b><br>research questions</td>
-    <td align="center"><b>223</b><br>real scientists to hire</td>
-    <td align="center"><b>1900 → 2100</b><br>one career</td>
+    <td align="center"><b>1,622</b><br>research questions</td>
+    <td align="center"><b>280+</b><br>real scientists to hire</td>
+    <td align="center"><b>1900 → 2026</b><br>one career</td>
   </tr>
 </table>
 
@@ -78,11 +80,11 @@ Questions open in their own time. A physicist in 1900 asks about the transmutati
 | Medicine | Agglutination groups in human blood | Randomly allocated clinical trial | Preclinical selective kinase blockade | Partial-protection child malaria vaccine |
 | Computing | Questions of decidability | Early stored-program computers | Link ranking | Arrays of logical qubits |
 
-You start with physics, chemistry, biology, medicine, mathematics or astronomy. Earth sciences, materials, computer science, artificial intelligence, neuroscience and the other branches open as you hire specialists. The questions are drawn from the history of science; the institutes, scores and outcomes in the game are fictional.
+You start with physics, chemistry, biology, medicine or mathematics. Astronomy, earth sciences, materials, computer science, artificial intelligence, neuroscience and the other branches open as you hire specialists. The questions are drawn from the history of science; the institutes, scores and outcomes in the game are fictional.
 
 ## Real scientists, as archive cards
 
-Albert Einstein, Lise Meitner, Barbara McClintock, Alan Turing, Rosalind Franklin, Chien-Shiung Wu, Aziz Sancar and 216 others answer your job adverts in their own era. You meet them through archive cards that say what they work on and who they collaborate with, then decide whom to bring onto your team.
+Albert Einstein, Lise Meitner, Barbara McClintock, Alan Turing, Rosalind Franklin, Chien-Shiung Wu, Aziz Sancar and more than 270 others answer your job adverts in their own era. You meet them through archive cards that say what they work on and who they collaborate with, then decide whom to bring onto your team.
 
 ## From a rented room to an institute
 

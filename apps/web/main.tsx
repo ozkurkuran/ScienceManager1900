@@ -23,6 +23,8 @@ let game = false;
 function showGame() {
   if (game) return;
   game = true;
+  // index.html carries the landing title for search engines.
+  document.title = "ScienceManager1900";
   removeEventListener("hashchange", onHash);
   // The service worker precaches the game. Wait until the player opens it.
   enableOfflinePlay();
