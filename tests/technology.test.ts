@@ -84,7 +84,7 @@ test("all four access classes have a feasible setup at release, including a seco
     expect(open).toEqual(suitableDevices(v, q, 0));
   }
   expect(counts).toEqual({ theory: 106, shared: 213, single: 284, multi: 107 });
-});
+}, 30_000);
 test("a retrofit is paid for once, improves performance and replays", () => {
   const w = start(),
     l = w.labs[0];

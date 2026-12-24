@@ -117,7 +117,7 @@ export function ProposalCard({ q }: { q: number }) {
           ? t("proposal.draft", { date: day(draft.t) })
           : t("proposal.label")}
       </p>
-      <h3>{names.topic(q)}</h3>
+      <h3>{names.topic(q)} <FictionMark q={q} /></h3>
       <p className="muted">
         {names.field(q)} · {t("research.variable")}: {names.variable(q)}
         {draft &&

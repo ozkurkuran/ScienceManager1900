@@ -2,9 +2,9 @@ import {generations} from "../content/technology";
 import {ageFactor} from "./technology";
 import {supply} from "./historical";
 import type { Command, Lab, Paper, Project, World } from "../contracts";
-import { b, pilot } from "../content";
+import { b } from "../content";
 import { fieldOf, grid, member } from "./academy";
-import { parentOf, unlockYear, yearAt, yearEnd } from "./career";
+import { confirmedTopics, parentOf, recentTopics, yearAt, yearEnd } from "./career";
 import { deviceCost, historicalTight } from "./edition";
 import { random } from "./math";
 import type { View } from "./index";
@@ -62,22 +62,18 @@ export function quote(l: Lab, t: number, model: number, vendor: number) {
 export function bridgeTargets(v: View) {
   if (v.edition !== 2 || v.lab.id !== 0) return [];
   const year = yearAt(v.t);
-  const known = new Set(v.papers.filter((p) => p.p >= b.pre).map((p) => p.q));
-  return pilot.flatMap((_, q) => {
-    const parent = parentOf(q, true),
-      date = unlockYear(q, true);
+  const known = confirmedTopics(v.papers);
+  return recentTopics(year).filter((q) => {
+    const parent = parentOf(q, true);
     if (
       parent < 0 ||
-      year < date ||
-      year >= date + 2 ||
       known.has(parent) ||
       v.lab.council?.bridges?.includes(q) ||
       v.lab.projects.some((p) => p.q === q) ||
       (v.lab.shelved?.[q] ?? 0) > v.t
     )
-      return [];
-    if (v.departments && !v.departments.includes(fieldOf(q, true))) return [];
-    return [q];
+      return false;
+    return !v.departments || v.departments.includes(fieldOf(q, true));
   });
 }
 export function dispute(v: View, q: number) {
@@ -126,6 +122,7 @@ export const prices: Record<string, number> = {
 export function councilActions(
   v: View,
   add: (k: string, args: Partial<Command>, cost: number) => void,
+  only?: string,
 ) {
   const { lab: l, t } = v,
     c = l.council ?? {};
@@ -135,7 +132,7 @@ export function councilActions(
   for (const p of l.projects) {
     const q = p.q;
     if (p.status === "published") {
-      if (c.appeals?.[q] === undefined && dispute(v, q)) offer("appeal", { q });
+      if ((only === undefined || only === "appeal") && c.appeals?.[q] === undefined && dispute(v, q)) offer("appeal", { q });
       if (p.deposited === undefined) offer("deposit", { q });
       if (p.software === undefined) offer("software", { q });
       const paper = v.papers.find((x) => x.a === 0 && x.q === q);

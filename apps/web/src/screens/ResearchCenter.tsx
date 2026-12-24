@@ -20,6 +20,7 @@ import { Link, setRouteParam, useRouteParam } from "../router";
 import { useMedia } from "../settings";
 import { ResearchDesk } from "../ui/grafik/ResearchDesk";
 import { ProjectStatus, useNames } from "./common";
+import { FictionMark } from "../features/chapters/FictionMark";
 import "../styles/wide.css";
 
 const STAGES = ["active", "review", "closed"] as const;
@@ -58,7 +59,7 @@ function ProjectList({ projects }: { projects: Project[] }) {
         {projects.slice(0, count).map((p) => (
           <Link className="record-row" key={p.q} to={"/research/" + p.q}>
             <span>
-              <strong>{names.topic(p.q)}</strong>
+              <strong>{names.topic(p.q)} <FictionMark q={p.q} /></strong>
               <small>
                 {names.person(p.team[0], p.authors?.[0])} ·{" "}
                 {t("research.data")} {p.data.length}
@@ -97,7 +98,7 @@ function BoardColumn({
       {items.length ? (
         items.slice(0, count).map((p) => (
           <Link key={p.q} to={"/research/" + p.q} className="board-card">
-            <span className="board-title">{names.topic(p.q)}</span>
+            <span className="board-title">{names.topic(p.q)} <FictionMark q={p.q} /></span>
             <span className="muted">
               {names.field(p.q)} · {names.person(p.team[0], p.authors?.[0])}
             </span>
@@ -163,7 +164,7 @@ function ProjectTable({
               return (
                 <tr key={p.q} data-chosen={chosen === p.q || undefined}>
                   <th scope="row">
-                    <Link to={"/research/" + p.q}>{names.topic(p.q)}</Link>
+                    <Link to={"/research/" + p.q}>{names.topic(p.q)}</Link> <FictionMark q={p.q} />
                   </th>
                   {!wide && <td>{names.field(p.q)}</td>}
                   {!wide && <td>{names.person(p.team[0], p.authors?.[0])}</td>}

@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { createWorld, enableHistory, legalActions, projectView, restore, serialize, setScenario, step } from "../packages/engine";
-import { resume } from "../packages/engine/checkpoint";
+import { RULES_ID, isCurrentRules, resume } from "../packages/engine/checkpoint";
 import type { World } from "../packages/contracts";
 
 /** A career that opens a project whenever it can. */
@@ -57,4 +57,10 @@ test("replaying reports its progress", () => {
   expect(seen.length).toBeGreaterThan(1);
   expect(seen).toEqual([...seen].sort((a, b) => a - b));
   expect(seen.at(-1)).toBeLessThan(1);
+});
+
+test("stored worlds are reused under the same rules only", () => {
+  expect(isCurrentRules(RULES_ID)).toBe(true);
+  expect(isCurrentRules("0000000000000000")).toBe(false);
+  expect(isCurrentRules(undefined)).toBe(false);
 });

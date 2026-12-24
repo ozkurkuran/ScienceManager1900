@@ -114,7 +114,7 @@ for (const width of [375, 1360])
       await expect(
         page.getByText(/Simülasyon · Yayın özeti/).first(),
       ).toBeVisible();
-      await expect(page.getByText(/Einthoven/).first()).toBeVisible();
+      await expect(page.getByText(/Einthoven/).filter({ visible: true }).first()).toBeVisible();
       expect(errors).toEqual([]);
     },
   );

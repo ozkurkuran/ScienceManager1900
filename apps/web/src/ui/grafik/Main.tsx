@@ -24,6 +24,7 @@ import { ProjectStatus, useNames } from "../../screens/common";
 import { DecisionList } from "../../screens/Desk";
 import { ReadingsChart } from "../../screens/common";
 import { spriteStates, type Decision } from "../../game/selectors";
+import { FictionMark } from "../../features/chapters/FictionMark";
 export function Main({
   decisions,
   open,
@@ -133,7 +134,7 @@ export function Main({
                   {pick("Katıl|Join")} · {names.topic(p.q)}
                 </button>
               ) : (
-                <Link to={"/research/" + p.q}>{names.topic(p.q)}</Link>
+                <Link to={"/research/" + p.q}>{names.topic(p.q)} <FictionMark q={p.q} /></Link>
               )}
               {g.acts.some((a) => a.type === "submit" && a.q === p.q) && (
                 <JournalButton q={p.q} />

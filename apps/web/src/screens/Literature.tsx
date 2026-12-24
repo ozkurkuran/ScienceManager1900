@@ -26,6 +26,7 @@ import {
   usePaperOrder,
   type PaperOrder,
 } from "./ScienceWorld";
+import { FictionMark } from "../features/chapters/FictionMark";
 import "../styles/wide.css";
 
 type Paper = View["papers"][number];
@@ -149,7 +150,7 @@ function PaperList({
               onClick={() => setRouteParam("paper", key)}
             >
               <span>
-                <strong>{names.topic(p.q)}</strong>
+                <strong>{names.topic(p.q)} <FictionMark q={p.q} /></strong>
                 <small>
                   {day(p.t)} · {names.journal(p.j)} · {names.lab(p.a)} ·{" "}
                   {t("pub.citations")} {total(p)}

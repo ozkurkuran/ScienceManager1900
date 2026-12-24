@@ -1,5 +1,27 @@
 [
   {
+    "version": "1.70.0",
+    "name": [
+      "Bekletmeyen açılış",
+      "No more waiting at the door"
+    ],
+    "releasedAt": "2026-12-24T19:50:05+03:00",
+    "changes": [
+      [
+        "Uzun kariyerler yeni sürümden sonra da hemen açılır. Oyunun kuralları değişmediyse kariyer artık baştan hesaplanmaz; v1.68.0'dan bu yana açılmış kariyerler bu sürümde beklemeden devam eder.",
+        "Long careers now open at once after an update too. When the rules of the game have not changed, a career is no longer recomputed; careers already opened since v1.68.0 carry on without a wait."
+      ],
+      [
+        "Baştan hesaplama gerektiğinde de çok daha kısa sürer: elle yüklenen kayıtlarda ve kuralları değiştiren sürümlerden sonra. Oynanmış yıllar aynen kalır.",
+        "When recomputing is needed it takes far less time: for saves loaded by hand and after releases that change the rules. The years already played stay exactly as they were."
+      ],
+      [
+        "2026'dan sonraki uydurma konular artık listelerde de “Kurgu” etiketi taşıyor: Araştırma merkezi, teklif panosu, yayın arşivi, literatür ve cihaz sayfaları.",
+        "Topics invented for the years after 2026 now carry the “Fiction” label in lists as well: the Research centre, the proposal board, the publication archive, the literature and the instrument pages."
+      ]
+    ]
+  },
+  {
     "version": "1.69.1",
     "name": [
       "Kariyerin ortasında davet yok",

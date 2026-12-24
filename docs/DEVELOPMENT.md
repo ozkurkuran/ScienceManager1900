@@ -10,6 +10,10 @@ Her kayda `"name": ["Türkçe sürüm adı", "English release name"]` ekleyin. `
 
 Her sürümde tüm değişiklikleri Türkçe ve İngilizce olarak `apps/web/src/releases.json` dosyasının başına kaydedin. Bu dosya oyun menüsündeki sürüm numarasını ve değişiklik günlüğünü besler. Düzeltmelerde yama, yeni özelliklerde alt sürüm, uyumluluğu bozan değişikliklerde ana sürüm numarasını artırın. `releasedAt` alanında saniye ve saat dilimi içeren ISO 8601 yayın zamanı kullanın. Git etiketi `v` önekiyle bu sürüm numarasını, etiket tarihi de yayın kaydındaki zamanı kullanır.
 
+### Kural kimliği
+
+Uzun kariyerler, tarayıcıda saklanan hazır dünyadan açılır. Bu dünya yalnız kuralları aynı olan sürümlerde kullanılır; kuralların adı `packages/engine/checkpoint.ts` dosyasındaki `RULES_ID` değeridir. Kural kodu veya oyun verisi değişince `tests/rulesId.test.ts` düşer ve yeni değeri yazar. Bir kural değiştiyse `SAME_RULES` listesini boşaltın: her kariyer o sürümden sonra bir kez baştan hesaplanır. Kod yalnız yeniden yazıldıysa ve uzun kayıtlar birebir aynı sonucu veriyorsa eski kimliği bu listeye ekleyin. Emin değilseniz listeyi boşaltın. Metin, ekran ve açıklama satırı değişiklikleri kimliği etkilemez.
+
 ## Windows PowerShell
 
 Node 22.19+ kullanın. Veri araçları ve tüm test takımı için Python 3.11+ gerekir. Temiz kurulumda kökten `npm.cmd ci` çalıştırın. Playwright testleri için bir kez `npx.cmd playwright install chromium` çalıştırın.

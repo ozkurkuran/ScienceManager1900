@@ -4,6 +4,23 @@
 
 <!-- apps/web/src/releases.json üzerinden npm run changelog ile üretilir. -->
 
+## v1.70.0 · Bekletmeyen açılış
+
+2026-12-24 19:50:05+03:00
+
+- Uzun kariyerler yeni sürümden sonra da hemen açılır. Oyunun kuralları değişmediyse kariyer artık baştan hesaplanmaz; v1.68.0'dan bu yana açılmış kariyerler bu sürümde beklemeden devam eder.
+- Baştan hesaplama gerektiğinde de çok daha kısa sürer: elle yüklenen kayıtlarda ve kuralları değiştiren sürümlerden sonra. Oynanmış yıllar aynen kalır.
+- 2026'dan sonraki uydurma konular artık listelerde de “Kurgu” etiketi taşıyor: Araştırma merkezi, teklif panosu, yayın arşivi, literatür ve cihaz sayfaları.
+
+<details>
+<summary>English · No more waiting at the door</summary>
+
+- Long careers now open at once after an update too. When the rules of the game have not changed, a career is no longer recomputed; careers already opened since v1.68.0 carry on without a wait.
+- When recomputing is needed it takes far less time: for saves loaded by hand and after releases that change the rules. The years already played stay exactly as they were.
+- Topics invented for the years after 2026 now carry the “Fiction” label in lists as well: the Research centre, the proposal board, the publication archive, the literature and the instrument pages.
+
+</details>
+
 ## v1.69.1 · Kariyerin ortasında davet yok
 
 2026-12-24 19:42:40+03:00

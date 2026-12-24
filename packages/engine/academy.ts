@@ -8,6 +8,7 @@ import { random } from "./math";
 import { economy } from "./edition";
 import { yearAt, yearEnd } from "./career";
 import { onSuccession } from "./institution";
+import { topicFieldIndex } from "./topicIndex";
 
 export const instituteVersion = "academy-1";
 export const MAX_INSTITUTE_LEVEL = 3;
@@ -180,7 +181,7 @@ export const member = (s: Institute, i: number) =>
   scientistById(s, s.posts?.[i] ?? s.regularPosts?.[i] ?? s.generation * 7 + i);
 export function fieldOf(q: number, science?: boolean) {
   return science
-    ? disciplines.indexOf(pilot[q].key.slice(0, 3))
+    ? topicFieldIndex[q]
     : [0, 2, 4][questions[q]?.mode ?? 0];
 }
 export function teamFactor(

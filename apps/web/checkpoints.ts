@@ -1,12 +1,11 @@
 import type { World } from "../../packages/contracts";
 import { restore } from "../../packages/engine";
-import { resume } from "../../packages/engine/checkpoint";
+import { RULES_ID, isCurrentRules, resume } from "../../packages/engine/checkpoint";
 import { SAVE_STORE } from "./src/game/saveDatabase";
 
 /** The world as it was after some command. The save itself stays the command list. */
 type Checkpoint = { rules: string; world: World };
 
-const RULES = typeof __RULES__ === "string" ? __RULES__ : "";
 /** Two take turns, so that one from before the last undo step is always there. */
 const KEYS = ["checkpoint:0", "checkpoint:1"] as const;
 /** Shorter careers replay fast enough. */
@@ -38,9 +37,9 @@ export async function openCareer(
   save: string,
   onProgress?: (done: number) => void,
 ): Promise<World> {
-  const found = db && RULES ? await Promise.all(KEYS.map((key) => read(db, key))) : [];
+  const found = db ? await Promise.all(KEYS.map((key) => read(db, key))) : [];
   const usable = found
-    .flatMap((x, key) => (x?.rules === RULES && x.world?.log ? [{ key, world: x.world, length: x.world.log.length }] : []))
+    .flatMap((x, key) => (x && isCurrentRules(x.rules) && x.world?.log ? [{ key, world: x.world, length: x.world.log.length }] : []))
     .sort((a, b) => b.length - a.length);
   for (const { key, world, length } of usable) {
     try {
@@ -62,14 +61,14 @@ export async function openCareer(
 export function keepCheckpoint(db: IDBDatabase | undefined, w: World): Promise<void> {
   const length = w.log.length;
   const near = last.seed === w.seed && Math.abs(length - last.length) < EVERY;
-  if (isOff || !db || !RULES || !w.campaign || length < MIN_COMMANDS || near) return Promise.resolve();
+  if (isOff || !db || !w.campaign || length < MIN_COMMANDS || near) return Promise.resolve();
   last = { seed: w.seed, length };
   const key = KEYS[next];
   next = 1 - next;
   return new Promise((resolve) => {
     try {
       const tx = db.transaction(SAVE_STORE, "readwrite");
-      tx.objectStore(SAVE_STORE).put({ rules: RULES, world: w } satisfies Checkpoint, key);
+      tx.objectStore(SAVE_STORE).put({ rules: RULES_ID, world: w } satisfies Checkpoint, key);
       tx.oncomplete = tx.onabort = () => resolve();
     } catch {
       resolve();

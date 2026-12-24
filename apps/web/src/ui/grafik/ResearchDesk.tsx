@@ -12,6 +12,7 @@ import { ProjectStatus, ReadingsChart, useNames } from "../../screens/common";
 import { active } from "../../../../../packages/engine";
 import { Portrait } from "./ResearchBoard";
 import { PaperRecord } from "./literature/PaperRecord";
+import { FictionMark } from "../../features/chapters/FictionMark";
 import "./literature/literature.css";
 import "./researchWide.css";
 
@@ -70,7 +71,7 @@ export function ResearchDesk({ wide = false }: { wide?: boolean }) {
           {proposals.slice(0, PROPOSALS_SHOWN).map((q, k) => (
             <li key={q} style={{ rotate: (k % 3) - 1 + "deg" }}>
               <Link to={"/research/new/" + q}>
-                <strong>{names.topic(q)}</strong>
+                <strong>{names.topic(q)} <FictionMark q={q} /></strong>
                 <small>{names.field(q)}</small>
               </Link>
             </li>
@@ -97,7 +98,7 @@ export function ResearchDesk({ wide = false }: { wide?: boolean }) {
                 </span>
                 <div>
                   <h3>
-                    <Link to={"/research/" + p.q}>{names.topic(p.q)}</Link>
+                    <Link to={"/research/" + p.q}>{names.topic(p.q)}</Link> <FictionMark q={p.q} />
                   </h3>
                   <p>
                     {p.team.map((i) => names.person(i)).join(", ")} · {names.method(p.q, p.m)}
@@ -133,7 +134,7 @@ export function ResearchDesk({ wide = false }: { wide?: boolean }) {
           <ul>
             {shelf.map((p) => (
               <li key={p.q}>
-                <Link to={"/research/" + p.q}>{names.topic(p.q)}</Link>
+                <Link to={"/research/" + p.q}>{names.topic(p.q)}</Link> <FictionMark q={p.q} />
                 <span>
                   {names.journal(p.j)} ·{" "}
                   {p.status === "review"
@@ -196,10 +197,10 @@ export function ResearchDesk({ wide = false }: { wide?: boolean }) {
                     aria-pressed={chosen === p}
                     onClick={() => setRouteParam("paper", paperKey(p))}
                   >
-                    {names.topic(p.q)}
+                    {names.topic(p.q)} <FictionMark q={p.q} />
                   </button>
                 ) : (
-                  <strong>{names.topic(p.q)}</strong>
+                  <strong>{names.topic(p.q)} <FictionMark q={p.q} /></strong>
                 )}
                 <span>
                   {names.lab(p.a)} · {names.journal(p.j)} · {day(p.t)}

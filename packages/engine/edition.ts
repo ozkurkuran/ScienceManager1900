@@ -6,6 +6,7 @@ import { instruments, deviceCost as baseCost, deviceSigma as baseSigma } from ".
 import { disciplines, b, catalog, edition, history, pilot } from "../content";
 import type { Lab, Paper, World } from "../contracts";
 import { evidence } from "./math";
+import { countFields, topicFieldIndex } from "./topicIndex";
 import type { Reading } from "../contracts";
 
 export const economy = edition.economy;
@@ -23,15 +24,12 @@ export function paperScore(p: Paper) {
   );
 }
 
-const fieldKeys = pilot.map((p) => p.key.slice(0, 3));
-const fieldKey = (q: number) => fieldKeys[q];
 // A career may expand beyond its founding departments: count every field the
 // institute has worked in, never fewer than it was founded with.
 export function fieldsInUse(l: Lab, proposed?: number) {
-  const used = new Set<string>();
-  for (const p of l.projects) used.add(fieldKey(p.q));
-  if (proposed !== undefined) used.add(fieldKey(proposed));
-  return Math.max(l.fields ?? 5, used.size);
+  let used = proposed === undefined ? 0 : 1 << topicFieldIndex[proposed];
+  for (const p of l.projects) used |= 1 << topicFieldIndex[p.q];
+  return Math.max(l.fields ?? 5, countFields(used));
 }
 
 // Smaller institutes carry a smaller fixed cost.
@@ -64,10 +62,11 @@ export const incomeFactor = (l: Lab | undefined, year: number) =>
 export function carryingCosts(l: Lab) {
   if (!l.management) return { equipment: 0, staff: 0 };
   const active = l.projects.filter(p => p.status === "active");
-  const extra = l.devices.slice(l.management.starter)
-    .filter((_, i) => !active.some(p => p.d === i + l.management!.starter));
-  const idle = l.staff.filter(i => i && !active.some(p => p.team.includes(i)));
-  return { equipment: extra.length * IDLE_DEVICE, staff: idle.length * IDLE_STAFF };
+  let devices = 0, staff = 0;
+  for (let d = l.management.starter; d < l.devices.length; d++)
+    if (!active.some(p => p.d === d)) devices++;
+  for (const i of l.staff) if (i && !active.some(p => p.team.includes(i))) staff++;
+  return { equipment: devices * IDLE_DEVICE, staff: staff * IDLE_STAFF };
 }
 
 export function idleSurcharge(l: Lab, kind: "device" | "staff") {
@@ -92,14 +91,14 @@ export function operatingCost(l: Lab, proposed?: number) {
 // A founding credit fades over the first assessment window.
 export function standing(id: number, papers: Paper[], t: number, fields = 5) {
   let s = 0;
-  const own = new Set<string | undefined>();
+  const own = new Set<number>();
   const launch = economy.launchStanding * Math.max(0, 1 - t / economy.window);
   for (let n = papers.length - 1; n >= 0; n--) {
     const p = papers[n];
     if (t - p.t > economy.window) break;
     if (p.a === id) {
       s += paperScore(p);
-      own.add(fieldKey(p.q));
+      own.add(topicFieldIndex[p.q]);
     }
     for (const ref of p.refs)
       if (ref.startsWith(id + "/") && p.a !== id) s += economy.citationWeight;
@@ -201,6 +200,16 @@ export function fits(model: number, mode: number, field: string, m: number, q?: 
   if (mode === 2) return kind === 2 && own === field && m !== 1;
   if (kind === 2 || (field && own && own !== field)) return false;
   return m !== 1 ? kind === mode : versatile(model) && kind !== mode;
+}
+/** Answers of fits() for science topics, two methods per topic: 0 not asked yet, 1 no, 2 yes. */
+const fitTable = new Map<number, Uint8Array>();
+/** Whether a device can run method m (0 or 1) on a science topic. The catalogue never changes, so each answer is kept. */
+export function fitsTopic(model: number, q: number, m: 0 | 1): boolean {
+  let row = fitTable.get(model);
+  if (!row) fitTable.set(model, row = new Uint8Array(pilot.length * 2));
+  const at = q * 2 + m;
+  if (!row[at]) row[at] = fits(model, pilot[q].mode, pilot[q].key.slice(0, 3), m, q) ? 2 : 1;
+  return row[at] === 2;
 }
 export const deviceField = (i: number) => equipment[i]?.areas[0] ?? instruments[i]?.field ?? catalog.field[i];
 export const deviceAreas = (model:number) =>

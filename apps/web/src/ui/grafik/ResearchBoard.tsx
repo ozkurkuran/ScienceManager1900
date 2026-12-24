@@ -12,6 +12,7 @@ import { active, member, profileFor } from "../../../../../packages/engine";
 import { v4StaffBust } from "./v4/assets";
 import { ArchiveFace } from "./ArchiveFace";
 import type { Board } from "./routes";
+import { FictionMark } from "../../features/chapters/FictionMark";
 
 export function Portrait({ id }: { id: number }) {
   const { view: v } = useView();
@@ -58,12 +59,12 @@ export function ResearchBoard({ board }: { board: Board }) {
             onClick={() => set(p.q)}
             aria-pressed={project === p}
           >
-            {names.topic(p.q)}
+            {names.topic(p.q)} <FictionMark q={p.q} />
           </button>
         ))}
       {project && (
         <div className="g-note">
-          <Link to={"/research/" + project.q}>{names.topic(project.q)}</Link>
+          <Link to={"/research/" + project.q}>{names.topic(project.q)}</Link> <FictionMark q={project.q} />
           <p>{project.team.map((i) => names.person(i)).join(", ")}</p>
           <ProjectStatus p={project} />
           {active(project) && <ResearchTiming q={project.q} m={project.m} d={project.d} project={project} />}
@@ -80,7 +81,7 @@ export function ResearchBoard({ board }: { board: Board }) {
           <Link className="g-slip" key={q} to={"/research/new/" + q}>
             <FlaskConical aria-hidden size={20} />
             <span>
-              {names.topic(q)}
+              {names.topic(q)} <FictionMark q={q} />
               <small>{names.field(q)}</small>
             </span>
           </Link>

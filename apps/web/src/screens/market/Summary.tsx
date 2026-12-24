@@ -15,6 +15,7 @@ import { useDeviceKind, useNames } from "../common";
 import { plain, projectId } from "./display";
 import { useFitText } from "./fitText";
 import { useMarket } from "./model";
+import { FictionMark } from "../../features/chapters/FictionMark";
 
 const PROPOSALS_SHOWN = 6;
 const W = 440;
@@ -257,7 +258,7 @@ function Fit({ model }: { model: number }) {
                 {r.chip}
               </span>
               <span>
-                <Link to={r.to}>{names.topic(r.q)}</Link>
+                <Link to={r.to}>{names.topic(r.q)}</Link> <FictionMark q={r.q} />
                 <small>{reasonText(r.reason, fieldOfTopic(r.q))}</small>
               </span>
               <b className={r.reason.fits ? "gm-good" : "gm-bad"}>

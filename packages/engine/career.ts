@@ -27,7 +27,8 @@ import { incomeFactor, standingSupport, economy, size, historicalTight } from ".
 import { opinionFactor } from "./society";
 const economyBase = economy.baseSupport;
 
-import { kinship, kinshipSpeed, relatedExperience } from "./affinity";
+import { disciplineIndex, kinship, kinshipSpeed, relatedExperience } from "./affinity";
+import { topicFieldIndex } from "./topicIndex";
 import { effectiveExpandCap, institutionalScale } from "./institution";
 import { researchScale } from "./strategy";
 import type { ShareRow } from "./sciencePlan";
@@ -86,11 +87,26 @@ const chronological = pilot.map((_, q) => q).sort(
 const foundingChronology = chronological.filter((q) =>
   fields.includes(discipline(q)),
 );
+/** Topics whose hypothesis at least one of these papers supports. */
+export function confirmedTopics(papers: Paper[]): Set<number> {
+  const known = new Set<number>();
+  for (const p of papers) if (p.p >= b.pre) known.add(p.q);
+  return known;
+}
+/** Topics by the year they open, for questions that only concern recent ones. */
+const openedIn = new Map<number, number[]>();
+for (const q of pilot.keys()) {
+  const year = unlockYear(q, true);
+  openedIn.set(year, [...(openedIn.get(year) ?? []), q]);
+}
+/** Topics that opened this year or last year, in catalogue order. */
+export const recentTopics = (year: number): number[] =>
+  [...(openedIn.get(year - 1) ?? []), ...(openedIn.get(year) ?? [])].sort((x, y) => x - y);
 /** `earlier` leaves out the topics added after v1.67, for commands logged before them. */
 export function opportunities(t: number, papers: Paper[], dated = false, expanded = true, earlier = false) {
   const order = expanded ? chronological : foundingChronology;
   const year = yearAt(t);
-  const known = new Set(papers.filter((p) => p.p >= b.pre).map((p) => p.q));
+  const known = confirmedTopics(papers);
   const out: number[] = [];
   for (let i = 0; i < order.length; i++) {
     const q = dated ? order[i] : i;
@@ -115,11 +131,13 @@ const foundationMissing = (q: number, dated: boolean, known: Set<number>) => {
   const parent = parentOf(q, dated);
   return parent >= 0 && !known.has(parent);
 };
+const EXPERTISE_CAP = 10;
 export function expertise(l: Lab, field: string) {
+  const index = disciplineIndex(field);
   let count = 0;
   for (const p of l.projects)
-    if (p.status === "published" && discipline(p.q) === field) count++;
-  return Math.min(10, count);
+    if (p.status === "published" && topicFieldIndex[p.q] === index && ++count === EXPERTISE_CAP) break;
+  return count;
 }
 export function researchRate(l: Lab, q: number, visible: Paper[]) {
   const parent = parentOf(q, isDated(l));
@@ -377,7 +395,7 @@ export function careerDecision(
   }
   if (!options.length) return assign();
   const seen = new Set(papers.map((p) => p.q));
-  const known = new Set(papers.filter((p) => p.p >= b.pre).map((p) => p.q));
+  const known = confirmedTopics(papers);
   const year = yearAt(t);
   const response = responseToPlayer(l,papers,t);
   const values = l.management && !l.id
@@ -408,7 +426,7 @@ export function careerDecision(
     const lead =
       protocols &&
       (l.id === 2 || l.id === 0) &&
-      papers.some((r) => r.q === q && r.p >= b.pre);
+      known.has(q);
     const rivalry = !protocols
       ? 0
       : !l.id

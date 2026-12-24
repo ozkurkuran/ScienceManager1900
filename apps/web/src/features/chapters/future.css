@@ -8,6 +8,8 @@
   font: 600 11px/18px var(--font-sans);
   letter-spacing: 0.02em;
   vertical-align: middle;
+  align-self: start;
+  justify-self: start;
   white-space: nowrap;
   opacity: 0.8;
 }

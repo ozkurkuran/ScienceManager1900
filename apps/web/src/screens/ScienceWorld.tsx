@@ -29,6 +29,7 @@ import { ProjectStatus, useNames } from "./common";
 import type { View } from "../../../../packages/engine";
 
 import { FollowButton } from "./Programs";
+import { FictionMark } from "../features/chapters/FictionMark";
 export function PaperActions({ paper }: { paper: View["papers"][number] }) {
   const { view: v } = useView();
   const { pick } = useI18n();
@@ -269,7 +270,7 @@ export function PaperTable({
               <tr>
                 <td className="mono">{day(r.t)}</td>
                 <th scope="row">
-                  {names.topic(r.q)}
+                  {names.topic(r.q)} <FictionMark q={r.q} />
                   {r.verification && (
                     <>
                       {" "}
@@ -328,7 +329,7 @@ export function Publications() {
           <ul className="rows">
             {inProgress.map((p) => (
               <li key={p.q}>
-                <Link to={"/research/" + p.q}>{names.topic(p.q)}</Link>
+                <Link to={"/research/" + p.q}>{names.topic(p.q)}</Link> <FictionMark q={p.q} />
                 <span className="muted">
                   {names.journal(p.j)} ·{" "}
                   {p.status === "review"

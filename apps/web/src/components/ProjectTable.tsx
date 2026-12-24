@@ -6,6 +6,7 @@ import { useI18n } from "../i18n";
 import { Link } from "../router";
 import { ProjectStatus, useNames } from "../screens/common";
 import { EvidenceChip } from "./ui";
+import { FictionMark } from "../features/chapters/FictionMark";
 
 const LISTED_PROJECTS = 6;
 
@@ -45,7 +46,7 @@ export function ProjectTable() {
             <tr key={p.q}>
               <th scope="row">
                 <Link to={"/research/" + p.q}>
-                  {names.topic(p.q)}
+                  {names.topic(p.q)} <FictionMark q={p.q} />
                 </Link>
               </th>
               <td>{names.field(p.q)}</td>

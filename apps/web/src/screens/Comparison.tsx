@@ -26,6 +26,7 @@ import { marketModels } from "../game/selectors";
 import { useI18n } from "../i18n";
 import { Link } from "../router";
 import { DeviceChip, useNames } from "./common";
+import { FictionMark } from "../features/chapters/FictionMark";
 
 export function Compare({
   model,
@@ -150,7 +151,7 @@ export function Compare({
                   {names.method(q, m)} · {topics.length} {x("konu|topics")}
                 </b>
                 <div>
-                  <Link to={"/research/new/" + q}>{names.topic(q)}</Link>
+                  <Link to={"/research/new/" + q}>{names.topic(q)}</Link> <FictionMark q={q} />
                   {topics.length > 1 && (
                     <details>
                       <summary>
@@ -159,7 +160,7 @@ export function Compare({
                       {topics.slice(1).map((id) => (
                         <div key={id}>
                           <Link to={"/research/new/" + id}>
-                            {names.topic(id)}
+                            {names.topic(id)} <FictionMark q={id} />
                           </Link>
                         </div>
                       ))}

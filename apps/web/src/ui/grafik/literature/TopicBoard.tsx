@@ -19,6 +19,7 @@ import {
   trackedTopics,
   type Filter,
 } from "./model";
+import { FictionMark } from "../../../features/chapters/FictionMark";
 
 const PAGE = 30;
 
@@ -40,7 +41,7 @@ function FollowMenu() {
             disabled={isBusy}
             onClick={() => send(c)}
           >
-            {names.topic(c.q!)}
+            {names.topic(c.q!)} <FictionMark q={c.q} />
           </button>
         ))}
       </div>
@@ -69,7 +70,7 @@ function Preprints() {
         const done = v.papers.some((p) => p.q === q && p.a === v.lab.id);
         return (
           <p key={q}>
-            {names.topic(q)} ·{" "}
+            {names.topic(q)} <FictionMark q={q} /> ·{" "}
             <span data-done={done || undefined}>
               {done
                 ? pick("makaleye dönüştü|published")
@@ -152,7 +153,7 @@ function PaperCard({
           </span>{" "}
           · {names.journal(paper.j)}
         </span>
-        <b>{names.topic(paper.q)}</b>
+        <b>{names.topic(paper.q)} <FictionMark q={paper.q} /></b>
         <span className={own ? "g-lit-self" : "g-lit-lab"}>
           {own ? pick("Sen|You") : names.lab(paper.a)}
         </span>

@@ -58,6 +58,7 @@ import { inboxCategories, type InboxCategory } from "../game/design";
 import { UpcomingCard } from "../components/DesignCards";
 import { NextResearchLink } from "../components/Guide";
 import { ProjectTable } from "../components/ProjectTable";
+import { FictionMark } from "../features/chapters/FictionMark";
 
 export function DecisionList({
   decisions,
@@ -236,7 +237,7 @@ export function Overview({
             <ul className="rows">
               {running.map((p) => (
                 <li key={p.q}>
-                  <Link to={"/research/" + p.q}>{names.topic(p.q)}</Link>
+                  <Link to={"/research/" + p.q}>{names.topic(p.q)}</Link> <FictionMark q={p.q} />
                   <span className="muted">
                     {names.device(p.d)} · {p.team.map(names.person).join(", ")}
                   </span>
@@ -403,7 +404,7 @@ export function MobileDesk({
             {running.map((p) => (
               <li key={p.q}>
                 <Link to={"/research/" + p.q} className="m-row">
-                  <span>{names.topic(p.q)}</span>
+                  <span>{names.topic(p.q)} <FictionMark q={p.q} /></span>
                   <EvidenceChip level={projectLevel(v, p)} />
                 </Link>
               </li>

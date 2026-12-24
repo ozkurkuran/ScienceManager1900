@@ -94,7 +94,7 @@ export const canShare = (l: Lab, q: number) => {
   return (
     r.access === "shared" &&
     !l.projects.some(
-      (p) => p.d === -1 && p.status === "active" && rules[p.q]?.base === r.base,
+      (p) => p.status === "active" && p.d === -1 && rules[p.q]?.base === r.base,
     )
   );
 };

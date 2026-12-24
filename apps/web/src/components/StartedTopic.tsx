@@ -4,6 +4,7 @@ import { openTopics, upcomingTopics } from "../game/nextTopics";
 import { format, useI18n } from "../i18n";
 import { Link } from "../router";
 import { ProjectStatus, useNames } from "../screens/common";
+import { FictionMark } from "../features/chapters/FictionMark";
 
 /**
  * "New research" on a topic that already has a project: say where the work
@@ -59,7 +60,7 @@ export function StartedTopicGuide({
             {others.map((i) => (
               <li key={i}>
                 <button type="button" className="btn" onClick={() => onSelect(i)}>
-                  {names.topic(i)}
+                  {names.topic(i)} <FictionMark q={i} />
                 </button>
               </li>
             ))}
@@ -74,7 +75,7 @@ export function StartedTopicGuide({
             <ul className="started-topic-list">
               {upcoming.map((u) => (
                 <li key={u.q}>
-                  {names.topic(u.q)} ·{" "}
+                  {names.topic(u.q)} <FictionMark q={u.q} /> ·{" "}
                   {format(pick("açılış en geç {year}|opens by {year} at the latest"), { year: u.year })}
                 </li>
               ))}

@@ -1,5 +1,6 @@
 import type { Lab, Project, Scientist } from "../contracts";
 import { disciplines, pilot, registry } from "../content";
+import { topicFieldIndex } from "./topicIndex";
 
 /**
  * Field affinity: how much work in one field helps another.
@@ -79,8 +80,9 @@ export function kinship(l: Lab, code: string) {
   let sum = 0,
     total = 0,
     weight = 1;
+  const row = matrix[disciplineIndex(code)];
   for (let i = l.projects.length - 1; i >= 0; i--) {
-    sum += weight * affinity(code, topicCode(l.projects[i].q));
+    sum += weight * row[topicFieldIndex[l.projects[i].q]];
     total += weight;
     weight *= RECENCY;
   }
@@ -103,12 +105,14 @@ const RELATED_CAP = 5;
  * not count.
  */
 export function relatedExperience(l: Lab, code: string) {
+  const field = disciplineIndex(code);
   let sum = 0;
   for (const p of l.projects) {
     if (p.status !== "published") continue;
-    const own = topicCode(p.q);
-    if (own === code) continue;
-    sum += p.joint === disciplineIndex(code) ? 1 : affinity(own, code) * SHARE;
+    const own = topicFieldIndex[p.q];
+    if (own === field) continue;
+    sum += p.joint === field ? 1 : matrix[own][field] * SHARE;
+    if (sum >= RELATED_CAP) return RELATED_CAP; // More papers only add to it.
   }
   return Math.min(RELATED_CAP, Math.floor(sum));
 }

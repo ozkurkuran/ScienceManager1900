@@ -62,7 +62,7 @@ export { paidWorkOffer } from "./paidWork";
 import { annualCost, lessonFactor, learn, discovery, projectValue } from "./management";
 export * from "./management";
 import { IDLE_DEVICE } from "./edition";
-import { councilActions,councilCommand,labWeek,quote,serviceFee,councilRate,traceFactor } from "./council";
+import { councilActions,councilCommand,prices as councilPrices,labWeek,quote,serviceFee,councilRate,traceFactor } from "./council";
 export * from "./council";
 import { programActions, applyProgram, programAction, settleCall, outreachBonus } from "./programs";
 export * from "./programs";
@@ -166,6 +166,7 @@ import {
   deviceKind,
   marketInventory,
   fits,
+  fitsTopic,
   deviceSigma,
   economy,
   grantAmount, incomeFactor, idleSurcharge,
@@ -366,13 +367,25 @@ export function noisy(l: Lab, d: number, legacy = false) {
 }
 export const known = (papers: Paper[], q: number) =>
   q === -1 || papers.some((p) => p.q === q && p.p >= b.pre);
+/** Papers a lab can read at week `t`: its own, open ones, and others once the news has travelled. */
+function readablePapers(w: World, a: number): Paper[] {
+  const since = w.t - literatureLag(w.edition === 2, yearAt(w.t));
+  // Papers are stored in order of publication: only the newest few can still be under way.
+  let settled = w.papers.length;
+  while (settled > 0 && w.papers[settled - 1].t > since) settled--;
+  const out = w.papers.slice(0, settled);
+  for (let i = settled; i < w.papers.length; i++) {
+    const p = w.papers[i];
+    if (p.a === a || p.openAccess) out.push(p);
+  }
+  return out;
+}
 export function projectView(w: World, a: number, deciding = false, adminOnly = false) {
   const departments = a === 0 ? researchFields(w.labs[a], w.departments)
     : w.labs[a].openFields;
   const l = w.labs[a],
     inbox = deciding ? [] : l.inbox.filter((e) => e.arrival <= w.t);
-  const lag = literatureLag(w.edition === 2, yearAt(w.t));
-  const papers = w.papers.filter((p) => p.a === a || p.openAccess || p.t + lag <= w.t);
+  const papers = readablePapers(w, a);
   const visible = !inbox.length ? undefined : new Set(papers.map(p=>p.a+"/"+p.q));
   return {
     t: w.t,
@@ -427,6 +440,15 @@ export function projectView(w: World, a: number, deciding = false, adminOnly = f
   };
 }
 export type View = ReturnType<typeof projectView>;
+/** Commands that never look at the open topics. */
+const TOPICLESS = new Set([
+  "grant", "submit", "resume", "revise", "repair", "counter", "renew", "hire", "dismiss", "visit",
+]);
+/** What checking one command needs. A full view costs as much as a week of play. */
+function viewFor(w: World, a: number, c?: Command): View {
+  if (c?.type === "appeal" || c?.type === "buyUsed") return projectView(w, a);
+  return projectView(w, a, true, TOPICLESS.has(c?.type as string));
+}
 /** Submission conditions shared by the command list and the player's guidance. */
 export function submissionBlocks(l: Lab, p: Project) {
   return {
@@ -446,7 +468,15 @@ export function resumeBlocks(l: Lab, p: Project) {
   };
 }
 
-export function legalActions(v: View, shopping = true, purchasesOnly = false, delegated = false) {
+/** Commands that legalActions() lists itself; the helpers it calls list all others. */
+const OWN_TYPES = new Set([
+  "grant", "hire", "buy", "prototype", "orderDevice", "buyUsed", "dismiss", "sell", "repair", "replace",
+  "calibrate", "retrofit", "open", "retool", "cancel", "assign", "remove", "shared", "submit", "revise", "resume",
+]);
+const MARKET_TYPES = new Set(["buy", "prototype", "orderDevice"]);
+const PROJECT_TYPES = new Set(["cancel", "assign", "remove", "shared", "submit", "revise", "resume"]);
+/** `only` lists the commands of one type and skips work that cannot produce it. */
+export function legalActions(v: View, shopping = true, purchasesOnly = false, delegated = false, only?: string) {
   const { lab: l, t, available } = v;
   const questions = topics(v.science);
   const baseBurn=burn(l);
@@ -460,6 +490,7 @@ export function legalActions(v: View, shopping = true, purchasesOnly = false, de
   const baseline=guarded?operatingCost(l):0;
   let staffCost: number | undefined, deviceCarry: number | undefined;
   const add = (type: string, args: Partial<Command> = {}, price = 0) => {
+    if (only !== undefined && type !== only) return;
     if (price > l.cash || !Number.isFinite(price)) return;
     if (guarded && price > 0) {
       // Open/resume already include one week of operating expenses in price.
@@ -479,10 +510,12 @@ export function legalActions(v: View, shopping = true, purchasesOnly = false, de
   };
   add("week");
   add("subscribe");
-  if (shopping && v.edition === 2 && l.id === 0) {
+  const wants = (types: ReadonlySet<string>) => only === undefined || types.has(only);
+  const helpers = only === undefined || !OWN_TYPES.has(only);
+  if (helpers && shopping && v.edition === 2 && l.id === 0) {
     wingActions(l,t,endWeek(v),add);
     programActions(l,t,add);
-    councilActions(v,add);
+    if (only === undefined || Object.hasOwn(councilPrices, only)) councilActions(v,add,only);
     const topicsToWatch=new Set([...available,...v.papers.map(p=>p.q),...l.projects.map(p=>p.q),...Object.keys(l.watching??{}).map(Number)]);
     for(const q of topicsToWatch) {
       if(!l.watching?.[q]) add("follow",{q});
@@ -491,11 +524,11 @@ export function legalActions(v: View, shopping = true, purchasesOnly = false, de
         if(v.papers.some(p=>p.q===q && !l.watching![q].includes(p.a+"/"+q))) add("readTopic",{q});
       }
     }
-  } else if (delegated && !!l.institution && v.edition === 2 && l.id === 0) {
+  } else if (helpers && delegated && !!l.institution && v.edition === 2 && l.id === 0) {
     wingActions(l, t, endWeek(v), add);
   }
-  academicActions(l, t, endWeek(v), add);
-  if (v.science)
+  if (helpers) academicActions(l, t, endWeek(v), add);
+  if (v.science && helpers)
     developmentActions(l, yearAt(t), t, v.departments, add);
   b.grant.forEach((_, i) => {
     if (l.grants[i] <= t && (!i || l.rep >= 2)) add("grant", { i });
@@ -503,7 +536,7 @@ export function legalActions(v: View, shopping = true, purchasesOnly = false, de
   b.salary.forEach((s, i) => {
     if (!l.staff.includes(i + 1)) add("hire", { i: i + 1 }, s * b.hireWeeks);
   });
-  if ((shopping || purchasesOnly) && l.devices.length + Number(!!l.council?.orders) < grid(l) ** 2)
+  if (wants(MARKET_TYPES) && (shopping || purchasesOnly) && l.devices.length + Number(!!l.council?.orders) < grid(l) ** 2)
     marketInventory(l, yearAt(t), !!v.science).forEach((i) => {
       const report = equipment[i];
       const areas = (l.technology ? marketFields(i, yearAt(t)) : facilityFields(i)) ?? report?.areas;
@@ -530,11 +563,12 @@ export function legalActions(v: View, shopping = true, purchasesOnly = false, de
     )
       add("dismiss", { i });
   const started = new Set(l.projects.map((p) => p.q));
+  const fresh = available.filter((q) => !started.has(q));
   if (shopping && v.edition === 2)
     l.devices.forEach((_, d) => {
       if (canSell(l, d)) add("sell", { d });
     });
-  l.devices.forEach((z, d) => {
+  if (only === undefined || (OWN_TYPES.has(only) && !PROJECT_TYPES.has(only))) l.devices.forEach((z, d) => {
     if (z.broken) {
       add("repair", { d }, serviceFee(z,t));
       add("replace", { d }, deviceCost(z.model, l, yearAt(t)));
@@ -542,12 +576,9 @@ export function legalActions(v: View, shopping = true, purchasesOnly = false, de
     if(l.technology&&!z.broken&&retrofitYears(z,yearAt(t))>=10&&!used.some(p=>p.d===d))
       add("retrofit",{d},retrofitPrice(l,z,yearAt(t)));
     if (z.broken || !free.length || used.some((p) => p.d === d)) return;
-    for (const q of available) {
-      if (started.has(q)) continue;
-      const mode = questions[q].mode,
-        field = topicField(v.science, q);
-      for (const m of [0, 1])
-        if (fits(z.model, mode, field, m, q) && readyFor(l,q,z)) {
+    for (const q of fresh) {
+      for (const m of [0, 1] as const)
+        if ((v.science ? fitsTopic(z.model, q, m) : fits(z.model, questions[q].mode, "", m, q)) && readyFor(l,q,z)) {
           add("open", { q, d, m }, entryCost(q));
           if (!m && v.protocols && l.id === 0)
             for (const method of [2, 3])
@@ -555,13 +586,13 @@ export function legalActions(v: View, shopping = true, purchasesOnly = false, de
         }
     }
   });
-  if (free.length)
-    for (const q of available)
-      if (questions[q].mode === 2 && !started.has(q) && canShare(l,q))
+  if (free.length && (only === undefined || only === "open"))
+    for (const q of fresh)
+      if (questions[q].mode === 2 && canShare(l,q))
         for (const m of v.protocols && l.id === 0 ? [0, 2, 3] : [0])
           add("open", { q, d: -1, m }, entryCost(q));
-  if (v.operations === 1) {
-    operationActions(l, t, available, add);
+  if (v.operations === 1 && (helpers || only === "retool")) {
+    if (helpers) operationActions(l, t, available, add);
     // Move a running project to another free device or method.
     for (const p of l.projects.filter(active)) {
       if (p.d < 0) continue;
@@ -577,7 +608,7 @@ export function legalActions(v: View, shopping = true, purchasesOnly = false, de
     }
   }
   const { teamLimit } = researchScale(l);
-  for (const p of l.projects) {
+  if (wants(PROJECT_TYPES)) for (const p of l.projects) {
     const q = p.q;
     if (active(p)) {
       add("cancel", { q });
@@ -716,7 +747,7 @@ export function validateCommand(v: View, c: Command):boolean {
       ) &&
       !v.lab.devices.some((z) => z.x === c.x && z.y === c.y)
     );
-  return legalActions(v).some(
+  return legalActions(v, true, false, false, c.type).some(
     (k) =>
       Object.keys(k).length === Object.keys(c).length &&
       Object.entries(k).every(([key, x]) => c[key as keyof Command] === x),
@@ -968,7 +999,7 @@ function apply(w: World, l: Lab, c: Command) {
       break;
     case "readTopic":
     case "follow":
-      (l.watching??={})[q]=projectView(w,l.id).papers.filter(p=>p.q===q).map(p=>p.a+"/"+q);
+      (l.watching??={})[q]=readablePapers(w,l.id).filter(p=>p.q===q).map(p=>p.a+"/"+q);
       break;
     case "subscribe":
       l.sub = !l.sub;
@@ -1078,7 +1109,7 @@ function apply(w: World, l: Lab, c: Command) {
       z.y = c.y!;
       break;
     case "sell":
-      book(w, l, "sell", resaleValue(l, d, w.t, projectView(w, l.id).papers));
+      book(w, l, "sell", resaleValue(l, d, w.t, readablePapers(w, l.id)));
       removeDevice(l, d, l.id < w.human ? timeline(w, l).breakdowns : undefined);
       news(w, l, "sold", -1, 50);
       break;
@@ -1590,10 +1621,10 @@ function advance(w: World, focus?: number, strategy = 1, invest = false, science
       });
     for (const { l, c, extraCmds } of plans) {
       for (const gc of extraCmds) {
-        if (validateCommand(projectView(w, l.id), gc)) apply(w, l, gc);
+        if (validateCommand(viewFor(w, l.id, gc), gc)) apply(w, l, gc);
       }
       if (c.type === "week") continue;
-      if (extraCmds.length === 0 || validateCommand(projectView(w, l.id), c)) {
+      if (extraCmds.length === 0 || validateCommand(viewFor(w, l.id, c), c)) {
         apply(w, l, c);
       }
     }
@@ -1636,11 +1667,7 @@ function advance(w: World, focus?: number, strategy = 1, invest = false, science
         (p.status === "review" && p.due <= w.t + 1) ||
         (w.campaign && active(p)),
     )
-      ? w.papers.filter(
-          (p) =>
-            p.a === l.id || p.openAccess ||
-            p.t + literatureLag(w.edition === 2, yearAt(w.t)) <= w.t,
-        )
+      ? readablePapers(w, l.id)
       : [],
   );
   const annual = w.campaign && yearAt(w.t + 1) !== yearAt(w.t);
@@ -1925,7 +1952,7 @@ function advance(w: World, focus?: number, strategy = 1, invest = false, science
   }
   const player=w.labs[0];
   if(player.life){
-    lifeWeek(w,()=>projectView(w,0).papers,(kind,n)=>book(w,player,kind,n),kind=>news(w,player,kind,-1,94));
+    lifeWeek(w,()=>readablePapers(w,0),(kind,n)=>book(w,player,kind,n),kind=>news(w,player,kind,-1,94));
     if(!player.dead&&player.cash<0&&!rescued(w,player,0)){ player.dead=true; news(w,player,"bankrupt",-1,100); }
   }
   if (!player.dead) featureWeek(w, featureHooks(w, player));
@@ -1957,7 +1984,7 @@ export function step(w: World, c: Command = { type: "week" }, a = 0) {
     (c?.type === "week" && Object.keys(c).length === 1
       ? w.t >= endWeek(w) ||
         w.labs.slice(0, w.human).some((h) => h.dead)
-      : !validateCommand(projectView(w, a), c))
+      : !validateCommand(viewFor(w, a, c), c))
   )
     throw Error("Invalid action");
   if (c.type === "delegate") {

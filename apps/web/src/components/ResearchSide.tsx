@@ -15,6 +15,7 @@ import { FieldArchive } from "./FieldArchive";
 import { NextResearchLink } from "./Guide";
 import { ResearchTiming } from "./ResearchTiming";
 import { Card, EvidenceChip, KeyValue } from "./ui";
+import { FictionMark } from "../features/chapters/FictionMark";
 
 /** From this width the research and literature pages have a second column. */
 export const WIDE_QUERY = "(min-width: 1101px)";
@@ -84,7 +85,7 @@ export function ResearchSummary({ proposals }: { proposals: ReactNode }) {
           <ul className="wide-waiting">
             {waiting.map(({ p, text, to }) => (
               <li key={p.q}>
-                <Link to={to}>{names.topic(p.q)}</Link>
+                <Link to={to}>{names.topic(p.q)}</Link> <FictionMark q={p.q} />
                 <ProjectStatus p={p} />
                 <p>{text}</p>
               </li>
@@ -130,7 +131,7 @@ export function ProposalLinks({ open }: { open: number[] }) {
       <ul className="wide-proposals">
         {open.slice(0, PROPOSALS_SHOWN).map((q) => (
           <li key={q}>
-            <Link to={"/research/new/" + q}>{names.topic(q)}</Link>
+            <Link to={"/research/new/" + q}>{names.topic(q)}</Link> <FictionMark q={q} />
           </li>
         ))}
       </ul>
@@ -186,7 +187,7 @@ export function ProjectSummary({
         </button>
       }
     >
-      <h3 className="wide-topic">{names.topic(p.q)}</h3>
+      <h3 className="wide-topic">{names.topic(p.q)} <FictionMark q={p.q} /></h3>
       <div className="row">
         <ProjectStatus p={p} />
         <EvidenceChip level={projectLevel(v, p)} />

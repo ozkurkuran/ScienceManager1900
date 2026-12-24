@@ -1,10 +1,21 @@
 import { b, pilot } from "../content";
 import type { Reading } from "../contracts";
 export const version = "1.0.0";
+/** One step of FNV-1a per character. */
+function mix(h: number, text: string): number {
+  for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return h;
+}
+let drawnSeed: string | undefined;
+let seedHash = 0;
 export function random(seed: string, ...args: (number | string)[]) {
-  let h = 2166136261;
-  for (const c of JSON.stringify([version, seed, ...args]))
-    h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  if (seed !== drawnSeed) {
+    drawnSeed = seed;
+    // Everything up to the arguments is the same for every draw of a career.
+    seedHash = mix(2166136261, JSON.stringify([version, seed]).slice(0, -1));
+  }
+  // Same text as JSON.stringify([version, seed, ...args]), without the part already mixed.
+  let h = mix(seedHash, args.length ? "," + JSON.stringify(args).slice(1) : "]");
   h = Math.imul(h ^ (h >>> 16), 0x7feb352d);
   h = Math.imul(h ^ (h >>> 15), 0x846ca68b);
   return (((h ^ (h >>> 16)) >>> 0) + 0.5) / 4294967296;

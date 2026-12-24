@@ -29,6 +29,7 @@ import {
 } from "../components/ui";
 import { LabScene } from "../components/LabScene";
 import { DeviceChip, useNames } from "./common";
+import { FictionMark } from "../features/chapters/FictionMark";
 
 export function useMoveDevice() {
   const g = useView();
@@ -294,7 +295,7 @@ export function Labs({ isMobile }: { isMobile: boolean }) {
                     <td className="num mono">#{z.epoch}</td>
                     <td>
                       {p ? (
-                        <Link to={"/research/" + p.q}>{names.topic(p.q)}</Link>
+                        <Link to={"/research/" + p.q}>{names.topic(p.q)} <FictionMark q={p.q} /></Link>
                       ) : (
                         "—"
                       )}
