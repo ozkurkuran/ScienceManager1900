@@ -4,6 +4,29 @@
 
 <!-- apps/web/src/releases.json üzerinden npm run changelog ile üretilir. -->
 
+## v1.67.0 · 2100'e kadar
+
+2026-12-24 11:56:56+03:00
+
+- Kariyer 2026'da bitmek zorunda değil: yılın son haftasında “2100’e doğru devam et”i seçerseniz aynı ekip, para ve binayla sürer. 2026'da bitmiş eski kariyerler de kaydı açıp devam edebilir.
+- Üç yeni bölüm gelir: Onarılabilir yıllar (2027–2040), Gece vardiyası (2041–2070) ve Rafta iki yüzyıl (2071–2100). Her birinin kendi hedefleri, rakibi ve odası vardır.
+- Bu yıllar için 528 araştırma konusu, 45 cihaz, 132 araştırmacı ve 44 hikâye yazıldı. Hepsi kurgudur; konu, kişi ve cihaz sayfalarında “Kurgu” etiketi görünür.
+- Üstteki “Kararlar” sayısı artık menüdeki rozetlerle aynı işleri sayar ve bekleyen işin sayfasını açar.
+- Teklifler sayfasında okunmayan proje düğmeleri ve en dar telefonlarda sayfanın yana taşması düzeltildi.
+- 2027 öncesinin kuralları değişmedi. Bu sürümden sonra her kariyer bir kez baştan hesaplanır; uzun kariyerlerin ilk açılışı biraz sürer.
+
+<details>
+<summary>English · On to 2100</summary>
+
+- A career need not end in 2026: choose “Go on towards 2100” in the last week and carry on with the same team, money and building. Careers that already ended in 2026 can be opened and continued too.
+- Three new chapters follow, for 2027–2040, 2041–2070 and 2071–2100, each with its own goals, rival and room.
+- 528 research topics, 45 instruments, 132 researchers and 44 stories were written for these years. All of them are invented; the pages of topics, people and instruments carry a “Fiction” label.
+- The “Decisions” number at the top now counts the same things as the badges in the menu and opens the page where one waits.
+- Unreadable project buttons on the Proposals page and a page wider than the screen on the narrowest phones were fixed.
+- The rules before 2027 are unchanged. After this release each career is worked out again once, so the first opening of a long career takes a while.
+
+</details>
+
 ## v1.66.0 · Kısa sayfalar ve net rozetler
 
 2026-12-24 11:08:51+03:00
