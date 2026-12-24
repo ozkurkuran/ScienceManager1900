@@ -272,4 +272,312 @@ Sotto la pietra dell’ingresso andrà una scatola da aprire nel 2200. È grande
 > Un quaderno vuoto e una matita appuntita
 = Sulla copertina tre parole: «Tocca a voi».
 ~ 2100. La squadra si era tenuta il gemello del quaderno che hai messo nella scatola nel {year}. Stamattina si è riempita la prima pagina: «Cielo sereno. Tutto funziona. Si continua».
+# cook
+Ci portano via il cuoco
+Stavolta il laboratorio rivale non vi ha soffiato un ricercatore, ma il cuoco. Cucina più grande, stipendio migliore, fine settimana liberi. È sulla tua porta e piega il grembiule. «La ricetta della zuppa di lenticchie ve la lascio», dice. «Il segreto non posso».
+> Aumentargli lo stipendio e ingrandire la cucina
+= Il grembiule è stato riaperto. Quel giorno la zuppa era gratis.
+~ Due ricercatori del laboratorio rivale hanno fatto domanda da voi. Tutti e due indicano come motivo «l’ambiente di lavoro». Il cuoco che hai trattenuto nel {year} sorride: «Giovedì c’erano le polpette».
+> Lasciarlo andare con i migliori auguri
+= Ora la zuppa sa esattamente di ricetta. È questo il problema.
+~ Il cuoco che hai lasciato andare nel {year} vi invita a pranzo il mercoledì. Alla stessa tavola i due laboratori si sono messi a parlare. Al secondo piatto è nato un progetto comune.
+> Cucinare noi, a turno
+= Primo turno: pasta. Secondo turno: pasta.
+~ Il turno in cucina cominciato nel {year} esiste ancora, l’era della pasta è finita. Si parla meno di chi sa fare quale esperimento che di chi sa fare quale piatto.
+# lottery
+Sei numeri giusti
+Da undici anni la squadra gioca ogni settimana gli stessi sei numeri. Questa settimana sono usciti tutti e sei. Secondo la lista, stavolta la schedina toccava a {who}. Un esperimento è andato per le lunghe e la ricevitoria aveva chiuso. Nella sala del tè nessuno parla.
+> Portare tutti a cena, offri tu
+= Fino al dolce nessuno ha detto un numero. Poi qualcuno ha riso, e poi tutti.
+~ La cena del {year} è diventata una tradizione. Ogni anno, quella sera, si festeggia «Il giorno in cui non diventammo ricchi». Il discorso d’apertura è di {who}, breve e contrito.
+> Dare a {who} qualche giorno libero
+= Sul tavolo è rimasto un biglietto: «Alla schedina pensi qualcun altro».
+~ Dai giorni liberi del {year} {who} ha riportato un biglietto della lotteria per ciascuno. Non ha vinto nessuno. Quel giorno nella sala del tè si è sciolto il ghiaccio.
+> Non immischiarti, se la vedranno loro
+= Nessuno fa il tè. E nessuno lo beve.
+~ La schedina del {year} non è ancora dimenticata. Appena qualcuno scorda qualcosa, un altro recita i sei numeri. {who} ora prende il tè per conto proprio.
+# bridge
+Prima della fiera o dopo
+Per esercitarsi, i tirocinanti hanno misurato il vecchio ponte di pietra della cittadina. A ogni camion un pilone cede di un capello. Il sindaco ha una preghiera: «Domenica c’è la fiera. La relazione non potrebbe arrivare lunedì?».
+> Consegnare la relazione oggi
+= Il ponte è stato chiuso. La giostra era su una riva, i clienti sull’altra.
+~ Durante i lavori si è visto che il pilone era cavo. La cittadina, che per la fiera rovinata nel {year} ha tenuto il broncio un’estate, ha messo una targhetta sul ponte: «Loro hanno misurato».
+> Solo pedoni, e di guardia ci state voi
+= Per due giorni avete rimandato indietro camion. Lo zucchero filato era gratis.
+~ La cittadina non ha dimenticato chi faceva la guardia al ponte nel {year}. Le misure per i lavori sono state affidate a voi. Alla fiera c’è un banco col vostro nome, accanto allo zucchero filato.
+> «Non è il nostro campo»
+= Il sindaco era sollevato. I tirocinanti no.
+~ Una notte il ponte si è abbassato di un palmo, senza nessuno sopra. Un tirocinante ha raccontato al giornale la misura del {year}. «Non è il nostro campo» è diventato il titolo.
+# snow
+Il treno nella neve
+Un treno è rimasto bloccato nella neve. Trentotto viaggiatori hanno camminato fino all’unico edificio con la luce accesa: il vostro. Con loro ci sono un violoncello, due neonati e una torta nuziale. Le strade sono chiuse fino a domani a mezzogiorno.
+> Aprire tutte le porte, ci stringeremo
+= In mensa si è suonato il violoncello. La torta è stata tagliata. Lo sposo ha dato il permesso.
+~ A quanto pare i viaggiatori rimasti da voi nel {year} si ritrovano ogni inverno lo stesso giorno. Quest’anno hanno fatto una colletta. Sulla busta c’è scritto «Per il riscaldamento». Basta per tutto l’inverno.
+> Aprire l’atrio, i laboratori restano chiusi
+= Trentotto persone, dodici sedie, un termosifone.
+~ Qualcuno che nel {year} ha dormito nell’atrio vi ha scritto: «Non dimenticherò mai quel termosifone». Metà della squadra lo prende per un complimento, l’altra metà no.
+> Noleggiare un trattore e portarli tutti in albergo
+= Il trattore ha fatto tre viaggi. La torta ha viaggiato in braccio.
+~ Tra i viaggiatori che hai fatto portare in albergo nel {year} c’era la direttrice di una fondazione. A margine della vostra domanda ha scritto: «Calmi nei guai. Anche la torta è arrivata intera».
+# payslip
+Il menù della mensa
+Alle 8.04 la contabilità ha mandato a tutti l’elenco degli stipendi al posto del menù. Alle 8.06 l’ha richiamato. Due minuti sono bastati: tra due persone che fanno lo stesso lavoro c’è un terzo di differenza. In mensa c’è un gran silenzio.
+> Colmare la differenza e alzare gli stipendi bassi
+= In contabilità avevano guardato anche la propria riga. È salita pure quella.
+~ Si è saputo che nel {year} hai pareggiato gli stipendi. Quest’anno per un solo posto si sono presentate sessanta persone. Una lettera era di una frase sola: «Ho sentito parlare dell’elenco».
+> Appendere l’elenco e discutere insieme i criteri
+= Quattro riunioni, una scatola di gessi, diciassette criteri.
+~ I diciassette criteri discussi nel {year} ora stanno in una pagina, ancora in bacheca. Nessuno è del tutto contento, ma tutti nella stessa misura. In mensa è tornato il chiasso.
+> «Per favore cancellate quella e-mail»
+= Tutti l’hanno cancellata. Tutti la sapevano a memoria.
+~ Due persone si sono dimesse. Alla lettera hanno allegato la propria riga dell’elenco che hai fatto cancellare nel {year}. Sostituirle è costato più che colmare la differenza.
+# garden
+Tempo di zucchine
+Il quartiere vuole il parcheggio del laboratorio, per togliere l’asfalto e piantare ortaggi. La petizione ha settantadue firme, una a forma di fragola. I nove colleghi che ci parcheggiano ne hanno scritta un’altra. Senza fragola.
+> Dare il parcheggio al quartiere
+= L’asfalto è sparito in tre giorni. Sotto c’era terra buona.
+~ Ogni agosto il parcheggio che hai ceduto nel {year} vi seppellisce di zucchine. Zucchine sulle scrivanie, zucchine sulle scale, una zucchina sulla bilancia. Chi più difendeva la propria auto ora si occupa dei pomodori.
+> Metà orto, metà parcheggio
+= In mezzo è stata tracciata una riga bianca. Le zucchine non badano alle righe.
+~ Le zucchine hanno passato il confine del {year} già la prima estate. Sei auto su nove si sono arrese. I proprietari ora vengono a piedi, con un cestino.
+> Dire che il parcheggio vi serve
+= La petizione è tornata indietro. Anche la fragola.
+~ L’orto che hai rifiutato nel {year} è nato nella via di fronte. Quando avete cercato volontari per uno studio, dal quartiere non si è iscritto nessuno. Davanti alla porta c’era una zucchina, senza biglietto.
+# wedding
+Due laboratori, un matrimonio
+{who} si sposa, e proprio con qualcuno del laboratorio rivale. Vorrebbero festeggiare nella vostra aula magna. I due laboratori inseguono la stessa domanda, e da entrambe le parti c’è un vincolo di segretezza. In fondo all’invito, in piccolo: «Vietato parlare di lavoro».
+> L’aula è vostra
+= Nessuno ha cancellato le equazioni dalla lavagna. Nelle foto fanno una bella figura.
+~ Al matrimonio del {year} si è parlato di lavoro, certo, e in piena pista da ballo. I due laboratori hanno pubblicato insieme il risultato. Nei ringraziamenti ci sono {who} e l’orchestra.
+> Mandare un biglietto, ma l’aula no
+= Il biglietto l’hanno firmato tutti. Il matrimonio si è fatto nel giardino di una sala da tè.
+~ Del matrimonio del {year} in giardino si parla ancora, un po’ più piano quando entri tu. Una volta {who} ha portato l’album. Il biglietto era sulla prima pagina.
+> Chiedere di aspettare l’uscita dell’articolo
+= {who} ha guardato il calendario, poi te, poi di nuovo il calendario.
+~ Il matrimonio non ha aspettato, l’articolo si è fatto aspettare. Quando racconta la storia, {who} tiene sempre per ultima la tua richiesta del {year}. Ride tutta la tavola. Anche tu, per forza.
+# band
+Martedì e venerdì, tuba
+Accanto si è trasferita la banda dei pompieri. Prova il martedì e il venerdì. Appena entra la tuba, la bilancia di precisione perde la bussola. Il maestro è molto cortese: «Possiamo suonare più piano. Ma allora non sarebbe una marcia».
+> Regolare le misure sulle prove
+= Sul calendario ogni martedì e ogni venerdì ha avuto la sua piccola tuba.
+~ Dal {year} il vostro calendario segue la banda. Quest’anno vi hanno dedicato un pezzo, la «Marcia della bilancia». Nel mezzo ci sono quattro minuti di silenzio assoluto.
+> Far insonorizzare la sala prove
+= Gli operai hanno rivestito le pareti a suon di marce.
+~ La sala che hai fatto insonorizzare nel {year} suona così bene che la affittano altri gruppi. La banda vi dà metà dell’affitto. La busta la porta ogni mese la tuba.
+> Protestare in comune
+= Il reclamo è partito in triplice copia. Quella sera la banda ha suonato tre marce.
+~ La banda contro cui hai protestato nel {year} se n’è andata, ed è arrivata una lavanderia di tappeti. Quella lavora tutti i giorni. Alla festa dei pompieri non c’era un tavolo per voi.
+# soloprize
+Un premio per uno
+Chiama il comitato di un grande premio: hai vinto. Tu e basta, per essere precisi. Il regolamento vuole un nome solo, anche se il lavoro l’ha fatto tutta la squadra. La voce ha fretta: «Ci serve un nome. E poi, carne o pesce?».
+> Accettare e dividere i soldi con la squadra
+= Sul palco hai letto i nomi di tutti. Al terzo è partita la musica.
+~ Nella foto del premio del {year} c’è una persona sola. La squadra ha aggiunto gli altri a matita, come omini stilizzati. È in cornice all’ingresso. La somiglianza è notevole.
+> O tutti o nessuno
+= Il comitato ha chiesto tempo per pensarci. Carne e pesce sono in sospeso.
+~ La tua risposta del {year} ha dato parecchio da fare al comitato. Il regolamento è cambiato, e quest’anno il premio è andato per la prima volta a una squadra intera: la vostra. I camerieri hanno unito i tavoli.
+~ Il comitato ha dato a qualcun altro il premio che hai rifiutato nel {year}. La cerimonia l’avete guardata tutti insieme in mensa. C’era il pesce. Nessuno ha chiesto la carne.
+> Dare il tuo nome
+= Hai parlato bene. La parola «io» è uscita diciannove volte.
+~ Qualcuno della squadra ha fatto i conti sul tuo discorso del {year}: diciannove «io», nemmeno un «noi». Una rivista ne ha scritto, con accanto la foto di tutta la squadra.
+# island
+Mancano tre bambini
+Scrive il maestro di un’isola di novanta abitanti. Se non arrivano altri tre bambini, la scuola chiuderà. Vi offrono una casa vuota in riva al mare, perfetta per le misure. C’è una sola condizione: chi viene porti dei bambini. Una famiglia della vostra squadra ne ha giusto tre.
+> Mandare la famiglia e aprire una piccola stazione
+= Tre biciclette, una barca, quattordici maglioni.
+> Andarci solo d’estate
+= D’estate l’isola è già piena. E la scuola è già chiusa.
+~ La scuola dell’isola ha chiuso e l’edificio è diventato la vostra stazione estiva. Dal {year} sulla lavagna c’è ancora un’addizione dell’ultima lezione. Nessuno ha cuore di cancellarla.
+> Scrivere che non potete venire
+= Il maestro ha mandato lo stesso un vasetto di miele.
+~ Sull’isola si è trasferito un fornaio con tre figli, e la scuola resta aperta. Nella casa che vi offrirono nel {year} ora un altro laboratorio misura il mare. Parla molto bene anche del pane.
+# island2
+Non vogliono tornare
+La famiglia che hai mandato sull’isola nel {year} partiva per un anno. L’anno è passato. Da laggiù arriva una lettera: «Le misure stanno bene, i bambini ancora meglio. Possiamo restare?». Sotto ci sono le firme degli undici alunni della scuola. Una è capovolta.
+> Restino pure, la stazione diventa permanente
+= La tua risposta è stata letta in classe. Quel giorno non si è fatto altro.
+~ La stazione che hai reso permanente nel {year} tiene le misure più regolari di tutta la costa. La scuola ha venti alunni. Scienze si fa sul molo, tempo permettendo.
+> Era per un anno, che tornino
+= Tutta l’isola è scesa al traghetto per salutarli, cani compresi.
+~ La famiglia che hai richiamato nel {year} ha resistito due inverni, poi è tornata sull’isola. Stavolta con le dimissioni. Ogni autunno vi manda del miele. Sull’etichetta c’è scritto solo «Miele».
+# soup
+La zuppa della felicità
+Un’azienda di zuppe vuole una frase per la confezione: «Rende felici, provato in laboratorio». La frase è pagata bene. Con la lettera sono arrivati dodici scatoloni di zuppa. La squadra ha assaggiato. Sulla felicità non garantiamo, sul sale sì.
+> Vendere la frase
+= Il vostro nome è su ogni confezione, appena sotto il contenuto di sale.
+~ Una scuola ha messo alla prova la frase che hai venduto nel {year}. La classe con la zuppa non era più felice di quella senza. Ha solo bevuto più acqua. Non c’è chi non l’abbia letto.
+> Misurare sul serio, e loro stampano quello che viene
+= Duecento persone, duecento cucchiai, dodici scatoloni.
+~ La misura del {year} ha risposto: a rendere felici non è la zuppa, è mangiarla con qualcuno. L’azienda l’ha stampato tale e quale e si è messa a vendere ciotole. In coppia.
+> Rimandare gli scatoloni
+= Ne sono tornati undici. Il dodicesimo non l’ha visto nessuno.
+# annex
+Il brutto edificio annesso
+L’annesso che stavate per demolire è stato messo sotto tutela. È marrone e tozzo, e il tetto perde. La lettera della soprintendenza è piena di ammirazione: «Ultimo esempio intatto della sua epoca». Da quarant’anni la squadra si sforza di non guardarlo.
+> Restaurarlo fedelmente
+= Per trovare lo stesso marrone ci sono voluti quattro mesi.
+~ L’annesso che hai fatto restaurare nel {year} è sulla copertina di un libro di architettura. Vengono a vederlo in pullman, e la soprintendenza ha più che coperto le spese. Ora la squadra lo guarda. Con un occhio solo.
+> Fare ricorso
+= Come prova di bruttezza avete allegato dodici foto.
+~ Il ricorso è stato respinto. La soprintendenza ha adorato le dodici foto che hai allegato nel {year} e ne ha fatto un calendario. È appeso anche nella vostra mensa. Tutti concordano che febbraio è il più brutto.
+> Mettere dei secchi sotto il tetto e aspettare
+= Per ora nove secchi.
+~ I secchi che hai messo nel {year} sono traboccati, e la stanza di sotto è stata svuotata. Ora la riparazione costa il doppio e non può aspettare. La soprintendenza ha chiesto di conservare anche i secchi.
+# lunchbox
+I pranzi che spariscono
+Ogni notte dal frigorifero sparisce un contenitore di cibo. La squadra ha fatto un elenco di sospetti e ha riso molto. Stanotte il custode ha visto come stanno le cose: è la donna delle pulizie. La sua ditta non la paga da tre mesi. I contenitori tornano sempre lavati.
+> Assumerla voi
+= Il contratto è stato firmato in mensa. L’elenco dei sospetti è stato strappato.
+~ La donna delle pulizie che hai assunto nel {year} ha sentito di notte sibilare un tubo e ha chiuso la valvola. Gli apparecchi del piano di sotto sono tutti asciutti. Al mattino sul suo tavolo c’erano undici contenitori di cibo.
+> Telefonare alla ditta finché non paga
+= Tre telefonate non sono bastate. Nella quarta hai fatto il nome di un’avvocata.
+~ Dopo le tue telefonate del {year} la ditta ha pagato tutto il personale a cui doveva dei soldi. Stamattina in frigorifero c’era un vassoio di sfoglie, con un biglietto: «Stavolta offro io».
+> Riservare un ripiano del frigorifero «Per tutti»
+= Dopo la prima notte il ripiano era vuoto. I contenitori brillavano.
+~ Il ripiano che hai riservato nel {year} è pieno ogni sera e vuoto ogni mattina. La donna delle pulizie ha trovato da tempo un altro lavoro. Nessuno chiede chi lo svuoti adesso.
+# applicants
+Due candidature, un posto
+Un posto, due candidature. La prima è brillante: le risposte arrivavano prima delle domande. La seconda ha detto tre volte «Non lo so» e, uscendo, ha chiesto il nome al custode e l’ha ringraziato. La commissione beve tè da tre ore.
+> Prendere la più brillante
+= La prima riunione è finita in venti minuti. Aveva parlato una persona sola.
+~ La persona brillante che hai assunto nel {year} ha portato due grandi risultati e consumato tre compagni di stanza. La settimana scorsa si è sentito per la prima volta: «Tu che ne dici?». Il custode ha segnato la data.
+> Prendere quella che ha chiesto il nome
+= Una settimana dopo sono arrivate le risposte alle tre domande.
+~ La persona che hai assunto nel {year} dice ancora «Non lo so», e la squadra ha imparato a dirlo. Le riunioni sono più lunghe, gli errori meno. Ora tutti salutano il custode per nome.
+> Mezzo posto a testa
+= Una scrivania, due sedie, un solo cassetto.
+~ Il posto che hai diviso nel {year} fa il lavoro di due. Da una parte della scrivania si trovano le risposte, dall’altra le domande. Sul cassetto si tratta ancora.
+# guests
+L’incendio dei rivali
+Stanotte è bruciato il laboratorio rivale. Nessun ferito, ma l’edificio non c’è più. Il direttore, che non ti saluta da dieci anni, è al telefono con un filo di voce: «Siamo in dodici. Non abbiamo più scrivanie».
+> Vengano tutti e dodici
+= Nel corridoio sono state messe in fila delle scrivanie. Al direttore è toccato il tuo camice di riserva.
+> Prestare loro degli apparecchi
+= Sono partite tre casse. Sulla ricevuta c’era il primo saluto in dieci anni.
+~ Gli apparecchi che hai prestato nel {year} sono tornati puliti e tarati. Al congresso il direttore aveva messo la borsa sulla sedia accanto e te la teneva.
+> Scrivere una lettera di solidarietà
+= La lettera è stata consegnata a una tenda.
+~ Il laboratorio rivale si è rimesso in piedi due città più in là, ospite di altri. Dal nuovo edificio è arrivata la risposta alla tua lettera del {year}. Due parole: «Grazie mille».
+# guests2
+Il dodicesimo ospite
+Il laboratorio bruciato nel {year} ha un nuovo edificio, e i vostri ospiti traslocano. In undici hanno fatto i bagagli. La mente migliore del gruppo no, e sussurra: «E se restassi qui?». In corridoio il direttore porta scatoloni, con addosso il tuo camice.
+> Parlarne apertamente, voi tre
+= È stata una mezz’ora difficile. Alla fine qualcuno ha ordinato il tè.
+~ Da quella mezz’ora del {year} è nato un accordo: tre giorni là, due giorni qua. Ora i due laboratori hanno in comune anche i pettegolezzi. Il tuo camice è tornato stirato.
+> Firmare un contratto in silenzio
+= Si è firmato nella tromba delle scale.
+~ Il lavoro è eccellente, e ha portato un finanziamento. Ma quello che nel {year} si firmò nella tromba delle scale si è venuto a sapere. Il tuo camice è arrivato per posta, spiegazzato.
+> «La tua squadra ti aspetta»
+= C’è stato un cenno del capo, poi lo scatolone si è alzato da terra.
+~ L’ospite che hai rimandato indietro nel {year} un anno dopo è partito per tutt’altro paese. Tu e il direttore ve ne siete lamentati al telefono. Da allora vi sentite ogni mese.
+# football
+Cercasi portiere
+Avete comprato un apparecchio insieme all’istituto accanto. Chi lo terrà il primo anno non è deciso. Il loro direttore propone una partita: chi vince se lo prende. Vi manca il portiere. {who} ha alzato la mano, con una sola esperienza tra i pali, a sei anni.
+> Tutti in campo
+= Primo tempo: 0-3. {who} ha studiato ogni gol molto da vicino.
+~ Avete vinto la partita del {year} per quattro a tre. {who} ha parato l’ultimo tiro con la faccia. L’apparecchio è nel vostro laboratorio, il segno del pallone è nella foto.
+~ La partita del {year} è finita 0-5. Il primo anno l’apparecchio è rimasto dai vicini, con tutti i suoi guasti. Quando è arrivato a voi, andava come un orologio. {who} ora si allena due volte alla settimana.
+> Proporre piuttosto una gara di cucina
+= La giuria: due custodi e una dentista.
+~ La gara del {year} è finita in pareggio. Per sicurezza la giuria aveva chiesto altri tre piatti. L’apparecchio sta sei mesi da voi e sei da loro. I sottaceti di {who} sono finiti a verbale.
+> Tirare a sorte con una moneta
+= È caduta in un tombino. C’è chi dice che fosse in piedi.
+~ Della moneta del {year} si discute ancora. L’apparecchio è andato prima dai vicini, e quell’anno ne avete noleggiato uno. {who} si ferma ancora al tombino a guardare giù.
+# storm
+Sessanta per cento
+Gli agricoltori della valle chiedono il tempo alla stazione sul vostro tetto. Il grano è quasi pronto. Stanotte può arrivare un temporale: sessanta per cento, secondo i vostri calcoli. Quaranta mietitrebbie aspettano a motore acceso. La voce al telefono: «Mietiamo o non mietiamo?».
+> Spiegare il sessanta per cento e lasciar decidere loro
+= C’è voluta un’ora. Con i dadi si sono capiti.
+~ Dal {year} tutta la valle parla in percentuali. «Vieni al matrimonio?». «Ottanta per cento». Per la manutenzione della vostra stazione ora gli agricoltori fanno una colletta.
+> «Mietete»
+= A mezzanotte tutta la valle era piena di fari.
+~ Il temporale è arrivato, e i granai erano pieni. L’unica parola che hai detto nel {year} ora è dipinta sulla porta del mulino: «Mietete». Ogni autunno vi arriva un sacco di farina.
+~ Il temporale non è arrivato, e il grano mietuto troppo presto ha reso poco. Dal {year} nella valle una notte senza nuvole si chiama «temporale di laboratorio».
+> Chiedano al servizio meteorologico
+= Anche il servizio ha detto sessanta per cento. Con più garbo.
+~ Dopo la tua risposta del {year} gli agricoltori si sono fatti una stazione propria. È migliore della vostra. Per sapere quando nevicherà, adesso siete voi a chiamare loro.
+# street
+Il tuo nome, sessanta metri
+Il comune vuole intitolarti una via. L’hai cercata sulla mappa: sessanta metri, un vicolo cieco, con una cabina elettrica in fondo. La lettera del sindaco si chiude così: «Ma è un vicolo cieco molto tranquillo».
+> Accettare e tagliare il nastro
+= La cerimonia è durata sei minuti. Le auto sono uscite in retromarcia.
+~ Dal {year} chi cerca il laboratorio entra prima nel tuo vicolo cieco. Un’anziana signora che ci abita indica la strada e offre il tè. Certi ospiti non arrivano mai.
+> Proporre il nome della vostra prima donna delle pulizie
+= Il sindaco ha scritto il nome, poi ha chiesto: «Che cosa ha scoperto?». «Le chiavi», hai detto.
+~ I nipoti della donna di cui hai proposto il nome nel {year} lucidano la targa ogni primavera. La via ha avuto una panchina e un tiglio. Essere un vicolo cieco ora è un pregio.
+> Ringraziare e dire di no
+= La via si chiama di nuovo Vicolo cieco 14. La cabina elettrica sembra contenta.
+# cathouse
+Una casa con gatto
+Una donna che non conoscevate vi ha lasciato la casa. Il testamento è breve: «Un giorno d’inverno mi fecero entrare e mi diedero il tè». C’è una condizione. Il suo gatto ci vivrà fino alla fine dei suoi giorni. Il gatto ha tre anni e una salute di ferro.
+> Affittare la casa, gatto compreso
+= Nell’annuncio c’è scritto: «Il gatto è fisso». Hanno chiamato in undici.
+~ Nella casa che hai affittato nel {year} è stata scritta una tesi di dottorato. Nei ringraziamenti c’è prima il gatto e poi ci siete voi, come padroni di casa. L’affitto non è mai arrivato in ritardo.
+> Farne una casa per ricercatori di passaggio
+= Al portachiavi sono appese due cose: la chiave di casa e il cucchiaio della pappa.
+~ Chi arriva nella foresteria che hai aperto nel {year} chiede prima del gatto e poi del laboratorio. Finora quaranta ospiti e otto lavori comuni. Il gatto ha ancora una salute di ferro.
+> Lasciare la casa a suo nipote
+= Il nipote ha aperto la porta. Il gatto era già in poltrona.
+~ Il nipote a cui hai lasciato la casa nel {year} passa ogni inverno con un thermos di tè. Ha fatto ricerche: ad aprire la porta a sua zia, quel giorno, fu il padre del custode di oggi.
+# gulls
+Gabbiani rosa
+Una fabbrica di giocattoli ha usato il metodo di tintura di un vostro vecchio articolo. La tinta è innocua, ma è finita nel porto. Ora i gabbiani sono rosa. I turisti sono felicissimi, i gabbiani perplessi. La direttrice del porto chiede: «Questo metodo è vostro?».
+> Mandare la squadra al porto ad aiutare a pulire
+= Otto persone, quattro barche, innumerevoli gabbiani offesi.
+~ Dopo la pulizia del {year} i gabbiani sono tornati bianchi. Tranne uno, deciso a restare rosa. Ora il porto affida a voi le sue misure dell’acqua.
+> Trovare come togliere la tinta e pubblicarlo
+= È bastato un fine settimana: aceto, sole, pazienza.
+~ Il metodo che hai pubblicato nel {year} ora è sul retro delle scatole di detersivo. Sotto c’è il nome del laboratorio, accanto a un piccolo gabbiano.
+> «Noi l’abbiamo solo pubblicato»
+= La frase era vera. I gabbiani erano rosa.
+~ I gabbiani rosa del {year} sono diventati una cartolina, che si vende bene. Dietro c’è la tua frase: «Noi l’abbiamo solo pubblicato». E sotto, l’indirizzo del laboratorio.
+# trainees
+Lo sciopero del caffè
+Stamattina i tirocinanti non hanno fatto il caffè, né portato scatoloni, né scritto etichette. Sulla porta c’è un foglio: «Siamo venuti per imparare». Sotto, tre richieste: una paga, una scrivania, un vero esperimento alla settimana. Il foglio è pulito, l’ortografia impeccabile.
+> Accordarle tutte e tre
+= La scrivania è arrivata il giorno stesso. Il caffè l’hai fatto tu. Nessuno ha chiesto il bis.
+~ Una delle tirocinanti che nel {year} ebbero la scrivania ha trovato una perdita che tutti avevano sotto gli occhi da dieci anni. Il risparmio copre la paga di tutti. Sotto il ripiano ci sono sedici firme.
+> Scrivania ed esperimento subito, la paga l’anno prossimo
+= Due richieste sono state barrate. La terza è stata cerchiata.
+~ «L’anno prossimo» è arrivato. La tua promessa del {year} è in bacheca, dentro il suo cerchio. Hai pagato. Nel cerchio i tirocinanti hanno disegnato un sorriso, e quel giorno il caffè l’hanno fatto loro.
+> Aspettare, rinunceranno
+= Il secondo giorno è finito il caffè. Il terzo, le etichette.
+~ I tirocinanti hanno rinunciato. A voi. Il foglio appeso alla vostra porta nel {year} ora è in cornice all’ingresso del laboratorio rivale. Accanto a ciascuna delle tre richieste c’è una spunta.
+# lift
+In cinque nell’ascensore
+La commissione dei fondi è venuta per l’ispezione ed è rimasta chiusa in ascensore: quattro membri, {who} e un vassoio di baklava per la mensa. Il tecnico arriva tra tre ore. La relazione la scrivono oggi. Da dentro si sente {who}: «L’umore è buono. Per ora».
+> Chiamare i pompieri
+= In dieci minuti erano fuori. La porta ora ha un’altra forma.
+~ Nella relazione della commissione del {year} si legge: «L’istituto risolve i suoi problemi a spese delle sue porte». Il finanziamento è stato prorogato. Comprende una porta nuova.
+> Fare la presentazione attraverso la porta
+= Le domande sono uscite dalla griglia dell’aria. Anche un pezzo di baklava.
+~ La presentazione in ascensore del {year} è una leggenda nella commissione. Ora a ogni laboratorio si chiede: «Che cosa ci raccontereste se restassimo chiusi in ascensore?». La risposta modello è di {who}.
+> Aspettare il tecnico
+= Le tre ore sono diventate quattro. Dopo due il baklava era finito.
+~ La relazione del {year} è di tre pagine, due sull’ascensore. Il finanziamento si è ristretto. Dalla commissione è arrivato lo stesso un biglietto: «Grazie per le canzoni, {who}».
+# sourdough
+Un cucchiaio di lievito madre
+La fornaia è alla porta con un vasetto vuoto. Il suo lievito madre, vecchio di centocinquant’anni, è morto stamattina. Sua nonna una volta ve l’aveva fatto esaminare. «Ne sarà rimasto un cucchiaio nel congelatore?». Hai guardato. È dietro i piselli.
+> Darglielo tutto
+= Ha portato via il vasetto tra le braccia. Due mattine dopo tutta la via profumava di pane.
+~ Del cucchiaio che hai dato nel {year} vive un forno intero. Ogni mattina alle sei ci sono due pagnotte davanti alla vostra porta. I camici sono cresciuti di una taglia.
+> Darne metà e studiare l’altra metà
+= Ci vive dentro qualcosa che nessuno riconosce. Sembra trovarsi bene.
+~ Nel mezzo cucchiaio che hai tenuto nel {year} c’era una specie nuova. Il nome gliel’ha dato la fornaia: quello di sua nonna. La rivista ha chiesto due volte. Lei ha risposto due volte la stessa cosa.
+> Venderle il lievito
+= Ha pagato con banconote infarinate, contandole una per una.
+~ Il pane è tornato quello di sempre. Solo che dal {year}, per chi viene dal laboratorio, una dozzina di panini fa undici. Nessuno ha protestato.
+# tendark
+Dieci minuti di buio
+Il comune ha una richiesta per l’ultima notte del 2099. Niente fuochi d’artificio. A mezzanotte tutta la città si spegnerà per dieci minuti, perché si vedano le stelle. Nel vostro edificio ci sono quattrocento apparecchi. Alcuni non si spengono da anni.
+> Spegnere tutto
+= L’elenco delle prese è di trenta pagine. Alla prova ci si è dimenticati della macchina del caffè.
+~ 2100. Come avevi promesso nel {year}, l’edificio ha taciuto per la prima volta. Dal tetto si vedeva la Via Lattea. I dieci minuti sono durati un’ora, perché nessuno voleva andare alle prese.
+> Luci spente, apparecchi accesi
+= Sulle lucine è stato messo del nastro nero. Su tutte e quattrocento.
+~ 2100. A mezzanotte l’edificio era buio, tranne una minuscola lucina verde rimasta senza nastro nel {year}. Sulla collina di fronte l’hanno presa per una stella. Qualcuno ha espresso un desiderio.
+> Troppo rischioso, non partecipare
+= La tua risposta era di due righe. Una era «purtroppo».
+~ 2100. La città si è spenta e il vostro edificio brillava. Grazie alla tua risposta del {year}, in ogni foto di quella notte c’è un laboratorio in mezzo. Il comune ve ne ha mandata una, in cornice.
 `;

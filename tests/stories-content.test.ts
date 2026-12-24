@@ -23,7 +23,7 @@ const needs = () => storyScenes.flatMap((s) => [s.need, ...s.choices.flatMap((c)
 test("the pool is large enough and spread over the eras", () => {
   const roots = storyScenes.filter((s) => s.from !== undefined);
   expect(byId.size).toBe(storyScenes.length);
-  expect(roots.length).toBeGreaterThanOrEqual(70);
+  expect(roots.length).toBeGreaterThanOrEqual(110);
   const open = (year: number) => roots.filter((s) => s.from! <= year && year <= s.to!).length;
   expect(open(1904)).toBeGreaterThanOrEqual(15);
   for (let year = 1900; year <= 2024; year++) expect(open(year), String(year)).toBeGreaterThan(0);
@@ -91,8 +91,8 @@ test("every new event can happen in a strong institute of its years", () => {
 test("no story of the invented years can reach a career that ends in 2026", () => {
   const rich = strongLab()();
   const invented = new Set(ids(era5));
-  expect(era5).toHaveLength(24);
-  expect(era5.filter((s) => s.from !== undefined)).toHaveLength(20);
+  expect(era5).toHaveLength(50);
+  expect(era5.filter((s) => s.from !== undefined)).toHaveLength(44);
   for (const s of era5) if (s.from !== undefined) expect(s.from, s.id).toBeGreaterThanOrEqual(2027);
   expect(yearAt(lastWeek)).toBe(2026);
   for (let year = 1900; year <= 2026; year++)
@@ -111,6 +111,16 @@ test("every decade after 2030 offers at least three stories and no year is empty
     const found = new Set(Array.from({ length: 10 }, (_, n) => open(decade + n)).flat());
     expect(found.size, String(decade)).toBeGreaterThanOrEqual(3);
   }
+});
+
+test("a laboratory without papers never waits long for a new story after 2026", () => {
+  const starts = era5
+    .filter((s) => s.from !== undefined && !s.need?.papers)
+    .map((s) => s.from!)
+    .sort((a, b) => a - b);
+  expect(starts.length).toBeGreaterThanOrEqual(36);
+  expect(starts[0]).toBe(2027);
+  starts.slice(1).forEach((year, n) => expect(year - starts[n], String(year)).toBeLessThanOrEqual(3));
 });
 
 test("a consequence with a fixed year comes after its story and before the end of 2100", () => {
