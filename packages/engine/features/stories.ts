@@ -8,6 +8,7 @@ import { era1 } from "./storiesEra1";
 import { era2 } from "./storiesEra2";
 import { era3 } from "./storiesEra3";
 import { era4 } from "./storiesEra4";
+import { era5 } from "./storiesEra5";
 import {
   storyAssistant,
   storyCash,
@@ -52,7 +53,7 @@ export type StoriesState = {
   next: number;
 };
 
-export const storyScenes: readonly StoryScene[] = [...era1, ...era2, ...era3, ...era4];
+export const storyScenes: readonly StoryScene[] = [...era1, ...era2, ...era3, ...era4, ...era5];
 const byId = new Map(storyScenes.map((s) => [s.id, s]));
 export const storyScene = (id: string): StoryScene => {
   const scene = byId.get(id);

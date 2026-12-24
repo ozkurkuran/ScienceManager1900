@@ -1,12 +1,16 @@
 import { expect, test } from "vitest";
 import {
   createWorld,
+  lastWeek,
   projectView,
   setScenario,
   storyCandidates,
   storyScenes,
+  yearAt,
   type StoryNeed,
+  type StoryScene,
 } from "../packages/engine";
+import { era5 } from "../packages/engine/features/storiesEra5";
 import { createI18n, LANGUAGES } from "../apps/web/src/i18n";
 import { featureLabels, featurePhrases } from "../apps/web/src/features/text";
 import { storyTexts } from "../apps/web/src/features/stories/text/all";
@@ -19,7 +23,7 @@ const needs = () => storyScenes.flatMap((s) => [s.need, ...s.choices.flatMap((c)
 test("the pool is large enough and spread over the eras", () => {
   const roots = storyScenes.filter((s) => s.from !== undefined);
   expect(byId.size).toBe(storyScenes.length);
-  expect(roots.length).toBeGreaterThanOrEqual(50);
+  expect(roots.length).toBeGreaterThanOrEqual(70);
   const open = (year: number) => roots.filter((s) => s.from! <= year && year <= s.to!).length;
   expect(open(1904)).toBeGreaterThanOrEqual(15);
   for (let year = 1900; year <= 2024; year++) expect(open(year), String(year)).toBeGreaterThan(0);
@@ -51,33 +55,71 @@ test("at least half of the events have a delayed consequence", () => {
   expect(roots.filter((s) => s.choices.some((c) => c.then?.length)).length).toBeGreaterThan(roots.length / 2);
 });
 
-test("every new event can happen in a strong institute of its years", () => {
+const strongLab = () => {
   const w = createWorld("reach", 1, true, true, [0]);
   setScenario(w, "university");
   const l = projectView(w, 0).lab;
   const people = [0, 1, 2, 3].map((id) => ({ ...l.institute.people[0], id, trait: id % 3, skill: 20, fame: 20 }));
+  return (need: StoryNeed = {}) => ({
+    ...l,
+    cash: 1e9,
+    rep: 999,
+    // Every slot of the staff list is a gifted, famous scientist, one of each trait.
+    staff: [0, 1, 2, 3],
+    institute: { ...l.institute, posts: [0, 1, 2, 3], people },
+    devices: Array.from({ length: 20 }, () => l.devices[0]),
+    projects: Array.from({ length: Math.max(20, need.papers ?? 0) }, (_, n) => ({
+      ...({} as (typeof l.projects)[number]),
+      q: n * 7,
+      status: "published" as const,
+    })),
+  });
+};
+const ids = (scenes: StoryScene[]) => scenes.map((s) => s.id);
+
+test("every new event can happen in a strong institute of its years", () => {
+  const strong = strongLab();
   for (const s of storyScenes) {
     if (s.from === undefined) continue;
-    const need = s.need ?? {};
-    const rich = {
-      ...l,
-      cash: 1e9,
-      rep: 999,
-      // Every slot of the staff list is a gifted, famous scientist, one of each trait.
-      staff: [0, 1, 2, 3],
-      institute: { ...l.institute, posts: [0, 1, 2, 3], people },
-      devices: Array.from({ length: 20 }, () => l.devices[0]),
-      projects: Array.from({ length: Math.max(20, need.papers ?? 0) }, (_, n) => ({
-        ...({} as (typeof l.projects)[number]),
-        q: n * 7,
-        status: "published" as const,
-      })),
-    };
-    const found = storyCandidates(rich, s.from).some((x) => x.id === s.id);
-    expect(found, s.id).toBe(true);
-    expect(storyCandidates(rich, s.from - 1).some((x) => x.id === s.id), s.id).toBe(false);
-    expect(storyCandidates(rich, s.from, [{ at: 0, id: s.id, i: 0, cash: 0 }]).some((x) => x.id === s.id)).toBe(false);
+    const rich = strong(s.need);
+    expect(ids(storyCandidates(rich, s.from)), s.id).toContain(s.id);
+    expect(ids(storyCandidates(rich, s.from - 1)), s.id).not.toContain(s.id);
+    expect(ids(storyCandidates(rich, s.from, [{ at: 0, id: s.id, i: 0, cash: 0 }]))).not.toContain(s.id);
   }
+});
+
+test("no story of the invented years can reach a career that ends in 2026", () => {
+  const rich = strongLab()();
+  const invented = new Set(ids(era5));
+  expect(era5).toHaveLength(24);
+  expect(era5.filter((s) => s.from !== undefined)).toHaveLength(20);
+  for (const s of era5) if (s.from !== undefined) expect(s.from, s.id).toBeGreaterThanOrEqual(2027);
+  expect(yearAt(lastWeek)).toBe(2026);
+  for (let year = 1900; year <= 2026; year++)
+    expect(ids(storyCandidates(rich, year)).filter((id) => invented.has(id)), String(year)).toEqual([]);
+  // Their follow-ups hang on them alone, never on an older story.
+  for (const s of storyScenes)
+    for (const b of s.choices.flatMap((c) => c.then ?? []))
+      if (b.to && invented.has(b.to)) expect(invented.has(s.id), s.id).toBe(true);
+});
+
+test("every decade after 2030 offers at least three stories and no year is empty", () => {
+  const rich = strongLab()();
+  const open = (year: number) => ids(storyCandidates(rich, year));
+  for (let year = 2027; year < 2100; year++) expect(open(year).length, String(year)).toBeGreaterThan(0);
+  for (let decade = 2030; decade <= 2090; decade += 10) {
+    const found = new Set(Array.from({ length: 10 }, (_, n) => open(decade + n)).flat());
+    expect(found.size, String(decade)).toBeGreaterThanOrEqual(3);
+  }
+});
+
+test("a consequence with a fixed year comes after its story and before the end of 2100", () => {
+  for (const s of era5)
+    for (const { year } of s.choices)
+      if (year !== undefined) {
+        expect(year, s.id).toBeGreaterThan(s.to!);
+        expect(year, s.id).toBeLessThanOrEqual(2100);
+      }
 });
 
 test.each([...LANGUAGES])("all scenes are written in %s", (lang) => {
