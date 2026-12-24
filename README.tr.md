@@ -28,14 +28,14 @@
 
 Kiralık bir odada tek bir araştırmacıyla başlarsın. Bir soru seçer, cihaz alır, hafta hafta ölçüm toplar ve rakiplerinden önce yayımlamaya çalışırsın. Haberler dönemin izin verdiği hızda gelir; Berlin’den gelen bir telgraf, başka birinin senden önce davrandığını bir hafta geç söyleyebilir. Arşivden gerçek bilim insanlarını işe al, binanı kat kat büyüt ve küçük laboratuvarını 2026’ya ulaşan bir enstitüye dönüştür.
 
-Sonrasını merak ediyorsan Gelecek laboratuvarı ayrı bir mod olarak seni bekliyor: 2027–2100 arasında geçen 132 kurgusal senaryo.
+Tarih 2026’da biter, enstitün bitmek zorunda değil. Aynı ekip, aynı para ve aynı binayla 2100’e kadar devam edebilirsin; bu yılların 528 araştırma sorusunu ve 132 araştırmacısını oyun için kurguladık. Ayrı bir mod olan Gelecek laboratuvarı da aynı yıllardan 132 kısa senaryo sunar.
 
 <table>
   <tr>
     <td align="center"><b>22</b><br>bilim dalı</td>
     <td align="center"><b>1.622</b><br>araştırma sorusu</td>
     <td align="center"><b>280+</b><br>işe alınabilir gerçek bilim insanı</td>
-    <td align="center"><b>1900 → 2026</b><br>tek kariyer</td>
+    <td align="center"><b>1900 → 2100</b><br>tek kariyer</td>
   </tr>
 </table>
 

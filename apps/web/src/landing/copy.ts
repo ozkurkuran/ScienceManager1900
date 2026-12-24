@@ -6,15 +6,16 @@
 export type Lang = "tr" | "en";
 type Pair = readonly [tr: string, en: string];
 
-/** The career runs from January 1900 to the last week of 2026; the Future lab is a separate mode. */
+/** History ends with the last week of 2026; from there a career can go on through invented years to 2100. */
 export const FIRST_YEAR = 1900;
 export const LAST_YEAR = 2026;
+export const CAREER_END = 2100;
 
 export const COPY = {
   title: ["ScienceManager1900 · Bilim ve laboratuvar yönetimi oyunu", "ScienceManager1900 · A science and laboratory management game"],
   description: [
-    "1900’de kiralık bir odada başla, araştırma enstitünü 2026’ya taşı. 22 bilim dalı, 1.622 araştırma sorusu, gerçek bilim insanları. Ücretsiz, açık kaynak, tarayıcıda oynanır.",
-    "Start in a rented room in 1900 and lead your research institute to 2026. 22 branches of science, 1,622 research questions, real scientists. Free, open source, plays in the browser.",
+    "1900’de kiralık bir odada başla, araştırma enstitünü 2026’ya, istersen 2100’e taşı. 22 bilim dalı, 1.622 araştırma sorusu, gerçek bilim insanları. Ücretsiz, açık kaynak, tarayıcıda oynanır.",
+    "Start in a rented room in 1900 and lead your research institute to 2026, or on to 2100. 22 branches of science, 1,622 research questions, real scientists. Free, open source, plays in the browser.",
   ],
   skip: ["İçeriğe geç", "Skip to content"],
   navFields: ["Bilim dalları", "Branches of science"],
@@ -29,8 +30,8 @@ export const COPY = {
   heroA: ["1900’de bir oda kirala.", "Rent a room in 1900."],
   heroB: ["Bilimin 127 yılını yaşa.", "Live through 127 years of science."],
   heroText: [
-    "Küçük bir laboratuvarla başla. Soru seç, ölç, kanıt topla ve yayımla. Haberler telgrafla gecikerek gelir, rakipler aynı soruyu senden önce çözebilir. Ekibini kur, binanı büyüt; kiralık odanı 2026’ya ulaşan bir enstitüye dönüştür.",
-    "Start with a small laboratory. Pick a question, measure, gather evidence and publish. News arrives late by telegraph, and a rival may answer the same question first. Build a team, grow your building, and turn a rented room into an institute that reaches 2026.",
+    "Küçük bir laboratuvarla başla. Soru seç, ölç, kanıt topla ve yayımla. Haberler telgrafla gecikerek gelir, rakipler aynı soruyu senden önce çözebilir. Ekibini kur, binanı büyüt; kiralık odanı 2026’ya, oradan 2100’e ulaşan bir enstitüye dönüştür.",
+    "Start with a small laboratory. Pick a question, measure, gather evidence and publish. News arrives late by telegraph, and a rival may answer the same question first. Build a team, grow your building, and turn a rented room into an institute that reaches 2026 and can go on to 2100.",
   ],
   heroNote: [
     "Ücretsiz · tarayıcıda, telefonda ve tablette · çevrimdışı da çalışır · kaydın cihazında kalır",
@@ -124,8 +125,8 @@ export const COPY = {
   erasKicker: ["Aynı oda, 127 yıl ve ötesi", "One room, 127 years and beyond"],
   erasTitle: ["Gaz lambasından lazer tezgahına.", "From gas lamps to laser benches."],
   erasText: [
-    "Laboratuvarın yaşadığın dönemle birlikte değişir: kara tahta beyaz tahtaya, galvanometre osiloskopa, defter ekrana döner. Kariyerin 2026’da tamamlanır; Gelecek laboratuvarı ise 2027–2100 için 132 kurgusal senaryo sunan ayrı bir moddur.",
-    "Your laboratory changes with the times: the blackboard becomes a whiteboard, the galvanometer an oscilloscope, the notebook a screen. Your career ends in 2026; the Future lab is a separate mode with 132 fictional scenarios for 2027–2100.",
+    "Laboratuvarın yaşadığın dönemle birlikte değişir: kara tahta beyaz tahtaya, galvanometre osiloskopa, defter ekrana döner. 2026’da tarih biter; dilersen aynı ekip ve aynı binayla 2100’e kadar, kurguladığımız konular ve kişilerle devam edersin. Gelecek laboratuvarı da aynı yıllar için 132 kısa senaryo sunar.",
+    "Your laboratory changes with the times: the blackboard becomes a whiteboard, the galvanometer an oscilloscope, the notebook a screen. History ends in 2026; if you wish, the same team and building carry on to 2100 with topics and people we invented. The Future lab also offers 132 short scenarios for those years.",
   ],
   eraAlt: [
     ["1900 laboratuvarı: gaz lambaları, kara tahta, ahşap tezgahlar", "The 1900 laboratory: gas lamps, a blackboard, wooden benches"],
@@ -133,7 +134,7 @@ export const COPY = {
     ["2020 laboratuvarı: beyaz tahta, ekranlar, lazer tezgahı", "The 2020 laboratory: a whiteboard, screens, a laser bench"],
     ["Gelecek laboratuvarı, 2041: gece, ışıklı zemin ve ileri cihazlar", "The Future lab in 2041: night, a lit floor and advanced instruments"],
   ] as readonly Pair[],
-  futureLab: ["Gelecek laboratuvarı", "Future lab"],
+  fiction: ["Kurgu", "Fiction"],
   erasPick: ["Dönem seç", "Choose an era"],
 
   open1: ["Her yerde oyna", "Play anywhere"],
@@ -153,7 +154,7 @@ export const COPY = {
   ],
   github: ["GitHub’da incele", "View on GitHub"],
 
-  endKicker: ["Kariyer 1900–2026 · Gelecek laboratuvarı 2027–2100", "Career 1900–2026 · Future lab 2027–2100"],
+  endKicker: ["Tek kariyer · 1900 → 2100", "One career · 1900 → 2100"],
   endTitle: ["Laboratuvarın seni bekliyor.", "Your laboratory is waiting."],
   endText: ["Bir alan seç, kurumuna ad ver ve ilk haftanı oyna. Hesap gerekmez.", "Choose a field, name your institute and play your first week. No account needed."],
   byline: ["Bir MikroSciX projesi", "A MikroSciX project"],

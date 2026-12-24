@@ -61,7 +61,10 @@ export type BondWriter =
 
 const NO = -99, YES = 99;
 const warm: [number, number] = [1, YES], cold: [number, number] = [NO, 0];
-const END = 2026;
+/** Letters go on to the end of a career that passed 2026. */
+const END = 2100;
+/** People outside the lab who write from the 1980s on; nobody new begins writing after 2040. */
+const LAST_CONTACT = 2040;
 
 export const bondLetters: BondLetterSpec[] = [
   // The founder's old teacher, 1900 to about 1912.
@@ -189,14 +192,14 @@ export const bondLetters: BondLetterSpec[] = [
   { id: "fSnow", by: "keeper", m: "letter", y: [1948, 1990], intro: true },
   { id: "fCoffee", by: "keeper", m: "letter", y: [1949, 1994], after: ["fSnow", 60], o: [{ c: 300, w: 2 }, { w: 1 }] },
   { id: "fLast", by: "keeper", m: "letter", y: [1958, 2004], after: ["fCoffee", 250] },
-  { id: "vNotes", by: "analyst", m: "mail", y: [2003, END], intro: true, need: "paper" },
+  { id: "vNotes", by: "analyst", m: "mail", y: [2003, LAST_CONTACT], intro: true, need: "paper" },
   { id: "vRaw", by: "analyst", m: "mail", y: [2006, END], after: ["vNotes", 70], o: [{ w: 1, rep: 1 }, { c: 400, w: 2, rep: 1 }] },
-  { id: "uAsk", by: "museum", m: "letter", y: [1986, END], intro: true, o: [{ w: 1, rep: 1 }, { w: 1, m: 2 }] },
+  { id: "uAsk", by: "museum", m: "letter", y: [1986, LAST_CONTACT], intro: true, o: [{ w: 1, rep: 1 }, { w: 1, m: 2 }] },
   { id: "uShow", by: "museum", m: "mail", y: [1994, END], after: ["uAsk", 60] },
-  { id: "wPage", by: "editor", m: "mail", y: [2006, END], intro: true },
+  { id: "wPage", by: "editor", m: "mail", y: [2006, LAST_CONTACT], intro: true },
   { id: "wDoor", by: "editor", m: "mail", y: [2008, END], after: ["wPage", 150] },
-  { id: "kScarf", by: "knitter", m: "letter", y: [2009, END], intro: true, need: "paper" },
-  { id: "gJam", by: "grandchild", m: "mail", y: [1997, END], intro: true },
+  { id: "kScarf", by: "knitter", m: "letter", y: [2009, LAST_CONTACT], intro: true, need: "paper" },
+  { id: "gJam", by: "grandchild", m: "mail", y: [1997, LAST_CONTACT], intro: true },
   { id: "vPlants", by: "caretaker", m: "mail", y: [2020, 2021], intro: true },
   { id: "vModel", by: "analyst", m: "mail", y: [2023, END], after: ["vNotes", 60] },
 ];

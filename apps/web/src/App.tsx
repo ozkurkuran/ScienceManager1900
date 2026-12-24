@@ -24,6 +24,7 @@ import { useSettings, useMedia, MOBILE_QUERY, type Settings } from "./settings";
 import { Link, match, navigate, useTutorial, useRoute } from "./router";
 import { GameProvider, useGame, useView } from "./game/client";
 import { pendingDecisions } from "./game/selectors";
+import { waitingDecisions } from "./game/waiting";
 import { SystemStatusBanner } from "./components/Shell";
 import { burn } from "../../../packages/engine";
 import { WeekReport } from "./components/WeekReport";
@@ -234,12 +235,19 @@ function Layout({ settings, update }: { settings: Settings; update: Update }) {
   const [queue, setQueue] = useState<number | null>(null);
   const openQueue = (index = 0) => {
     g.setSpeed(0);
+    // Letters, stories and ready papers are settled on their own page, not in the queue.
+    if (!decisions.length && waiting.length)
+      return navigate((waiting.find((w) => w.path !== route) ?? waiting[0]).path);
     setQueue(index);
   };
   const stages = useStages();
   const count = useMenuCount(g.view, route, g.acts, stages.shows, stages.stage);
   const decisions = useMemo(
     () => (g.view ? pendingDecisions(g.view, g.acts) : []),
+    [g.view, g.acts],
+  );
+  const waiting = useMemo(
+    () => (g.view ? waitingDecisions(g.view, g.acts) : []),
     [g.view, g.acts],
   );
   const closeQueue = useCallback(() => setQueue(null), []);
@@ -320,7 +328,7 @@ function Layout({ settings, update }: { settings: Settings; update: Update }) {
       {graphic ? (
         <GraphicHeader
           open={() => openQueue()}
-          total={decisions.length}
+          total={waiting.length}
           lang={changeLang}
         />
       ) : !setup && (
@@ -329,7 +337,7 @@ function Layout({ settings, update }: { settings: Settings; update: Update }) {
           landscape={landscape}
           lang={changeLang}
           waiting={count()}
-          decisions={decisions.length}
+          decisions={waiting.length}
           open={() => openQueue()}
           menu={() => setNavOpen(!navOpen)}
         />
@@ -390,7 +398,7 @@ function Layout({ settings, update }: { settings: Settings; update: Update }) {
         </main>
       </div>
       {graphic ? (
-        <DeskBar count={count} decisions={decisions.length} openDecisions={() => openQueue()} lang={changeLang} />
+        <DeskBar count={count} decisions={waiting.length} openDecisions={() => openQueue()} lang={changeLang} />
       ) : (
         !setup && isMobile && <MobileTabBar route={route} count={count} />
       )}

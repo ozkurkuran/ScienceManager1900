@@ -28,14 +28,14 @@
 
 Start with one researcher in a rented room. Pick a question, buy instruments, take readings week by week and publish before your rivals do. News reaches you as slowly as the era allows, so a telegram from Berlin may tell you a week too late that someone else got there first. Hire real scientists from the archive, grow the building floor by floor, and turn a small laboratory into an institute that reaches 2026.
 
-Curious about what comes next? The Future lab is a separate mode with 132 fictional scenarios set between 2027 and 2100.
+History ends in 2026, but your institute need not. The same team, money and building can carry on to 2100 with 528 research questions and 132 researchers invented for the game. The Future lab, a separate mode, offers 132 short scenarios set in the same years.
 
 <table>
   <tr>
     <td align="center"><b>22</b><br>branches of science</td>
     <td align="center"><b>1,622</b><br>research questions</td>
     <td align="center"><b>280+</b><br>real scientists to hire</td>
-    <td align="center"><b>1900 → 2026</b><br>one career</td>
+    <td align="center"><b>1900 → 2100</b><br>one career</td>
   </tr>
 </table>
 

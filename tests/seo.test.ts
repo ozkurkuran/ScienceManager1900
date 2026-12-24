@@ -3,8 +3,9 @@ import { readFileSync, statSync } from "node:fs";
 import { disciplines, fields, names, pilot } from "../packages/content";
 import dossiers from "../packages/content/dossiers.json";
 import { historicalProfiles } from "../packages/engine";
-import { lastWeek, yearAt } from "../packages/engine/career";
-import { COPY, FIRST_YEAR, LAST_YEAR } from "../apps/web/src/landing/copy";
+import { futurePeople, futureStart, futureTopics } from "../packages/content/future";
+import { futureWeek, lastWeek, yearAt } from "../packages/engine/career";
+import { CAREER_END, COPY, FIRST_YEAR, LAST_YEAR } from "../apps/web/src/landing/copy";
 
 const read = (file: string) => readFileSync(file, "utf8");
 const site = "https://game.mikroscix.com/";
@@ -58,17 +59,18 @@ describe("public claims match the game", () => {
   const readme = { en: read("README.md"), tr: read("README.tr.md") };
 
   it("gives the career's real years", () => {
-    expect([FIRST_YEAR, LAST_YEAR]).toEqual([yearAt(0), yearAt(lastWeek)]);
+    expect([FIRST_YEAR, LAST_YEAR, CAREER_END]).toEqual([yearAt(0), yearAt(lastWeek), yearAt(futureWeek)]);
     const years = String(LAST_YEAR - FIRST_YEAR + 1);
     for (const text of [...COPY.heroB, readme.en, readme.tr, html]) expect(text).toContain(years);
     for (const text of [readme.en, readme.tr]) {
-      expect(text).toContain("1900 → 2026");
-      expect(text).not.toContain("1900 → 2100");
+      expect(text).toContain("1900 → 2100");
+      expect(text).toContain(String(futureTopics.length));
+      expect(text).toContain(String(futurePeople.length));
     }
   });
 
   it("gives real counts of fields, questions, scientists and scenarios", () => {
-    const questions = { tr: pilot.length.toLocaleString("tr-TR"), en: pilot.length.toLocaleString("en-US") };
+    const questions = { tr: futureStart.toLocaleString("tr-TR"), en: futureStart.toLocaleString("en-US") };
     expect(COPY.fieldsKicker[0]).toBe(`${disciplines.length} bilim dalı · ${questions.tr} araştırma sorusu`);
     expect(COPY.fieldsKicker[1]).toBe(`${disciplines.length} branches of science · ${questions.en} research questions`);
     expect(COPY.description[0]).toContain(questions.tr);

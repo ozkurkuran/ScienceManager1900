@@ -72,6 +72,7 @@ import { NewResearchDesk } from "../ui/grafik/NewResearchDesk";
 import { StartedTopicGuide } from "../components/StartedTopic";
 import { topicGroups } from "../game/nextTopics";
 import { FictionMark } from "../features/chapters/FictionMark";
+import { isInvented } from "../features/chapters/future";
 
 const code = (q: number) => "R-" + String(q + 1).padStart(2, "0");
 
@@ -270,7 +271,7 @@ export function Proposals() {
                 key={q}
                 list={list}
                 name={labels.topic(q)}
-                meta={`${unlockYear(q, v.science)} · ${labels.method(q, v.lab.drafts?.[q]?.m ?? 0)}`}
+                meta={`${unlockYear(q, v.science)} · ${labels.method(q, v.lab.drafts?.[q]?.m ?? 0)}${isInvented(q) ? " · " + pick("Kurgu|Fiction") : ""}`}
                 price={money(setupCost(v, q))}
               >
                 <ProposalCard q={q} />

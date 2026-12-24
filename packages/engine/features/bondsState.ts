@@ -1,7 +1,7 @@
 import type { Lab, Paper, World } from "../../contracts";
 import { member } from "../academy";
 import { yearAt } from "../career";
-import { profileFor } from "../development";
+import { isFuturePerson, profileFor } from "../development";
 import { random } from "../math";
 import { encourage, isTired } from "../operations";
 import { bondNameIndex, bondWomanIndex } from "./bondsNames";
@@ -116,7 +116,7 @@ const MILESTONES = [5, 10, 25];
  * prizes) but never invents words, feelings, grudges, a later life or a death.
  * The head of the lab (slot 0) is the player, so nobody writes in that name.
  */
-export const isInvented = (id: number) => !profileFor(id);
+export const isInvented = (id: number) => !profileFor(id) || isFuturePerson(id);
 export const canWrite = (id: number) => isInvented(id) && id % 7 !== 0;
 
 export const bondState = (l: Lab) => l.features?.bonds;

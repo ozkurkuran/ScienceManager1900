@@ -34,7 +34,7 @@ export function equipmentReserve(l: Lab, year: number) {
   const fleet = l.devices.length - l.management.starter + 1;
   return fleet < 4
     ? 0
-    : fleet * IDLE_DEVICE * 52 * Math.min(10, Math.max(0, 2027 - year));
+    : fleet * IDLE_DEVICE * 52 * Math.min(10, Math.max(0, (year > 2026 ? 2101 : 2027) - year));
 }
 /** Fields closer than this to the lab's own are not worth a delegated hire. */
 export const GROWTH_MIN_AFFINITY = 0.3;

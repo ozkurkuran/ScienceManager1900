@@ -86,19 +86,19 @@ test.describe("landing page at /", () => {
     expect(gameRequests.some((path) => path.startsWith("/assets/App-"))).toBe(true);
   });
 
-  test("the page years follow the career, and the Future lab is labelled apart", async ({ browser }) => {
+  test("the page years follow the career, and invented years are labelled as fiction", async ({ browser }) => {
     const context = await browser.newContext({ locale: "en-US", timezoneId: "Europe/Berlin", reducedMotion: "reduce" });
     const page = await context.newPage();
     await page.goto("/");
     await expect(page.locator(".lp-clock")).toContainText("1900");
-    await page.getByRole("button", { name: "2041 · Future lab" }).click();
-    await expect(page.locator(".lp-era-year")).toHaveText("2041 · Future lab");
+    await page.getByRole("button", { name: "2041 · Fiction" }).click();
+    await expect(page.locator(".lp-era-year")).toHaveText("2041 · Fiction");
     // Lazy images can still lengthen the page, so scroll again until the year settles.
     await expect(async () => {
       await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
-      await expect(page.locator(".lp-clock")).toContainText("2026", { timeout: 500 });
+      await expect(page.locator(".lp-clock")).toContainText("2100", { timeout: 500 });
     }).toPass();
-    await expect(page.locator(".lp-end")).toContainText("Career 1900–2026 · Future lab 2027–2100");
+    await expect(page.locator(".lp-end")).toContainText("One career · 1900 → 2100");
     await context.close();
   });
 
