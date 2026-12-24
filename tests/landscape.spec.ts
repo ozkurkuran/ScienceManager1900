@@ -29,7 +29,7 @@ test("landscape status, grouped menu, split views and rotation", async ({
       if (path === "more") {
         await page.locator(".wide-menu nav button").nth(1).click();
         await expect(page.locator(".wide-menu a")).toHaveCount(3);
-        await expect(page.locator('.wide-menu a[href="#/research/proposals"] .nav-count')).toBeVisible();
+        await expect(page.locator('.wide-menu a[href="#/research/proposals"] .nav-dot')).toBeVisible();
         await page.locator(".wide-menu nav button").last().click();
         await expect(page.locator('.wide-menu a[href="#/changelog"]')).toBeVisible();
       }

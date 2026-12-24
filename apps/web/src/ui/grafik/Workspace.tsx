@@ -6,7 +6,7 @@ import { type ReactNode } from "react";
 import { useI18n } from "../../i18n";
 import { boardFor, boards, DEVICE_SECTIONS, isDeviceSection } from "./routes";
 import { Link } from "../../router";
-import { groups } from "../../components/Navigation";
+import { Badge, groups } from "../../components/Navigation";
 import { menuIcon } from "../../components/menuIcons";
 import { ResearchBoard } from "./ResearchBoard";
 import { useView } from "../../game/client";
@@ -15,7 +15,6 @@ import { useMedia, MOBILE_QUERY } from "../../settings";
 import { yearAt } from "../../../../../packages/engine";
 import { v4BackdropForBoard, v4IsLightBackdrop } from "./v4/assets";
 import type { MenuCount } from "../../game/notifications";
-import { badge } from "./index";
 const all = groups.flatMap(([, links]) => links);
 /** Dock group of each board, for the breadcrumb on the right of the tab row. */
 const GROUP: Partial<Record<string, "lab" | "desk" | "research" | "institute" | "money" | "world" | "career" | "menu">> = {
@@ -56,7 +55,7 @@ export function Workspace({
 }: {
   route: string;
   graphic: boolean;
-  /** Unread updates per page; each sub-tab shows its own counter. */
+  /** Decisions waiting per page; each sub-tab shows its own counter. */
   count?: MenuCount;
   children: ReactNode;
 }) {
@@ -136,16 +135,11 @@ export function Workspace({
         <nav className="g-tabs" aria-label={groupLabel || here}>
           {paths.filter((path) => path === route || (path !== "/finance/budget" && shows(path))).map((path) => {
             const Icon = menuIcon(path);
-            const n = count?.([path]) ?? 0;
             return (
               <Link key={path} to={path} current={path === route || (path === "/research/new" && route.startsWith(path + "/"))}>
                 <Icon size={17} aria-hidden />
                 {tabLabel(path)}
-                {n > 0 && (
-                  <b className="g-tab-count mono" aria-label={t("nav.updates", { n })}>
-                    {badge(n)}
-                  </b>
-                )}
+                {count && <Badge count={count([path])} fresh={count.fresh([path])} />}
               </Link>
             );
           })}

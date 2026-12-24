@@ -2,17 +2,16 @@ import { FeatureHome } from "../features";
 import { LAST_STAGE } from "../game/stageRules";
 import { useStages } from "../game/stages";
 import { FilterIcon, NewsCard, NewsDocument, type NewsFace, type JournalPage } from "../ui/grafik/NewsDocs";
-import { paperBrief } from "./Reports";
 import {useInterface} from "../components/Interface";
 import {CouncilLink} from "./Council";
 import { WatchList, ProgramOffice } from "./Programs";
 import { labName } from "../game/identity";
 import { InstitutionProfile } from "./Profiles";
-import { Bulletin, Report } from "./Reports";
+import { Bulletin, paperBrief, Report } from "./Reports";
 import { disciplines as codes, names as disciplines } from "../../../../packages/content";
 import { useEffect, useState } from "react";
 import { ChevronRight } from "lucide-react";
-import { grid, burn, active, noisy } from "../../../../packages/engine";
+import { grid, burn, active, noisy, yearAt } from "../../../../packages/engine";
 import { useI18n } from "../i18n";
 import type { MessageKey } from "../messages";
 import { Link, navigate } from "../router";
@@ -49,10 +48,10 @@ import {
   ProjectStatus,
   useKindLabel,
   useNames,
+  useNewsName,
 } from "./common";
 import { ProposalCard } from "./Research";
 import { CampaignCard, useArchiveYear } from "./Campaign";
-import { yearAt } from "../../../../packages/engine";
 import { b } from "../../../../packages/content";
 import { startedAt } from "../game/selectors";
 import { inboxCategories, type InboxCategory } from "../game/design";
@@ -536,6 +535,7 @@ export function Inbox({ isMobile }: { isMobile: boolean }) {
   const { t, day, pick } = useI18n();
   const names = useNames();
   const kind = useKindLabel();
+  const rowName = useNewsName();
   const {mode}=useInterface();
   const [filter, setFilter] = useState<Filter>("all");
   const [seen, setSeen] = useState(seenNews);
@@ -744,6 +744,7 @@ export function Inbox({ isMobile }: { isMobile: boolean }) {
                         (n.id === selected ? " on" : "") +
                         (!seen.has(n.id) ? " unread" : "")
                       }
+                      aria-label={rowName(n, !seen.has(n.id))}
                       onClick={() => setSelected(n.id)}
                     >
                       {!graphic && (

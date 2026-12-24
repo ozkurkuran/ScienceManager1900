@@ -8,7 +8,7 @@ export function TextHeader({
   mobile,
   landscape,
   lang,
-  updates,
+  waiting,
   decisions,
   open,
   menu,
@@ -16,7 +16,7 @@ export function TextHeader({
   mobile: boolean;
   landscape: boolean;
   lang: (value: Lang) => void;
-  updates: number;
+  waiting: number;
   decisions: number;
   open: () => void;
   menu: () => void;
@@ -25,7 +25,7 @@ export function TextHeader({
     <MobileHeader landscape={landscape} onLang={lang} />
   ) : (
     <TopBar
-      updates={updates}
+      waiting={waiting}
       decisions={decisions}
       onDecisions={open}
       onToggleNav={menu}
