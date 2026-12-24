@@ -864,7 +864,7 @@ export function NewCareer({
                 )}
                 <details className="hint">
                   <summary>
-                    {pick("Yakında · 17 dal|Coming soon · 17 fields")}
+                    {pick("Uzman aldıkça açılır · 17 dal|Opens as you hire · 17 fields")}
                   </summary>
                   {pick(
                     "Astronomi, yer bilimleri, elektrik-elektronik, makine, malzeme, bilgisayar bilimleri, yapay zekâ, nanoteknoloji, enerji, biyomedikal, tarım, çevre, sinir bilimleri, farmakoloji, psikoloji, havacılık ve uzay, enstrümantasyon|Astronomy, Earth sciences, electrical engineering, mechanical engineering, materials, computer science, AI, nanotechnology, energy, biomedical engineering, agriculture, environment, neuroscience, pharmacology, psychology, aerospace, instrumentation",
