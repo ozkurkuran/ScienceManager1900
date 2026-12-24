@@ -1,23 +1,32 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useView } from "../../game/client";
 import { paperLevel, projectLevel } from "../../game/selectors";
 import { useI18n } from "../../i18n";
-import { Link } from "../../router";
+import { Link, setRouteParam, useRouteParam } from "../../router";
+import { paperKey } from "../../game/citationIndex";
+import { useShown } from "../../game/useShown";
 import { EvidenceChip } from "../../components/ui";
 import { ResearchTiming } from "../../components/ResearchTiming";
+import { ResearchSummary } from "../../components/ResearchSide";
 import { ProjectStatus, ReadingsChart, useNames } from "../../screens/common";
 import { active } from "../../../../../packages/engine";
 import { Portrait } from "./ResearchBoard";
+import { PaperRecord } from "./literature/PaperRecord";
+import "./literature/literature.css";
+import "./researchWide.css";
 
 const PROPOSALS_SHOWN = 8;
+const ARCHIVE_PAGE = 12;
 /** Archive spines follow the field; the palette repeats for rarer fields. */
 const SPINES = ["#1f4e79", "#2f6b3a", "#8a5a12", "#6a3d8f", "#9b2c2c", "#20666a", "#5b5346"];
 
 /**
  * Research centre as one desk: experiments on the bench, submissions on the
  * referee shelf, proposals pinned to the cork board and the published archive.
+ * On a wide screen the right column holds the open decisions and the proposals
+ * until an archive paper is chosen.
  */
-export function ResearchDesk() {
+export function ResearchDesk({ wide = false }: { wide?: boolean }) {
   const { view: v } = useView();
   const { t, pick, day } = useI18n();
   const names = useNames();
@@ -32,9 +41,48 @@ export function ResearchDesk() {
   const fields = [...new Set(papers.map((p) => names.field(p.q)))];
   const [field, setField] = useState<string | null>(null);
   const shown = field === null ? papers : papers.filter((p) => names.field(p.q) === field);
+  const [count, more] = useShown("archive", ARCHIVE_PAGE);
+  const requested = useRouteParam("paper");
+  const chosen = wide && requested ? papers.find((p) => paperKey(p) === requested) : undefined;
+  const [closed, setClosed] = useState<string | null>(null);
+  useEffect(() => {
+    // Closing the record hands the focus back to its archive card.
+    if (closed && !requested)
+      document
+        .querySelector<HTMLElement>(`[data-paper="${closed}"]`)
+        ?.focus({ preventScroll: true });
+  }, [closed, requested]);
+  const close = () => {
+    setClosed(requested);
+    setRouteParam("paper", null);
+  };
   const spine = (f: string) => SPINES[Math.max(0, fields.indexOf(f)) % SPINES.length];
+  // Until there is an archive, the proposals keep their place under the bench.
+  const corkAside = wide && papers.length > 0;
+  const cork = (
+    <section className="g-cork" aria-labelledby="g-cork-title">
+      <h2 id="g-cork-title" className="g-plate">
+        {t("nav.proposals")} · {proposals.length}
+        <Link to="/research/proposals">{pick("Tümünü aç|Open all")}</Link>
+      </h2>
+      {proposals.length ? (
+        <ul>
+          {proposals.slice(0, PROPOSALS_SHOWN).map((q, k) => (
+            <li key={q} style={{ rotate: (k % 3) - 1 + "deg" }}>
+              <Link to={"/research/new/" + q}>
+                <strong>{names.topic(q)}</strong>
+                <small>{names.field(q)}</small>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="g-empty">{t("proposal.emptyTitle")}</p>
+      )}
+    </section>
+  );
   return (
-    <div className="g-lab-desk">
+    <div className={wide ? "g-lab-desk g-lab-wide" : "g-lab-desk"}>
       <section className="g-bench" aria-labelledby="g-bench-title">
         <h2 id="g-bench-title" className="g-plate">
           {pick("Deney masası · aktif|Lab bench · active")}
@@ -114,26 +162,7 @@ export function ResearchDesk() {
         )}
       </section>
 
-      <section className="g-cork" aria-labelledby="g-cork-title">
-        <h2 id="g-cork-title" className="g-plate">
-          {t("nav.proposals")} · {proposals.length}
-          <Link to="/research/proposals">{pick("Tümünü aç|Open all")}</Link>
-        </h2>
-        {proposals.length ? (
-          <ul>
-            {proposals.slice(0, PROPOSALS_SHOWN).map((q, k) => (
-              <li key={q} style={{ rotate: (k % 3) - 1 + "deg" }}>
-                <Link to={"/research/new/" + q}>
-                  <strong>{names.topic(q)}</strong>
-                  <small>{names.field(q)}</small>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="g-empty">{t("proposal.emptyTitle")}</p>
-        )}
-      </section>
+      {!corkAside && cork}
 
       <section className="g-archive" aria-labelledby="g-archive-title">
         <h2 id="g-archive-title" className="g-plate">
@@ -154,9 +183,24 @@ export function ResearchDesk() {
         )}
         {shown.length ? (
           <ul className="g-archive-list">
-            {shown.map((p) => (
-              <li key={p.a + "-" + p.q} style={{ borderLeftColor: spine(names.field(p.q)) }}>
-                <strong>{names.topic(p.q)}</strong>
+            {shown.slice(0, count).map((p) => (
+              <li
+                key={p.a + "-" + p.q}
+                style={{ borderLeftColor: spine(names.field(p.q)) }}
+                data-chosen={chosen === p || undefined}
+              >
+                {wide ? (
+                  <button
+                    type="button"
+                    data-paper={paperKey(p)}
+                    aria-pressed={chosen === p}
+                    onClick={() => setRouteParam("paper", paperKey(p))}
+                  >
+                    {names.topic(p.q)}
+                  </button>
+                ) : (
+                  <strong>{names.topic(p.q)}</strong>
+                )}
                 <span>
                   {names.lab(p.a)} · {names.journal(p.j)} · {day(p.t)}
                 </span>
@@ -167,12 +211,29 @@ export function ResearchDesk() {
         ) : (
           <p className="g-empty">{t("pub.none")}</p>
         )}
+        {count < shown.length && (
+          <button type="button" className="g-archive-more" onClick={more}>
+            {pick("Daha fazla yayın|More papers")} · {shown.length - count}
+          </button>
+        )}
         {shown.length > 0 && (
           <p className="g-archive-count">
             {shown.length} / {papers.length}
           </p>
         )}
       </section>
+
+      {wide && (
+        <aside className="g-lab-side" key={chosen ? paperKey(chosen) : "summary"}>
+          {chosen ? (
+            <div className="g-lit">
+              <PaperRecord paper={chosen} onBack={close} />
+            </div>
+          ) : (
+            <ResearchSummary proposals={corkAside && cork} />
+          )}
+        </aside>
+      )}
     </div>
   );
 }

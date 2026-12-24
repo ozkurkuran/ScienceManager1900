@@ -219,6 +219,23 @@ function ReadinessTable({ projects }: { projects: Project[] }) {
   );
 }
 
+/** The three covers on their own, for the topic board while no paper is known. */
+export function JournalCovers() {
+  const { view: v } = useView();
+  const { pick } = useI18n();
+  const project = v.lab.projects.find((p) => active(p));
+  return (
+    <section className="g-lit-covers" aria-labelledby="g-lit-covers">
+      <div className="g-lit-colhead g-lit-dark">
+        <h2 id="g-lit-covers">{pick("Dergi rehberi|Journal guide")}</h2>
+      </div>
+      {b.review.map((_, j) => (
+        <JournalCover key={j} j={j} project={project} showReady />
+      ))}
+    </section>
+  );
+}
+
 /** 7.2 Dergi rehberi: three covers and readiness per active project. */
 export function JournalGuide({ small }: { small: boolean }) {
   const { view: v } = useView();

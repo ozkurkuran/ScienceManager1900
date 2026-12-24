@@ -1,5 +1,4 @@
 import { ResearchRequirements } from "../components/ResearchRequirements";
-import { NextResearchLink } from "../components/Guide";
 import {ProjectCouncil,Dossier} from "./Council";
 import { FollowButton, ProjectProgram } from "./Programs";
 import { LeadButtons, PauseAction, PausedActions, RetoolPicker, ShelveActions } from "../components/Operations";
@@ -12,7 +11,6 @@ import { CompactRow, useListLayout } from "../components/CompactRow";
 import { questionText, Report } from "./Reports";
 import { useEffect, useState, type ReactNode } from "react";
 import { ProjectWorkspace } from "../ui/grafik/ProjectWorkspace";
-import { ResearchDesk } from "../ui/grafik/ResearchDesk";
 import { useInterface } from "../components/Interface";
 import { ResearchTiming } from "../components/ResearchTiming";
 import {
@@ -263,167 +261,6 @@ export function Proposals() {
             {t("proposal.empty")}
           </EmptyState>
         </Card>
-      )}
-    </>
-  );
-}
-
-function stage(p: Project) {
-  if (active(p)) return "active";
-  if (p.status === "published") return "closed";
-  return "review";
-}
-
-export function ResearchCenter() {
-  const list = useListLayout();
-  const { mode } = useInterface();
-  const { view: v } = useView();
-  const { t } = useI18n();
-  const names = useNames();
-  const columns = [
-    ["active", t("research.col.active")],
-    ["review", t("research.col.review")],
-    ["closed", t("research.col.closed")],
-  ] as const;
-  const proposals = v.available.filter(
-    (q) => !v.lab.projects.some((p) => p.q === q),
-  ).length;
-  if (mode === "graphic")
-    return (
-      <>
-        {v.science && <FieldArchive />}
-        {!v.lab.projects.length && <NextResearchLink className="btn lesson-topic" />}
-        <ResearchDesk />
-      </>
-    );
-  return (
-    <>
-      <PageHeader
-        label={t("nav.research")}
-        title={t("nav.researchCenter")}
-        purpose={t("research.centerPurpose")}
-        actions={
-          <>
-            {!v.lab.projects.length && <NextResearchLink className="btn lesson-topic" />}
-            <Link className="btn" to="/research/proposals">
-              {t("nav.proposals")} · {proposals}
-            </Link>
-            <Link className="btn btn-primary" to="/research/new">
-              {t("nav.newResearch")}
-            </Link>
-          </>
-        }
-      />
-      {v.science && <FieldArchive />}
-      {list && v.lab.projects.length ? (
-        <div className="record-list">
-          {v.lab.projects.map((p) => (
-            <Link className="record-row" key={p.q} to={"/research/" + p.q}>
-              <span>
-                <strong>{names.topic(p.q)}</strong>
-                <small>
-                  {names.person(p.team[0], p.authors?.[0])} ·{" "}
-                  {t("research.data")} {p.data.length}
-                </small>
-                {active(p) && <ResearchTiming q={p.q} m={p.m} d={p.d} project={p} compact />}
-              </span>
-              <ProjectStatus p={p} />
-            </Link>
-          ))}
-        </div>
-      ) : (
-        <>
-          <Card title={t("research.board")}>
-            <div className="board">
-              {columns.map(([key, title]) => {
-                const items = v.lab.projects.filter((p) => stage(p) === key);
-                return (
-                  <div key={key} className="board-col">
-                    <p className="label">
-                      {title} · {items.length}
-                    </p>
-                    {items.length ? (
-                      items.map((p) => (
-                        <Link
-                          key={p.q}
-                          to={"/research/" + p.q}
-                          className="board-card"
-                        >
-                          <span className="board-title">
-                            {names.topic(p.q)}
-                          </span>
-                          <span className="muted">
-                            {names.field(p.q)} ·{" "}
-                            {names.person(p.team[0], p.authors?.[0])}
-                          </span>
-                          <EvidenceChip level={projectLevel(v, p)} />
-                          {active(p) && <ResearchTiming q={p.q} m={p.m} d={p.d} project={p} compact />}
-                        </Link>
-                      ))
-                    ) : (
-                      <p className="muted">{t("common.noneYet")}</p>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </Card>
-          <Card title={t("research.all")}>
-            {v.lab.projects.length ? (
-              <div className="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">{t("research.project")}</th>
-                      <th scope="col">{t("research.field")}</th>
-                      <th scope="col">{t("research.lead")}</th>
-                      <th scope="col">{t("research.status")}</th>
-                      <th scope="col">{t("evidence.title")}</th>
-                      <th scope="col" className="num">
-                        {t("research.data")}
-                      </th>
-                      <th scope="col" className="num">
-                        {t("research.elapsed")}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {v.lab.projects.map((p) => {
-                      const s = startedAt(v, p.q);
-                      return (
-                        <tr key={p.q}>
-                          <th scope="row">
-                            <Link to={"/research/" + p.q}>
-                              {names.topic(p.q)}
-                            </Link>
-                          </th>
-                          <td>{names.field(p.q)}</td>
-                          <td>{names.person(p.team[0], p.authors?.[0])}</td>
-                          <td>
-                            <ProjectStatus p={p} />
-                          </td>
-                          <td>
-                            <EvidenceChip level={projectLevel(v, p)} />
-                          </td>
-                          <td className="num mono">{p.data.length}</td>
-                          <td className="num mono">
-                            {s === null
-                              ? "—"
-                              : t("common.weeksShort", { n: v.t - s })}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            ) : (
-              <EmptyState title={t("research.emptyTitle")}>
-                <Link to="/research/proposals">{t("nav.proposals")} →</Link>
-              </EmptyState>
-            )}
-          </Card>
-        </>
       )}
     </>
   );
