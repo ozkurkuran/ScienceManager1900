@@ -14,7 +14,9 @@ for (const width of [375, 1360])
     await page.locator(".coach-toggle").click();
     await page.locator(".goal-summary a").first().click();
     await expect(page.locator(".chapter")).toHaveCount(8);
-    await expect(page.locator(".era-row")).toHaveCount(10);
+    // The running chapter replaced the calendar of period tasks.
+    await expect(page.locator(".ch-current")).toBeVisible();
+    await expect(page.locator(".era-row")).toHaveCount(0);
     const chapter = (id: string) => page.locator('[data-goal="' + id + '"]');
     await chapter("grant").locator("summary").click();
     await chapter("grant").getByRole("link").click();

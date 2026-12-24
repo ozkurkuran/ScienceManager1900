@@ -1,0 +1,258 @@
+/* Creditors' meeting, budget desk and finale: ledger paper, brass seals, ink stamps. */
+.rescue-modal {
+  width: min(560px, 94vw);
+  max-height: 92dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--text);
+  overscroll-behavior: contain;
+}
+.rescue-modal.rescue-wide {
+  width: min(1040px, 94vw);
+}
+.rescue-modal::backdrop {
+  background: rgb(10 16 27 / 0.7);
+}
+.rescue-modal > header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px 10px 20px;
+  border-bottom: 3px double var(--brass);
+  background: var(--dark-nav);
+  color: var(--paper);
+}
+.rescue-modal h2 {
+  margin: 0;
+  color: inherit;
+  font-size: 22px;
+}
+.rescue-modal h3 {
+  margin: 0;
+  font-size: 19px;
+}
+.rescue-modal p,
+.rescue-modal dl,
+.rescue-modal ul {
+  margin: 0;
+}
+.rescue-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px 20px 20px;
+}
+.rescue-sheet .btn {
+  min-height: var(--touch);
+  white-space: normal;
+}
+.rescue-lead {
+  max-width: 68ch;
+  font: 18px/1.5 var(--font-serif);
+}
+.rescue-note {
+  padding: 10px 14px;
+  border-left: 3px solid var(--rust);
+  background: var(--warning-tint);
+}
+.rescue-stakes {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.rescue-stakes.is-last strong {
+  color: var(--danger);
+}
+.rescue-seals {
+  display: inline-flex;
+  gap: 6px;
+}
+.rescue-seals i {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--rust);
+  border-radius: 50%;
+}
+.rescue-seals .used {
+  background: radial-gradient(circle at 35% 30%, #d98360, var(--rust) 60%);
+}
+.rescue-paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 14px;
+}
+.rescue-path {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--border-strong);
+  border-top: 5px solid var(--brass);
+  background: var(--card);
+}
+.rescue-path:focus-within {
+  border-top-color: var(--primary);
+}
+.rescue-path .btn {
+  margin-top: auto;
+}
+.rescue-motto {
+  color: var(--muted);
+  font: italic 16px/1.4 var(--font-serif);
+}
+.rescue-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--divider);
+}
+.rescue-line dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.rescue-line.tone-danger dd,
+.rescue-team .tone-danger {
+  color: var(--danger);
+}
+.rescue-line.tone-success dd,
+.rescue-team .tone-success {
+  color: var(--success);
+}
+.rescue-keep {
+  display: grid;
+  gap: 4px;
+}
+.rescue-keep select {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--touch);
+}
+.rescue-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.rescue-foot small {
+  flex: 1 1 280px;
+}
+.rescue-team {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+.rescue-team li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.rescue-team span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.rescue-finale .rescue-sheet {
+  position: relative;
+}
+.rescue-stamp {
+  justify-self: end;
+  padding: 4px 14px;
+  border: 4px double var(--rust);
+  color: var(--rust);
+  font: 700 24px var(--font-serif);
+  letter-spacing: 0.14em;
+  transform: rotate(-7deg);
+  animation: rescue-stamp 380ms cubic-bezier(0.2, 1.4, 0.4, 1) 250ms backwards;
+}
+@keyframes rescue-stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-16deg) scale(2.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rescue-stamp {
+    animation: none;
+  }
+}
+
+/* Home card: one brass-edged slip. */
+.card.rescue-card {
+  gap: 8px;
+  border-left: 5px solid var(--brass);
+  background: var(--card);
+}
+.card.rescue-card.is-urgent {
+  border-left-color: var(--rust);
+}
+.card.rescue-card.is-growth,
+.graphic .card.rescue-card.is-growth {
+  border-left-color: var(--success);
+}
+/* The graphic home strips card borders; this slip keeps its edge. */
+.graphic .card.rescue-card {
+  padding-left: 14px;
+  border-left: 5px solid var(--brass);
+}
+.graphic .card.rescue-card.is-urgent {
+  border-left-color: var(--rust);
+}
+.rescue-card p {
+  margin: 0;
+}
+.rescue-card .btn {
+  align-self: start;
+}
+.rescue-card progress {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--success);
+}
+.rescue-journal ul {
+  margin: 0;
+  padding-left: 18px;
+}
+@media (max-width: 480px) {
+  .rescue-sheet {
+    padding: 14px 12px 16px;
+  }
+  .rescue-lead {
+    font-size: 17px;
+  }
+  .rescue-foot .btn {
+    flex: 1 1 100%;
+  }
+}
+/* Narrow graphic bars hide the shortcut, but creditors must stay in reach on every page. */
+@media (max-width: 819px) {
+  .graphic .g-top .g-clock .g-next[data-next-step="rescue"] {
+    position: absolute;
+    inset: calc(100% + 6px) 10px auto;
+    display: flex;
+    max-width: none;
+    justify-content: center;
+  }
+  .graphic .g-top .g-clock .g-next[data-next-step="rescue"] span {
+    display: inline;
+  }
+  .graphic .g-top:has(.g-next[data-next-step="rescue"]) {
+    margin-bottom: 52px;
+  }
+}

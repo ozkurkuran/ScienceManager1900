@@ -105,7 +105,7 @@ for (const width of [375, 1360])
       }
       await expect(delegate).toBeEnabled({ timeout: 20000 });
       await go("labs");
-      await expect(page.getByText(/\/ 25/).first()).toBeVisible();
+      await expect(page.getByText(/\/ 49/).first()).toBeVisible();
       await go("honors");
       await expect(page.locator(".timeline li").first()).toBeVisible();
       await go("literature");

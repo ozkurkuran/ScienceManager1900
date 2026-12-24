@@ -11,6 +11,9 @@ import { LabPlan3D } from "../ui/grafik/v4/LabPlan3D";
 import { v4EraForYear } from "../ui/grafik/v4/assets";
 import { feet } from "../ui/grafik/walkers";
 import { drawDevices, drawRoom, labGeometry } from "./pixel";
+import { roomLook } from "./roomLook";
+import { furnishFlat, lookPaint } from "./roomPeriod";
+import { useRoom } from "../features/chapters/room";
 import {
   emission,
   effectsAt,
@@ -18,6 +21,9 @@ import {
   member,
 } from "../../../../packages/engine";
 
+/** Wall heights of the two flat rooms, in art pixels. */
+const SHELL_WALL = 64;
+const ROOM_WALL = 42;
 const HW = 16;
 const HH = 8;
 const PIN_RADIUS = 11; // CSS px
@@ -88,7 +94,9 @@ function Scene({
   const { t } = useI18n();
   const GRID = gridOf(lab);
   const LAB = graphic ? geometry(GRID) : labGeometry(GRID);
-  const style = roomStyle(graphic?.year ?? 1900);
+  const room = useRoom(graphic?.year);
+  const look = roomLook(room.year);
+  const style = roomStyle(room.year);
   const small = useMedia("(max-width: 760px)");
   const reduced = useMedia("(prefers-reduced-motion: reduce)");
   const { preferences } = useI18n();
@@ -259,7 +267,9 @@ function Scene({
         <LabPlan3D
           model={{
             n: GRID,
-            era: v4EraForYear(graphic.year),
+            era: v4EraForYear(room.year),
+            look: room.year < 2030 ? look : undefined,
+            trophies: room.trophies,
             devices: lab.devices.map((z, i) => ({
               model: z.model,
               x: z.x,
@@ -288,11 +298,13 @@ function Scene({
         width={LAB.w}
         height={LAB.h}
         staticKey={
-          graphic ? "studio-" + style.era + "-" + GRID : "lab-room-" + GRID
+          (graphic ? "studio-" : "lab-room-") + style.era + "-" + look.year + "-" + GRID + "-" + room.trophies.join()
         }
-        staticLayer={(px) =>
-          graphic ? shell(style.paint(px), LAB, style.era) : drawRoom(px, LAB)
-        }
+        staticLayer={(px) => {
+          if (graphic) shell(style.paint(px), LAB, style.era);
+          else drawRoom(lookPaint(px, look), LAB);
+          furnishFlat(px, LAB, look, room.trophies, graphic ? SHELL_WALL : ROOM_WALL);
+        }}
         draw={(px) =>
           graphic
             ? occupants(

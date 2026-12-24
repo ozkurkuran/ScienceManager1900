@@ -14,6 +14,7 @@ import {
 import type { Lab, Paper, Command } from "../contracts";
 import { deviceGroup } from "./resale";
 import { staffAvailable } from "./floor";
+import { isCredit } from "./features/shared";
 import { member, fieldOf, nextMeeting } from "./academy";
 import { fieldBonus, nearbyBonus } from "./development";
 import { responseToPlayer, projectValue } from "./management";
@@ -40,8 +41,15 @@ export type PlanContext = {
 
 const weekMs = 604800000;
 const start = Date.UTC(1900, 0, 1);
-export const yearAt = (t: number) =>
-  new Date(start + t * weekMs).getUTCFullYear();
+const yearCache = new Map<number, number>();
+/** Called many times a week for every lab, so each week's year is kept. */
+export const yearAt = (t: number) => {
+  const known = yearCache.get(t);
+  if (known !== undefined) return known;
+  const year = new Date(start + t * weekMs).getUTCFullYear();
+  yearCache.set(t, year);
+  return year;
+};
 export const yearEnd = (year: number) =>
   Math.ceil((Date.UTC(year + 1, 0, 1) - start) / weekMs) - 1;
 export const lastWeek = yearEnd(2026);
@@ -165,7 +173,7 @@ export function runwayWeeks(l: Lab, t: number) {
   for (let i = l.ledger.length - 1; i >= 0; i--) {
     const [week, kind, amount] = l.ledger[i];
     if (week <= t - 52) break;
-    if (kind !== "hire") flow += amount;
+    if (kind !== "hire" && !isCredit(kind)) flow += amount;
   }
   const net = flow / 52;
   return net >= 0 ? Infinity : l.cash / -net;
@@ -359,6 +367,13 @@ export function careerDecision(
   const values = l.management && !l.id
     ? options.map(c=>projectValue(c.q!,topicSetup(true,c.q!,isDated(l),year, l))) : [];
   const best = Math.max(0,...values);
+  // Counting a lab's papers once per field, not once per candidate topic.
+  const counted = new Map<string, number>();
+  const experienceIn = (field: string) => {
+    const n = counted.get(field) ?? expertise(l, field);
+    counted.set(field, n);
+    return n;
+  };
   const weights = options.map((c,index) => {
     const q = c.q!,
       field = discipline(q);
@@ -402,7 +417,7 @@ export function careerDecision(
         recent -
         groundless +
         pilot[q].interest * 0.3 +
-        expertise(l, field) * 0.009) /
+        experienceIn(field) * 0.009) /
         b.temperature,
     );
   });

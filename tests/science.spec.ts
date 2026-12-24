@@ -123,20 +123,18 @@ test("the next-step button leads to new research, then advances time in one clic
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.setViewportSize({ width: 1440, height: 900 });
-  await newCareer(page, "Matematik");
   for (const mode of ["Metin", "Grafik"] as const) {
+    await newCareer(page, "Matematik");
     const route = page.url();
     await chooseInterface(page, mode);
     await page.goto(route);
     const date = page.locator(mode === "Metin" ? ".clock-date" : ".g-date").first();
     const next = page.locator("[data-next-step]").first();
-    if (mode === "Metin") {
-      await expect(next).toHaveAttribute("data-next-step", "start");
-      await next.click();
-      await expect(page).toHaveURL(/#\/research\/new\/\d+$/);
-      await page.getByRole("button", { name: "Projeyi başlat" }).click();
-      await expect(page).toHaveURL(/#\/research\/\d+/);
-    }
+    await expect(next).toHaveAttribute("data-next-step", "start");
+    await next.click();
+    await expect(page).toHaveURL(/#\/research\/new\/\d+$/);
+    await page.getByRole("button", { name: "Projeyi başlat" }).click();
+    await expect(page).toHaveURL(/#\/research\/\d+/);
     await expect(next).toHaveAttribute("data-next-step", /ready|reading|event/);
     const before = await date.textContent();
     await next.click();

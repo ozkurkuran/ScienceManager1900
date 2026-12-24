@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FeatureHome } from "../../features";
 import { ProposalCard } from "../../screens/Research";
 import { Guide, JournalButton } from "../../components/Guide";
 import { useInterface } from "../../components/Interface";
@@ -103,6 +104,7 @@ export function Main({
         </footer>
       </section>
       <div className="scene-journal">
+        <FeatureHome />
         {current !== null && (
           <Card
             key={current}

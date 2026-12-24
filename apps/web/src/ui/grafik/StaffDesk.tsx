@@ -11,6 +11,7 @@ import { SPECIALTY_RULES } from "../../components/Development";
 import { StaffTable } from "../../screens/Institute";
 import { StaffState } from "../../components/Operations";
 import { PersonProfile } from "../../screens/Profiles";
+import { BondStrip } from "../../features/bonds/People";
 import { useNames } from "../../screens/common";
 import {
   active,
@@ -597,6 +598,7 @@ function Dossier({ i }: { i: number }) {
           <b className="mono">{money(surcharge)}</b> {pick("gider yazar.|on top of the salary.")}
         </p>
       )}
+      <BondStrip slot={i} />
       <StaffState i={i} />
       {l.institute && <StaffTasks slot={i} />}
       {dismiss && (

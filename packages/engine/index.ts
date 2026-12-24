@@ -52,6 +52,8 @@ import {
 export * from "./sciencePlan";
 import {startLife, lifeWeek, lifeAction, invitationTerms, installment} from "./life";
 import type {Start} from "../contracts";
+import {featureAction, featureValid, featureWeek, holdCreditors, isFeatureCommand, paceFactor, renewed, rescuePayment, setLegacy, type FeatureHooks} from "./features";
+export * from "./features";
 export {scenarios, visits, race, openQuestionRace, invitationTerms, installment} from "./life";
 import { floorCommand, floorRate, staffAvailable, tidyFloor } from "./floor";
 export * from "./floor";
@@ -308,7 +310,7 @@ export function budgetPreview(v: View, weeks = 12) {
     cash +=
       support -
       levy -
-      weekly - adjustment - installment(v.lab,t) -
+      weekly - adjustment - installment(v.lab,t) - rescuePayment(v.lab,t) -
       (v.lab.life?.start==="investor"&&t===52&&v.papers.filter(p=>p.a===0).length<2?Math.floor(v.lab.ledger[0][2]/4):0) -
       (campus.construction && campus.construction <= t
         ? maintenance[campus.level + 1] - upkeep(v.lab)
@@ -396,6 +398,8 @@ export function projectView(w: World, a: number, deciding = false, adminOnly = f
     science: w.science,
     operations: w.operations,
     difficulty: w.difficulty,
+    /** Retention features are active for this career. */
+    renewed: a === 0 && renewed(w),
     // Second-hand dealer offers: player careers with operations rules only.
     usedOffers:
       !deciding && !adminOnly && a < w.human && w.campaign && w.edition === 2 && isOps(w)
@@ -623,6 +627,7 @@ export function validateCommand(v: View, c: Command):boolean {
   if (c.type === "group") return groupValid(v, c);
   if (c.type === "institution") return institutionValid(v, c);
   if (c.type === "science") return scienceCommandValid(v.lab, v.campaign, c);
+  if (isFeatureCommand(c.type)) return featureValid(v, c);
   if (c.type === "raceAgainst" || c.type === "visit") {
     if (!v.lab.life || Object.keys(c).length !== 2 || !Number.isInteger(c.i)) return false;
     if(c.type === "raceAgainst") return c.i! > 0 && c.i! < demo.labs.length && v.t%52 < 4;
@@ -887,6 +892,20 @@ function registerHire(w: World, l: Lab, slot: number) {
   if (l.openFields.length > 1) l.multidisciplinary = true;
 }
 
+const featureHooks = (w: World, l: Lab): FeatureHooks => ({
+  book: (kind, n) => book(w, l, kind, n),
+  news: (kind, weight = 60, q = -1) => news(w, l, kind, q, weight),
+  view: () => projectView(w, l.id),
+  run: (c, budget = l.cash) => {
+    // An administration view lists no topics; every other rule stays the same.
+    const v = projectView(w, l.id, true, true);
+    if (!validateCommand({ ...v, lab: { ...v.lab, cash: Math.min(budget, l.cash) } }, c)) return undefined;
+    const before = l.cash;
+    apply(w, l, c);
+    return l.cash - before;
+  },
+});
+
 function apply(w: World, l: Lab, c: Command) {
   const { type: k, i = 0, q = 0, d = 0 } = c,
     z = l.devices[d],
@@ -896,6 +915,7 @@ function apply(w: World, l: Lab, c: Command) {
   if(k==="group") return groupAction(l, w.t, c);
   if(k==="institution") return institutionAction(l, w.t, c);
   if(k==="science") return scienceCommandAction(l, yearAt(w.t), c);
+  if(isFeatureCommand(k)) return featureAction(w,l,c,featureHooks(w,l));
   if(k==="raceAgainst" || k==="visit") return lifeAction(l,c,(kind,n)=>book(w,l,kind,n),w.t);
   if(councilCommand(w,l,c,(key,value)=>book(w,l,key,value),()=>projectView(w,l.id)))return;
   if(programAction(k))return applyProgram(l,c.q===undefined?undefined:p,w.t,k,(kind,n)=>book(w,l,kind,n));
@@ -908,6 +928,7 @@ function apply(w: World, l: Lab, c: Command) {
       c,
       (kind, n) => book(w, l, kind, n),
       (kind, q, weight) => news(w, l, kind, q, weight),
+      l.id === 0 && renewed(w),
     )
   )
     return;
@@ -1654,7 +1675,7 @@ function advance(w: World, focus?: number, strategy = 1, invest = false, science
       book(w, l, "paidWork", paidWork.payment);
       delete l.paidWork;
     }
-    if (l.cash < burn(l)) {
+    if (l.cash < burn(l) && !rescued(w, l, burn(l))) {
       l.dead = true;
       news(w, l, "bankrupt", -1, 100);
       continue;
@@ -1680,6 +1701,7 @@ function advance(w: World, focus?: number, strategy = 1, invest = false, science
     if (l.cash < burn(l) * 4 && l.cash + burn(l) >= burn(l) * 4)
       news(w, l, "low", -1, 100);
     const ops = isOps(w);
+    const faster = renewed(w);
     const working = new Set<number>();
     if (paidWork) working.add(paidWork.slot);
     for (const p of l.projects) {
@@ -1763,7 +1785,7 @@ function advance(w: World, focus?: number, strategy = 1, invest = false, science
           : 1;
         p.effort += Math.round(
           (1000 *
-            floorRate(l,p) * power ** 0.8 *
+            (faster ? paceFactor(l, w.t, p.d) : 1) * floorRate(l,p) * power ** 0.8 *
             workRate(p.m) * instrumentRate(l, p.d, p.q) * councilRate(l,p,w.t) * (p.blind ? 0.8 : 1) *
             factor * lessonFactor(p) *
             rate *
@@ -1894,10 +1916,14 @@ function advance(w: World, focus?: number, strategy = 1, invest = false, science
   const player=w.labs[0];
   if(player.life){
     lifeWeek(w,()=>projectView(w,0).papers,(kind,n)=>book(w,player,kind,n),kind=>news(w,player,kind,-1,94));
-    if(!player.dead&&player.cash<0){ player.dead=true; news(w,player,"bankrupt",-1,100); }
+    if(!player.dead&&player.cash<0&&!rescued(w,player,0)){ player.dead=true; news(w,player,"bankrupt",-1,100); }
   }
+  if (!player.dead) featureWeek(w, featureHooks(w, player));
   for (const l of w.labs.slice(0, w.human)) trackRunway(w, l);
 }
+/** Insolvency opens a rescue instead of ending a renewed career, while rescues are left. */
+const rescued = (w: World, l: Lab, need: number) =>
+  l.id === 0 && renewed(w) && holdCreditors(w, l, need, featureHooks(w, l));
 function trackRunway(w: World, l: Lab) {
   const info = timeline(w, l);
   if (l.cash < burn(l) * 4) info.lowSince ??= w.t;
@@ -1926,6 +1952,8 @@ export function step(w: World, c: Command = { type: "week" }, a = 0) {
         w.t - (lab.management?.lastPurchase ?? -Infinity) >= INVESTMENT_INTERVAL;
       advance(w, c.m, c.x, authorized || recurring, c.plan);
       if (lab.devices.length > before) authorized = false;
+      // The creditor meeting is the player's to answer; delegating again accepts the default.
+      if (lab.features?.rescue?.open?.since === w.t) break;
       if (c.y === 1 && w.labs[0].cash < 12 * burn(w.labs[0])) {
         revokeUnappliedPermissions(w.labs[0]);
         break;
@@ -1978,14 +2006,20 @@ export function serialize(w: World) {
       management: 3,
       technology: w.labs[0].technology,
       institution: w.labs[0].institution ? 1 : undefined,
+      legacy: w.legacy,
       environmentStart: w.environmentStart ?? 0,
       grantRetryStart: w.grantRetryStart ?? 0,
+      renewalStart: w.renewalStart ?? 0,
       commands: w.log,
     });
   const { timeline: ignored, ...snapshot } = w;
   const start = w.science ? 0 : undefined;
   return JSON.stringify({ pack: worldPack(w), fieldStart: start, learningStart: start, snapshot });
 }
+
+/** Log indexes from which newer rules apply, in the order serialize() writes them. */
+const MARKERS = ["environmentStart", "grantRetryStart", "renewalStart"] as const;
+type Marker = (typeof MARKERS)[number];
 
 export function restore(input: string): World {
   if (input.length > 5000000) throw Error("Size");
@@ -2011,18 +2045,19 @@ export function restore(input: string): World {
     }
     if(obj.scenario!==undefined) setScenario(w,obj.scenario);
     if(obj.historical===1) enableHistory(w);
-    // Replay pre-upgrade commands with the original placement rule.
-    const start = obj.environmentStart ?? log.length;
-    if (!Number.isInteger(start) || start < 0 || start > log.length) throw Error("Invalid save");
-    if (start) w.environmentStart = start;
-    const retryStart = obj.grantRetryStart ?? log.length;
-    if (!Number.isInteger(retryStart) || retryStart < 0 || retryStart > log.length)
-      throw Error("Invalid save");
-    if (retryStart) w.grantRetryStart = retryStart;
+    if (obj.legacy !== undefined) setLegacy(w, obj.legacy);
+    // Commands before a marker replay with the rules they were played under.
+    const markers: Partial<Record<Marker, number>> = {};
+    for (const key of MARKERS) {
+      const start = obj[key] ?? log.length;
+      if (!Number.isInteger(start) || start < 0 || start > log.length) throw Error("Invalid save");
+      if (start) w[key] = start;
+      markers[key] = start;
+    }
     // Add the markers an older save lacks, in the order serialize() writes them.
-    if (obj.environmentStart === undefined || obj.grantRetryStart === undefined) {
-      const { commands, environmentStart, grantRetryStart, ...header } = obj;
-      obj = { ...header, environmentStart: start, grantRetryStart: retryStart, commands };
+    if (MARKERS.some((key) => obj[key] === undefined)) {
+      const { commands, environmentStart, grantRetryStart, renewalStart, ...header } = obj;
+      obj = { ...header, ...markers, commands };
     }
     if (serialize(w) !== JSON.stringify({ ...obj, commands: [] }))
       throw Error("Unsupported career rules");
@@ -2039,15 +2074,13 @@ export function restore(input: string): World {
       if (!campaign || (e as Error).message !== "Invalid action") throw e;
       skipped++;
       // The markers are log indexes: move them with the commands that follow.
-      if (w.log.length < (w.environmentStart ?? 0)) w.environmentStart!--;
-      if (w.log.length < (w.grantRetryStart ?? 0)) w.grantRetryStart!--;
+      for (const key of MARKERS) if (w.log.length < (w[key] ?? 0)) w[key]!--;
     }
   }
   const replayed = skipped
     ? {
         ...obj,
-        environmentStart: w.environmentStart ?? 0,
-        grantRetryStart: w.grantRetryStart ?? 0,
+        ...Object.fromEntries(MARKERS.map((key) => [key, w[key] ?? 0])),
         commands: w.log,
       }
     : obj;

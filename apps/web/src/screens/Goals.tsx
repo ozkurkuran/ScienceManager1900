@@ -5,6 +5,7 @@ import { goalRecord, replicationTopic, type Chapter } from "../game/goals";
 import { useNames } from "./common";
 import { Link } from "../router";
 import { Card, Chip, PageHeader } from "../components/ui";
+import { ChapterHistory, ChapterPanel, chaptersSince } from "../features/chapters";
 import { yearAt } from "../../../../packages/engine";
 
 type RecordBook = ReturnType<typeof goalRecord>;
@@ -174,7 +175,7 @@ export function GoalNotice() {
     { pick: x } = useI18n();
   const { badges, current } = goalRecord(v);
   const earned = badges.filter((g) => g.earned === v.t).map((g) => x(g.name));
-  if (current?.earned === v.t) earned.push(x("Dönem görevi|Period challenge"));
+  if (!v.renewed && current?.earned === v.t) earned.push(x("Dönem görevi|Period challenge"));
   if (!earned.length) return null;
   return (
     <p className="goal-notice" role="status">
@@ -203,7 +204,7 @@ export function GoalSummary() {
           {day(recent.earned!)}
         </p>
       )}
-      {current && (
+      {!v.renewed && current && (
         <p>
           {current.start}–{current.end} · {x(current.task)} ·{" "}
           {current.earned !== undefined
@@ -222,17 +223,23 @@ export function Goals() {
     advice = useAdvice();
   const book = goalRecord(v),
     year = yearAt(v.t);
+  // Chapters took the place of the period tasks; what an older career earned stays on record.
+  const since = chaptersSince(v) ?? 0;
+  const kept = v.renewed ? book.eras.filter((r) => r.earned !== undefined && r.earned < since) : [];
   return (
     <>
       <PageHeader
         label={x("Kariyer defteri|Career journal")}
         title={t("nav.goals")}
         purpose={x(
-          "Hedefleri istediğin sırada tamamla. Kazandığın rozetler bu kariyere aittir. Görevler ek para veya itibar vermez.|Complete goals in any order. Badges belong to this career. Goals give no extra money or reputation.",
+          v.renewed
+            ? "Her bölümün büyük hedefini sen seçersin. Rozetleri istediğin sırada kazanabilirsin.|You choose the big goal of every chapter. Badges can be earned in any order."
+            : "Hedefleri istediğin sırada tamamla. Kazandığın rozetler bu kariyere aittir. Görevler ek para veya itibar vermez.|Complete goals in any order. Badges belong to this career. Goals give no extra money or reputation.",
         )}
       />
+      {v.renewed && <ChapterPanel />}
       <Advisor book={book} />
-      {book.current && (
+      {!v.renewed && book.current && (
         <Card
           title={
             x("Dönem görevi|Period challenge") +
@@ -347,7 +354,24 @@ export function Goals() {
           })}
         </div>
       </Card>
-      {book.eras.length > 0 && (
+      {v.renewed && <ChapterHistory />}
+      {kept.length > 0 && (
+        <details className="card">
+          <summary>
+            {x("Eski dönem görevleri|Earlier period tasks")} · {kept.length}
+          </summary>
+          {kept.map((r) => (
+            <div className="era-row" key={r.start}>
+              <b>
+                {r.start}–{r.end}
+              </b>
+              <span>{x(r.task)}</span>
+              <Chip tone="success">{day(r.earned!)}</Chip>
+            </div>
+          ))}
+        </details>
+      )}
+      {!v.renewed && book.eras.length > 0 && (
         <Card
           title={
             x("Dönem takvimi|Challenge calendar") +

@@ -282,7 +282,7 @@ function WeekPopover({
   const groups = weeks > 1 ? byDate(events) : [{ week: report.to, events }];
   const career =
     !location.hash.match(/^#\/?$/) &&
-    (g.view.lab.life?.invitation || report.news.some((n) => n.kind === "historic"));
+    (g.view.lab.life?.invitation || g.view.lab.features?.stories?.pending || report.news.some((n) => n.kind === "historic"));
   const runwayText = (n: number | null) => (n === null ? "—" : String(n));
 
   return (

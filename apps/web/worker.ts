@@ -9,10 +9,11 @@ import {
   restore,
   skippedOnRestore,
   identity,
-  setDifficulty, setScenario, enableHistory,
+  setDifficulty, setScenario, enableHistory, setLegacy,
 } from "../../packages/engine";
 import releases from "./src/releases.json";
-import { stopReason, crossed, type StopReason } from "./src/game/autosave";
+import { pausesTime, stopReason, crossed, type StopReason } from "./src/game/autosave";
+import { challengeFor, HORIZON } from "./src/features/returning/challenge";
 import { CURRENT_SAVE, SAVE_STORE, openSaveDatabase } from "./src/game/saveDatabase";
 const version = releases[0].version;
 let w = createWorld(),
@@ -54,11 +55,12 @@ function read(key: string) {
     r.onerror = reject;
   });
 }
-function write(last: string) {
+/** `previous` is the single undo step; a command that decides nothing leaves it alone. */
+function write(last: string, undoable = true) {
   return new Promise<void>((resolve, reject) => {
     const t = db.transaction(SAVE_STORE, "readwrite"),
       s = t.objectStore(SAVE_STORE);
-    s.put(last, "previous");
+    if (undoable) s.put(last, "previous");
     s.put(serialize(w), CURRENT_SAVE);
     t.oncomplete = () => resolve();
     t.onabort = reject;
@@ -109,6 +111,21 @@ async function slotAction(i: number, name: string, remove = false) {
   });
   slots[i] = remove ? null : entry;
 }
+/** How the career began: what the client needs to replay it or to recognise a weekly challenge. */
+const openingOf = () => ({
+  historical: !!w.labs[0].history,
+  seed: w.seed,
+  departments: w.departments,
+  legacy: w.legacy,
+});
+/** Week a running challenge is scored; time must stop there. */
+const challengeEnd = () =>
+  w.t < HORIZON &&
+  challengeFor({ ...openingOf(), scenario: w.labs[0].life?.start, difficulty: w.difficulty })
+    ? HORIZON
+    : undefined;
+/** Opening a letter only marks it as read. */
+const isReading = (c: { type: string; n?: number }) => c.type === "bond" && c.n === 0;
 let blocked = false;
 let queue = Promise.resolve();
 self.onmessage = ({ data: c }) => {
@@ -164,23 +181,27 @@ self.onmessage = ({ data: c }) => {
             setScenario(w,c.scenario);
             if(c.historical!==false) enableHistory(w);
           }
+          if (w.campaign && c.legacy !== undefined) setLegacy(w, c.legacy);
         } else {
           const seq = w.seq;
           const from = w.t;
+          const until = challengeEnd();
           const wasLow = w.timeline?.[0]?.lowSince !== undefined;
           if (c.type === "delegate") stop = true;
           if (c.type==="skip") {
-            const result=advanceTo(w,c.goal??"event",c.q);
+            const result=advanceTo(w,c.goal??"event",c.q,until);
             halt=result.halt;
             for(const reason of result.reasons)reasons.add(reason);
             stop=true;
           } else {
-            step(w, c);
+            step(w, c.type === "delegate" && until !== undefined
+              ? { ...c, n: Math.min(c.n ?? Infinity, until - from) }
+              : c);
             const v = projectView(w, 0);
             const critical = v.lab.inbox.filter(
               (e) =>
                 (e.id > seq || (e.arrival === v.t && e.t < v.t)) &&
-                e.score >= 90,
+                pausesTime(e, v),
             );
             for (const e of critical) reasons.add(stopReason(e, v.lab.id));
             if (!wasLow && v.timeline?.lowSince !== undefined) reasons.add("cash");
@@ -195,7 +216,7 @@ self.onmessage = ({ data: c }) => {
           new Blob([serialize(w)]).size > 5000000
         )
           throw Error("Save limits");
-        await write(last);
+        await write(last, !isReading(c));
         unsaved = false;
         blocked = false;
       }
@@ -209,7 +230,7 @@ self.onmessage = ({ data: c }) => {
       slots,
       backup: backupSlot,
       view: projectView(w, 0),
-      opening:{historical:!!w.labs[0].history,seed:w.seed, departments:w.departments},
+      opening:openingOf(),
       halt:error?undefined:halt,
       stop,
       reasons: [...reasons],

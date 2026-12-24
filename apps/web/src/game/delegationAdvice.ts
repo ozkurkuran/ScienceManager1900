@@ -12,7 +12,7 @@ import {
   evidence,
   member,
   plannedWeeks,
-  researchRate,
+  planRate,
   reviewCriteria,
   reviewWeeks,
   staffAvailable,
@@ -259,7 +259,7 @@ export function adviseGroup(
 
   const estimate = (c: Command) => {
     const setup = v.science ? topicSetup(v.science, c.q!, isDated(l), year, l) : 0;
-    const rate = v.campaign ? researchRate(l, c.q!, v.papers).percent / 100 : 1;
+    const rate = planRate(v, l, { q: c.q!, d: c.d, team: [leadSlot] }, v.papers);
     const needed = reviewCriteria(v.science, { q: c.q!, data: [], revised: false }, 0).target;
     const weeks = Math.max(
       1,

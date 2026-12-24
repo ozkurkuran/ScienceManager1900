@@ -47,6 +47,7 @@ export const nlManual: ManualContent = {
           effects: [
             "Protocollen: Direct (1.00×/1.00×), Vergelijkend (0.90×/1.00×), Screening (1.18×/1.14×), Precisie (0.92×/0.84×).",
             "Blinde proeven draaien op 0.80× snelheid maar halveren de systematische bias.",
+            "Na 1920 verhogen de methoden van de tijd planRate: +0.70 in 1945, +0.90 in 1960, +1.10 in 1990. Je eigen publicatie-ervaring voegt tot +0.25 toe en een instrument jonger dan 25 jaar +0.20.",
           ],
         },
         {

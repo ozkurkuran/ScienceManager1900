@@ -189,6 +189,7 @@ export type Lab = {
   groups?:import("../engine/groups").GroupState;
   competition?:number;
   life?: CareerLife;
+  features?: import("../engine/features").FeatureStates;
   paidWork?: { slot: number; title: string; payment: number };
   management?: { starter: number; year: number; lastPurchase?: number };
   council?:import("../engine/council").Council;
@@ -295,6 +296,10 @@ export type World = {
   environmentStart?: number;
   /** First log index where a refused grant reopens early. */
   grantRetryStart?: number;
+  /** First log index where the retention features (packages/engine/features) apply. */
+  renewalStart?: number;
+  /** Inheritance from an earlier career, applied before the first week. */
+  legacy?: import("../engine/features/legacy").Legacy;
   /** Operations rules: project pause, proposal shelving, device wear, staff morale and contracts. */
   operations?: 1;
   /** Career difficulty: 0 easy, 2 hard; absent means normal. */

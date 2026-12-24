@@ -4,6 +4,33 @@
 
 <!-- apps/web/src/releases.json üzerinden npm run changelog ile üretilir. -->
 
+## v1.64.0 · Dönemler, hikâyeler ve geri dönüş
+
+2026-12-24 03:31:43+03:00
+
+- Büyüme artık tuzak değil: yeni konu, işe alım ve karşı teklif önerileri yalnız eldeki nakde değil, yıllık gelir ve gidere de bakar. Gider geliri aşıyorsa Dr. Bilge ekibi küçültmeyi, birikim yetiyorsa büyümeyi önerir. Kabul edilen karşı teklif bir süre yeni teklif gelmesini önler.
+- Para bittiğinde kariyer hemen kapanmaz. Alacaklılarla masaya oturup kredi, ortaklık veya küçülme seçersiniz; koşulları yerine getirirseniz kurum kurtulur.
+- Kariyer dönemlere ayrıldı. Her bölümün başında üç hedeften birini seçersiniz, bir rakip aynı hedefi kovalar, bölüm gazete manşetiyle biter. Hedefe ulaşırsanız ödül töreni yapılır ve odanız yenilenir.
+- Tekrar eden beş davetin yerini, döneme ve ekibinizdeki kişilere bağlı 69 hikâye aldı. Bazı kararların sonucu yıllar sonra geri döner.
+- Eski öğrencileriniz ve çalışanlarınız size mektup yazar, bazıları rakip olur. Bir kısmı yanıt bekler ve verdiğiniz yanıt ilişkinizi değiştirir.
+- 1920'den sonra onarım, sözleşme, karşı teklif ve fon başvurularını yıllık harcama sınırıyla ekibinize devredebilirsiniz. Geç dönemde araştırma hızlanır ve sıradan haberler zamanı durdurmaz.
+- Oyuna döndüğünüzde “Kaldığın yer” özeti açılır. Herkesin aynı dünyayla oynadığı haftanın kariyeri, paylaşılabilir kariyer kartı, sonraki kariyere geçen bir hatıra ve kapatılabilen sesler eklendi.
+- Eski kayıtların geçmişi değişmez; yeni kurallar kaldığınız haftadan başlar.
+
+<details>
+<summary>English · Eras, stories and reasons to return</summary>
+
+- Growth is no longer a trap: advice on new topics, hiring and counter-offers looks at yearly income and costs, not only at cash. Dr. Sage suggests a smaller team when costs exceed income and growth when the savings carry it. An accepted counter-offer keeps new offers away for a while.
+- Running out of money no longer ends a career at once. You meet your creditors and choose a loan, a partner or a smaller institute; meet the terms and the institute is saved.
+- A career is now divided into eras. You choose one of three goals at the start of each chapter, a rival pursues the same goal, and the chapter ends with a newspaper front page. Reach the goal and there is an award ceremony and a change in your room.
+- The five repeating invitations gave way to 69 stories tied to the period and to the people in your team. Some decisions come back years later.
+- Former students and colleagues write to you, and some become rivals. Some letters await an answer, and your answer changes the relationship.
+- From 1920 you can hand repairs, contracts, counter-offers and grant applications to your team within a yearly budget. Research speeds up in later decades, and routine news no longer stops time.
+- A “Where you left off” summary opens when you return. New: a career of the week that everyone plays in the same world, a career card to share, one keepsake for your next career, and sounds that you can mute.
+- The past of older saves does not change; the new rules start from the week where you left off.
+
+</details>
+
 ## v1.63.0 · 3B yerleşim planı
 
 2026-12-22 02:23:43+03:00

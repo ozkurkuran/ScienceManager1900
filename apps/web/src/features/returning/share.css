@@ -1,0 +1,44 @@
+/* Share card preview. */
+.ret-share {
+  display: grid;
+  gap: 10px;
+}
+.ret-share canvas {
+  display: block;
+  justify-self: center;
+  max-width: 100%;
+  height: auto;
+  max-height: 52dvh;
+  box-shadow: 0 6px 18px rgb(43 33 24 / 0.28);
+}
+.ret-share p {
+  min-height: 1.4em;
+}
+.ret-shapes {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.ret-shapes button {
+  min-height: 36px;
+  padding: 4px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  background: var(--input);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.ret-shapes button[aria-pressed="true"] {
+  border-color: var(--rust);
+  background: var(--rust);
+  color: #fff;
+}
+.ret-text {
+  margin: 0;
+  padding: 10px;
+  background: var(--sunken);
+  white-space: pre-wrap;
+  user-select: all;
+}
+

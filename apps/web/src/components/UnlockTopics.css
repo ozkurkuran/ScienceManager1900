@@ -1,0 +1,29 @@
+.unlock-year {
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--brass);
+  background: var(--sunken);
+  font-variant-numeric: tabular-nums;
+}
+.unlock-year div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.unlock-year dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+.unlock-year .short {
+  color: var(--danger);
+}
+.unlock-cheaper {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 18px;
+}
+.unlock-cheaper button {
+  display: inline-flex;
+}

@@ -6,6 +6,8 @@ test("Phase B: first-generation genealogy in Council and observable rival histor
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.setViewportSize({ width: 1280, height: 860 });
+  // A paper accepted during the delegated year opens a celebration over the page.
+  await page.addLocatorHandler(page.locator("dialog.g-event[open]"), () => page.keyboard.press("Escape"));
 
   await page.goto("/#/new");
   await page.getByRole("radio", { name: "Serbest oyun" }).check();

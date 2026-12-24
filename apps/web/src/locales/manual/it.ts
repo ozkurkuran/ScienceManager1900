@@ -47,6 +47,7 @@ export const itManual: ManualContent = {
           effects: [
             "Protocolli: Diretto (1.00×/1.00×), Comparativo (0.90×/1.00×), Screening (1.18×/1.14×), Precisione (0.92×/0.84×).",
             "Esperimenti in cieco: velocità 0.80×, bias sistematico dimezzato.",
+            "Dopo il 1920 i metodi dell’epoca aumentano planRate: +0.70 nel 1945, +0.90 nel 1960, +1.10 nel 1990. La tua esperienza di pubblicazione aggiunge fino a +0.25 e uno strumento con meno di 25 anni +0.20.",
           ],
         },
         {

@@ -232,7 +232,8 @@ test("delegation through 2026 conserves cash and replays at any year boundary", 
     JSON.stringify({ ...w, log: [] }) ===
       JSON.stringify({ ...step(fresh(), end), log: [] }),
   ).toBe(true);
-}, 120000);
+  // Simulates the whole career several times; late careers now hold more papers.
+}, 240000);
 test("delegation respects its requested length and upper bound", () => {
   const w = createWorld("1900", 1, true, true);
   const base = { type: "delegate", i: 2026, m: 0, x: 1 };

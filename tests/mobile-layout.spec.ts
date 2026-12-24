@@ -47,7 +47,7 @@ test("mobile management layout, pins, lists, rotation and reset", async ({
   await page
     .getByRole("combobox", { name: "Ekran yoğunluğu" })
     .selectOption("dense");
-  await page.getByRole("slider").press("End");
+  await page.getByRole("slider", { name: "Arayüz ölçeği" }).press("End");
   await page.getByRole("combobox", { name: /Alt menüdeki/ }).selectOption("7");
   await page.getByText("Alt menüyü özelleştir").click();
   await page.getByLabel("Kısayol 1").selectOption("/staff");
@@ -57,7 +57,7 @@ test("mobile management layout, pins, lists, rotation and reset", async ({
   const tabs = page.locator(".tabbar a");
   await expect(tabs).toHaveCount(7);
   await expect(tabs.first()).toHaveAttribute("href", "#/staff");
-  await expect(page.getByRole("slider")).toHaveValue("115");
+  await expect(page.getByRole("slider", { name: "Arayüz ölçeği" })).toHaveValue("115");
   await fits();
   for (const path of ["staff", "research/proposals"]) {
     await go(path);
@@ -119,5 +119,5 @@ test("mobile management layout, pins, lists, rotation and reset", async ({
   await go("system/settings");
   await page.getByRole("button", { name: /Mobil görünümü sıfırla/ }).click();
   await expect(tabs).toHaveCount(5);
-  await expect(page.getByRole("slider")).toHaveValue("100");
+  await expect(page.getByRole("slider", { name: "Arayüz ölçeği" })).toHaveValue("100");
 });

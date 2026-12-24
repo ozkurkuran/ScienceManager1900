@@ -1,5 +1,6 @@
 import { decisionLabels } from "../game/councilLabels";
 import { useState } from "react";
+import { StudentBond } from "../features/bonds/People";
 import { useView } from "../game/client";
 import { useI18n } from "../i18n";
 import { Link } from "../router";
@@ -13,6 +14,7 @@ import {
   bridgeTargets,
   dispute,
   parentOf,
+  planRate,
   plannedWeeks,
   prices,
   unlockYear,
@@ -266,7 +268,7 @@ function Paths() {
   const q = list.includes(selected) ? selected : list[0];
   function path(q: number) {
     const devices = suitableDevices(v, q, 0);
-    const weeks = plannedWeeks(true, q, 0, [0], 1, pilot[q].review);
+    const weeks = plannedWeeks(true, q, 0, [0], planRate(v, v.lab, { q, team: [0] }, v.papers), pilot[q].review);
     return (
       <p>
         {names.topic(q)} · {names.person(0)} · ~{weeks} {pick("hafta|weeks")} ·{" "}
@@ -452,6 +454,7 @@ function People() {
                   <> → {entry.destinationName}</>
                 )}
               </p>
+              <StudentBond id={entry.id} />
               <p>
                 {pick("Danışman|Adviser")}: <b>{entry.mentorName}</b>
                 {!entry.mentorActive && (

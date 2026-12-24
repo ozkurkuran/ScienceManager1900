@@ -13,7 +13,7 @@ import {
   useState,
 } from "react";
 import type { ReactNode } from "react";
-import { legalActions, type View } from "../../../../packages/engine";
+import { legalActions, type Legacy, type View } from "../../../../packages/engine";
 import type { Command, Identity, Slot } from "../../../../packages/contracts";
 
 export type ClientCommand = Command & {
@@ -27,6 +27,7 @@ export type ClientCommand = Command & {
   science?: boolean;
   departments?: number[];
   identity?: Identity;
+  legacy?: Legacy;
   name?: string;
   replace?: boolean;
 };
@@ -40,7 +41,7 @@ export type SystemStatus =
   | "incompatible"
   | "offline";
 
-type Opening={historical?:boolean;seed:string;departments?:number[]};
+type Opening={historical?:boolean;seed:string;departments?:number[];legacy?:Legacy};
 type Reply = {
   opening?:Opening;
   halt?:Halt;

@@ -6,6 +6,7 @@ import { goalMet } from "./management";
 import { member, fieldOf } from "./academy";
 import { random } from "./math";
 import { onStaffDeparted } from "./institution";
+import { settle, settledWeeks } from "./features/shared";
 
 export const OPS = {
   /** Weeks a postponed proposal stays hidden. */
@@ -34,6 +35,13 @@ export const OPS = {
   hireMotivation: 60,
   tiredAt: 60,
   lowMotivation: 40,
+  /** Renewed careers: weeks without rival offers after a counter-offer or a renewal. */
+  counterPeace: 104,
+  renewalPeace: 52,
+  /** Renewed careers: a paid counter-offer lifts motivation to at least this and grants leave. */
+  counterMotivation: 80,
+  counterRest: 40,
+  counterLoyalty: 5,
 } as const;
 
 export const isOps = (w: Pick<World, "operations">) => w.operations === 1;
@@ -122,6 +130,8 @@ export function staffWeek(w: World, l: Lab, working: Set<number>, emit: Emit) {
   if (!s) return;
   for (const slot of [...l.staff]) {
     const p = member(s, slot);
+    // An agreement (renewed careers) keeps rivals away and long hours bearable.
+    const calm = settledWeeks(l, slot, w.t) > 0;
     const busy = working.has(slot);
     const resting = !busy && atDesk(l,slot) && fatigue(p)>0;
     // A weekly exchange between nearby team members. Never stack per neighbour.
@@ -131,7 +141,7 @@ export function staffWeek(w: World, l: Lab, working: Set<number>, emit: Emit) {
         distance(p.desk!,member(s,other).desk!)===1));
     p.fatigue = clamp(fatigue(p) + (busy ? 3 : resting ? -12 : -8));
     p.motivation = clamp(
-      motivation(p) + Number(exchange) + (busy ? 0 : resting ? 1 : -1) - (isTired(p) ? 1 : 0),
+      motivation(p) + Number(exchange) + (busy ? 0 : resting ? 1 : -1) - (isTired(p) && !calm ? 1 : 0),
     );
     if (l.management && w.t % 4 === 0) {
       const project = busy && l.projects.find(x => x.status === "active" && x.team.includes(slot));
@@ -161,6 +171,7 @@ export function staffWeek(w: World, l: Lab, working: Set<number>, emit: Emit) {
     }
     if (
       !p.offer &&
+      !calm &&
       w.t % OPS.offerEvery === 0 &&
       motivation(p) + (p.loyalty??0) < OPS.offerBelow &&
       random(w.seed, "offer", w.t, slot) < (OPS.offerBelow - motivation(p) - (p.loyalty??0)) / 100
@@ -223,6 +234,8 @@ export function operationCommand(
   c: Command,
   book: Book,
   emit: Emit,
+  /** Renewed careers: agreements hold for a while instead of buying a few weeks. */
+  lasting = false,
 ) {
   const { q = 0, i = 0 } = c;
   const p = l.projects.find((x) => x.q === q);
@@ -253,13 +266,19 @@ export function operationCommand(
       book("renew", -renewalCost(i));
       person!.contract = Math.max(person!.contract ?? w.t, w.t) + OPS.contractWeeks;
       encourage(person!, 10);
+      if (lasting) settle(l, i, w.t + OPS.renewalPeace);
       emit("renewed", -1, 60);
       return true;
     case "counter":
       book("counter", -counterCost(i));
       person!.counterAtWorkWeek = person!.weeks;
       delete person!.offer;
-      encourage(person!, 15);
+      if (lasting) {
+        person!.motivation = Math.max(OPS.counterMotivation, clamp(motivation(person!) + 15));
+        person!.fatigue = clamp(fatigue(person!) - OPS.counterRest);
+        person!.loyalty = Math.min(20, (person!.loyalty ?? 0) + OPS.counterLoyalty);
+        settle(l, i, w.t + OPS.counterPeace);
+      } else encourage(person!, 15);
       emit("countered", -1, 60);
       return true;
     case "release":

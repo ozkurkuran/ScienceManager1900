@@ -14,6 +14,7 @@ import { useView } from "../game/client";
 import { useI18n } from "../i18n";
 import { Link, useRouteParam } from "../router";
 import { Card, Chip, EmptyState, PageHeader, StatTile } from "../components/ui";
+import { CareerShareButton } from "../features/returning/Farewell";
 import { useKindLabel, useNames } from "./common";
 
 function HighlightLine({
@@ -244,6 +245,7 @@ export function AnnualReport() {
         purpose={pick(
           "Seçilen takvim yılındaki bilimsel gelişmeleri, kurumsal olayları ve gerçekleşen nakit hareketlerini tek sayfada uzlaştırır.|Reconciles the selected calendar year's scientific developments, institutional events and realized cash flows on one page.",
         )}
+        actions={<CareerShareButton />}
       />
 
       <Card title={pick("Üst özet|Annual summary") + " · " + bounds.year}>

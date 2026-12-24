@@ -6,6 +6,7 @@ import {
   burn, careerGoal,
   condition,
   counterCost,
+  settledWeeks,
   fatigue,
   isTired,
   member,
@@ -91,7 +92,9 @@ export function StaffState({ i }: { i: number }) {
             {t("ops.offerChip", { lab: names.lab(p.offer.lab) })}
           </Chip>
         )}
-        {i > 0 && !p.offer && <span className="hint">{t(RISK[offerRisk(p)])}</span>}
+        {i > 0 && !p.offer && (settledWeeks(v.lab, i, v.t)
+          ? <Chip tone="success">{pick("Söz verdi, rakip teklifi gelmez|Has given their word, no rival offers")} · {t("common.weeks", { n: settledWeeks(v.lab, i, v.t) })}</Chip>
+          : <span className="hint">{t(RISK[offerRisk(p)])}</span>)}
       </p>
       {v.lab.management && <p className="hint">
         {pick("Kariyer hedefi|Career goal")} · {pick(careerGoal(p))} · {pick("Bağlılık|Loyalty")} {p.loyalty??0}/20

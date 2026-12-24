@@ -18,10 +18,13 @@ import {
   disciplines,
   names as fieldNames,
 } from "../../../../packages/content";
-import { LANGUAGE_META, LANGUAGES, useI18n } from "../i18n";
+import { LANGUAGE_META, LANGUAGES, format, useI18n } from "../i18n";
 import type { MessageKey } from "../messages";
 import { Link, navigate } from "../router";
 import { useGame, useView } from "../game/client";
+import { NewCareerExtras } from "../features/returning/NewCareerExtras";
+import { CareerFarewell } from "../features/returning/Farewell";
+import { SoundOptions } from "../features/returning/SoundControls";
 import { freshSeed, MAX_SEED, NAME_MAX, useNewCareer } from "../game/useNewCareer";
 import { ownPapers, citations, careerEnd } from "../game/selectors";
 import { CampaignCard, ScienceRecord } from "./Campaign";
@@ -107,6 +110,7 @@ export function Career() {
           note={t("career.endsOn", { date: day(careerEnd(v)) })}
         />
       </div>
+      <CareerFarewell />
       <ReputationParts />
       <ScientificCorrespondence />
       <CareerMapPanel />
@@ -464,6 +468,7 @@ export function SettingsPanel({
         checked={settings.futureNews}
         onChange={(futureNews) => update({ futureNews })}
       />
+      <SoundOptions value={settings.sound} change={(sound) => update({ sound })} />
       <Toggle
         label={t("settings.autoPause")}
         hint={t("settings.autoPauseHint")}
@@ -998,6 +1003,7 @@ export function NewCareer({
             )}
           </div>
         )}
+        <NewCareerExtras c={c} />
         <div className="wizard-nav">
           <button
             type="button"
@@ -1041,6 +1047,7 @@ export function EndOfGame() {
   const { view: v, room } = useView();
   const { t, day, pick } = useI18n();
   const own = ownPapers(v);
+  const rescued = v.lab.dead ? (v.lab.features?.rescue?.falls?.length ?? 0) : 0;
   return (
     <>
       <PageHeader
@@ -1071,7 +1078,16 @@ export function EndOfGame() {
           value={own.filter((p) => p.verification).length}
         />
       </div>
+      {rescued > 0 && (
+        <p>
+          {format(
+            pick("Alacaklılar bu laboratuvarı {n} kez kurtardı. On yıl içindeki üçüncü iflasta masaya oturan kalmadı.|Creditors rescued this laboratory {n} times. At the third insolvency within ten years nobody came to the table."),
+            { n: rescued },
+          )}
+        </p>
+      )}
       <Link to="/goals">{t("nav.goals")}</Link>
+      <CareerFarewell />
       <div className="split">
         <EndComparison />
         <EndTimeline />

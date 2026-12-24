@@ -8,6 +8,9 @@ import type { V4Era } from "./assets";
 import { V4_DEVICES } from "./assets";
 import { device, ERA } from "./worldKit";
 import { LOOKS2, person2 } from "./worldPainted";
+import { trophyShelf, wallPiece } from "./worldPeriod";
+import type { RoomLook } from "../../../components/roomLook";
+import type { ChapterGoal } from "../../../../../../packages/engine";
 
 export type PlanModel = {
   n: number;
@@ -15,6 +18,9 @@ export type PlanModel = {
   devices: { model: number; x: number; y: number; state: State }[];
   people: { id: number; x: number; y: number; dx: number }[];
   desks: { x: number; y: number }[];
+  /** Furniture of the running chapter. */
+  look?: RoomLook;
+  trophies?: readonly ChapterGoal[];
 };
 
 /** Scene units per art unit: a 1×1 tile is 32 art units wide on screen. */
@@ -96,7 +102,10 @@ export function disposeGeometry(root: THREE.Object3D) {
 }
 
 export function buildPlan(m: PlanModel): THREE.Group {
-  const E = ERA[m.era],
+  const L = m.look,
+    E = L
+      ? { ...ERA[m.era], wall: L.wall, wains: L.wains === "wood" ? ERA[1900].wains : L.wains === "none" ? L.trim : L.wains }
+      : ERA[m.era],
     n = m.n,
     g = new THREE.Group(),
     mid = (n - 1) / 2,
@@ -106,7 +115,7 @@ export function buildPlan(m: PlanModel): THREE.Group {
     dark = paint(E.dark);
   box(g, n + 0.3, 0.24, n + 0.3, dark, mid - 0.15, -0.13, mid - 0.15).castShadow = false;
   for (let x = 0; x < n; x++)
-    for (let y = 0; y < n; y++) box(g, 0.97, 0.02, 0.97, (x + y) % 2 ? wood : wains, x, -0.005, y);
+    for (let y = 0; y < n; y++) box(g, 0.97, 0.02, 0.97, L ? paint(L.floor[(x + y) % 2]) : (x + y) % 2 ? wood : wains, x, -0.005, y);
   // Two back walls, 3.2 units high (64 art units, like the pixel room).
   box(g, n + 0.15, 3.2, 0.15, wall, mid - 0.075, 1.6, -0.575);
   box(g, 0.15, 3.2, n, wall, -0.575, 1.6, mid);
@@ -117,6 +126,24 @@ export function buildPlan(m: PlanModel): THREE.Group {
   for (const k of [-0.14, 0, 0.14]) box(g, 0.05, 1.15, 0.06, dark, n * (0.56 + k), 2.05, -0.47);
   box(g, 0.05, 1.05, n * 0.44, dark, -0.48, 2.05, n * 0.44);
   box(g, 0.06, 0.9, n * 0.4, paint("#25402f"), -0.47, 2.05, n * 0.44);
+
+  if (L) {
+    const piece = wallPiece(L);
+    piece.position.set(-0.49, 1.95, n - 0.95);
+    piece.rotation.y = Math.PI / 2;
+    piece.scale.setScalar(0.85);
+    const shelf = trophyShelf(m.trophies ?? [], Math.min(1.7, n * 0.33));
+    shelf.position.set(n * 0.12 + 0.02, 1.95, -0.49);
+    shelf.scale.setScalar(1.15);
+    g.add(piece, shelf);
+    // Gas brackets and later wall lights hang between the window and the corner.
+    const light = L.lamp === "gas" || L.lamp === "bulb" || L.lamp === "globe";
+    for (const z of light ? [0.3, n * 0.68] : []) {
+      rod(g, 0.02, 0.3, paint("#c9a24a", 0.85, 0.3), -0.35, 2.78, z).rotation.z = Math.PI / 2;
+      add(g, new THREE.SphereGeometry(L.lamp === "globe" ? 0.16 : 0.1, 14, 10), new THREE.MeshBasicMaterial({ color: L.glow }), -0.18, 2.84, z);
+    }
+    if (!light) box(g, n * 0.7, 0.07, 0.12, new THREE.MeshBasicMaterial({ color: L.glow }), mid, 3.0, -0.42);
+  }
 
   for (const d of m.devices) {
     const at = new THREE.Group();
@@ -144,7 +171,7 @@ export function buildPlan(m: PlanModel): THREE.Group {
   }
   const looks = Object.keys(LOOKS2);
   for (const p of m.people) {
-    const who = person2(looks[p.id % looks.length], { era: m.era });
+    const who = person2(looks[p.id % looks.length], { era: m.era, coat: L?.coat ?? undefined });
     // `dx` is the overlay's sideways offset in art units; screen-right is (+x, −z).
     const side = (p.dx * UNIT) / Math.SQRT2;
     who.position.set(p.x + side + 0.1, 0, p.y - side + 0.1);

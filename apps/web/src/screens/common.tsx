@@ -1,3 +1,4 @@
+import { featureLabels } from "../features/text";
 import {decisionLabels} from "../game/councilLabels";
 import { equipment } from "../../../../packages/content/equipment";
 import { deviceName } from "../../../../packages/content/instruments";
@@ -217,6 +218,7 @@ const LEDGER_KIND: Record<string, MessageKey> = {
   reserve: "ledger.reserve",
 };
 const lifeLabels:Record<string,string>={
+  ...featureLabels,
   retrofit:"Cihaz modernizasyonu|Instrument retrofit",
   coordination:"Grup eşgüdüm gideri|Group coordination overhead",
   historic:"Tarih gündemi|Historical agenda",licence:"Lisans geliri|Licence income",

@@ -104,6 +104,8 @@ describe("B2–B3 · Percentage research allocation plan and automatic expansion
     // Isolate pure B2 share allocation from mid-window hiring/construction changes
     l.institution!.permissions.hire = false;
     l.institution!.permissions.expand = false;
+    // ...and from the late-career pace, which shifts project lengths from 1920 on
+    w.renewalStart = Infinity;
     step(w, { type: "buy", i: 0 });
     step(w, { type: "buy", i: 1 });
     step(w, { type: "buy", i: 8 });

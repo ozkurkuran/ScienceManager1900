@@ -1,11 +1,11 @@
+import { FeatureJournal } from "../features";
+import { TeamVoice } from "../features/bonds/People";
 import {HistoricalPanel} from "./HistoricalPanel";
 import { useState, useRef, useEffect } from "react";
 import { BookOpen, Trophy, Check, X, Mail } from "lucide-react";
 import { b, demo } from "../../../../packages/content";
 import {
   careerGoal,
-  goalMet,
-  fieldOf,
   member,
   motivation,
   fatigue,
@@ -55,24 +55,27 @@ export function CareerBar() {
     { pick: x } = useI18n();
   if (g.room || g.view.over) return null;
   const invite = invitationTerms(l);
+  const story = !!l.features?.stories?.pending;
   return (
     <div className="career-bar">
       {l.life && (
         <button
           type="button"
-          className={invite ? "urgent" : ""}
+          className={invite || story ? "urgent" : ""}
           onClick={() => {
             g.setSpeed(0);
-            window.dispatchEvent(new Event("sm1900:journal"));
+            window.dispatchEvent(new Event(story && !invite ? "sm1900:story" : "sm1900:journal"));
           }}
         >
-          {invite ? <Mail size={16} /> : <BookOpen size={16} />}
+          {invite || story ? <Mail size={16} /> : <BookOpen size={16} />}
           {invite?.crisis
             ? x("Arşivi kurtar|Rescue the archive")
             : invite
               ? x("Davet geldi · Yanıtla|Invitation · Respond")
+              : story
+              ? x("Bir haber var · Yanıtla|A message · Respond")
               : x("Kurum günlüğü|Institute journal")}
-          {!invite && (
+          {!invite && !story && (
             <>
               {" "}
               · <Trophy size={14} /> {l.life.wins}
@@ -246,11 +249,6 @@ function Journal() {
   const [slot, choose] = useState(l.staff[0]);
   const current = l.staff.includes(slot) ? slot : l.staff[0];
   const person = member(l.institute, current);
-  const project = l.projects.find(
-    (p) => p.status === "active" && p.team.includes(current),
-  );
-  const happy =
-    project && goalMet(person, project, fieldOf(project.q, v.science));
   return (
     <>
       {!terms && h.response && (
@@ -324,6 +322,7 @@ function Journal() {
           )}
         </article>
       )}
+      <FeatureJournal />
       <article>
         <h3>
           {labName(v, 0)} · {x(scenarios[h.start][0])}
@@ -427,21 +426,7 @@ function Journal() {
         <p>
           <strong>{x(traits[person.trait])}</strong> · {x(careerGoal(person))}
         </p>
-        <blockquote>
-          {fatigue(person) > 70
-            ? x("Biraz dinlenmeye ihtiyacım var.|I need some time to rest.")
-            : happy
-              ? x(
-                  "Bu projede istediğim gibi çalışabiliyorum.|This project suits how I like to work.",
-                )
-              : x(
-                  [
-                    "Kendi alanımdaki bir soruya odaklanmak istiyorum.|I’d like to focus on a question in my field.",
-                    "Yeni bir deneyde kör sınama veya hassas ölçüm yapalım.|Let’s try a blind test or precision measurement.",
-                    "Bir ekip arkadaşıyla çalışmak isterim.|I’d like to work with a teammate.",
-                  ][person.trait],
-                )}
-        </blockquote>
+        <TeamVoice slot={current} />
         <p>
           {x("Motivasyon|Motivation")} {motivation(person)} ·{" "}
           {x("Yorgunluk|Fatigue")} {fatigue(person)} · {x("Sadakat|Loyalty")}{" "}

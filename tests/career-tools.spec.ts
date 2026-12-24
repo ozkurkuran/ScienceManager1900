@@ -3,7 +3,7 @@ import { startInText } from "./interface-mode";
 
 for (const width of [390, 1440])
   test(
-    "scenario, journal, invitation and replay " + width,
+    "scenario, journal, story and replay " + width,
     async ({ page }) => {
       const errors: string[] = [];
       page.on("pageerror", (e) => errors.push(e.message));
@@ -48,10 +48,17 @@ for (const width of [390, 1440])
       await expect(open).toContainText("Yanıtla");
       await page.reload();
       await open.click();
-      await expect(dialog.locator(".visit")).toBeVisible();
-      await dialog.locator(".visit .btn-primary").click();
-      await expect(dialog.locator(".visit")).toHaveCount(0);
-      await expect(dialog.locator(".career-receipt")).toBeVisible();
+      const story = page.locator(".story-modal");
+      await expect(story).toBeVisible();
+      const title = await story.locator("h2").innerText();
+      expect(await story.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBeTruthy();
+      await story.locator(".story-choice:enabled").first().click();
+      await expect(story.locator(".story-choice")).toHaveCount(0);
+      await expect(story).toContainText("Kararın");
+      await story.getByRole("button", { name: "Çalışmaya dön" }).click();
+      await expect(story).toHaveCount(0);
+      await open.click();
+      await expect(dialog.locator(".story-chronicle")).toContainText(title);
       await page.keyboard.press("Escape");
       await page.goto("/#/new");
       await free();

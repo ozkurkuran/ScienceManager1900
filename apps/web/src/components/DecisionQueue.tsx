@@ -61,7 +61,7 @@ export function useDecisionText() {
           name: names.person(d.person!),
           lab: names.lab(d.lab!),
         }),
-        body: t("decision.offer.body", { date: day(d.due!) }),
+        body: t("decision.offer.body", { date: day(d.due!) }) + (v.renewed ? " " + pick("Karşı teklifi kabul ederse iki yıl boyunca kimse onu ayartamaz; kısa bir izinle de dinlenir.|If a counter-offer settles it, nobody can lure them away for two years, and a short leave restores them.") : ""),
       };
     if (d.kind === "contract")
       return {
@@ -70,7 +70,7 @@ export function useDecisionText() {
           name: names.person(d.person!),
           date: day(d.due!),
         }),
-        body: t("decision.contract.body"),
+        body: t("decision.contract.body") + (v.renewed ? " " + pick("Yenilersen bir yıl boyunca rakip teklifi gelmez.|After a renewal no rival calls for a year.") : ""),
       };
     if (d.kind === "revision")
       return {

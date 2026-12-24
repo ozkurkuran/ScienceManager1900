@@ -1,0 +1,89 @@
+/* A clipboard page: ruled paper with a brass clip edge. */
+.pace-card {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--brass);
+  border-radius: 3px 3px var(--radius) var(--radius);
+  background: var(--card);
+  color: var(--text);
+}
+.pace-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 600 var(--fs-card-title) / 1.25 var(--font-serif);
+}
+.pace-card h2 svg {
+  flex: none;
+  color: var(--rust);
+}
+.pace-card p {
+  margin: 0;
+}
+.pace-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pace-actions .btn {
+  min-height: var(--touch);
+  white-space: normal;
+}
+.pace-tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 8px 0;
+  border-block: 1px solid var(--divider);
+  list-style: none;
+}
+.pace-chores {
+  display: grid;
+}
+.pace-chores .toggle-row {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--divider);
+}
+.pace-budget {
+  display: grid;
+  gap: 4px;
+}
+.pace-budget meter {
+  width: 100%;
+  height: 12px;
+}
+.pace-roster h4 {
+  margin: 0;
+  font: 600 16px var(--font-serif);
+}
+.pace-recent {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pace-recent li {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: baseline;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--divider);
+  font-size: 14px;
+}
+.pace-recent time {
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 420px) {
+  .pace-recent li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .pace-recent time {
+    grid-column: 1 / -1;
+  }
+}

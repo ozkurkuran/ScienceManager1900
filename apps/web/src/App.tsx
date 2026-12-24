@@ -1,3 +1,4 @@
+import { FeatureOverlay } from "./features";
 import { CareerTools } from "./components/CareerTools";
 import { Council } from "./screens/Council";
 import { Future } from "./screens/Future";
@@ -421,6 +422,7 @@ export function App() {
       >
         <InterfaceProvider>
           <CareerTools />
+          <FeatureOverlay />
           <Layout settings={settings} update={update} />
         </InterfaceProvider>
       </GameProvider>

@@ -15,6 +15,7 @@ import { forecastWeeks } from "../../components/ResearchTiming";
 import { useView } from "../../game/client";
 import { installedSigma } from "../../game/comparison";
 import { questionsOf } from "../../game/selectors";
+import { PaceSpeed } from "../../features/pace";
 import { runwayTone } from "../../game/runwayTone";
 import { noCircumflex } from "../../game/plainText";
 import { format, useI18n } from "../../i18n";
@@ -172,6 +173,7 @@ function Productivity({ q }: { q: number }) {
         {t("campaign.expertise", { n: r.experience })} · {r.partner ?? t("campaign.prior")} +
         {r.transfer}
       </p>
+      <PaceSpeed />
       {r.foundation ? (
         <Chip tone="success">{t("campaign.foundation")}</Chip>
       ) : (

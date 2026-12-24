@@ -23,11 +23,13 @@ export function paperScore(p: Paper) {
   );
 }
 
-const fieldKey = (q: number) => pilot[q]?.key.slice(0, 3);
+const fieldKeys = pilot.map((p) => p.key.slice(0, 3));
+const fieldKey = (q: number) => fieldKeys[q];
 // A career may expand beyond its founding departments: count every field the
 // institute has worked in, never fewer than it was founded with.
 export function fieldsInUse(l: Lab, proposed?: number) {
-  const used = new Set(l.projects.map(p => fieldKey(p.q)));
+  const used = new Set<string>();
+  for (const p of l.projects) used.add(fieldKey(p.q));
   if (proposed !== undefined) used.add(fieldKey(proposed));
   return Math.max(l.fields ?? 5, used.size);
 }

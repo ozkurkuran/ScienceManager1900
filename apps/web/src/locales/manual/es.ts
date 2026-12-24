@@ -47,6 +47,7 @@ export const esManual: ManualContent = {
           effects: [
             "Protocolos: Directo (1.00×/1.00×), Comparativo (0.90×/1.00×), Cribado (1.18×/1.14×), Precisión (0.92×/0.84×).",
             "Experimentos ciegos: velocidad 0.80×, sesgo sistemático reducido a la mitad.",
+            "Después de 1920, los métodos de la época aumentan planRate: +0.70 en 1945, +0.90 en 1960, +1.10 en 1990. Tu experiencia publicando suma hasta +0.25 y un instrumento de menos de 25 años, +0.20.",
           ],
         },
         {

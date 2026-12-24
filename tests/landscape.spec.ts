@@ -100,7 +100,7 @@ test("landscape follows all density presets and scale across rotation", async ({
     last.forEach((v, i) => expect(values[i]).toBeGreaterThan(v));
     last = values;
   }
-  await page.getByRole("slider").press("Home");
+  await page.getByRole("slider", { name: "Arayüz ölçeği" }).press("Home");
   const reduced = await read();
   expect(reduced[0]).toBeLessThan(last[0]);
   await page.setViewportSize({ width: 390, height: 844 });
@@ -113,6 +113,6 @@ test("landscape follows all density presets and scale across rotation", async ({
     "data-density",
     "compact",
   );
-  await expect(page.getByRole("slider")).toHaveValue("85");
+  await expect(page.getByRole("slider", { name: "Arayüz ölçeği" })).toHaveValue("85");
   await expect(page.locator(".wide-status")).toBeVisible();
 });

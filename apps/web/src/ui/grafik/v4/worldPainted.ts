@@ -3,6 +3,8 @@
 // lab <= 20k triangles, textures 512 px, no transmission materials (one render pass on phones).
 import * as THREE from "three";
 import { device } from "./worldKit";
+import { ceilingLamp } from "./worldPeriod";
+import type { RoomLook } from "../../../components/roomLook";
 type V = number;
 const MAT = {
   brass: new THREE.MeshStandardMaterial({ color: "#c9a24a", metalness: 0.85, roughness: 0.3 }),
@@ -141,7 +143,7 @@ export const PAL: Record<Era, Pal> = {
   2020: { plaster: ["#e4e8ed", "rgb(240,243,247)", "rgb(214,220,228)"], floor: "resin", wains: "none", trim: "#f4f6f8", board: "#f4f6f8", lamp: "panel", frame: "#c8cdd4", wood: "#dfe3e8", dark: "#6b737d", people: ["ali", "nora", "deniz"] },
   2041: { plaster: ["#1c2733", "rgb(40,58,76)", "rgb(20,30,42)"], floor: "grid", wains: "none", trim: "#2a3a4a", board: "#0a1a24", lamp: "panel", frame: "#2a3a4a", wood: "#2a3a4a", dark: "#141c24", people: ["ada", "ali", "nora"] },
 };
-const plasterT = (era: Era) => T["pl" + era] ??= tex(512, 512, (g, w, h, rnd) => { const c = PAL[era].plaster; g.fillStyle = c[0]; g.fillRect(0, 0, w, h); blotches(g, w, h, rnd, [c[1], c[2]], 160, 20, 90, era >= 2020 ? 0.12 : 0.25); for (let i = 0; i < 2000; i++) { g.fillStyle = `rgba(255,255,255,${rnd() * 0.04})`; g.fillRect(rnd() * w, rnd() * h, 2, 2); } }, [2, 1]);
+const plasterT = (era: Era, c = PAL[era].plaster) => T["pl" + c[0]] ??= tex(512, 512, (g, w, h, rnd) => { g.fillStyle = c[0]; g.fillRect(0, 0, w, h); blotches(g, w, h, rnd, [c[1], c[2]], 160, 20, 90, era >= 2020 ? 0.12 : 0.25); for (let i = 0; i < 2000; i++) { g.fillStyle = `rgba(255,255,255,${rnd() * 0.04})`; g.fillRect(rnd() * w, rnd() * h, 2, 2); } }, [2, 1]);
 const floorT = (era: Era) => {
   const k = PAL[era].floor; if (k === "boards") return boards();
   return T["fl" + k] ??= tex(512, 512, (g, w, h, rnd) => {
@@ -150,6 +152,17 @@ const floorT = (era: Era) => {
     if (k === "grid") { g.fillStyle = "#121c26"; g.fillRect(0, 0, w, h); blotches(g, w, h, rnd, ["rgb(30,50,70)", "rgb(10,16,22)"], 60, 40, 160, 0.3); g.strokeStyle = "rgba(127,231,255,.35)"; g.lineWidth = 2; for (let i = 0; i <= 8; i++) { g.beginPath(); g.moveTo(i * w / 8, 0); g.lineTo(i * w / 8, h); g.moveTo(0, i * h / 8); g.lineTo(w, i * h / 8); g.stroke(); } }
   }, [1.6, 1.6]);
 };
+const rgb = (hex: string) => { const n = parseInt(hex.slice(1), 16); return `rgb(${n >> 16},${(n >> 8) & 255},${n & 255})`; };
+/** Two-colour tiles or boards of one chapter's floor. */
+const lookFloorT = (look: RoomLook) => T["fl" + look.floor.join()] ??= tex(512, 512, (g, w, h, rnd) => {
+  const n = 8, [a, b] = look.floor;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    g.fillStyle = look.boards ? ((i * 3 + (j >> 2)) % 2 ? a : b) : (i + j) % 2 ? a : b;
+    if (look.boards) g.fillRect(j * w / n, i * h / n, w / n + 1, h / n); else g.fillRect(i * w / n, j * h / n, w / n, h / n);
+  }
+  blotches(g, w, h, rnd, ["rgb(50,34,20)", "rgb(255,244,220)"], 80, 20, 90, 0.12);
+  g.fillStyle = "rgba(30,16,6,.45)"; for (let i = 0; i < n; i++) { g.fillRect(0, i * h / n, w, 2); if (!look.boards) g.fillRect(i * w / n, 0, 1, h); }
+}, [1.6, 1.6]);
 const boardT = (era: Era) => T["bd" + era] ??= tex(512, 280, (g, w0, h0, rnd) => {
   g.scale(0.5, 0.5); const w = w0 * 2, h = h0 * 2;
   const light = era === 2020; g.fillStyle = PAL[era].board; g.fillRect(0, 0, w, h); blotches(g, w, h, rnd, light ? ["rgb(220,226,232)", "rgb(255,255,255)"] : ["rgb(60,90,70)", "rgb(20,40,28)"], 60, 30, 140, 0.3);
@@ -163,15 +176,15 @@ const boardT = (era: Era) => T["bd" + era] ??= tex(512, 280, (g, w0, h0, rnd) =>
 });
 const screenT = () => T.screen ??= tex(256, 160, (g, w, h) => { g.fillStyle = "#0b1e2c"; g.fillRect(0, 0, w, h); g.strokeStyle = "#5ad1ff"; g.lineWidth = 3; g.beginPath(); for (let i = 0; i < 50; i++) { const x = 10 + i * 4.7, y = 100 - 50 * Math.exp(-((i - 25) ** 2) / 40); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.fillStyle = "rgba(90,209,255,.25)"; for (let i = 0; i < 6; i++) g.fillRect(10 + i * 40, 125, 30, 20 - i * 2); });
 
-export function labPainted(era: Era = 1900, { night = false } = {}) {
-  const P = PAL[era]; const g = new THREE.Group(); const anchors: Record<string, THREE.Vector3> = {};
+export function labPainted(era: Era = 1900, { night = false, look }: { night?: boolean; look?: RoomLook } = {}) {
+  const P: Pal = look ? { ...PAL[era], plaster: [look.wall, rgb(look.wallDark), rgb(look.trim)], wains: look.wains, trim: look.trim } : PAL[era]; const g = new THREE.Group(); const anchors: Record<string, THREE.Vector3> = {};
   const W = 8, D = 6, H = 3.2;
   const wood = M({ color: P.wood, roughness: 0.55 }), darkw = M({ color: P.dark, roughness: 0.6 }), brassM = era >= 2020 ? MAT.steel : MAT.brass;
-  const fl = mesh(new THREE.PlaneGeometry(W, D), M({ map: floorT(era), roughness: era >= 2020 ? 0.35 : 0.62 }), 0, 0.006, 0); fl.rotation.x = -Math.PI / 2; fl.castShadow = false; g.add(fl);
+  const fl = mesh(new THREE.PlaneGeometry(W, D), M({ map: look ? lookFloorT(look) : floorT(era), roughness: era >= 2020 ? 0.35 : 0.62 }), 0, 0.006, 0); fl.rotation.x = -Math.PI / 2; fl.castShadow = false; g.add(fl);
   g.add(B(W + 0.3, 0.3, D + 0.3, M({ color: era >= 2020 ? "#3a424c" : "#2a170c" }), 0, -0.16, 0));
-  const wallM = M({ map: plasterT(era), roughness: 0.95 });
+  const wallM = M({ map: plasterT(era, P.plaster), roughness: 0.95 });
   g.add(B(W, H, 0.15, wallM, 0, H / 2, -D / 2)); g.add(B(0.15, H, D, wallM, -W / 2, H / 2, 0));
-  if (P.wains !== "none") { const wm = P.wains === "wood" ? M({ map: wainscot(), roughness: 0.6 }) : M({ color: "#e9e4d2", roughness: 0.4 });
+  if (P.wains !== "none") { const wm = P.wains === "wood" ? M({ map: wainscot(), roughness: 0.6 }) : M({ color: look ? look.wains : "#e9e4d2", roughness: 0.4 });
     g.add(B(W, 0.95, 0.06, wm, 0, 0.475, -D / 2 + 0.1)); const ws = B(D, 0.95, 0.06, wm, -W / 2 + 0.1, 0.475, 0); ws.rotation.y = Math.PI / 2; g.add(ws);
     g.add(B(W, 0.06, 0.12, darkw, 0, 0.98, -D / 2 + 0.12)); g.add(B(0.12, 0.06, D, darkw, -W / 2 + 0.12, 0.98, 0)); }
   else { g.add(B(W, 0.1, 0.04, M({ color: P.trim }), 0, 0.05, -D / 2 + 0.09)); g.add(B(0.04, 0.1, D, M({ color: P.trim }), -W / 2 + 0.09, 0.05, 0)); }
@@ -192,7 +205,8 @@ export function labPainted(era: Era = 1900, { night = false } = {}) {
   g.add(B(0.12, 0.04, 2.3, era === 2020 ? M({ color: "#c8cdd4" }) : darkw, -W / 2 + 0.2, 1.3, -0.4));
   // lamps
   const lampGlow = era === 2041 ? "#7fe7ff" : era >= 1955 ? "#f4fbff" : "#ffd89a";
-  if (P.lamp === "gas") [-1.2, 1.8].forEach(x => { g.add(mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.8, 6), brassM, x, H - 0.4, 0.3)); g.add(mesh(new THREE.ConeGeometry(0.22, 0.16, 16, 1, true), M({ color: "#2f4a3a", side: THREE.DoubleSide }), x, H - 0.85, 0.3)); g.add(mesh(new THREE.SphereGeometry(0.06, 12, 8), new THREE.MeshBasicMaterial({ color: lampGlow }), x, H - 0.92, 0.3)); });
+  if (look && look.lamp !== "tube" && look.lamp !== "panel") (look.lamp === "bulb" ? [0.3] : [-1.2, 1.8]).forEach(x => { const l = ceilingLamp(look.lamp, look.glow); l.position.set(x, H - 0.05, 0.3); g.add(l); });
+  else if (P.lamp === "gas") [-1.2, 1.8].forEach(x => { g.add(mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.8, 6), brassM, x, H - 0.4, 0.3)); g.add(mesh(new THREE.ConeGeometry(0.22, 0.16, 16, 1, true), M({ color: "#2f4a3a", side: THREE.DoubleSide }), x, H - 0.85, 0.3)); g.add(mesh(new THREE.SphereGeometry(0.06, 12, 8), new THREE.MeshBasicMaterial({ color: lampGlow }), x, H - 0.92, 0.3)); });
   else [-1.2, 1.8].forEach(x => { g.add(B(P.lamp === "tube" ? 1.4 : 1.1, 0.06, P.lamp === "tube" ? 0.18 : 0.6, M({ color: "#d8dde2" }), x, H - 0.3, 0.3)); g.add(B(P.lamp === "tube" ? 1.3 : 1.0, 0.02, P.lamp === "tube" ? 0.08 : 0.5, new THREE.MeshBasicMaterial({ color: lampGlow }), x, H - 0.34, 0.3)); });
   // shelving: bookcase (1900) / binders (1955+) / cabinet with screens (2041)
   const bc = new THREE.Group(); bc.position.set(-2.55, 0, -D / 2 + 0.32); g.add(bc);
@@ -211,7 +225,7 @@ export function labPainted(era: Era = 1900, { night = false } = {}) {
   ([[-0.2, "#c0e8c8"], [-0.02, "#f0d8a0"], [0.12, "#ffffff"]] as [number, string][]).forEach(([x, c], i) => { g.add(mesh(new THREE.ConeGeometry(0.07, 0.18, 14), glassM, x, 0.93, -1.6 + i * 0.05)); g.add(mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.1, 8), glassM, x, 1.06, -1.6 + i * 0.05)); g.add(mesh(new THREE.ConeGeometry(0.055, 0.1, 14), M({ color: c, transparent: true, opacity: 0.8 }), x, 0.89, -1.6 + i * 0.05)); });
   g.add(B(0.42, 0.01, 0.3, MAT.paper, 0.9, 0.84, -1.55)).rotation.y = 0.2;
   // era centerpiece on the right: big apparatus
-  if (era < 1955) { const rg = mesh(new THREE.PlaneGeometry(3.0, 2.2), M({ map: rug(), roughness: 1 }), 1.8, 0.012, 1.55); rg.rotation.x = -Math.PI / 2; rg.castShadow = false; g.add(rg); }
+  if (era < 1955 && !(look && look.year >= 1915)) { const rg = mesh(new THREE.PlaneGeometry(3.0, 2.2), M({ map: rug(), roughness: 1 }), 1.8, 0.012, 1.55); rg.rotation.x = -Math.PI / 2; rg.castShadow = false; g.add(rg); }
   if (era === 1955) { g.add(B(0.9, 2.0, 0.7, M({ color: "#5a6066", metalness: 0.4, roughness: 0.45 }), 3.4, 1.0, -2.5)); [0.4, 0.8, 1.2].forEach(y => g.add(mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.03, 16), MAT.black, 3.2, y + 0.6, -2.14))); g.add(aoBlob(1.3, 1.1, 3.4, -2.5)); }
   if (era >= 2020) { g.add(B(2.4, 0.85, 1.2, M({ color: era === 2041 ? "#1a2633" : "#2a2f36", roughness: 0.35 }), 2.3, 0.43, -1.7)); g.add(aoBlob(3.0, 1.8, 2.3, -1.7)); const beam = B(1.8, 0.015, 0.015, new THREE.MeshBasicMaterial({ color: era === 2041 ? "#7fe7ff" : "#ff3a5a" }), 2.3, 0.95, -1.7); g.add(beam); [1.6, 3.0].forEach(x => g.add(mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.2, 14), MAT.steel, x, 0.96, -1.7))); }
   bench(1.9, 1.35, 1.8, 0.9); g.add(B(0.55, 0.01, 0.4, MAT.paper, 1.7, 0.845, 1.3));
@@ -222,23 +236,24 @@ export function labPainted(era: Era = 1900, { night = false } = {}) {
   g.add(aoBlob(0.9, 0.9, -2.7, 1.4)); g.add(aoBlob(0.9, 0.8, -3.1, -0.9));
   g.add(mesh(new THREE.CylinderGeometry(0.18, 0.14, 0.34, 14), M({ color: era >= 2020 ? "#e8ecf0" : "#9a4e2a" }), 3.5, 0.17, era >= 2020 ? 2.4 : -2.5)); [0, 1, 2, 3, 4].forEach(i => { const l = mesh(new THREE.SphereGeometry(0.2, 10, 8), M({ color: ["#3d6a3a", "#4d7a42", "#35603a"][i % 3] }), 3.5 + Math.cos(i * 1.3) * 0.14, 0.55 + i * 0.07, (era >= 2020 ? 2.4 : -2.5) + Math.sin(i * 1.3) * 0.14); l.scale.y = 1.25; g.add(l); });
   const clock = mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.05, 24), brassM, -1.6, 2.6, -D / 2 + 0.12); clock.rotation.x = Math.PI / 2; g.add(clock); g.add(mesh(new THREE.CircleGeometry(0.17, 24), M({ color: "#f4efe4" }), -1.6, 2.6, -D / 2 + 0.15)); g.add(B(0.01, 0.12, 0.01, MAT.black, -1.6, 2.64, -D / 2 + 0.16)); const hnd = B(0.01, 0.09, 0.01, MAT.black, -1.57, 2.58, -D / 2 + 0.16); hnd.rotation.z = 2.2; g.add(hnd);
-  g.add(B(0.62, 0.48, 0.04, brassM, -0.6, 2.25, -D / 2 + 0.1)); g.add(mesh(new THREE.PlaneGeometry(0.54, 0.4), M({ map: boardT(era) }), -0.6, 2.25, -D / 2 + 0.125));
-  if (era < 2020) { [[3.0, 2.4], [3.4, 2.1]].forEach(([x, z], i) => { const c = B(0.55, 0.45, 0.45, M({ color: "#9a7448" }), x, 0.225 + i * 0.45, z); c.rotation.y = 0.2 * i; g.add(c); }); g.add(aoBlob(1.2, 1.0, 3.2, 2.25)); }
+  if (!look) g.add(B(0.62, 0.48, 0.04, brassM, -0.6, 2.25, -D / 2 + 0.1)); if (!look) g.add(mesh(new THREE.PlaneGeometry(0.54, 0.4), M({ map: boardT(era) }), -0.6, 2.25, -D / 2 + 0.125));
+  if (look ? look.year < 1922 : era < 2020) { [[3.0, 2.4], [3.4, 2.1]].forEach(([x, z], i) => { const c = B(0.55, 0.45, 0.45, M({ color: "#9a7448" }), x, 0.225 + i * 0.45, z); c.rotation.y = 0.2 * i; g.add(c); }); g.add(aoBlob(1.2, 1.0, 3.2, 2.25)); }
   const [a, b, c] = P.people;
-  put(person2(a, { era, pose: "desk" }), -0.6, 0, -1.05, Math.PI);
-  put(person2(b, { era, pose: "desk" }), 1.9, 0, 2.0, Math.PI * 1.0);
-  put(person2(c, { era }), -2.0, 0, 0.6, Math.PI * 0.55);
+  const coat = look?.coat ?? undefined;
+  put(person2(a, { era, coat, pose: "desk" }), -0.6, 0, -1.05, Math.PI);
+  put(person2(b, { era, coat, pose: "desk" }), 1.9, 0, 2.0, Math.PI * 1.0);
+  put(person2(c, { era, coat }), -2.0, 0, 0.6, Math.PI * 0.55);
   Object.assign(anchors, { bench: new THREE.Vector3(-0.6, 1.25, -1.85), desk: new THREE.Vector3(1.9, 1.25, 1.35), [a]: new THREE.Vector3(-0.6, 1.8, -1.05), [b]: new THREE.Vector3(1.9, 1.8, 2.0), [c]: new THREE.Vector3(-2.0, 1.8, 0.6) });
   g.userData.anchors = anchors;
   return g;
 }
 
-export function lights2(scene: THREE.Scene, { night = false, era = 1900 as Era } = {}) {
+export function lights2(scene: THREE.Scene, { night = false, era = 1900 as Era, look }: { night?: boolean; era?: Era; look?: RoomLook } = {}) {
   const warm = era < 1955;
-  scene.add(new THREE.HemisphereLight(night ? "#6f86b0" : warm ? "#ffe9c8" : "#eef4ff", "#5a3a22", night ? 0.22 : 0.9));
-  const sun = new THREE.DirectionalLight(night ? "#8fa8ff" : warm ? "#ffd9a0" : "#fff6e8", night ? 0.18 : 3.2); sun.position.set(2.2, 6, -8); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 6; sun.shadow.bias = -0.0008;
+  scene.add(new THREE.HemisphereLight(night ? "#6f86b0" : warm ? "#ffe9c8" : "#eef4ff", "#5a3a22", night ? 0.22 : look ? look.daylight * 0.28 : 0.9));
+  const sun = new THREE.DirectionalLight(night ? "#8fa8ff" : look ? look.sun : warm ? "#ffd9a0" : "#fff6e8", night ? 0.18 : (look?.daylight ?? 3.2)); sun.position.set(2.2, 6, -8); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 6; sun.shadow.bias = -0.0008;
   Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 30 }); scene.add(sun, sun.target);
   const fill = new THREE.DirectionalLight(night ? "#5a6a90" : "#b8c8ff", night ? 0.12 : 0.55); fill.position.set(8, 6, 8); scene.add(fill);
-  const lampC = era === 2041 ? "#7fe7ff" : warm ? "#ffbf6e" : "#f2f8ff";
-  [-1.2, 1.8].forEach(x => { const p = new THREE.PointLight(lampC, night ? 14 : 2.5, 7, 1.5); p.position.set(x, 2.3, 0.3); scene.add(p); });
+  const lampC = look ? look.glow : era === 2041 ? "#7fe7ff" : warm ? "#ffbf6e" : "#f2f8ff";
+  (look?.lamp === "bulb" ? [0.3] : [-1.2, 1.8]).forEach(x => { const p = new THREE.PointLight(lampC, night ? 14 : look?.lamp === "gas" ? 5 : look?.lamp === "globe" ? 4.5 : 2.5, 7, 1.5); p.position.set(x, 2.3, 0.3); scene.add(p); });
 }

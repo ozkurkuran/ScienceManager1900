@@ -29,6 +29,7 @@ import {
   wingRate,
   investment,
   deviceCost,
+  yearAt,
 } from "../packages/engine";
 import { suitableDevices } from "../apps/web/src/game/selectors";
 test("a fourth purchased device requires long-term carrying costs only for remaining years", () => {
@@ -89,17 +90,19 @@ test("a retrofit is paid for once, improves performance and replays", () => {
     l = w.labs[0];
   const c = { type: "retrofit", d: 0 };
   expect(validateCommand(projectView(w, 0), c)).toBe(false);
-  step(w, { type: "delegate", i: 1912, x: 1, m: 0 });
-  const action = legalActions(projectView(w, 0)).find(
-    (a) => a.type === "retrofit",
-  )!;
+  step(w, { type: "delegate", i: 1911, x: 1, m: 0 });
+  const offered = () => legalActions(projectView(w, 0)).find((a) => a.type === "retrofit");
+  // An instrument in use cannot be retrofitted: wait until one is free.
+  for (let i = 0; i < 40 && !offered(); i++) step(w);
+  const action = offered()!;
   expect(action).toBeDefined();
   const z = l.devices[action.d!],
     cash = l.cash,
-    fee = retrofitPrice(l, z, 1912);
+    year = yearAt(w.t),
+    fee = retrofitPrice(l, z, year);
   step(w, action);
   expect(l.cash).toBe(cash - fee);
-  expect(effectiveYear(z)).toBe(1912);
+  expect(effectiveYear(z)).toBe(year);
   expect(precisionFactor(z)).toBeLessThan(1);
   expect(throughput(z)).toBeGreaterThan(1);
   expect(validateCommand(projectView(w, 0), action)).toBe(false);

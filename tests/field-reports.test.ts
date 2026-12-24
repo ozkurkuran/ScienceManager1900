@@ -21,14 +21,14 @@ import {
 } from "../packages/content";
 
 const NAN = disciplines.indexOf("NAN");
-const career = () => createWorld("expansion", 1, true, true, [0]);
+const career = (seed = "expansion") => createWorld(seed, 1, true, true, [0]);
 // Available from the first week, so a hire replays from a fresh save.
 const nanoResearcher = historicalProfiles.find(
   (p) => p.source === "NAN" && p.start === 1900,
 )!;
 
-function hire(id: number) {
-  const w = career();
+function hire(id: number, seed?: string) {
+  const w = career(seed);
   const recruit = legalActions(projectView(w, 0)).find(
     (c) => c.type === "recruit" && c.d === id,
   );
@@ -97,7 +97,8 @@ test("an expansion field opens only when its specialist is hired", () => {
 });
 
 test("rivals need an open field and classic careers retain the original candidate pool", () => {
-  const w = hire(nanoResearcher.id);
+  // Only some careers see a rival take up such a topic by 1905; this seed does.
+  const w = hire(nanoResearcher.id, "expansion-c");
   step(w, { type: "delegate", i: 1905, m: 0 });
   const rivals = w.labs.slice(1);
   for(const rival of rivals) {

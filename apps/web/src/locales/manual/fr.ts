@@ -53,6 +53,7 @@ export const frManual: ManualContent = {
           effects: [
             "Ajouter un chercheur accélère le projet avec des rendements décroissants (exposant 0.8).",
             "Les expériences en aveugle tournent à 0.80× mais divisent le biais systématique par deux.",
+            "Après 1920, les méthodes de l’époque augmentent planRate : +0.70 en 1945, +0.90 en 1960, +1.10 en 1990. Votre expérience de publication ajoute jusqu’à +0.25 et un instrument de moins de 25 ans +0.20.",
           ],
         },
         {

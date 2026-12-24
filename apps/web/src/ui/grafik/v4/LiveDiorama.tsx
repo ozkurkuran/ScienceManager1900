@@ -4,6 +4,8 @@ import { useI18n } from "../../../i18n";
 import type { V4Era } from "./assets";
 import type { RoomSet } from "./worldKit";
 import { fitBuilding } from "./facadeCamera";
+import { roomLook } from "../../../components/roomLook";
+import type { ChapterGoal } from "../../../../../../packages/engine";
 
 function detectQuality(): "high" | "medium" | "low" {
   const cores = typeof navigator !== "undefined" ? navigator.hardwareConcurrency || 4 : 4;
@@ -36,6 +38,8 @@ export function LiveDiorama({
   alt,
   className = "",
   interactive = true,
+  room,
+  trophies = "",
 }: {
   set: RoomSet;
   era: V4Era;
@@ -44,6 +48,10 @@ export function LiveDiorama({
   alt: string;
   className?: string;
   interactive?: boolean;
+  /** Year whose furniture the laboratory shows. */
+  room?: number;
+  /** Goals of finished chapters, comma separated so the scene rebuilds only on a change. */
+  trophies?: string;
 }) {
   const { pick } = useI18n();
   const hostRef = useRef<HTMLDivElement>(null);
@@ -83,7 +91,14 @@ export function LiveDiorama({
 
         const scene = new THREE.Scene();
         scene.background = new THREE.Color(kit.ERA[era].bg);
-        const root = kit.buildRoom(set, era, level);
+        const root = kit.buildRoom(
+          set,
+          era,
+          level,
+          room === undefined
+            ? undefined
+            : { look: roomLook(room), trophies: trophies.split(",").filter(Boolean) as ChapterGoal[] },
+        );
         scene.add(root);
         kit.addLights(scene, era, true, set === "facade");
         // The facade pictures were rendered with this soft environment light; without it the brick reads black.
@@ -235,7 +250,7 @@ export function LiveDiorama({
       cancelled = true;
       dispose?.();
     };
-  }, [set, era, level, alt, interactive]);
+  }, [set, era, level, alt, interactive, room, trophies]);
 
   return (
     <div ref={hostRef} className={"v4-live-host " + className} data-live={liveReady}>

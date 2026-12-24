@@ -1,4 +1,5 @@
 import { pendingCall } from "../game/delegation";
+import { PaceSpeed } from "../features/pace";
 import { adviseGroup, type GroupPolicy } from "../game/delegationAdvice";
 import { Link } from "../router";
 import { useMemo, useState } from "react";
@@ -485,6 +486,7 @@ export function Factors({ q }: { q: number }) {
               r.related}
         </p>
       )}
+      <PaceSpeed />
       {r.foundation ? (
         <Chip tone="success">{t("campaign.foundation")}</Chip>
       ) : (

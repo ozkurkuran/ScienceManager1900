@@ -45,6 +45,8 @@ for (const width of [375, 1360]) {
         }
       }
       await expect(guide.locator("h2")).toContainText("Yayın çıktı");
+      // The first paper opens the first chapter; its goal can wait.
+      await page.locator("dialog[data-event=chapter]").getByRole("button", { name: "Sonra karar vereyim" }).click();
       expect([...steps]).toEqual(
         expect.arrayContaining(["Ölçüm", "Gönderim", "Hakem"]),
       );

@@ -85,6 +85,7 @@ export const enManual: ManualContent = {
             "Blind experiments run at 0.80× speed but cut systematic bias in half.",
             "Each completed project lesson adds +0.03 speed (up to 5 lessons: +0.15).",
             "Modern careers scale total duration by the base effort factor (2.25).",
+            "After 1920 the methods of the age raise planRate: +0.70 in 1945, +0.90 in 1960, +1.10 in 1990. Your own publishing record adds up to +0.25 and an instrument under 25 years old adds +0.20.",
           ],
         },
         {

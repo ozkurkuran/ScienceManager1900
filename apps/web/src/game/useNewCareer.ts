@@ -7,6 +7,8 @@ import { useI18n } from "../i18n";
 import { navigate } from "../router";
 import { useGame } from "./client";
 import { NAME_MAX, suggestedCareerNames } from "./careerNames";
+import type { Challenge } from "../features/returning/challenge";
+import { useKeepsake } from "../features/returning/legacyStore";
 
 export const MAX_SEED = 80;
 export { NAME_MAX } from "./careerNames";
@@ -23,6 +25,8 @@ type Draft = {
   difficulty: 0 | 1 | 2;
   scenario: Start;
   guided: boolean;
+  /** Take the stored keepsake of an earlier career along. */
+  carry: boolean;
 };
 
 const fresh = (): Draft => ({
@@ -37,6 +41,7 @@ const fresh = (): Draft => ({
   difficulty: 1,
   scenario: "standard",
   guided: true,
+  carry: true,
 });
 
 const STORAGE_KEY = "sm1900.newCareerDraft";
@@ -63,6 +68,7 @@ function readDraft(raw: string | null): Draft | null {
       difficulty: v.difficulty === 0 || v.difficulty === 2 ? v.difficulty : 1,
       scenario: starts.includes(v.scenario as Start) ? (v.scenario as Start) : base.scenario,
       guided: typeof v.guided === "boolean" ? v.guided : base.guided,
+      carry: typeof v.carry === "boolean" ? v.carry : base.carry,
     };
   } catch {
     return null;
@@ -110,7 +116,7 @@ export function useNewCareer(onStart: (guided: boolean) => void) {
   const [d, setDraft] = useState<Draft>(() => keep(load()));
   useEffect(
     () => () => {
-      if (!/^#\/new\/?$/.test(location.hash)) drop();
+      if (!/^#\/new\/?(\?.*)?$/.test(location.hash)) drop();
     },
     [],
   );
@@ -126,15 +132,31 @@ export function useNewCareer(onStart: (guided: boolean) => void) {
     founder: cleanName(d.founder) ?? suggestedNames.founder,
   };
   const valid = d.seed.trim().length > 0 && d.seed.length <= MAX_SEED;
+  const keepsake = useKeepsake();
+  const inheritance = d.science && d.carry && keepsake ? { legacy: keepsake } : {};
   const hasField = !d.science || departments.length > 0;
-  const launch = (options: Parameters<typeof g.send>[0]) => {
+  const launch = (options: Parameters<typeof g.send>[0], guided = d.guided) => {
     drop();
     g.setSpeed(0);
-    onStart(d.guided);
-    if (options.type === "new" && options.seed) setStaged(options.seed, options.identity, d.guided && !!options.science);
+    onStart(guided);
+    if (options.type === "new" && options.seed) setStaged(options.seed, options.identity, guided && !!options.science);
     g.send(options);
-    navigate(d.guided ? "/first-paper" : "/");
+    navigate(guided ? "/first-paper" : "/");
   };
+  /** The shared start of the week: same for everyone, so no tutorial and no keepsake. */
+  const startChallenge = (challenge: Challenge, lab: string) =>
+    launch(
+      {
+        type: "new",
+        seed: challenge.seed,
+        science: true,
+        departments: [challenge.field],
+        scenario: challenge.scenario,
+        difficulty: challenge.difficulty,
+        identity: { ...identity, lab: cleanName(lab) ?? identity.lab },
+      },
+      false,
+    );
   const start = () => {
     if (!valid || !hasField) return;
     launch({
@@ -145,6 +167,7 @@ export function useNewCareer(onStart: (guided: boolean) => void) {
       departments: d.science ? departments : undefined,
       ...(d.science && d.difficulty !== 1 ? { difficulty: d.difficulty } : {}),
       identity,
+      ...inheritance,
     });
   };
   /** Skips the later steps: suggested names, standard scenario, normal difficulty. */
@@ -157,6 +180,7 @@ export function useNewCareer(onStart: (guided: boolean) => void) {
       science: d.science,
       departments: d.science ? departments : undefined,
       identity,
+      ...inheritance,
     });
   };
   const startRandom = () =>
@@ -167,6 +191,7 @@ export function useNewCareer(onStart: (guided: boolean) => void) {
       identity,
       departments: [Math.floor(Math.random() * fields.length)],
       scenario: randomScenario(),
+      ...inheritance,
     });
   const previous =
     !g.isNewPlayer &&
@@ -176,6 +201,8 @@ export function useNewCareer(onStart: (guided: boolean) => void) {
       ? {
           type: "new" as const,
           ...g.opening,
+          // An inheritance belongs to one career; the stored keepsake is offered separately.
+          legacy: undefined,
           science: !!g.view.science,
           identity: g.view.identity,
           difficulty: g.view.difficulty,
@@ -206,6 +233,9 @@ export function useNewCareer(onStart: (guided: boolean) => void) {
     setDifficulty: set("difficulty"),
     setScenario: set("scenario"),
     setGuided: set("guided"),
+    setCarry: set("carry"),
+    keepsake,
+    startChallenge,
     suggestLab,
     suggestFounder,
     departments,

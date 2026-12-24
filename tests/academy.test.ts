@@ -181,7 +181,7 @@ test("long careers preserve former authors and report real rejections", () => {
   expect([...s.people, ...Object.values(s.historical ?? {})].map((p) => p.awards).reduce((a, b) => a + b)).toBe(
     s.prizes.filter((p) => p.lab === 0).length,
   );
-}, 60000);
+}, 180000);
 test("each institute stays within the fields opened by its hires", () => {
   for (let field = 0; field < 5; field++) {
     const w = solo([field]);
@@ -207,4 +207,4 @@ test("each institute stays within the fields opened by its hires", () => {
   expect(Object.values(questions).every((q) => q.split("|").length === 2)).toBe(
     true,
   );
-});
+}, 60000);

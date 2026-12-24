@@ -1,9 +1,10 @@
 import { projectView, step } from "../../packages/engine";
 import type { World } from "../../packages/contracts";
-import { stopReason, type StopReason } from "./src/game/autosave";
+import { isRoutine, pausesTime, stopReason, type StopReason } from "./src/game/autosave";
 import { ready, eligible, type Halt, type Goal } from "./src/game/advance";
 
-export function advanceTo(w: World, goal: Goal, q?: number) {
+/** `until` ends the run at a week the player must not jump over (weekly challenge). */
+export function advanceTo(w: World, goal: Goal, q?: number, until?: number) {
   const reasons = new Set<StopReason>();
   const result = (halt: Halt) => ({ halt, reasons });
   const initial = projectView(w, 0);
@@ -26,8 +27,8 @@ export function advanceTo(w: World, goal: Goal, q?: number) {
       if (e.id <= seq && !(e.arrival === v.t && e.t < v.t)) continue;
       const reason = stopReason(e, 0);
       if (
-        e.score >= (goal === "event" ? 75 : 90) ||
-        ["breakdown", "decision", "cash"].includes(reason)
+        (goal === "event" ? e.score >= 75 : pausesTime(e, v)) ||
+        (["breakdown", "decision", "cash"].includes(reason) && !isRoutine(e, v))
       )
         reasons.add(reason);
     }
@@ -42,6 +43,7 @@ export function advanceTo(w: World, goal: Goal, q?: number) {
     if (reasons.size) return result("critical");
     if (goal !== "event" && (!p || !eligible(v, p, goal)))
       return result("blocked");
+    if (w.t === until) return result("event");
   }
   return result("limit");
 }

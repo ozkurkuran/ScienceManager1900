@@ -146,6 +146,8 @@ test("idle researchers lose motivation and tired ones work slower", () => {
 
 test("unhappy researchers draw rival offers that can be countered or accepted", () => {
   const w = career();
+  // The rule of older careers; rescue.test.ts covers the lasting agreement.
+  w.renewalStart = Infinity;
   const person = hire(w);
   person.motivation = 0;
   for (let i = 0; i < 40 && !person.offer; i++) step(w);

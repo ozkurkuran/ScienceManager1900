@@ -1,3 +1,4 @@
+import { FeatureHome } from "../features";
 import { LAST_STAGE } from "../game/stageRules";
 import { useStages } from "../game/stages";
 import { FilterIcon, NewsCard, NewsDocument, type NewsFace, type JournalPage } from "../ui/grafik/NewsDocs";
@@ -177,6 +178,7 @@ export function Overview({
           </>
         }
       />
+      <FeatureHome />
       <div className="stats">
         <StatTile
           label={t("stat.cash")}
@@ -408,6 +410,7 @@ export function MobileDesk({
     <div className="m-desk">
       <div className="desk-group">
         {guide}
+        <FeatureHome />
         <Link
           to="/labs"
           className="m-lab-preview"

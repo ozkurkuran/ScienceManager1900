@@ -2,6 +2,7 @@ import { ResearchWings } from "../components/ResearchWings";
 import { labName, personName } from "../game/identity";
 import { Education, Alumni } from "../components/Development";
 import { PersonProfile } from "./Profiles";
+import { BondStrip } from "../features/bonds/People";
 import { useState } from "react";
 import { fields, names } from "../../../../packages/content";
 import {
@@ -302,6 +303,7 @@ export function Academy({ route }: { route: keyof typeof academyRoutes }) {
                   title={personName(v, p.id)}
                   action={<Chip tone="info">{x(ranks[rank(p)])}</Chip>}
                 >
+                  <BondStrip slot={j} />
                   <PersonProfile i={j} />
                   {v.science && <Education slot={j} />}
                   <p>

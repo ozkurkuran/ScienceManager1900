@@ -7,10 +7,11 @@ import { useView } from "../game/client";
 import releases from "../releases.json";
 import { ownPapers } from "../game/selectors";
 import { yearAt } from "../../../../packages/engine";
+import { WEEKLY_ROUTE } from "../features/returning/Weekly";
 import { BuildingScene } from "../components/BuildingScene";
 
 export function Start() {
-  const { view: v, room } = useView();
+  const { view: v, room, isNewPlayer } = useView();
   const { pick, day, money, t, lang } = useI18n();
   const s = v.lab.institute;
   return (
@@ -59,6 +60,11 @@ export function Start() {
           {!room && (
             <Link to="/new" className="btn btn-block">
               {t("system.newCareer")}
+            </Link>
+          )}
+          {!room && !isNewPlayer && (
+            <Link to={WEEKLY_ROUTE} className="btn btn-block">
+              {pick("Haftanın kariyeri|Career of the week")}
             </Link>
           )}
           {!room && <Link to="/future" className="btn btn-block">{pick("Gelecek laboratuvarı · 2027–2100|Future lab · 2027–2100")}</Link>}

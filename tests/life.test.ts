@@ -19,9 +19,15 @@ import { advanceTo } from "../apps/web/advance";
 import { ready } from "../apps/web/src/game/advance";
 
 const world = () => createWorld("1900", 1, true, true, [0]);
+/** Careers from before the stories still receive invitations; see stories.test.ts for new ones. */
+const olderWorld = () => {
+  const w = world();
+  w.renewalStart = 1e6;
+  return w;
+};
 for (const start of starts)
   test("replays " + start, () => {
-    const w = world();
+    const w = olderWorld();
     setScenario(w, start);
     const l = w.labs[0];
     expect(l.cash).toBe(l.ledger[0][2]);
@@ -43,6 +49,7 @@ for (const start of starts)
     expect(l.cash).toBe(cash + offer.pay);
     expect(() => step(w, { type: "visit", i: 1 })).toThrow();
     expect(() => step(w, { type: "raceAgainst", i: 1 })).toThrow();
+    w.renewalStart = w.log.length;
     expect(serialize(restore(serialize(w)))).toEqual(serialize(w));
   });
 test("debt, race and investment obligations", () => {
@@ -87,7 +94,7 @@ test("smart advance respects an individual project's data and review", () => {
   expect(serialize(restore(serialize(w)))).toEqual(serialize(w));
 });
 test("new events stop the clock and older campaigns stay unchanged", () => {
-  const w = world();
+  const w = olderWorld();
   setScenario(w, "standard");
   const next = w.nextVisit!;
   for (let i = 0; i < next && w.t < next; i++) advanceTo(w, "event");
@@ -118,7 +125,7 @@ test("archive emergency can be paid, handled by the team or expire", () => {
   expect(l.inbox.some((e) => e.kind === "salvaged")).toBe(true);
 });
 test("critical news interrupts a targeted skip before the next review", () => {
-  const w = world();
+  const w = olderWorld();
   setScenario(w, "standard");
   const open = legalActions(projectView(w, 0)).find((c) => c.type === "open")!;
   step(w, open);

@@ -11,7 +11,7 @@ import {
  * Guide recommendations over the player-knowledge projection (`View`).
  * Pure functions so the coaching rules can be tested without the UI.
  */
-import { burn, evidence, type View } from "../../../../packages/engine";
+import { burn, evidence, member, outlook, type Growth, type Outlook, type View } from "../../../../packages/engine";
 import { b } from "../../../../packages/content";
 import type { Command } from "../../../../packages/contracts";
 import { placement } from "./comparison";
@@ -19,6 +19,57 @@ import { freeStaff, ownPapers, questionsOf, setupCost } from "./selectors";
 
 /** Cash that should remain after a purchase or hire, in weeks of costs. */
 export const SAFE_RUNWAY = 26;
+/** Years a shortfall must be covered from savings: a contract and its renewal. */
+export const SHORTFALL_YEARS = 6;
+
+/** A growth step judged over a year, not only by today's cash. */
+export type Plan = Outlook & {
+  /** Cash left right after paying for the step. */
+  cash: number;
+  /** Cash expected a year later. */
+  later: number;
+  sustainable: boolean;
+};
+export function planFor(v: View, cost: number, growth: Growth = {}): Plan {
+  const year = outlook(v.lab, v.t, growth);
+  const cash = v.lab.cash - cost;
+  const plan = { ...year, cash, later: cash + year.balance };
+  return { ...plan, sustainable: lasts(plan, SHORTFALL_YEARS) };
+}
+/**
+ * Whether savings cover the shortfall for `years` and still leave the reserve.
+ * Savings may carry a small shortfall for a while; they must not be the plan.
+ * The founding year has no books yet: only today's cash can be judged.
+ */
+export const lasts = (plan: Outlook & { cash: number }, years: number) =>
+  plan.cash + (plan.known ? Math.min(0, plan.balance) * years : 0) >= (plan.cost / 52) * SAFE_RUNWAY;
+/**
+ * A swap adds no salary, so today's shortfall is no reason to refuse it: a paid
+ * team without topics costs the same and earns nothing. The limit is the one of
+ * `trimAdvice`, so an idle team always gets one advice or the other.
+ */
+export const SWAP_YEARS = 1;
+/** A shortfall that eats the reserve this soon calls for a smaller team. */
+export const TRIM_YEARS = 1;
+
+/** Who could leave when the yearly balance does not carry the team, least needed first. */
+export function trimOptions(v: View): { i: number; plan: Plan; skill: number }[] {
+  const l = v.lab;
+  return l.staff
+    .filter(Boolean)
+    .map((i) => ({ i, plan: planFor(v, 0, { drop: [i] }), skill: member(l.institute, i).skill }))
+    .sort((x, y) => x.skill - y.skill || y.plan.balance - x.plan.balance);
+}
+/** The least needed of those who are free to leave now. */
+export const leastNeeded = (v: View, acts: Command[]) =>
+  trimOptions(v).find(({ i }) => acts.some((c) => c.type === "dismiss" && c.i === i));
+/** The team is larger than the institute can pay for; someone free could leave now. */
+export function trimAdvice(v: View, acts: Command[]): number | null {
+  if (!v.campaign || v.t < 104 || v.lab.staff.length < 2) return null;
+  const { balance, cost, cash } = planFor(v, 0);
+  if (balance >= 0 || cash + TRIM_YEARS * balance >= (cost / 52) * SAFE_RUNWAY) return null;
+  return leastNeeded(v, acts)?.i ?? null;
+}
 /** Below this many weeks of cash the guide points to open grant calls first. */
 export const FUNDING_RUNWAY = 40;
 /** Readings beyond the journal minimum before an unclear result is sent anyway. */
@@ -96,8 +147,8 @@ function neededKinds(v: View, acts: Command[]): Need[] {
 /**
  * A device purchase worth suggesting: it serves a need the lab cannot meet or
  * meets poorly, it is more precise than what the lab owns for that need (or
- * than analysis without an instrument), and it leaves at least SAFE_RUNWAY
- * weeks of cash.
+ * than analysis without an instrument), it leaves at least SAFE_RUNWAY weeks
+ * of cash and the yearly balance can carry it.
  */
 export function deviceAdvice(
   v: View,
@@ -119,7 +170,8 @@ export function deviceAdvice(
           serves(c.i!) && (desk||currentFor(l,q,{model:c.i!})) &&
           (placement(v, c.i!)?.sigma ?? Infinity) < best &&
           weeksLeft(l.cash - deviceCost(c.i!, l, yearAt(v.t)), weekly + idleSurcharge(l, "device")) >=
-            SAFE_RUNWAY,
+            SAFE_RUNWAY &&
+          planFor(v, deviceCost(c.i!, l, yearAt(v.t)), { devices: 1 }).sustainable,
       )
       .sort(
         (a, c) =>
@@ -133,7 +185,7 @@ export function deviceAdvice(
 /**
  * A hire worth suggesting: nobody is free for the waiting questions, or the
  * team is small for the institute's record. The new salary must still leave
- * SAFE_RUNWAY weeks of cash.
+ * SAFE_RUNWAY weeks of cash and a yearly balance the institute can carry.
  */
 export function hireAdvice(v: View, acts: Command[]): Command | null {
   const l = v.lab;
@@ -149,7 +201,8 @@ export function hireAdvice(v: View, acts: Command[]): Command | null {
           weeksLeft(
             l.cash - b.salary[c.i! - 1] * b.hireWeeks,
             burn(l) + b.salary[c.i! - 1] + idleSurcharge(l, "staff"),
-          ) >= SAFE_RUNWAY,
+          ) >= SAFE_RUNWAY &&
+          planFor(v, b.salary[c.i! - 1] * b.hireWeeks, { hire: [c.i!] }).sustainable,
       )
       .sort((a, c) => b.salary[a.i! - 1] - b.salary[c.i! - 1])[0] ?? null
   );

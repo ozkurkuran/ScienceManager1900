@@ -12,6 +12,8 @@ import { evidence } from "./math";
 import { researchRate, yearAt } from "./career";
 import { literatureLag } from "./society";
 import { floorRate } from "./floor";
+import { renewed } from "./features/shared";
+import { paceFactor } from "./features/paceRate";
 
 // Direct, comparative, screening and precision protocols.
 export const workRate = (m: number) => [1, 0.9, 1.18, 0.92][m];
@@ -53,13 +55,13 @@ export function teamOutput(w: Pick<World, "operations" | "science">, l: Lab, q: 
 // Forecast at current staffing and next week's known modifiers. Do not
 // sample the hidden workload or predict random events.
 export function planRate(
-  w: Pick<World, "operations" | "science" | "campaign" | "t">,
+  w: Pick<World, "operations" | "science" | "campaign" | "t"> & { renewed?: boolean },
   l: Lab,
   p: Pick<Project, "team" | "q" | "blind" | "lessons"> & { d?: number },
   papers: Paper[],
 ) {
   const rate = w.campaign ? researchRate(l, p.q, papers).percent / 100 : 1;
-  return rate * floorRate(l, p) * instrumentRate(l, p.d, p.q) * lessonFactor(p) * teamOutput(w, l, p.q, p.team) * (p.blind ? 0.8 : 1) *
+  return (w.renewed ? paceFactor(l, w.t + 1, p.d) : 1) * rate * floorRate(l, p) * instrumentRate(l, p.d, p.q) * lessonFactor(p) * teamOutput(w, l, p.q, p.team) * (p.blind ? 0.8 : 1) *
     councilRate(l, p, w.t + 1) / (w.campaign ? policy.effortFactor : 1);
 }
 
@@ -98,7 +100,7 @@ export function rememberPlan(w: World, l: Lab, p: Project) {
     p.q,
     p.m,
     p.team,
-    planRate(w, l, p, papers),
+    planRate({ ...w, renewed: renewed(w) }, l, p, papers),
     reviewCriteria(w.science, p, 0).target,
   );
 }

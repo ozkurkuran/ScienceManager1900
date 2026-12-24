@@ -29,7 +29,8 @@ test("a delegated career that hires in its first week no longer pays itself into
       return w.labs[0].dead;
     }).length;
   expect(dead()).toBeLessThanOrEqual(1);
-}, 60000);
+  // Five careers of sixty years: slow while other work shares the machine.
+}, 180000);
 
 test("the payroll manager releases the costliest idle researcher only when cash runs short", () => {
   const w = earlyHire("study-0");

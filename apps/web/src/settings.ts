@@ -81,7 +81,28 @@ export type Preferences = {
   articles: "off" | "monthly" | "quarterly" | "yearly";
   /** Grafik Era view: show titles of fictional period news that has not happened yet. */
   futureNews: boolean;
+  sound: SoundSettings;
 };
+export type SoundSettings = {
+  /** Short effects for weeks, papers and letters. */
+  on: boolean;
+  /** 0 to 100. */
+  volume: number;
+  /** Quiet room tone under the effects. */
+  room: boolean;
+};
+export const sounds: SoundSettings = { on: true, volume: 30, room: false };
+function readSounds(s?: Partial<SoundSettings>): SoundSettings {
+  const volume = s?.volume;
+  return {
+    on: s?.on !== false,
+    volume:
+      typeof volume === "number" && volume >= 0 && volume <= 100
+        ? Math.round(volume)
+        : sounds.volume,
+    room: s?.room === true,
+  };
+}
 export const defaults: Preferences = {
   mobile: appearance,
   currency: "₤",
@@ -89,6 +110,7 @@ export const defaults: Preferences = {
   notices: "all",
   articles: "quarterly",
   futureNews: false,
+  sound: sounds,
 };
 export type Settings = Preferences & {
   lang: Lang;
@@ -104,11 +126,23 @@ export type Settings = Preferences & {
 };
 
 const KEY = "sm1900.settings";
+const PATCH = "sm1900:settings";
 
+/** Changes settings from a component that does not receive them as props. */
+export const patchSettings = (patch: Partial<Settings>) =>
+  void window.dispatchEvent(new CustomEvent(PATCH, { detail: patch }));
+
+function storedLang(): Lang {
+  try {
+    return isLang(localStorage.lang) ? localStorage.lang : "tr";
+  } catch {
+    return "tr"; // storage blocked
+  }
+}
 function load(): Settings {
   const fallback: Settings = {
     ...defaults,
-    lang: isLang(localStorage.lang) ? localStorage.lang : "tr",
+    lang: storedLang(),
     largeText: false,
     highContrast: false,
     reduceMotion: false,
@@ -139,6 +173,7 @@ function load(): Settings {
           ? s.articles
           : defaults.articles,
       futureNews: s.futureNews === true,
+      sound: readSounds(s.sound),
       lang: isLang(s.lang) ? s.lang : fallback.lang,
       largeText: s.largeText === true,
       highContrast: s.highContrast === true,
@@ -164,8 +199,12 @@ function load(): Settings {
 export function useSettings() {
   const [settings, setSettings] = useState<Settings>(load);
   useEffect(() => {
-    localStorage.setItem(KEY, JSON.stringify(settings));
-    localStorage.lang = settings.lang;
+    try {
+      localStorage.setItem(KEY, JSON.stringify(settings));
+      localStorage.lang = settings.lang;
+    } catch {
+      /* Full or blocked storage: the settings last until the page closes. */
+    }
     const root = document.documentElement;
     root.lang = settings.lang;
     root.classList.toggle("large-text", settings.largeText);
@@ -174,6 +213,12 @@ export function useSettings() {
   }, [settings]);
   const update = (patch: Partial<Settings>) =>
     setSettings((s) => ({ ...s, ...patch }));
+  useEffect(() => {
+    const onPatch = (e: Event) =>
+      setSettings((s) => ({ ...s, ...(e as CustomEvent<Partial<Settings>>).detail }));
+    window.addEventListener(PATCH, onPatch);
+    return () => window.removeEventListener(PATCH, onPatch);
+  }, []);
   return [settings, update] as const;
 }
 

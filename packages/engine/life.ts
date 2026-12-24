@@ -10,6 +10,7 @@ import { b } from "../content";
 import { member } from "./academy";
 import { random } from "./math";
 import { signContract } from "./operations";
+import { renewed } from "./features/shared";
 
 export const scenarios: Record<Start, [string, string]> = {
   standard: [
@@ -227,6 +228,8 @@ export function invitationTerms(l: Lab) {
   };
 }
 type Book = (kind: string, value: number) => void;
+/** Share of the starting cash; about what a visit brought on average, floods included. */
+const LECTURE_FEE = 0.029;
 export function lifeAction(l: Lab, c: Command, book: Book, week: number) {
   const life = l.life!;
   if (c.type === "raceAgainst") {
@@ -277,7 +280,18 @@ export function lifeWeek(
       } else delete life.invitation;
     }
   }
-  if (t === w.nextVisit) {
+  // Stories (features/stories.ts) take the place of new visits. The small
+  // lectures in between pay their fee without stopping the clock, and the
+  // host stays as loyal as before: otherwise rivals hire more staff away.
+  if (t === w.nextVisit && renewed(w)) {
+    const slot =
+      l.staff[Math.floor(random(w.seed, "host", t) * l.staff.length)];
+    const p = member(l.institute, slot);
+    book("visit", Math.round(b.cash * LECTURE_FEE));
+    p.fame += 1;
+    p.loyalty = Math.min(20, (p.loyalty ?? 0) + 1);
+    w.nextVisit = t + 12 + Math.floor(random(w.seed, "next", t) * 10);
+  } else if (t === w.nextVisit) {
     const slot =
       l.staff[Math.floor(random(w.seed, "host", t) * l.staff.length)];
     life.invitation = {

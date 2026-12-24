@@ -5,6 +5,12 @@ import * as THREE from "three";
 import type { V4Era } from "./assets";
 import { labPainted, lights2, person2 } from "./worldPainted";
 import { buildFacade } from "./worldFacade";
+import { furnish } from "./worldPeriod";
+import type { RoomLook } from "../../../components/roomLook";
+import type { ChapterGoal } from "../../../../../../packages/engine";
+
+/** Chapter dressing of a laboratory; other sets ignore it. */
+export type RoomDress = { look: RoomLook; trophies: readonly ChapterGoal[] };
 
 export type RoomSet =
   | "lab"
@@ -205,14 +211,16 @@ export const CUTAWAY: Record<1 | 2 | 3 | 4, Array<[RoomSet, number, number]>> = 
   4: [["lab", 0, 0], ["lab", 1, 0], ["lab", 2, 0], ["showroom", 3, 0], ["office", 0, 1], ["library", 1, 1], ["finance", 2, 1], ["mail", 3, 1], ["lab", 1, 2], ["library", 2, 2]],
 };
 
-export function buildRoom(set: RoomSet, era: V4Era = 1900, level: 1 | 2 | 3 | 4 = 3): THREE.Group {
+export function buildRoom(set: RoomSet, era: V4Era = 1900, level: 1 | 2 | 3 | 4 = 3, dress?: RoomDress): THREE.Group {
   if (set === "cutaway") return buildCutaway(era, level);
   if (set === "facade") return buildFacade(level);
   if (set === "lab" || set === "desk" || set === "future") {
     const e = set === "future" ? 2041 : era;
     const night = e === 2041;
-    const painted = labPainted(e, { night });
-    painted.userData.painted = { era: e, night };
+    const look = set === "future" ? undefined : dress?.look;
+    const painted = labPainted(e, { night, look });
+    if (look && dress) furnish(painted, look, dress.trophies);
+    painted.userData.painted = { era: e, night, look };
     return painted;
   }
 
@@ -297,7 +305,7 @@ function buildCutaway(era: V4Era, level: 1 | 2 | 3 | 4): THREE.Group {
 
 export function addLights(scene: THREE.Scene, era: V4Era = 1900, night = true, exterior = false) {
   // Painted labs bring their own light rig (day for 1900–2020, night for 2041).
-  const painted = scene.children.find((c) => c.userData.painted)?.userData.painted as { era: V4Era; night: boolean } | undefined;
+  const painted = scene.children.find((c) => c.userData.painted)?.userData.painted as { era: V4Era; night: boolean; look?: RoomLook } | undefined;
   if (painted) return lights2(scene, painted);
   const E = ERA[era];
   scene.add(new THREE.HemisphereLight(night ? "#9fb8e0" : "#cfe2ff", "#3a2618", night ? (exterior ? 0.35 : 0.32) : 0.85));

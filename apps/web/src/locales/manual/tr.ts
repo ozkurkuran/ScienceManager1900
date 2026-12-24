@@ -85,6 +85,7 @@ export const trManual: ManualContent = {
             "Kör deney (blind) seçilirse ilerleme 0.80× hızına düşer ama sistematik hata yarıya iner.",
             "Bir proje her tamamlandığında kazanılan ders bonusu proje hızına her seviye için +0.03 ekler (en fazla 5 seviye: +0.15).",
             "Modern kariyerde temel çaba böleni (effortFactor = 2.25) toplam süreyi ölçekler.",
+            "1920’den sonra çağın yöntemleri planRate çarpanını yükseltir: 1945’te +0.70, 1960’ta +0.90, 1990’da +1.10. Kendi yayın deneyimin en çok +0.25, 25 yıldan yeni cihaz +0.20 ekler.",
           ],
         },
         {

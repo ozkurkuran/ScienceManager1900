@@ -4,6 +4,7 @@ import { fields, names as fieldNames } from "../../../../../../packages/content"
 import { LangSelect } from "../../../components/LangSelect";
 import { SystemStatusBanner } from "../../../components/Shell";
 import { useGame } from "../../../game/client";
+import { NewCareerExtras } from "../../../features/returning/NewCareerExtras";
 import { useNewCareer, type NewCareerState } from "../../../game/useNewCareer";
 import { useI18n, type Lang } from "../../../i18n";
 import { navigate } from "../../../router";
@@ -53,6 +54,7 @@ export function GrafikNewCareer({
           <div className="gc-scroll">
             <SystemStatusBanner />
             <Step c={c} go={go} mobile={mobile} />
+            <NewCareerExtras c={c} />
           </div>
           <Footer c={c} go={go} mobile={mobile} />
         </main>

@@ -56,6 +56,7 @@ export const deManual: ManualContent = {
           effects: [
             "Zweite Forschende beschleunigen Projekte mit abnehmendem Ertrag (Exponent 0.8).",
             "Blinde Experimente laufen mit 0.80× Tempo, halbieren aber den systematischen Fehler.",
+            "Nach 1920 heben die Methoden der Zeit planRate: +0.70 im Jahr 1945, +0.90 im Jahr 1960, +1.10 im Jahr 1990. Die eigene Publikationserfahrung bringt bis zu +0.25, ein höchstens 25 Jahre altes Gerät +0.20.",
           ],
         },
         {

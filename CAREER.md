@@ -54,6 +54,14 @@ Bir seferde en fazla 520 hafta devredebilirsiniz. Yönetici her hafta acil idari
 - **Bütçe koruması:** Yönetici ücretli kararlarda strateji rezervini ve en az 12 haftalık gideri korur. Tek cihaz alım izni tüm gruplar arasında toplam bir alım sağlar; tekrarlı alımda en az 52 hafta aralık korunur.
 - **22 dal kariyer haritası, araştırma payları ve bilimsel kimlik:** Kariyer ekranındaki harita her bilim dalına doğrudan ve ara dal üzerinden geçiş yollarını, taşınan deneyimi, eksik uzman/cihazı ve ilgili alt uzmanlık kümelerini gösterir. Yönetim devrinde serbest, tek dal veya toplamı 100 olan çoklu dal payı planı seçilebilir; otomatik genişleme kapatılabilir. Kurumun baskın çalışma alanı art arda iki yıllık değerlendirmede değiştiğinde yeni bilimsel unvan önerilir ve özel kurum adı izniniz olmadan değiştirilmez. Bakım ayarlarından izinli otomatik küçük onarım, bildirim birleştirme ve önleyici bakım açılabilir.
 
+## Bölümler, hikâyeler ve kurtarma
+
+- **Bölümler:** Kariyer dönemlere ayrılır. Her dönemin başında üç hedeften birini seçersiniz ve bir rakip aynı hedefi kovalar. Hedefi kaçırmak oyunu bitirmez. Biten bölümlerin gazete sayfaları kurum günlüğünde durur.
+- **Hikâyeler ve mektuplar:** Döneme ve kişilere bağlı haberler sizden karar bekler. Son güne kadar yanıt vermezseniz kartta yazan karar geçerli olur. Eski öğrenciler ve çalışanlar mektup yazar, bazıları rakip kurumlarda karşınıza çıkar.
+- **Kurtarma:** Kurum ödeme yapamaz duruma gelirse kredi, ortaklık veya küçülme seçilir. Ödenmeyen kredi sonraki anlaşmaya taşınır. Koşullar tutmazsa kariyer yine kapanabilir.
+- **Ekibe devredilen işler:** 1920'den sonra onarım, sözleşme, karşı teklif ve fon başvuruları yıllık harcama sınırıyla ekibe bırakılabilir. Konu seçimi, yayın, alım ve işe alım sizde kalır.
+- **Yeni kariyer:** Haftanın kariyerinde herkes aynı dünyayla oynar. Biten kariyerden sonrakine tek bir küçük hatıra geçer.
+
 ## Denge ölçümü
 
 [Dal, strateji ve 1900–2026 kurumsal yönetim kıyaslamasını inceleyin](docs/CAREER-BALANCE.md). 30 kariyerlik kurumsal kıyaslamayı çalıştırmak için `npx tsx tools/institution-bench.ts --strategies` komutunu kullanabilirsiniz.

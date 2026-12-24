@@ -1,5 +1,5 @@
 import { openUnlock } from "./UnlockTopics";
-import { unlockOptions } from "../game/unlockTopics";
+import { blockedByBudget, unlockOptions } from "../game/unlockTopics";
 import { ResearchTiming } from "./ResearchTiming";
 import {CareerBar} from "./CareerTools";
 import { serviceFee } from "../../../../packages/engine";
@@ -404,6 +404,14 @@ export function Guide({
         },
       };
     }
+    if (blockedByBudget(v, acts))
+      return {
+        title: x("Bütçe yeni dalı taşımıyor|The budget cannot carry a new field"),
+        body: x(
+          "Elindeki dallarda başlatabileceğin konu kalmadı ve gelirin yeni bir maaşı karşılamıyor. Daha ucuz yolları karşılaştır.|Your disciplines have no topic left to start, and your income does not cover another salary. Compare the cheaper ways forward.",
+        ),
+        action: { label: x("Ucuz yolları gör|See the cheaper ways"), run: openUnlock },
+      };
     if (unlockOptions(v, acts).length)
       return {
         title: x("Yeni araştırma konusu aç|Open new research topics"),
