@@ -57,15 +57,15 @@ import { Inbox } from "./screens/Desk";
 import {
   NewResearch,
   Proposals,
-  ResearchCenter,
   ResearchDetail,
 } from "./screens/Research";
+import { ResearchCenter } from "./screens/ResearchCenter";
+import { Literature } from "./screens/Literature";
 import { Labs, Workshop } from "./screens/Labs";
 import { Market } from "./screens/Market";
 import { Finance, Funds, Staff } from "./screens/Institute";
 import {
   Knowledge,
-  Literature,
   Publications,
   Rivals,
 } from "./screens/ScienceWorld";

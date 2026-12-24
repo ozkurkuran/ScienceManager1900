@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useI18n } from "../../../i18n";
 import { useView } from "../../../game/client";
 import { useRouteParam } from "../../../router";
+import { useMedia } from "../../../settings";
 import { useNames } from "../../../screens/common";
 import { EvidenceChip } from "../../../components/ui";
 import { paperLevel } from "../../../game/selectors";
@@ -9,6 +10,7 @@ import { paperKey } from "../../../game/citationIndex";
 import type { Paper } from "../../../../../../packages/contracts";
 import { DossierCard } from "./Dossier";
 import { PaperRecord } from "./PaperRecord";
+import { JournalCovers } from "./JournalGuide";
 import {
   journalColor,
   paperFeed,
@@ -272,6 +274,7 @@ function Feed({
 export function TopicBoard({ small }: { small: boolean }) {
   const { view: v } = useView();
   const requested = useRouteParam("paper");
+  const wide = useMedia("(min-width: 1101px)");
   const [chosen, choose] = useState<string | null>(requested);
   const [open, setOpen] = useState(!!requested);
   useEffect(() => {
@@ -289,13 +292,18 @@ export function TopicBoard({ small }: { small: boolean }) {
   if (small && open && paper)
     return <PaperRecord paper={paper} onBack={() => setOpen(false)} />;
   return (
-    <div className="g-lit-board">
+    <div
+      className="g-lit-board"
+      data-idle={!trackedTopics(v).length || undefined}
+    >
       <Topics />
       <Feed
         selected={paper && !small ? paperKey(paper) : null}
         select={select}
       />
       {!small && paper && <PaperRecord key={paperKey(paper)} paper={paper} />}
+      {/* Before the first paper the right column shows what the journals expect. */}
+      {wide && !paper && <JournalCovers />}
     </div>
   );
 }
