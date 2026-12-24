@@ -11,12 +11,16 @@ import {
   deviceCost,
 } from "../packages/engine";
 import { b as rules } from "../packages/content";
+import type { World } from "../packages/contracts";
 // Five founding fields, same seeds, one founder-led study and two grant
 // applications. Extra staff and devices are deliberately left idle.
+// Insolvency opens a rescue instead of closing the lab, so both count as failed.
+const failed = (l: World["labs"][number]) => l.dead || !!l.features?.rescue?.open;
 const samples = Number(process.argv[2] ?? 100);
 const cohort = process.argv[3] ?? "balance";
 for (const strategy of ["lean", "devices", "staff", "mixed"]) {
-  let dead = 0,
+  let insolvent = 0,
+    dead = 0,
     spent = 0;
   for (let i = 0; i < samples; i++) {
     const seed = cohort + "-" + i;
@@ -55,7 +59,7 @@ for (const strategy of ["lean", "devices", "staff", "mixed"]) {
         spent++;
       }
     }
-    while (!l.dead && w.t < 52) {
+    while (!failed(l) && w.t < 52) {
       if (
         w.t === 32 ||
         l.devices.some((z) => z.broken) ||
@@ -74,9 +78,11 @@ for (const strategy of ["lean", "devices", "staff", "mixed"]) {
       step(w);
     }
     dead += Number(l.dead);
+    insolvent += Number(failed(l));
   }
-  const rate = dead / samples;
+  const rate = insolvent / samples;
   console.log(strategy, {
+    insolvent,
     dead,
     samples,
     orders: spent,

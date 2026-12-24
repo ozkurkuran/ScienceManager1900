@@ -4,6 +4,19 @@
 
 <!-- apps/web/src/releases.json üzerinden npm run changelog ile üretilir. -->
 
+## v1.64.1 · Denge denetimi kurtarmayı sayar
+
+2026-12-24 04:29:36+03:00
+
+- Yayın öncesi denge denetimi, kurtarma görüşmesi açan kurumları da iflas etmiş sayar. İlk yılın iflas oranı v1.63.0 ile aynıdır; oynanış değişmez.
+
+<details>
+<summary>English · Balance check counts rescues</summary>
+
+- The balance check before a release now counts labs that open a rescue as insolvent. The first-year insolvency rate matches v1.63.0; gameplay is unchanged.
+
+</details>
+
 ## v1.64.0 · Dönemler, hikâyeler ve geri dönüş
 
 2026-12-24 03:31:43+03:00

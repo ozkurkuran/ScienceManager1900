@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.64.1",
+    "name": [
+      "Denge denetimi kurtarmayı sayar",
+      "Balance check counts rescues"
+    ],
+    "releasedAt": "2026-12-24T04:29:36+03:00",
+    "changes": [
+      [
+        "Yayın öncesi denge denetimi, kurtarma görüşmesi açan kurumları da iflas etmiş sayar. İlk yılın iflas oranı v1.63.0 ile aynıdır; oynanış değişmez.",
+        "The balance check before a release now counts labs that open a rescue as insolvent. The first-year insolvency rate matches v1.63.0; gameplay is unchanged."
+      ]
+    ]
+  },
+  {
     "version": "1.64.0",
     "name": [
       "Dönemler, hikâyeler ve geri dönüş",
