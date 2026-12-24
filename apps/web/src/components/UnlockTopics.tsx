@@ -150,7 +150,7 @@ function UnlockCard({ option: o, onChoose }: { option: Unlock; onChoose: () => v
   });
   return (
     <article className="unlock-card">
-      <h3>{hires ? profileFor(o.command.d!)!.name : pick(deviceName(o.command.i!))} <FictionMark person={hires ? o.command.d : undefined} /></h3>
+      <h3>{hires ? profileFor(o.command.d!)!.name : pick(deviceName(o.command.i!))} <FictionMark person={hires ? o.command.d : undefined} device={hires ? undefined : o.command.i} /></h3>
       <p>
         <strong>{format(pick("{n} konu açılır|Opens {n} topics"), { n: o.topics })}</strong>
         {hires && " · " + o.opens.map((code) => pick(fieldNames[code])).join(", ")}

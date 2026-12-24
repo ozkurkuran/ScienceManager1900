@@ -8,6 +8,7 @@ import { rating } from "../../game/ratings";
 import { useI18n } from "../../i18n";
 import { useDeviceKind, useNames } from "../common";
 import { fictionalModels } from "../Equipment";
+import { FictionMark } from "../../features/chapters/FictionMark";
 import { deviceParts } from "../Profiles";
 import { plain } from "./display";
 import { TABS, useMarket, type Tab } from "./model";
@@ -32,6 +33,7 @@ function Intro({ i }: { i: number }) {
   const uses = model ? model.uses.map(pick) : e ? [e.tech] : [];
   return (
     <>
+      <FictionMark device={i} />
       {model && (
         <p className="gm-muted">
           <strong>{model.name}</strong> · {pick("Kurgusal model|Fictional model")}

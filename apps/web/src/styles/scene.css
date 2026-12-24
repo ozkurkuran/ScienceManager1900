@@ -1167,6 +1167,12 @@
     display: none;
   }
 }
+/* The narrowest phones have no room for the version; the menu shows it beside the changelog. */
+@media (max-width: 350px) {
+  .g-calendar .g-mrunway + .g-version {
+    display: none;
+  }
+}
 .g-desk .g-index-status b {
   position: static;
   padding: 0;

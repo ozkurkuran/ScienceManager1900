@@ -19,7 +19,7 @@ export const nlManual: ManualContent = {
     {
       id: "basics",
       title: "1. Basislus, tijd en moeilijkheid",
-      summary: "Carrière (1900–2026), weekcyclus, moeilijkheidsgraden en eindscore.",
+      summary: "Carrière (1900–2026 en, als je wilt, tot 2100), weekcyclus, moeilijkheidsgraden en eindscore.",
       items: [
         {
           heading: "Wekelijkse simulatie en score",

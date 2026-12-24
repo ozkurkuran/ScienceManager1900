@@ -19,7 +19,7 @@ export const esManual: ManualContent = {
     {
       id: "basics",
       title: "1. Ciclo básico, tiempo y dificultad",
-      summary: "Carrera (1900–2026), avance semanal, dificultad y puntuación final.",
+      summary: "Carrera (1900–2026 y, si quieres, hasta 2100), avance semanal, dificultad y puntuación final.",
       items: [
         {
           heading: "Simulación semanal y dificultad",

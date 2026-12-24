@@ -19,7 +19,7 @@ export const itManual: ManualContent = {
     {
       id: "basics",
       title: "1. Ciclo base, tempo e difficoltà",
-      summary: "Carriera (1900–2026), avanzamento settimanale, difficoltà e punteggio.",
+      summary: "Carriera (1900–2026 e, se vuoi, fino al 2100), avanzamento settimanale, difficoltà e punteggio.",
       items: [
         {
           heading: "Simulazione settimanale e punteggio",

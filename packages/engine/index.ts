@@ -127,6 +127,7 @@ import {
 } from "./planning";
 export { scatter, staffPower, reviewCriteria, plannedWeeks, planRate, teamOutput } from "./planning";
 import {
+  CAREER_LOG_LIMIT,
   lastWeek,
   endWeek,
   endYear,
@@ -2039,7 +2040,7 @@ export function restore(input: string, onProgress?: (done: number) => void): Wor
   const campaign = Array.isArray(obj.commands);
   const source = campaign ? obj : obj.snapshot;
   const log = campaign ? obj.commands : source?.log;
-  if (!Array.isArray(log) || log.length > (campaign ? 20000 : 10000) ||
+  if (!Array.isArray(log) || log.length > (campaign ? CAREER_LOG_LIMIT : 10000) ||
       typeof source.seed !== "string" || source.seed.length > 80 ||
       (!campaign && ![1, 2].includes(source.human))) throw Error("Invalid save");
   const w = createWorld(source.seed, campaign ? 1 : source.human,

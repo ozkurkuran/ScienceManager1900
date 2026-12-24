@@ -1,3 +1,4 @@
+import { FictionMark } from "../features/chapters/FictionMark";
 import { deviceAreas } from "../../../../packages/engine/edition";
 import { useState } from "react";
 import { disciplines, names } from "../../../../packages/content";
@@ -217,6 +218,7 @@ export function EquipmentIntro({ i }: { i: number }) {
   return (
     <div className="equipment-summary">
       <div className="equipment-intro">
+        <FictionMark device={i} />
         {model && (
           <p>
             <strong>{model.name}</strong> ·{" "}

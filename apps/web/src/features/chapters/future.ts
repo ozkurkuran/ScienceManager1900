@@ -1,5 +1,5 @@
 import { futureStart } from "../../../../../packages/content";
-import { canGoOn, isFuturePerson, type View } from "../../../../../packages/engine";
+import { canGoOn, deviceYear, isFuturePerson, type View } from "../../../../../packages/engine";
 
 /** The choice belongs to a living solo career that has reached the end of 2026. */
 export const offersFuture = (v: View, room?: string | null): boolean => !room && canGoOn(v);
@@ -7,6 +7,9 @@ export const offersFuture = (v: View, room?: string | null): boolean => !room &&
 /** Topics and people after 2026 are made up for the game. */
 export const isInvented = (q?: number, person?: number): boolean =>
   (q !== undefined && q >= futureStart) || (person !== undefined && isFuturePerson(person));
+
+/** Instruments first sold after 2026 are invented too. */
+export const isInventedDevice = (model: number): boolean => deviceYear(model) > 2026;
 
 /** From 2027 on every candidate is invented, so the archive must not call them historical. */
 export const isInventedPool = (pool: readonly { id: number }[]): boolean => pool.some((p) => isFuturePerson(p.id));

@@ -236,8 +236,13 @@ function Layout({ settings, update }: { settings: Settings; update: Update }) {
   const openQueue = (index = 0) => {
     g.setSpeed(0);
     // Letters, stories and ready papers are settled on their own page, not in the queue.
-    if (!decisions.length && waiting.length)
-      return navigate((waiting.find((w) => w.path !== route) ?? waiting[0]).path);
+    if (!decisions.length && waiting.length) {
+      const elsewhere = waiting.find((w) => w.path !== route);
+      if (elsewhere) return navigate(elsewhere.path);
+      // Everything that waits is on this page: go to its top.
+      scrollTo(0, 0);
+      return document.getElementById("main")?.focus();
+    }
     setQueue(index);
   };
   const stages = useStages();

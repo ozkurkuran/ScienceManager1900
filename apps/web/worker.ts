@@ -1,6 +1,7 @@
 import { advanceTo } from "./advance";
 import type { Halt } from "./src/game/advance";
 import {
+  CAREER_LOG_LIMIT,
   createWorld,
   projectView,
   researchFields,
@@ -214,7 +215,7 @@ self.onmessage = ({ data: c }) => {
             await backup();
         }
         if (
-          w.log.length > (w.campaign ? 20000 : 10000) ||
+          w.log.length > (w.campaign ? CAREER_LOG_LIMIT : 10000) ||
           new Blob([serialize(w)]).size > 5000000
         )
           throw Error("Save limits");

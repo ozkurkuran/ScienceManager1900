@@ -58,6 +58,8 @@ export const lastWeek = yearEnd(2026);
 /** End of a career that went on. Everything after 2026 is fiction. */
 export const futureWeek = yearEnd(2100);
 type Horizon = { campaign?: boolean; future?: boolean };
+/** Longest command log of a career: 200 years played week by week, with room for every other decision. */
+export const CAREER_LOG_LIMIT = 50000;
 /** Last week of this career, set by the player's choice in 2026. */
 export const endWeek = (w: Horizon): number =>
   w.future ? futureWeek : w.campaign ? lastWeek : b.end;

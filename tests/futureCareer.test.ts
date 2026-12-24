@@ -1,8 +1,11 @@
+import { createHash } from "node:crypto";
 import { expect, test } from "vitest";
+import { futureTopics } from "../packages/content/future";
 import { futureStart, pilot } from "../packages/content";
 import {
   candidates,
   canGoOn,
+  CAREER_LOG_LIMIT,
   careerRoutes,
   chapterCount,
   createWorld,
@@ -21,7 +24,7 @@ import {
 import type { View } from "../packages/engine";
 import type { World } from "../packages/contracts";
 import { disciplines } from "../packages/content";
-import { isInventedPool, offersFuture } from "../apps/web/src/features/chapters/future";
+import { isInventedDevice, isInventedPool, offersFuture } from "../apps/web/src/features/chapters/future";
 import { chapterStanding, roomYear } from "../apps/web/src/features/chapters/model";
 import { nextStep } from "../apps/web/src/game/nextStep";
 import { upcomingTopics } from "../apps/web/src/game/nextTopics";
@@ -128,4 +131,21 @@ test("after the choice the map and the archive reach the invented years", () => 
   );
   expect(topics.some((q) => q !== undefined)).toBe(true);
   expect(pilot.length).toBeGreaterThan(futureStart);
+});
+
+test("the order of the invented topics never changes, because saves point to their numbers", () => {
+  // Add new topics at the end and extend this check; do not replace the value.
+  const keys = futureTopics.slice(0, 528).map((e) => e.key).join("\n");
+  expect(createHash("sha256").update(keys).digest("hex").slice(0, 16)).toBe("a8475263a54d32db");
+});
+
+test("a career played week by week to 2100 fits in a save", () => {
+  expect(CAREER_LOG_LIMIT).toBeGreaterThan(futureWeek * 3);
+});
+
+test("instruments first sold after 2026 are marked as invented", () => {
+  const models = marketInventory(viewOf(careerAt(lastWeek - 1)).lab, 2026, true);
+  expect(models.some(isInventedDevice)).toBe(false);
+  expect(isInventedDevice(10050)).toBe(true);
+  expect(isInventedDevice(0)).toBe(false);
 });

@@ -30,7 +30,7 @@ function projects(v: View, acts: Command[]): Waiting[] {
     .map((p) => ({ id: "project-" + p.q, path: "/research" }));
 }
 
-/** Letters, meetings and choices that are answered from the home screen. */
+/** Letters, meetings and choices about people and the year. */
 function correspondence(v: View, acts: Command[]): Waiting[] {
   const { features, history } = v.lab;
   const open: [string, unknown][] = [
@@ -42,7 +42,8 @@ function correspondence(v: View, acts: Command[]): Waiting[] {
     ["story", v.renewed && features?.stories?.pending],
     ["letter", v.renewed && features?.bonds?.letters.some((r) => r.due !== undefined && r.x === undefined)],
   ];
-  return open.filter(([, waits]) => waits).map(([id]) => ({ id, path: "/" }));
+  // A graduate is kept or placed on the council page, the rest is answered at home.
+  return open.filter(([, waits]) => waits).map(([id]) => ({ id, path: id === "graduate" ? "/council" : "/" }));
 }
 
 /**
