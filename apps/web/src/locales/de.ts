@@ -91,7 +91,8 @@ export const deMessages: Record<MessageKey, string> = {
   "room.waiting": "Wartend",
 
   // Navigation
-  "nav.updates": "{n} neue Benachrichtigungen oder Funktionen",
+  "nav.waiting": "Wartet auf dich: {n}",
+  "nav.fresh": "Neu",
   "nav.markAll": "Alle als gelesen markieren ({n})",
   "nav.main": "Hauptmenü",
   "nav.toggle": "Menü umschalten",

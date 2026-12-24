@@ -128,6 +128,8 @@ export type I18n = {
   /** Content strings are stored as "Türkçe|English" (optionally "|Deutsch|..."). */
   pick: (s: string) => string;
   money: (minor: number) => string;
+  /** Whole units only, for the narrowest places. */
+  moneyShort: (minor: number) => string;
   num: (n: number, digits?: number) => string;
   percent: (ratio: number, digits?: number) => string;
   /** Long date: 14 Mart 1902 */
@@ -176,6 +178,10 @@ export function createI18n(
       (minor / 100).toLocaleString(meta.numberLocale, {
         maximumFractionDigits: 2,
       }) +
+      " " +
+      preferences.currency,
+    moneyShort: (minor) =>
+      Math.trunc(minor / 100).toLocaleString(meta.numberLocale) +
       " " +
       preferences.currency,
     percent: (ratio, digits = 2) =>

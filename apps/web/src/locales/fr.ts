@@ -91,7 +91,8 @@ export const frMessages: Record<MessageKey, string> = {
   "room.waiting": "En attente",
 
   // Navigation
-  "nav.updates": "{n} nouvelles notifications ou fonctionnalités",
+  "nav.waiting": "En attente de vous : {n}",
+  "nav.fresh": "Nouveau",
   "nav.markAll": "Tout marquer comme lu ({n})",
   "nav.main": "Menu principal",
   "nav.toggle": "Afficher/masquer le menu",

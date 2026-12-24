@@ -81,18 +81,31 @@
   box-shadow: none;
   font-weight: 600;
 }
-.graphic .g-desk .g-desk-link > b {
-  top: 3px;
-  left: calc(50% + 4px);
+
+/* The badge sits on the icon's corner. */
+.g-desk-icon {
+  position: relative;
+  display: grid;
+  flex: none;
+}
+.graphic .g-desk-icon > .badge {
+  top: -7px;
+  right: -12px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
   background: var(--v4-gold);
   color: var(--v4-ink);
+  font: 700 11px/17px var(--font-mono);
   box-shadow: 0 0 0 2px rgba(10, 14, 20, 0.9);
 }
-.graphic .g-desk .g-desk-link[aria-current] > b,
-.graphic .g-desk .g-desk-link[data-current] > b {
+.graphic :is([aria-current], [data-current]) > .g-desk-icon > .badge {
   background: var(--v4-ink);
   color: var(--v4-gold);
   box-shadow: none;
+}
+.graphic :is([aria-current], [data-current]) > .g-desk-icon > .nav-dot {
+  background: var(--v4-ink);
 }
 
 /* ---------- Page frame: same outer margins on every screen ---------- */
@@ -437,7 +450,7 @@
     font-size: 10.5px;
     white-space: nowrap;
   }
-  .graphic :is(.g-desk > .g-desk-link, .g-desk-slot > .g-desk-link):not([aria-current]):not([data-current]) > span,
+  .graphic :is(.g-desk > .g-desk-link, .g-desk-slot > .g-desk-link):not([aria-current]):not([data-current]) > span:not(.g-desk-icon),
   .graphic .g-desk .g-desk-menu > span {
     position: absolute;
     width: 1px;
@@ -449,10 +462,8 @@
   }
   .graphic :is(.g-desk > .g-desk-link, .g-desk-slot > .g-desk-link):is([aria-current], [data-current]) {
     flex: 1.9 1 0;
-    flex-direction: row;
-    gap: 5px;
   }
-  .graphic .g-desk .g-desk-link:is([aria-current], [data-current]) > span {
+  .graphic .g-desk .g-desk-link:is([aria-current], [data-current]) > span:not(.g-desk-icon) {
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -500,7 +511,7 @@
     font-size: 11.5px;
     white-space: nowrap;
   }
-  .graphic :is(.g-desk > .g-desk-link, .g-desk-slot > .g-desk-link) > span {
+  .graphic :is(.g-desk > .g-desk-link, .g-desk-slot > .g-desk-link) > span:not(.g-desk-icon) {
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 100%;

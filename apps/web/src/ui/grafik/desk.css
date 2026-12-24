@@ -421,6 +421,10 @@
     max-height: var(--inbox-room);
     overflow: auto;
   }
+  /* The letter fills its column, but never asks for a scrollbar on its own. */
+  .graphic .g-board .message-preview .g-letter {
+    min-height: min(520px, calc(var(--inbox-room) - 24px));
+  }
 }
 /* Short desktop windows: smaller pigeonholes so the three columns fit. */
 @media (min-width: 1101px) and (max-height: 860px) {

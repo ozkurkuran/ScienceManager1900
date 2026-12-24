@@ -91,7 +91,8 @@ export const esMessages: Record<MessageKey, string> = {
   "room.waiting": "Esperando",
 
   // Navigation
-  "nav.updates": "{n} nuevas notificaciones o funciones",
+  "nav.waiting": "Te esperan: {n}",
+  "nav.fresh": "Nuevo",
   "nav.markAll": "Marcar todo como leído ({n})",
   "nav.main": "Menú principal",
   "nav.toggle": "Mostrar/ocultar menú",

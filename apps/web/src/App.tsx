@@ -327,7 +327,7 @@ function Layout({ settings, update }: { settings: Settings; update: Update }) {
           mobile={isMobile}
           landscape={landscape}
           lang={changeLang}
-          updates={count()}
+          waiting={count()}
           decisions={decisions.length}
           open={() => openQueue()}
           menu={() => setNavOpen(!navOpen)}

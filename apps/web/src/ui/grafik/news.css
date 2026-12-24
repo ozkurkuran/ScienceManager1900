@@ -473,8 +473,7 @@
   box-shadow: none;
 }
 .graphic .g-board[data-desk="inbox"] .message-preview {
-  max-height: calc(100dvh - var(--head, 56px) - 130px);
-  overflow: auto;
+  /* Its height is the room the desk leaves (desk.css), so the page never outgrows the window. */
   padding: 4px 8px 12px 4px;
 }
 .graphic .nd-doc-journal .nd-masthead {

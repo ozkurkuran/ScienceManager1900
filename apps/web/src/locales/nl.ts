@@ -91,7 +91,8 @@ export const nlMessages: Record<MessageKey, string> = {
   "room.waiting": "Wachtend",
 
   // Navigation
-  "nav.updates": "{n} nieuwe meldingen of functies",
+  "nav.waiting": "Wacht op jou: {n}",
+  "nav.fresh": "Nieuw",
   "nav.markAll": "Alles als gelezen markeren ({n})",
   "nav.main": "Hoofdmenu",
   "nav.toggle": "Menu tonen/verbergen",

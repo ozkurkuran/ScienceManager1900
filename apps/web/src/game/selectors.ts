@@ -1,3 +1,4 @@
+import { teamHandles } from "./delegation";
 import { deviceAreas } from "../../../../packages/engine/edition";
 import { readyFor,canShare,journalFor, reviewDuration, serviceFee } from "../../../../packages/engine";
 import {
@@ -316,7 +317,7 @@ export type Decision = {
   options: DecisionOption[];
 };
 
-/** Decisions waiting for the player, derived from the projection. */
+/** Decisions waiting for the player, derived from the projection; jobs the team does itself are left out. */
 export function pendingDecisions(v: View, acts: Command[]): Decision[] {
   if (v.over) return [];
   const out: Decision[] = [];
@@ -335,6 +336,7 @@ export function pendingDecisions(v: View, acts: Command[]): Decision[] {
   v.lab.devices.forEach((z, d) => {
     if (!z.broken) return;
     const repair = has({ type: "repair", d });
+    if (repair && teamHandles(v.lab, "service", serviceFee(z, v.t))) return;
     const buy = has({ type: "replace", d });
     out.push({
       id: "broken-" + d,
@@ -423,7 +425,7 @@ function staffDecisions(
     const person = member(s, i);
     const counter = has({ type: "counter", i });
     const release = has({ type: "release", i });
-    if (person.offer)
+    if (person.offer && !(counter && teamHandles(v.lab, "offers", counterCost(i))))
       out.push({
         id: "offer-" + i,
         kind: "offer",
@@ -442,7 +444,7 @@ function staffDecisions(
         ],
       });
     const renew = has({ type: "renew", i });
-    if (renew && person.contract !== undefined)
+    if (renew && person.contract !== undefined && !teamHandles(v.lab, "contracts", renewalCost(i)))
       out.push({
         id: "contract-" + i,
         kind: "contract",

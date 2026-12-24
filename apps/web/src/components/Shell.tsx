@@ -37,12 +37,13 @@ export function TopBar({
   decisions,
   onDecisions,
   onToggleNav,
-  updates,
+  waiting,
   onLang,
 }: {
   decisions: number;
   onDecisions: () => void;
-  updates: number;
+  /** Decisions waiting anywhere in the menu. */
+  waiting: number;
   onToggleNav: () => void;
   onLang: (lang: Lang) => void;
 }) {
@@ -57,11 +58,11 @@ export function TopBar({
       <button
         type="button"
         className="icon-btn nav-toggle"
-        aria-label={t("nav.toggle")}
+        aria-label={t("nav.toggle") + (waiting ? " · " + t("nav.waiting", { n: waiting }) : "")}
         onClick={onToggleNav}
       >
         <Menu size={20} />
-        <Badge count={updates} floating />
+        <Badge count={waiting} floating silent />
       </button>
       <div className="brand">
         <p className="brand-name">
@@ -368,6 +369,14 @@ export function MobileTabBar({
                 shortcuts[to][2],
               ] as const);
         const total = to === "/more" ? count(undefined, pins) : count([to]);
+        const fresh = to !== "/more" && count.fresh([to]);
+        const note = total
+          ? t("nav.waiting", { n: total })
+          : !fresh
+            ? ""
+            : to === "/inbox"
+              ? t("inbox.unreadCount", { n: count.unseen([to]) })
+              : t("nav.fresh");
         return (
           <Link
             key={to}
@@ -375,14 +384,11 @@ export function MobileTabBar({
             current={active === to}
             className="tab"
             data-group={groupFor(to)}
-            aria-label={
-              title +
-              (total ? " · " + t(to === "/inbox" ? "inbox.unreadCount" : "nav.updates", { n: total }) : "")
-            }
+            aria-label={note ? title + " · " + note : title}
           >
             <span className="tab-icon">
               <Icon size={21} aria-hidden />
-              <Badge count={total} floating />
+              <Badge count={total} fresh={fresh} floating silent />
             </span>
             {m.labels && <span className="tab-text">{short}</span>}
           </Link>
