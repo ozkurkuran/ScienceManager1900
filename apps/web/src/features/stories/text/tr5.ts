@@ -272,4 +272,312 @@ Girişteki taşın altına 2200'de açılmak üzere bir kutu konacak. Ayakkabı 
 > Boş bir defter, ucu açılmış bir kalem
 = Kapağına iki kelime yazıldı: “Sıra sizde.”
 ~ 2100. {year} yılında kutuya koyduğun defterin eşini ekip kendine ayırmıştı. İlk sayfası bu sabah doldu: “Hava açık. Her şey çalışıyor. Devam.”
+# cook
+Aşçıyı kaptırıyoruz
+Rakip laboratuvar bu kez araştırmacınızı değil, aşçınızı ayartmış. Daha büyük mutfak, daha iyi maaş, hafta sonları boş. Aşçı kapında, önlüğünü katlıyor. “Mercimek çorbasının tarifini bırakırım,” diyor. “Sırrını bırakamam.”
+> Maaşını artır, mutfağı büyüt
+= Önlüğün katları açıldı. O gün çorba bedavaydı.
+~ Rakip laboratuvardan iki araştırmacı size başvurdu. İkisi de neden olarak “çalışma ortamı” yazmış. {year} yılında bırakmadığın aşçı gülümsüyor: “Perşembe köfte vardı.”
+> İyi dileklerle uğurla
+= Çorba artık tarifteki gibi. Sorun da bu.
+~ {year} yılında uğurladığın aşçı sizi çarşambaları yemeğe çağırıyor. İki laboratuvar aynı masada oturunca konuşmaya da başladı. İkinci tabakta ortak bir proje çıktı.
+> Nöbetleşe kendimiz pişirelim
+= İlk nöbet: makarna. İkinci nöbet: makarna.
+~ {year} yılında başlayan mutfak nöbeti sürüyor, makarna devri kapandı. Kimin hangi yemeği iyi yaptığı, hangi deneyi iyi yaptığından çok konuşuluyor.
+# lottery
+Altı doğru sayı
+Ekip on bir yıldır her hafta aynı altı sayıyı oynuyor. Bu hafta altısı da çıktı. Kuponu yatırma sırası bu kez {who} adına yazılıydı. Deney uzamış, bayi kapanmış. Çay odasında kimse konuşmuyor.
+> Hepsini yemeğe götür, hesap senden
+= Tatlıya kadar kimse sayı söylemedi. Sonra biri güldü, sonra herkes.
+~ {year} yılındaki yemek gelenek oldu. Her yıl aynı gece “Zengin Olmadığımız Gün” kutlanıyor. Açılış konuşmasını {who} yapıyor, kısa ve pişman.
+> {who} biraz izin yapsın
+= Masada bir not kaldı: “Kuponu artık başkası yatırsın.”
+~ {who}, {year} yılındaki izinden herkese birer piyango biletiyle döndü. Hiçbiri tutmadı. Çay odasındaki buzlar o gün çözüldü.
+> Karışma, kendileri çözsün
+= Çayı demleyen yok. İçen de.
+~ {year} yılındaki kuponun hesabı hâlâ kapanmadı. Kim bir şey unutsa biri o altı sayıyı ezbere okuyor. {who} çayını artık odasında içiyor.
+# bridge
+Panayırdan önce, panayırdan sonra
+Stajyerler alıştırma olsun diye kasabanın taş köprüsünü ölçmüş. Bir ayağı her kamyonda kıl payı oynuyor. Belediye başkanı rica ediyor: “Pazar günü panayır var. Raporu pazartesi verseniz olmaz mı?”
+> Raporu bugün ver
+= Köprü kapandı. Atlıkarınca bir yakada, müşterisi öbür yakada kaldı.
+~ Onarımda köprü ayağının içinin boş olduğu görüldü. {year} yılında panayırı bozduğun için bir yaz küs kalan kasaba, köprünün başına küçük bir tabela astı: “Ölçtüler.”
+> Yalnız yayalar geçsin, başında siz durun
+= İki gün kamyon çevirdiniz. Pamuk şeker bedavaydı.
+~ {year} yılında köprü başında duran ekibi kasaba unutmadı. Onarımın ölçümleri size verildi. Panayırda da adınıza bir tezgâh ayrılıyor, pamuk şekerin yanında.
+> “Bu bizim uzmanlığımız değil,” de
+= Başkan rahatladı. Stajyerler hiç.
+~ Köprü bir gece yarım karış çöktü, üstünde kimse yoktu. {year} yılındaki ölçümü stajyerlerden biri gazeteye anlatmış. “Uzmanlığımız değil” cümlesi başlık olmuş.
+# snow
+Karda kalan tren
+Tren kara saplanmış. Otuz sekiz yolcu, ışığı yanan tek binaya yürüdü: sizinkine. Aralarında bir çello, iki bebek ve bir düğün pastası var. Yollar yarın öğlene kadar kapalı.
+> Bütün kapıları aç, herkes sığsın
+= Çello kantinde çalındı. Pasta kesildi. Damat izin verdi.
+~ {year} yılında karda kalan yolcular her kış aynı gün buluşuyormuş. Bu yıl aralarında para toplamışlar. Zarfın üstünde “Isınma payı” yazıyor. İçindeki, bütün kışa yeter.
+> Girişi aç, laboratuvarlar kilitli kalsın
+= Otuz sekiz kişi, on iki sandalye, bir kalorifer.
+~ {year} yılında girişte uyuyan yolculardan biri mektup yolladı: “O kaloriferi hiç unutmayacağım.” Ekibin yarısı bunu övgü sayıyor, yarısı sitem.
+> Traktör kirala, hepsini otele taşıt
+= Traktör üç sefer yaptı. Pasta kucakta gitti.
+~ {year} yılında otele taşıttığın yolculardan biri vakıf yöneticisiymiş. Başvurunuzun kenarına not düşmüş: “Zor anda sakinler. Pasta da sağlam vardı.”
+# payslip
+Yemek listesi
+Saat 08.04'te muhasebe herkese yemek listesi yerine maaş listesini yolladı. 08.06'da geri çekti. İki dakika yetti: Aynı işi yapan iki kişinin maaşı arasında üçte bir fark var. Kantin çok sessiz.
+> Farkı kapat, düşük olanları yükselt
+= Muhasebeci kendi satırına da bakmıştı. O da yükseldi.
+~ {year} yılında maaşları eşitlediğin duyulmuş. Bu yıl tek kadroya altmış kişi başvurdu. Birinin başvuru mektubu tek cümle: “Listeyi duydum.”
+> Listeyi duvara as, ölçütleri birlikte konuşalım
+= Dört toplantı, bir kutu tebeşir, on yedi ölçüt.
+~ {year} yılında tartışılan on yedi ölçüt bir sayfaya indi, sayfa hâlâ panoda. Kimse tam memnun değil ama herkes aynı ölçüde. Kantin yeniden gürültülü.
+> “Lütfen o e-postayı silin,” de
+= Herkes sildi. Herkes ezberlemişti.
+~ İki kişi istifa etti. Mektuplarına {year} yılında sildirdiğin listeden kendi satırlarını eklemişler. Yerlerine birini bulmak, farkı kapatmaktan pahalıya geldi.
+# garden
+Kabak mevsimi
+Mahalleli laboratuvarın otoparkını istiyor. Asfaltı söküp sebze ekecekler. Dilekçede yetmiş iki imza var, biri çilek biçiminde. Otoparkı kullanan dokuz çalışan da bir dilekçe yazdı. Çileksiz.
+> Otoparkı mahalleye ver
+= Asfalt üç günde söküldü. Altından iyi toprak çıktı.
+~ {year} yılında verdiğin otopark her ağustos sizi kabağa boğuyor. Masalarda kabak, merdivende kabak, terazide kabak. Arabasını en çok savunan kişi şimdi domateslerden sorumlu.
+> Yarısı bahçe, yarısı otopark olsun
+= Ortaya beyaz bir çizgi çekildi. Kabaklar çizgi bilmez.
+~ {year} yılında çizilen sınırı kabaklar daha ilk yaz geçti. Dokuz arabadan altısı pes etti. Sahipleri artık yürüyerek, ellerinde birer sepetle geliyor.
+> Otopark bize lazım, de
+= Dilekçe geri gitti. Çilek de.
+~ {year} yılında geri çevirdiğin bahçe karşı sokakta kuruldu. Gönüllü aradığınız araştırmaya mahalleden tek kişi yazılmadı. Kapıda bir kabak vardı, kartsız.
+# wedding
+İki laboratuvar, bir nikâh
+{who} evleniyor, hem de rakip laboratuvardan biriyle. Nikâhı sizin konferans salonunda istiyorlar. İki laboratuvar aynı sorunun peşinde, iki tarafın da gizlilik sözleşmesi var. Davetiyenin altında küçük bir not: “İş konuşulmaz.”
+> Salon sizin
+= Tahtadaki denklemleri kimse silmedi. Fotoğraflarda hoş duruyor.
+~ {year} yılındaki düğünde elbette iş konuşuldu, hem de dans pistinde. İki laboratuvar sonucu birlikte yayımladı. Teşekkür bölümünde {who} ve orkestra var.
+> Kart yolla, salon olmaz
+= Kartı herkes imzaladı. Nikâh bir çay bahçesinde kıyıldı.
+~ {year} yılındaki çay bahçesi düğünü hâlâ anlatılıyor, sen içeri girince ses alçalıyor. {who} albümü bir kez getirdi. Kart ilk sayfadaydı.
+> Yazı çıkana kadar ertelesinler
+= {who} takvime baktı, sonra sana, sonra yine takvime.
+~ Nikâh beklemedi, yazı herkesi bekletti. {who} nasıl evlendiklerini anlatırken {year} yılındaki ricanı sona saklıyor. Bütün masa gülüyor. Sen de, mecburen.
+# band
+Salı ve cuma günleri tuba
+Yan binaya itfaiye bandosu taşındı. Salı ve cuma prova var. Tuba her girdiğinde hassas terazi şaşırıyor. Şef çok kibar: “Daha alçak sesle çalabiliriz. Ama o zaman marş olmaz.”
+> Ölçümleri provalara göre ayarla
+= Takvimde salılara ve cumalara birer tuba çizildi.
+~ {year} yılından beri takviminizi bandoya göre yapıyorsunuz. Bu yıl size bir beste armağan ettiler: “Terazi Marşı.” Ortasında dört dakika tam sessizlik var.
+> Prova salonunu yalıttır
+= İşçiler duvarları marş eşliğinde kapladı.
+~ {year} yılında yalıttırdığın salonun sesi öyle güzel olmuş ki başka topluluklar kiralıyor. Bando kiranın yarısını size veriyor. Zarfı her ay tuba getiriyor.
+> Belediyeye şikâyet et
+= Dilekçe üç nüsha. Bando o akşam üç marş çaldı.
+~ {year} yılında şikâyet ettiğin bando taşındı, yerine halı yıkama atölyesi geldi. O her gün çalışıyor. İtfaiye bayramında size yer ayrılmamış.
+# soloprize
+Tek kişilik ödül
+Büyük bir ödülün kurulu arıyor: Kazandınız. Daha doğrusu sen kazandın. Tüzük tek ad istiyor, oysa işi bütün ekip yaptı. Telefondaki ses acele ediyor: “Bir ad lazım. Bir de, balık mı et mi?”
+> Kabul et, parayı ekiple paylaş
+= Kürsüde herkesin adını okudun. Üçüncü adda müzik başladı.
+~ {year} yılının ödül fotoğrafında tek kişi var. Ekip geri kalanları kurşun kalemle yanına çizmiş, çöp adam olarak. Çerçeve girişte asılı. Benzerlik şaşırtıcı.
+> Ya hepimiz ya hiçbirimiz
+= Kurul düşünmek için süre istedi. Balık da et de askıda.
+~ {year} yılındaki cevabın kurulu epey uğraştırmış. Tüzük değişti, ödül bu yıl ilk kez bütün bir ekibe verildi: sizinkine. Garsonlar masa birleştirdi.
+~ Kurul, {year} yılında geri çevirdiğin ödülü başka birine verdi. Töreni kantinde hep birlikte seyrettiniz. Menüde balık vardı. Kimse et istemedi.
+> Kendi adını ver
+= Güzel konuştun. “Ben” kelimesi on dokuz kez geçti.
+~ Ekipten biri {year} yılındaki konuşmanı saymış: on dokuz “ben”, sıfır “biz”. Bir dergi bunu haber yaptı, yanına da bütün ekibin fotoğrafını koydu.
+# island
+Üç çocuk eksik
+Doksan kişilik bir adanın öğretmeni yazıyor. Üç çocuk daha gelmezse okul kapanacak. Size deniz kıyısında boş bir ev öneriyorlar, ölçüm için biçilmiş kaftan. Tek şartları var: Gelen, çocuklu gelsin. Araştırmacılarınızdan birinin tam üç çocuğu var.
+> Aileyi yolla, adaya küçük bir istasyon kur
+= Üç bisiklet, bir tekne, on dört kazak.
+> Yalnız yazları gidelim
+= Ada yazın zaten doluymuş. Okul ise yazın zaten kapalı.
+~ Adanın okulu kapandı, binası size yaz istasyonu oldu. {year} yılından beri tahtada son dersten kalma bir toplama işlemi duruyor. Silmeye kimsenin eli varmıyor.
+> Gelemeyiz, diye yaz
+= Öğretmen yine de bir kavanoz bal yolladı.
+~ Adaya üç çocuklu bir fırıncı taşınmış, okul açık. {year} yılında size önerilen evde şimdi başka bir laboratuvar deniz ölçüyor. Ekmeği de çok övüyorlar.
+# island2
+Dönmek istemiyorlar
+{year} yılında adaya yolladığın aile bir yıllığına gitmişti. Süre doldu. Araştırmacınız yazıyor: “Ölçümler iyi, çocuklar daha iyi. Kalabilir miyiz?” Altında okulun on bir öğrencisinin imzası var. Biri ters atılmış.
+> Kalsınlar, istasyon kalıcı olsun
+= Cevabın sınıfta okundu. O gün başka ders işlenmedi.
+~ {year} yılında kalıcı yaptığın istasyon bütün kıyının en düzenli ölçümlerini tutuyor. Okulda yirmi öğrenci var. Fen dersi iskelede yapılıyor, hava izin verirse.
+> Anlaşma bir yıldı, dönsünler
+= Vapuru uğurlamaya bütün ada indi, köpekler de.
+~ {year} yılında geri çağırdığın aile iki kış dayandı, sonra adaya döndü. Bu kez istifa ederek. Her güz size bal yolluyorlar. Etikette yalnız “Bal” yazıyor.
+# soup
+Mutluluk çorbası
+Bir çorba firması paketin üstüne tek cümle istiyor: “Mutluluk verdiği laboratuvarda kanıtlanmıştır.” Cümlenin fiyatı iyi. Yanında on iki koli çorba yollamışlar. Ekip tattı. Mutluluğu bilemeyiz ama tuzu kesin.
+> Cümleyi sat
+= Adınız artık her pakette, tuz oranının hemen altında.
+~ Bir okul, {year} yılında sattığın cümleyi sınamış. Çorba içen sınıf içmeyenden daha mutlu çıkmamış. Yalnız daha çok su içmiş. Haberi okumayan kalmadı.
+> Doğru dürüst ölçelim, ne çıkarsa onu yazsınlar
+= İki yüz kişi, iki yüz kaşık, on iki koli.
+~ {year} yılındaki ölçüm sonucu verdi: İnsanı mutlu eden çorba değil, onu biriyle içmekmiş. Firma bunu pakete aynen yazdı ve kâse satmaya başladı. İkili takım.
+> Kolileri geri yolla
+= On bir koli gitti. On ikinciyi kimse görmemiş.
+# annex
+Çirkin ek bina
+Yıkmaya hazırlandığınız ek binayı anıtlar kurulu koruma altına aldı. Bina kahverengi, basık, damı da akıyor. Kurulun yazısı ise hayranlık dolu: “Döneminin bozulmamış son örneği.” Ekip kırk yıldır ona bakmamaya çalışıyor.
+> Aslına uygun onart
+= Aynı kahverengiyi bulmak dört ay sürdü.
+~ {year} yılında onarttığın ek bina bir mimarlık kitabının kapağında. Görmeye otobüsle geliyorlar, kurul da masrafı fazlasıyla ödedi. Ekip artık binaya bakıyor. Tek gözle.
+> Karara itiraz et
+= Çirkinliğin kanıtı olarak on iki fotoğraf eklediniz.
+~ İtiraz reddedildi. {year} yılında eklediğin on iki fotoğrafa kurul bayılmış, takvim yapmış. Takvim sizin kantinde de asılı. En çirkin ay şubat, bunda herkes birleşiyor.
+> Damın altına kova koy, bekle
+= Şimdilik dokuz kova.
+~ {year} yılında koyduğun kovalar taştı, alttaki oda boşaltıldı. Onarım artık iki kat pahalı ve ertelenemiyor. Kurul kovaların da korunmasını istedi.
+# lunchbox
+Eksilen yemekler
+Her gece buzdolabından bir kap yemek eksiliyor. Ekip bir şüpheliler listesi yapmış, çok gülmüş. Dün gece kapıcı işin aslını gördü: gece temizlikçisi. Çalıştığı firma üç aydır maaşını ödemiyormuş. Kaplar hep yıkanıp yerine konuyor.
+> Onu kendi kadronuza al
+= Sözleşme kantinde imzalandı. Şüpheliler listesi yırtıldı.
+~ {year} yılında kadroya aldığın temizlikçi gece bir borunun tısladığını duymuş, vanayı kapatmış. Alt kattaki bütün cihazlar kuru. Sabah masasında on bir kap yemek vardı.
+> Firmayı ara, maaşları ödet
+= Üç telefon yetmedi. Dördüncüde bir avukatın adını verdin.
+~ {year} yılındaki telefonlarından sonra firma bütün temizlikçilerine borcunu ödemiş. Bu sabah buzdolabında bir tepsi börek vardı. Üstündeki not: “Bu sefer benden.”
+> Buzdolabında “Herkes için” diye bir raf ayır
+= Raf ilk gece boşaldı. Kaplar pırıl pırıl.
+~ {year} yılında ayırdığın raf her akşam doluyor, her sabah boş. Temizlikçi çoktan başka bir iş buldu. Rafı şimdi kimin boşalttığını soran yok.
+# applicants
+İki aday, bir kadro
+Kadro bir, aday iki. İlki çok parlak, cevapları sorulardan önce geldi. İkincisi üç soruya “Bilmiyorum” dedi, çıkarken de kapıcıya adını sorup teşekkür etti. Komisyon üç saattir çay içiyor.
+> Parlak olanı al
+= İlk toplantıyı yirmi dakikada bitirdi. Tek başına konuşarak.
+~ {year} yılında aldığın parlak aday iki büyük sonuç getirdi, üç oda arkadaşı eskitti. Geçen hafta ilk kez “Sen ne dersin?” diye sordu. Kapıcı tarihi not aldı.
+> Kapıcının adını soranı al
+= Bir hafta sonra üç sorunun cevabıyla geldi.
+~ {year} yılında aldığın aday hâlâ “Bilmiyorum” diyor, ekip de ondan öğrendi. Toplantılar uzadı, hatalar azaldı. Kapıcıyı artık herkes adıyla selamlıyor.
+> İkisine de yarım kadro ver
+= Bir masa, iki sandalye, tek çekmece.
+~ {year} yılında ikiye böldüğün kadrodan iki kişilik iş çıkıyor. Biri cevapları buluyor, öbürü soruları. Çekmece konusunda hâlâ anlaşamadılar.
+# guests
+Rakibin yangını
+Dün gece rakip laboratuvar yandı. Kimseye bir şey olmadı ama bina gitti. On yıldır sana selam vermeyen müdürleri telefonda, sesi kısık: “On iki kişiyiz. Masamız yok.”
+> On ikisi de gelsin
+= Koridora masa dizildi. Müdüre senin yedek önlüğün verildi.
+> Cihaz ödünç ver
+= Üç sandık gitti. Teslim kâğıdında on yılın ilk selamı vardı.
+~ {year} yılında ödünç verdiğin cihazlar temizlenip ayarlanmış olarak döndü. Kongrede müdürleri yanındaki sandalyeye çantasını koymuş, seni bekliyordu.
+> Geçmiş olsun mektubu yaz
+= Mektup bir çadıra teslim edildi.
+~ Rakip laboratuvar iki şehir ötede, başkalarının yanında toparlandı. {year} yılındaki mektubuna yeni binalarından cevap geldi. İki kelime: “Sağ olun.”
+# guests2
+On ikinci misafir
+{year} yılında yanan laboratuvarın yeni binası hazır, misafirleriniz taşınıyor. On biri eşyasını topladı. En iyileri toplamadı. “Ben burada kalsam?” diye fısıldıyor. Müdürü koridorda, sırtında senin önlüğün, kutu taşıyor.
+> Müdürüyle üçünüz açıkça konuşun
+= Zor bir yarım saatti. Sonunda çay söylendi.
+~ {year} yılındaki o yarım saatten bir düzen çıktı: üç gün orada, iki gün burada. İki laboratuvarın dedikodusu da artık ortak. Önlüğün ütülenip geri geldi.
+> Sessizce sözleşme imzala
+= İmza merdiven boşluğunda atıldı.
+~ Çok iyi çalışıyor, ödeneğini de getirdi. Ama {year} yılında merdiven boşluğunda atılan imza duyuldu. Önlüğün postayla geldi, buruşuk.
+> “Ekibin seni bekliyor,” de
+= Başını salladı, kutusunu aldı.
+~ {year} yılında geri yolladığın misafir bir yıl sonra bambaşka bir ülkeye gitti. İki müdür birbirinize telefon edip dert yandınız. O günden beri her ay konuşuyorsunuz.
+# football
+Kaleci aranıyor
+Komşu enstitüyle ortak bir cihaz aldınız. İlk yıl kimde duracak, belli değil. Müdürleri maç öneriyor: Kazanan cihazı götürür. Sizin kaleciniz yok. {who} el kaldırdı. Bir kez kalede durmuş, altı yaşındayken.
+> Sahaya çıkalım
+= İlk yarı 0-3. {who} her golü yakından inceledi.
+~ {year} yılındaki maçı 4-3 kazandınız. Son topu {who} yüzüyle kurtardı. Cihaz sizin laboratuvarda, topun izi de fotoğrafta.
+~ {year} yılındaki maç 0-5 bitti. Cihaz ilk yıl komşuda kaldı, bütün arızaları da onlar çekti. Size geldiğinde tıkır tıkırdı. {who} artık haftada iki gün antrenmanda.
+> Maç değil, yemek yarışması öner
+= Jüri: iki kapıcı ve bir diş hekimi.
+~ {year} yılındaki yarışma berabere bitti, jüri emin olmak için üç tabak daha istemişti. Cihaz altı ay sizde, altı ay onlarda. {who} imzalı turşu tutanağa geçti.
+> Yazı tura atılsın
+= Para mazgala düştü. Dik durduğunu söyleyenler var.
+~ {year} yılındaki yazı tura hâlâ tartışılıyor. Cihaz önce komşuya gitti, siz o yıl kiraladınız. {who} mazgalın yanından geçerken hâlâ eğilip bakıyor.
+# storm
+Yüzde altmış
+Vadideki çiftçiler hava durumunu sizin çatıdaki istasyondan soruyor. Buğday neredeyse hazır. Bu gece fırtına gelebilir, hesabınız yüzde altmış diyor. Kırk biçerdöver çalışır durumda bekliyor. Telefondaki ses: “Biçelim mi, biçmeyelim mi?”
+> Yüzde altmışı anlat, karar onların olsun
+= Bir saat sürdü. Tavla üzerinden anlatınca oldu.
+~ {year} yılından beri vadide herkes yüzdeyle konuşuyor. “Düğüne gelir misin?” “Yüzde seksen.” Çiftçiler istasyonunuzun bakım parasını da aralarında topluyor.
+> “Biçin,” de
+= Gece yarısı bütün vadi far ışığındaydı.
+~ Fırtına geldi, ambarlar doluydu. {year} yılında söylediğin tek kelime şimdi değirmenin kapısında yazıyor: “Biçin.” Her güz size bir çuval un geliyor.
+~ Fırtına gelmedi, erken biçilen buğday az para etti. {year} yılından beri vadide bulutsuz geceye “laboratuvar fırtınası” deniyor.
+> Hava durumu servisine sorsunlar
+= Servis de yüzde altmış dedi. Daha kibarca.
+~ {year} yılındaki cevabından sonra çiftçiler kendi istasyonlarını kurdu. Sizinkinden iyi. Kar ne zaman yağacak diye şimdi siz onları arıyorsunuz.
+# street
+Senin adın, altmış metre
+Belediye bir sokağa adını vermek istiyor. Haritaya baktın: altmış metre, çıkmaz, sonunda bir trafo. Başkan mektubu şöyle bitirmiş: “Ama çok sakin bir çıkmazdır.”
+> Kabul et, kurdeleyi kes
+= Tören altı dakika sürdü. Arabalar geri geri çıktı.
+~ {year} yılından beri laboratuvarı arayan herkes önce senin çıkmazına giriyor. Sokağın sakini olan teyze yolu tarif ediyor, çay da veriyor. Bazı misafirler hiç gelmiyor.
+> Kendi adın yerine ilk temizlikçinizinkini öner
+= Başkan adı yazdı. Sonra sordu: “Kendisi neyi buldu?” “Anahtarları,” dedin.
+~ {year} yılında adını önerdiğin temizlikçinin torunları tabelayı her bahar siliyor. Sokağa bir bank kondu, bir ıhlamur dikildi. Çıkmaz olması artık iyi bir şey.
+> Teşekkür et, istemediğini yaz
+= Sokağın adı yine 14. Çıkmaz. Trafo memnun görünüyor.
+# cathouse
+Kedili miras
+Tanımadığınız bir kadın evini size bırakmış. Vasiyetteki açıklama kısa: “Bir kış günü beni içeri aldılar, çay verdiler.” Tek şartı var. Kedisi, ömrünün sonuna kadar o evde yaşayacak. Kedi üç yaşında ve turp gibi.
+> Evi kediyle birlikte kiraya ver
+= İlanda “Kedi kalıcıdır” yazıyor. On bir kişi aradı.
+~ {year} yılında evi tutan kiracı doktora tezini orada yazdı. Teşekkür bölümünde önce kedi var, sonra ev sahibi olarak siz. Kira hiç aksamadı.
+> Ev, misafir araştırmacıların olsun
+= Anahtarlıkta iki şey var: evin anahtarı ve mama kaşığı.
+~ {year} yılında açtığın misafirhaneye gelenler önce kediyi soruyor, sonra laboratuvarı. Bugüne dek kırk misafir, sekiz ortak iş. Kedi hâlâ turp gibi.
+> Evi kadının yeğenine bırak
+= Yeğen kapıyı açtı. Kedi çoktan koltuktaydı.
+~ {year} yılında evi bıraktığın yeğen her kış bir termos çayla uğruyor. Araştırmış, bulmuş: O gün teyzesine kapıyı açan, şimdiki kapıcının babasıymış.
+# gulls
+Pembe martılar
+Bir oyuncak fabrikası, eski bir yazınızdaki boyama yöntemini kullanmış. Boya zararsız ama limana karışmış. Martılar şimdi pembe. Turistler bayılıyor, martılar şaşkın. Liman müdürü soruyor: “Bu yöntem sizin mi?”
+> Ekibi limana yolla, temizliğe yardım et
+= Sekiz kişi, dört kayık, sayısız alıngan martı.
+~ {year} yılındaki temizlikten sonra martılar yeniden beyaz. Biri hariç, o pembe kalmakta kararlı. Liman, su ölçümlerini artık size yaptırıyor.
+> Boyayı sökmenin yolunu bul, herkese aç
+= Bir hafta sonunda bulundu: sirke, güneş, sabır.
+~ {year} yılında herkese açtığın yöntem şimdi çamaşır sabunu kutularının arkasında. Altında laboratuvarınızın adı var, yanında küçük bir martı.
+> “Biz yalnız yayımladık,” de
+= Cümle doğruydu. Martılar da pembeydi.
+~ {year} yılının pembe martıları kartpostal oldu, çok satıyor. Arkasında senin cümlen yazıyor: “Biz yalnız yayımladık.” Altında laboratuvarın adresi.
+# trainees
+Kahve grevi
+Stajyerler bu sabah kahve yapmadı, kutu taşımadı, etiket yazmadı. Kapıya bir kâğıt asmışlar: “Öğrenmeye geldik.” Altında üç istek var: ücret, bir masa, haftada bir gerçek deney. Kâğıt temiz, imla kusursuz.
+> Üçünü de ver
+= Masa aynı gün geldi. Kahveyi sen yaptın. Kimse ikinciyi istemedi.
+~ {year} yılında masasına kavuşan stajyerlerden biri, herkesin on yıldır önünden geçtiği bir su kaçağını buldu. Tasarruf hepsinin ücretini karşılıyor. Masanın altında on altı imza var.
+> Masa ve deney hemen, ücret seneye
+= Kâğıttaki iki maddenin üstü çizildi. Üçüncüsü daire içine alındı.
+~ “Seneye” geldi çattı. {year} yılında verdiğin söz panoda, daire içinde. Ödedin. Stajyerler daireye bir gülen yüz çizdi, kahveyi de o gün kendileri yaptı.
+> Bekle, vazgeçerler
+= İkinci gün kahve bitti. Üçüncü gün etiketler.
+~ Stajyerler vazgeçti. Sizden. {year} yılında kapınıza astıkları kâğıt şimdi rakip laboratuvarın girişinde, çerçeveli. Üç maddenin de yanında bir işaret var.
+# lift
+Asansörde beş kişi
+Fon kurulu denetime geldi ve asansörde kaldı: dört üye, {who} ve kantine giden bir tepsi baklava. Tamirci üç saate gelir. Raporu bugün yazacaklar. İçeriden {who} sesleniyor: “Keyfimiz yerinde. Şimdilik.”
+> İtfaiyeyi çağır
+= On dakikada çıktılar. Kapı artık başka bir biçimde.
+~ Kurulun {year} raporunda şu cümle var: “Kurum, sorunları kapıları pahasına çözüyor.” Ödenek uzatıldı. Yeni kapı da içinde.
+> Sunumu asansör kapısından yap
+= Sorular havalandırma deliğinden geldi. Baklava da öyle, bir dilim.
+~ {year} yılındaki asansör sunumu kurulda efsane olmuş. Şimdi her laboratuvara aynı şeyi soruyorlar: “Asansörde kalsak bize ne anlatırdınız?” Örnek cevabı {who} yazdı.
+> Tamirciyi bekle
+= Üç saat dört oldu. Baklava ikinci saatte bitmişti.
+~ Kurulun {year} raporu üç sayfa, ikisi asansör hakkında. Ödenek küçüldü. Üyelerden biri yine de kart yollamış: “{who}, şarkılar için teşekkürler.”
+# sourdough
+Bir kaşık maya
+Fırıncı kapıda, elinde boş bir kavanoz. Yüz elli yıllık ekşi mayası bu sabah ölmüş. Babaannesi o mayayı yıllar önce size inceletmiş. “Dondurucuda bir kaşık kalmış olabilir mi?” Baktınız. Bezelyelerin arkasında duruyor.
+> Hepsini ver
+= Kavanoz kucakta gitti. İki sabah sonra bütün sokak ekmek kokuyordu.
+~ {year} yılında verdiğin bir kaşıktan koca bir fırın ekmek yiyor. Her sabah altıda kapınıza iki somun bırakılıyor. Önlükler bir beden büyüdü.
+> Yarısını ver, yarısını incele
+= Mayada kimsenin tanımadığı bir şey yaşıyor. Hâlinden memnun.
+~ {year} yılında ayırdığın yarım kaşıktan yeni bir tür çıktı. Adını fırıncı koydu, babaannesinin adını. Dergi iki kez sordu, fırıncı iki kez aynı cevabı verdi.
+> Mayayı ona sat
+= Fırıncı unlu banknotlarla ödedi, tek tek sayarak.
+~ Ekmek yine eskisi gibi. Yalnız {year} yılından beri laboratuvardan gelene bir düzine çörek on bir tane sayılıyor. İtiraz eden olmadı.
+# tendark
+On dakika karanlık
+Belediye 2099'un son gecesi için bir şey rica ediyor. Havai fişek olmayacak. Gece yarısı bütün şehir on dakika kararacak, yıldızlar görünsün diye. Sizin binada dört yüz cihaz var. Bazıları yıllardır hiç kapanmadı.
+> Her şeyi kapatalım
+= Fiş listesi otuz sayfa. Provada kahve makinesi unutuldu.
+~ 2100. {year} yılında söz verdiğin gibi bina ilk kez sustu. Çatıdan Samanyolu göründü. On dakika bir saat sürdü, kimse fişlerin başına dönmek istemedi.
+> Işıklar sönsün, cihazlar çalışsın
+= Küçük lambaların üstüne siyah bant yapıştırıldı. Dört yüz tane.
+~ 2100. Gece yarısı bina karanlıktı, {year} yılında bantlanmayan minik yeşil bir lamba dışında. Karşı tepedekiler onu yıldız sanmış. Dilek tutan bile olmuş.
+> Çok riskli, katılmayalım
+= Cevabın iki satırdı. Biri “maalesef.”
+~ 2100. Şehir karardı, sizin bina parladı. {year} yılındaki cevabın yüzünden gecenin bütün fotoğraflarında ortada bir laboratuvar var. Belediye bir tane yollamış, çerçeveli.
 `;
