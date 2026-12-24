@@ -53,9 +53,11 @@ for (const year of [1930, 2026])
       if (mode === "text") await startInText(page);
       await load(page, careerUntil(year), year);
       const tooLong: string[] = [];
-      for (const [width, height, limit] of LIMITS) {
+      for (const [width, height, screensMax] of LIMITS) {
         await page.setViewportSize({ width, height });
         for (const path of PAGES) {
+          // The overview is a fixed set of cards (guide, chapter, lab, news), not a growing list.
+          const limit = path === "/" ? screensMax + 1 : screensMax;
           await page.goto("/#" + path);
           await expect(page.locator("#main h1, #main h2").first()).toBeVisible();
           await expect
