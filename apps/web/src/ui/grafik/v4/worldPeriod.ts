@@ -3,9 +3,10 @@
 import * as THREE from "three";
 import { TROPHY, type Lamp, type RoomLook } from "../../../components/roomLook";
 import type { ChapterGoal } from "../../../../../../packages/engine";
+import { futureDeskPiece, futureFloorPiece, futureWallPiece, tideSheet } from "./worldFuture";
 
 const cache = new Map<string, THREE.MeshStandardMaterial>();
-function paint(color: string, metalness = 0, roughness = 0.75): THREE.MeshStandardMaterial {
+export function paint(color: string, metalness = 0, roughness = 0.75): THREE.MeshStandardMaterial {
   const key = `${color}/${metalness}/${roughness}`;
   const known = cache.get(key);
   if (known) return known;
@@ -14,7 +15,7 @@ function paint(color: string, metalness = 0, roughness = 0.75): THREE.MeshStanda
   return made;
 }
 const lights = new Map<string, THREE.MeshBasicMaterial>();
-function glow(color: string): THREE.MeshBasicMaterial {
+export function glow(color: string): THREE.MeshBasicMaterial {
   const known = lights.get(color);
   if (known) return known;
   const made = new THREE.MeshBasicMaterial({ color });
@@ -26,18 +27,18 @@ const steel = () => paint("#8a9096", 0.7, 0.4);
 const iron = () => paint("#24282b", 0.4, 0.55);
 const walnut = () => paint("#6a4226", 0, 0.5);
 
-function put(g: THREE.Object3D, geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 0) {
+export function put(g: THREE.Object3D, geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 0) {
   const o = new THREE.Mesh(geo, mat);
   o.position.set(x, y, z);
   o.castShadow = o.receiveShadow = true;
   g.add(o);
   return o;
 }
-const box = (g: THREE.Object3D, w: number, h: number, d: number, m: THREE.Material, x = 0, y = 0, z = 0) =>
+export const box = (g: THREE.Object3D, w: number, h: number, d: number, m: THREE.Material, x = 0, y = 0, z = 0) =>
   put(g, new THREE.BoxGeometry(w, h, d), m, x, y, z);
-const rod = (g: THREE.Object3D, r: number, h: number, m: THREE.Material, x = 0, y = 0, z = 0) =>
+export const rod = (g: THREE.Object3D, r: number, h: number, m: THREE.Material, x = 0, y = 0, z = 0) =>
   put(g, new THREE.CylinderGeometry(r, r, h, 16), m, x, y, z);
-const ball = (g: THREE.Object3D, r: number, m: THREE.Material, x = 0, y = 0, z = 0) =>
+export const ball = (g: THREE.Object3D, r: number, m: THREE.Material, x = 0, y = 0, z = 0) =>
   put(g, new THREE.SphereGeometry(r, 18, 12), m, x, y, z);
 /** Disc whose face looks along +z. */
 const disc = (g: THREE.Object3D, r: number, d: number, m: THREE.Material, x = 0, y = 0, z = 0) => {
@@ -129,6 +130,11 @@ export function floorPiece(look: RoomLook): THREE.Group {
       box(g, 0.5, 0.56, 0.42, paint("#d8d4c6"), 0.62, 0.28, 0);
       box(g, 0.44, 0.03, 0.3, paint("#f6f4ee"), 0.62, 0.58, 0.02);
       break;
+    case "planter":
+    case "arm":
+    case "tree":
+      futureFloorPiece(g, look.floorPiece);
+      break;
     case "none":
       break;
   }
@@ -152,7 +158,7 @@ function canvasPicture(key: string, draw: (g: CanvasRenderingContext2D) => void)
 const pictures = new Map<string, THREE.Material>();
 
 type Pen = CanvasRenderingContext2D;
-const fill = (g: Pen, c: string, x: number, y: number, w: number, h: number) => {
+export const fill = (g: Pen, c: string, x: number, y: number, w: number, h: number) => {
   g.fillStyle = c;
   g.fillRect(x, y, w, h);
 };
@@ -281,8 +287,10 @@ export function wallPiece(look: RoomLook): THREE.Group {
       box(g, 0.015, 0.1, 0.01, iron(), x + 0.02, 0.18, 0.17).rotation.z = -0.6 + x * 2;
       disc(g, 0.045, 0.07, iron(), x, -0.2, 0.14);
     }
+  } else if (kind === "tools" || kind === "shelf") {
+    futureWallPiece(g, kind);
   } else {
-    const sheet = SHEETS[kind];
+    const sheet = SHEETS[kind] ?? (kind === "tide" ? tideSheet : undefined);
     if (sheet) {
       box(g, 1.02, 1.34, 0.03, look.year < 1946 ? walnut() : look.year < 1991 ? steel() : paint("#dfe3e6"), 0, 0, 0.015);
       const picture = put(g, new THREE.PlaneGeometry(0.94, 1.26), canvasPicture(kind, sheet), 0, 0, 0.036);
@@ -335,6 +343,11 @@ export function deskPiece(look: RoomLook): THREE.Group {
       box(g, 0.29, 0.22, 0.01, glow("#2f6fb8"), 0, 0.29, 0.175);
       box(g, 0.12, 0.09, 0.01, glow("#e8f0f8"), -0.05, 0.31, 0.182);
       break;
+    case "kit":
+    case "slate":
+    case "notebook":
+      futureDeskPiece(g, look.deskPiece);
+      break;
     case "none":
       break;
   }
@@ -356,6 +369,9 @@ export function ceilingLamp(kind: Lamp, light: string): THREE.Group {
     rod(g, 0.007, 0.95, iron(), 0, -0.47, 0);
     rod(g, 0.03, 0.09, iron(), 0, -0.97, 0);
     ball(g, 0.075, glow(light), 0, -1.07, 0);
+  } else if (kind === "ring") {
+    for (const x of [-0.3, 0.3]) rod(g, 0.006, 0.5, steel(), x, -0.25, 0);
+    put(g, new THREE.TorusGeometry(0.42, 0.035, 8, 36), glow(light), 0, -0.5, 0).rotation.x = Math.PI / 2;
   } else {
     rod(g, 0.02, 0.5, kind === "globe" ? brass() : steel(), 0, -0.25, 0);
     rod(g, 0.08, 0.05, brass(), 0, -0.5, 0);

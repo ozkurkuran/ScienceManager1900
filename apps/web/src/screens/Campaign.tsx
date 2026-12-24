@@ -14,7 +14,8 @@ import {
   focused,
   kinshipNoise,
   kinshipSpeed,
-  lastWeek,
+  endWeek,
+  endYear,
   yearAt,
   MAX_DELEGATION_WEEKS, LONG_DELEGATIONS, INVESTMENT_INTERVAL,
   shareProblems,
@@ -25,9 +26,8 @@ import { useI18n } from "../i18n";
 import { useView } from "../game/client";
 import { Card, Chip, ConsequenceLine } from "../components/ui";
 
-const FINAL_YEAR = 2026;
 
-/** Long career (1900–2026): hand the institute over for a few weeks at a time. */
+/** Long career: hand the institute over for a few weeks at a time. */
 export function CampaignCard() {
   const g = useView();
   const { view: v, acts } = g;
@@ -58,7 +58,7 @@ export function CampaignCard() {
   );
   if (!v.campaign || v.over) return null;
   const pending = pendingCall(v.lab);
-  const weeks = Math.min(span, lastWeek - v.t);
+  const weeks = Math.min(span, endWeek(v) - v.t);
   const repeat = weeks > INVESTMENT_INTERVAL && recurring;
   const planIssues = useMultiPlan ? shareProblems(planRows) : [];
   const builtPlan: SciencePlan | undefined = useMultiPlan
@@ -75,7 +75,7 @@ export function CampaignCard() {
       : undefined;
   return (
     <details className="card campaign-details">
-      <summary>{t("campaign.title")}</summary>
+      <summary>{t("campaign.title").replace("2026", String(endYear(v)))}</summary>
       <div className="campaign-body">
         <p className="hint">{t("campaign.purpose")}</p>
         <div className="campaign-form">
@@ -280,7 +280,7 @@ export function CampaignCard() {
               g.setSpeed(0);
               g.send({
                 type: "delegate",
-                i: FINAL_YEAR,
+                i: endYear(v),
                 m: useMultiPlan ? 0 : focus,
                 x: strategy,
                 n: weeks,

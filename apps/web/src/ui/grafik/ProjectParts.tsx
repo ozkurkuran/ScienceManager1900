@@ -1,6 +1,6 @@
 /** Building blocks of the Grafik project page: faces, sprites, staircase, chart. */
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { member, profileFor } from "../../../../../packages/engine";
+import { isFuturePerson, member, profileFor } from "../../../../../packages/engine";
 import { useView } from "../../game/client";
 import { EVIDENCE_LADDER, spriteStates, type EvidenceLevel } from "../../game/selectors";
 import { runwayTone } from "../../game/runwayTone";
@@ -66,7 +66,7 @@ export function Face({ slot, large = false }: { slot: number; large?: boolean })
         <span className="pj-archive-initials" aria-hidden>
           {initials(names.person(slot))}
         </span>
-        <span className="pj-archive-stamp">{pick("Tarihsel profil|Historical profile")}</span>
+        <span className="pj-archive-stamp">{pick(isFuturePerson(id) ? "Kurgu|Fiction" : "Tarihsel profil|Historical profile")}</span>
       </span>
     );
   return (

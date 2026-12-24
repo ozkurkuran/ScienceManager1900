@@ -14,6 +14,7 @@ import {
   type Dossier,
   type Reading,
 } from "./model";
+import { FictionMark } from "../../../features/chapters/FictionMark";
 
 const LANE_X = 70;
 const LANE_END = 330;
@@ -248,6 +249,7 @@ export function DossierCard({ d }: { d: Dossier }) {
     >
       <header>
         <h3 id={`dossier-${d.q}`}>{names.topic(d.q)}</h3>
+        <FictionMark q={d.q} />
         <PriorityChip d={d} />
       </header>
       <PriorityLanes d={d} />

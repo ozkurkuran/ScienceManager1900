@@ -10,6 +10,7 @@ import {
   burn,
   candidates,
   idleSurcharge,
+  isFuturePerson,
   member,
   signingCost,
   specialties,
@@ -20,6 +21,7 @@ import { b, disciplines, names as fieldNames } from "../../../../../packages/con
 import { SkillMeter } from "./SkillMeter";
 import { Medallion } from "./ArchiveFace";
 import { EraBar } from "./StaffDesk";
+import { INVENTED_PEOPLE, isInventedPool } from "../../features/chapters/future";
 
 type Profile = ReturnType<typeof candidates>[number];
 type Order = "institute" | "name" | "skill" | "year";
@@ -45,6 +47,7 @@ export function StaffArchive({ pool }: { pool: Profile[] }) {
   const [query, setQuery] = useState("");
   const [order, setOrder] = useState<Order>("institute");
   const slot = vacantPost(l);
+  const invented = isInventedPool(pool);
   const inField = (p: Profile) => p.fields.some((f) => ours.has(f));
   const needle = query.trim().toLocaleLowerCase();
   const sorters: Record<Order, (a: Profile, c: Profile) => number> = {
@@ -65,10 +68,12 @@ export function StaffArchive({ pool }: { pool: Profile[] }) {
       <div className="g-staff-main">
         <header className="g-staff-head">
           <div>
-            <h2>{pick("Tarihsel profiller|Historical profiles")}</h2>
+            <h2>{pick(invented ? INVENTED_PEOPLE.title : "Tarihsel profiller|Historical profiles")}</h2>
             <p>
               {pick(
-                "Dönemin gerçek bilim insanları. Kurgusal oyun puanlarıyla gelir; portre yerine arşiv kartı kullanılır.|Real scientists of the period with fictional game ratings; shown as archive cards rather than portraits.",
+                invented
+                  ? INVENTED_PEOPLE.about
+                  : "Dönemin gerçek bilim insanları. Kurgusal oyun puanlarıyla gelir; portre yerine arşiv kartı kullanılır.|Real scientists of the period with fictional game ratings; shown as archive cards rather than portraits.",
               )}
             </p>
           </div>
@@ -186,7 +191,9 @@ function ArchiveFile({ p, inField }: { p: Profile; inField: boolean }) {
   const newFields = p.fields.filter((code) => !l.openFields?.includes(disciplines.indexOf(code)));
   return (
     <aside className="g-dossier g-archive-file" aria-label={p.name}>
-      <span className="g-stamp-line g-file-corner">{pick("Tarihsel profil|Historical profile")}</span>
+      <span className="g-stamp-line g-file-corner">
+        {pick(isFuturePerson(p.id) ? "Kurgu|Fiction" : "Tarihsel profil|Historical profile")}
+      </span>
       <Medallion name={p.name} large />
       <h3>{p.name}</h3>
       <p className="mono g-archive-years">
@@ -250,7 +257,9 @@ function ArchiveFile({ p, inField }: { p: Profile; inField: boolean }) {
       )}
       <p className="hint">
         {pick(
-          "Tarihsel profiller kurgusal puanlarla en düşük maaşlı boş kadroya atanır. Dönem sonunda aynı maaşla görevi normal kadro devralır. Her bilim insanını bir kez işe alabilirsin. İşe alındıktan sonra görev ver; yoksa boşta gider yazar.|Historical figures have fictional ratings and take the lowest-paid open post. A regular researcher takes over at the same pay after the period. Each scientist can be hired once. Assign a task after hiring, or idle costs accrue.",
+          isFuturePerson(p.id)
+            ? INVENTED_PEOPLE.hiring
+            : "Tarihsel profiller kurgusal puanlarla en düşük maaşlı boş kadroya atanır. Dönem sonunda aynı maaşla görevi normal kadro devralır. Her bilim insanını bir kez işe alabilirsin. İşe alındıktan sonra görev ver; yoksa boşta gider yazar.|Historical figures have fictional ratings and take the lowest-paid open post. A regular researcher takes over at the same pay after the period. Each scientist can be hired once. Assign a task after hiring, or idle costs accrue.",
         )}{" "}
         <Link to="/scientists">{pick("Araştırmacı gelişimi ve eğitim|Researcher development and education")}</Link>
       </p>

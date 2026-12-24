@@ -13,6 +13,7 @@ import { citationIndex, paperKey } from "../../../game/citationIndex";
 import { contradicts, supports } from "../../../game/knowledge";
 import type { Paper } from "../../../../../../packages/contracts";
 import { journalColor } from "./model";
+import { FictionMark } from "../../../features/chapters/FictionMark";
 
 /** "BU KONUDA": how this paper sits among the other known papers on its question. */
 function OnTopic({ paper }: { paper: Paper }) {
@@ -118,7 +119,7 @@ export function PaperRecord({
             </span>
           )}
         </div>
-        <p className="g-lit-field">{names.topic(paper.q)}</p>
+        <p className="g-lit-field">{names.topic(paper.q)} <FictionMark q={paper.q} /></p>
         <h2 id="g-lit-record-title">{brief.question}</h2>
         <p className="g-lit-summary">
           {brief.result} {brief.context}

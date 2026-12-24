@@ -24,7 +24,7 @@ import {
   active,
   staffAvailable,
   acceptance,
-  lastWeek,
+  endWeek,
   member,
   scaledAcceptance,
   counterCost,
@@ -115,7 +115,7 @@ export const grantChance = (v: View, i: number) =>
   v.campaign ? scaledAcceptance(v, v.lab.id, acceptance(v.lab, i, v.t)) : b.approval[i];
 
 /** Final week of the current career. */
-export const careerEnd = (v: View) => (v.campaign ? lastWeek : b.end);
+export const careerEnd = (v: View) => endWeek(v);
 
 /** Default question: first available one without a project. */
 export const firstOpenQuestion = (v: View) =>

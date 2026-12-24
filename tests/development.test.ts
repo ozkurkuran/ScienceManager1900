@@ -45,6 +45,7 @@ test("every playable report has a unique identity and is offered in the relevant
     const home = p.fields.filter((f) => fields.includes(f)).at(-1);
     const w = career([home ? fields.indexOf(home) : 0]);
     w.t = yearEnd(p.start - 1) + 1;
+    if (p.start > 2026) w.future = true;
     expect(actions(w)).toContainEqual({ ...einstein, d: p.id });
   }
   expect(actions(career([1]))).toContainEqual(einstein);

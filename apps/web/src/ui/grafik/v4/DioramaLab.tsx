@@ -43,7 +43,7 @@ export function DioramaLab({
   const look = roomLook(room.year).year;
   const size = gridOf(lab);
   const stage = campusStages[Math.max(0, Math.min(MAX_INSTITUTE_LEVEL, lab.institute.level))];
-  const sceneSrc = v4LabScene(room.year, isMobile);
+  const sceneSrc = v4LabScene(era, isMobile);
   const sources = new Set(
     lab.devices.flatMap((z) => {
       const kind = emission(z.model);
@@ -60,13 +60,13 @@ export function DioramaLab({
   return (
     <div className="v4-lab-stage" data-look={look}>
       <LiveDiorama
-        set={era >= 2030 ? "future" : "lab"}
+        set="lab"
         era={era}
         room={look}
         trophies={room.trophies.join()}
         fallbackSrc={sceneSrc}
         alt={pick(
-          `${labTitle}: ${era >= 2030 ? era : look} dönemi 3D laboratuvar sahnesi, ${lab.devices.length} cihaz, ${lab.staff.length} kişi|${labTitle}: ${era >= 2030 ? era : look} era 3D laboratory scene, ${lab.devices.length} instruments, ${lab.staff.length} staff`,
+          `${labTitle}: ${look} dönemi 3D laboratuvar sahnesi, ${lab.devices.length} cihaz, ${lab.staff.length} kişi|${labTitle}: ${look} era 3D laboratory scene, ${lab.devices.length} instruments, ${lab.staff.length} staff`,
         )}
       />
 

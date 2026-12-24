@@ -16,10 +16,10 @@ export type Edition = {
   quote: string;
   result: 0 | 1 | 2;
   /** Look of the page: type and paper follow the period. */
-  style: "old" | "deco" | "mid" | "late" | "web";
+  style: "old" | "deco" | "mid" | "late" | "web" | "leaf";
 };
 
-const STYLES = ["old", "old", "old", "deco", "deco", "mid", "mid", "late", "late", "web", "web"] as const;
+const STYLES = ["old", "old", "old", "deco", "deco", "mid", "mid", "late", "late", "web", "web", "web", "leaf", "leaf"] as const;
 
 const PARTLY = "Hedefe yaklaştılar, kapı aralık kaldı|They came close, and the door stays ajar";
 const RIVAL_WINS = "Dönemin öne çıkan adı {rival}|The name of the period is {rival}";

@@ -12,6 +12,7 @@ import { format, useI18n } from "../i18n";
 import { Link, navigate } from "../router";
 import { useNames } from "../screens/common";
 import "./UnlockTopics.css";
+import { FictionMark } from "../features/chapters/FictionMark";
 
 export const openUnlock = () => window.dispatchEvent(new Event("sm1900:unlock"));
 
@@ -149,7 +150,7 @@ function UnlockCard({ option: o, onChoose }: { option: Unlock; onChoose: () => v
   });
   return (
     <article className="unlock-card">
-      <h3>{hires ? profileFor(o.command.d!)!.name : pick(deviceName(o.command.i!))}</h3>
+      <h3>{hires ? profileFor(o.command.d!)!.name : pick(deviceName(o.command.i!))} <FictionMark person={hires ? o.command.d : undefined} /></h3>
       <p>
         <strong>{format(pick("{n} konu açılır|Opens {n} topics"), { n: o.topics })}</strong>
         {hires && " · " + o.opens.map((code) => pick(fieldNames[code])).join(", ")}

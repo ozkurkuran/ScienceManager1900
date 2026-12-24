@@ -1,5 +1,5 @@
 import { fields, pilot } from "../../../../packages/content";
-import { fieldOf, opportunities, yearAt, yearEnd } from "../../../../packages/engine";
+import { endYear, fieldOf, opportunities, yearAt, yearEnd } from "../../../../packages/engine";
 import type { View } from "../../../../packages/engine";
 import type { Command } from "../../../../packages/contracts";
 
@@ -35,7 +35,7 @@ export function upcomingTopics(v: View, horizon = 8, limit = 3): UpcomingTopic[]
   const own = (q: number) => !v.departments || v.departments.includes(fieldOf(q, true));
   const seen = new Set([...v.available, ...v.lab.projects.map((p) => p.q)]);
   const out: UpcomingTopic[] = [];
-  for (let year = now + 1; year <= now + horizon && out.length < limit; year++) {
+  for (let year = now + 1; year <= Math.min(now + horizon, endYear(v)) && out.length < limit; year++) {
     for (const q of opportunities(yearEnd(year - 1) + 1, v.papers, dated, expanded)) {
       if (seen.has(q) || !own(q)) continue;
       seen.add(q);

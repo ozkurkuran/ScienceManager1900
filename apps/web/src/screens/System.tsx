@@ -24,6 +24,8 @@ import { Link, navigate } from "../router";
 import { useGame, useView } from "../game/client";
 import { NewCareerExtras } from "../features/returning/NewCareerExtras";
 import { CareerFarewell } from "../features/returning/Farewell";
+import { CENTURY_TITLE } from "../features/chapters/future";
+import { CenturyEnd, GoOn } from "../features/chapters/GoOn";
 import { SoundOptions } from "../features/returning/SoundControls";
 import { freshSeed, MAX_SEED, NAME_MAX, useNewCareer } from "../game/useNewCareer";
 import { ownPapers, citations, careerEnd } from "../game/selectors";
@@ -1052,7 +1054,7 @@ export function EndOfGame() {
     <>
       <PageHeader
         label={t("end.label")}
-        title={v.lab.dead ? t("end.bankrupt") : t("end.complete")}
+        title={v.lab.dead ? t("end.bankrupt") : v.future ? pick(CENTURY_TITLE) : t("end.complete")}
         purpose={t("end.purpose", { date: day(v.t) })}
         chips={
           <Chip tone={v.lab.dead ? "danger" : "success"}>
@@ -1060,6 +1062,8 @@ export function EndOfGame() {
           </Chip>
         }
       />
+      <GoOn />
+      <CenturyEnd />
       <div className="stats">
         <StatTile label={t("pub.published")} value={own.length} />
         <StatTile label={t("stat.reputation")} value={v.lab.rep} />

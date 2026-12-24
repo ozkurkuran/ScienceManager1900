@@ -621,6 +621,22 @@
   border-color: #c8cdd4;
 }
 
+.ch-press[data-press="leaf"] {
+  --press-paper: #edf1e4;
+  --press-ink: #22301f;
+  --press-face: Georgia, "Times New Roman", serif;
+  --press-head: var(--font-sans);
+}
+.ch-press[data-press="leaf"] .ch-press-name {
+  color: #3f6b3a;
+}
+.ch-press[data-press="leaf"] .ch-press-strap {
+  border-block: 1px dashed #7d9a72;
+}
+.ch-press[data-press="leaf"] figure .ch-trophy {
+  filter: none;
+}
+
 /* Without WebGL the laboratory is a picture; the chapter tints it. */
 .v4-lab-stage[data-look="1908"] .v4-lab-img {
   filter: sepia(0.35) saturate(1.25) brightness(1.08);
@@ -642,6 +658,15 @@
 }
 .v4-lab-stage[data-look="1991"] .v4-lab-img {
   filter: sepia(0.2) brightness(0.96);
+}
+.v4-lab-stage[data-look="2027"] .v4-lab-img {
+  filter: sepia(0.35) hue-rotate(40deg) saturate(1.1);
+}
+.v4-lab-stage[data-look="2041"] .v4-lab-img {
+  filter: brightness(0.72) hue-rotate(-12deg) saturate(1.5);
+}
+.v4-lab-stage[data-look="2071"] .v4-lab-img {
+  filter: sepia(0.5) saturate(1.5) hue-rotate(-14deg);
 }
 
 @media (max-width: 700px) {

@@ -268,7 +268,7 @@ function Scene({
           model={{
             n: GRID,
             era: v4EraForYear(room.year),
-            look: room.year < 2030 ? look : undefined,
+            look,
             trophies: room.trophies,
             devices: lab.devices.map((z, i) => ({
               model: z.model,

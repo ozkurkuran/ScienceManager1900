@@ -1,6 +1,6 @@
 import { equipmentReserve } from "../packages/engine/growth";
 import { expect, test } from "vitest";
-import { disciplines, pilot } from "../packages/content";
+import { disciplines, futureStart, pilot } from "../packages/content";
 import { generations, modelsByBase } from "../packages/content/technology";
 import { routeStart } from "../packages/content/routes";
 import {
@@ -55,7 +55,7 @@ test("all four access classes have a feasible setup at release, including a seco
     l = w.labs[0];
   l.cash = 1e7;
   const counts = { theory: 0, shared: 0, single: 0, multi: 0 };
-  for (let q = routeStart; q < pilot.length; q++) {
+  for (let q = routeStart; q < futureStart; q++) {
     const r = requirement(l, q)!;
     counts[r.access]++;
     const year = pilot[q].year;
@@ -117,7 +117,8 @@ test("the new market is dated, all models can be used and older saves keep their
   expect(serialize(previous)).toEqual(JSON.stringify(old));
   expect(marketInventory(previous.labs[0], 2026, true)).toHaveLength(230);
   expect(marketInventory(l, 2026, true)).toHaveLength(330);
-  expect(generations.size).toBe(100);
+  const historic = [...generations].filter(([, g]) => g.since <= 2026);
+  expect(historic).toHaveLength(100);
   for (const [model, g] of generations) {
     expect(deviceYear(model)).toBe(g.since);
     expect(marketInventory(l, g.since, true)).toContain(model);

@@ -24,7 +24,7 @@ export const frManual: ManualContent = {
         {
           heading: "Simulation hebdomadaire",
           body: "Le jeu avance semaine par semaine. Progrès, usure, fatigue, contrats, salaires et décisions éditoriales sont résolus en fin de semaine.",
-          formula: "date(t) = 1900-01-01 + t × 7 jours  |  fin = dernière semaine de 2026",
+          formula: "date(t) = 1900-01-01 + t × 7 jours  |  fin = dernière semaine de 2026 (2100 si vous continuez)",
           effects: [
             "En pause (Espace), vous pouvez préparer vos brouillons sans frais ni risque.",
             "La pause automatique arrête le temps lors des pannes, décisions urgentes, publications rivales et tensions de trésorerie.",

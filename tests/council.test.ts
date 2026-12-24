@@ -15,7 +15,7 @@ import {
   dispute,
   jury,
 } from "../packages/engine";
-import { pilot } from "../packages/content";
+import { futureStart, pilot } from "../packages/content";
 import pack from "../packages/content/dossiers.json";
 import type { Paper, Command } from "../packages/contracts";
 function game() {
@@ -41,7 +41,7 @@ test("source files, supplement and scenario coverage", () => {
   const keys = new Set(pilot.map((p) => p.key));
   expect(Object.keys(pack.dossiers).every((k) => keys.has(k))).toBe(true);
   expect(
-    pilot.filter((p) => !(p.key in pack.dossiers)).map((p) => p.key),
+    pilot.slice(0, futureStart).filter((p) => !(p.key in pack.dossiers)).map((p) => p.key),
   ).toEqual(["BIO1976_0", "BIO1976_1"]);
   expect(Object.values(pack.dossiers).filter(d => !d.url)).toHaveLength(10);
   for (const d of Object.values(pack.dossiers)) {

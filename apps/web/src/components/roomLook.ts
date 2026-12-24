@@ -4,10 +4,10 @@ import { chapterYears, type ChapterGoal } from "../../../../packages/engine";
  * What the laboratory looks like in each chapter. One table feeds the 3D rooms
  * and the flat drawing, so both show the same walls, light and furniture.
  */
-export type Lamp = "gas" | "bulb" | "globe" | "tube" | "panel";
-export type Furniture = "stove" | "crates" | "radio" | "cabinet" | "rack" | "tape" | "terminal" | "server" | "cooler" | "none";
-export type WallPiece = "telephone" | "poster" | "map" | "deco" | "dial" | "table" | "atom" | "grid" | "net" | "sky" | "none";
-export type DeskPiece = "lamp" | "horn" | "typewriter" | "set" | "calculator" | "pc" | "none";
+export type Lamp = "gas" | "bulb" | "globe" | "tube" | "panel" | "ring";
+export type Furniture = "stove" | "crates" | "radio" | "cabinet" | "rack" | "tape" | "terminal" | "server" | "cooler" | "planter" | "arm" | "tree" | "none";
+export type WallPiece = "telephone" | "poster" | "map" | "deco" | "dial" | "table" | "atom" | "grid" | "net" | "sky" | "tools" | "tide" | "shelf" | "none";
+export type DeskPiece = "lamp" | "horn" | "typewriter" | "set" | "calculator" | "pc" | "kit" | "slate" | "notebook" | "none";
 
 export type RoomLook = {
   year: number;
@@ -67,9 +67,13 @@ export const ROOM_LOOKS: readonly RoomLook[] = [
   look(8, ["#d9d5c8", "#bfbaab", "none", "#8f98a3"], ["#5d7396", "#54698a", false], ["panel", "#f6f9ff", "#fff8ec", 3.1], "#f4f6f8", ["cooler", "net", "pc"]),
   look(9, ["#d3e2ee", "#b5c9da", "none", "#3c6e9f"], ["#aeb8c2", "#a4aeb9", false], ["panel", "#ffffff", "#fdfbf4", 3.2], "#f4f6f8", ["server", "sky", "none"]),
   look(10, ["#e8ece9", "#cdd5d0", "none", "#7fa58d"], ["#c9b48e", "#c2ac85", false], ["panel", "#ffffff", "#fff8e8", 3.3], "#f4f6f8", ["none", "net", "none"]),
+  // Invented years: green and repairable, then a dim room for the night shift, then warm clay and paper.
+  look(11, ["#cddbb0", "#a8ba88", "wood", "#f3ecd4"], ["#b98a55", "#a67845", true], ["panel", "#fff3d6", "#fff0c8", 3.4], "#dfe8d2", ["planter", "tools", "kit"]),
+  look(12, ["#3f6480", "#2f4d66", "none", "#8fd0d8"], ["#c9d2da", "#b4c0ca", false], ["ring", "#d8f4ff", "#c8dcf4", 2.6], "#dbe7ee", ["arm", "tide", "slate"]),
+  look(13, ["#edc9a8", "#d1a47e", "#a5523c", "#fff3df"], ["#f0e4d0", "#d9b892", false], ["globe", "#fff0d8", "#ffe2b8", 3.6], "#f3e6d2", ["tree", "shelf", "notebook"]),
 ];
 
-/** The look of a year; after the last chapter the room of the far future is on its own. */
+/** The look of a year. */
 export const roomLook = (year: number): RoomLook =>
   ROOM_LOOKS.reduce((last, next) => (year >= next.year ? next : last), ROOM_LOOKS[0]);
 

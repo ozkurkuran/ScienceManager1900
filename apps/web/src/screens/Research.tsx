@@ -72,6 +72,7 @@ import { useNewResearch, type NewResearchModel } from "./newResearch";
 import { NewResearchDesk } from "../ui/grafik/NewResearchDesk";
 import { StartedTopicGuide } from "../components/StartedTopic";
 import { topicGroups } from "../game/nextTopics";
+import { FictionMark } from "../features/chapters/FictionMark";
 
 const code = (q: number) => "R-" + String(q + 1).padStart(2, "0");
 
@@ -510,7 +511,7 @@ function TextNewResearch({
         )}
       </select>
       <p className="hint">
-        {t("research.hypothesis")}: {pick(questionText(v.science, q))}
+        {t("research.hypothesis")}: {pick(questionText(v.science, q))} <FictionMark q={q} />
       </p>
       <ResearchRequirements q={q} />
       <Factors q={q} />
@@ -840,6 +841,7 @@ export function ResearchDetail({
           <ProjectStatus p={p} />
           <Chip tone="neutral">{names.field(q)}</Chip>
           <span className="mono muted">{code(q)}</span>
+          <FictionMark q={q} />
         </>
       }
       title={names.topic(q)}

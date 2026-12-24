@@ -26,7 +26,7 @@ export const trManual: ManualContent = {
           heading: "Haftalık simülasyon ve tarih hesabı",
           body:
             "Oyun hafta bazlı çalışır. Her tur veya saat adımı haftayı (t) bir artırır. Tüm araştırma ilerlemesi, cihaz aşınması, personel yorgunluğu, sözleşme süreleri, maaşlar ve hakem kararları hafta sonunda hesaplanır.",
-          formula: "tarih(t) = 1900-01-01 + t × 7 gün  |  son hafta = 2026 yılının son haftası",
+          formula: "tarih(t) = 1900-01-01 + t × 7 gün  |  son hafta = 2026 yılının son haftası (devam etmeyi seçersen 2100)",
           effects: [
             "Zamanı durdurduğunda (Boşluk tuşu) kararlarını risk olmadan inceleyebilir, teklif taslakları kaydedebilirsin.",
             "Haftalık giderler otomatik düşülür; taslak kaydetmek proje başlatmaz ve bütçeden para kesmez.",
