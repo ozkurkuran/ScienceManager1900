@@ -34,5 +34,7 @@ export type FuturePerson = {
 };
 /** First topic index of the future; later indexes are all fiction. */
 export const futureStart: number = data.offset;
+/** First topic index of the batch written after v1.67; careers from before get it later (World.topicsStart). */
+export const laterStart: number = data.offset + data.first;
 export const futureTopics = data.entries as FutureTopic[];
 export const futurePeople = data.people as FuturePerson[];

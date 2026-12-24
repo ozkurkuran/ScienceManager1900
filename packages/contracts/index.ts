@@ -180,6 +180,8 @@ export type InstitutionState = {
 };
 
 export type Lab = {
+  /** Set while replaying commands logged before the later topics existed (see World.topicsStart). */
+  earlierTopics?: true;
   institution?: InstitutionState;
   /** Scientific career state (B1–B5, B7): effort, plan, identity & maintenance. */
   science?: import("../engine/sciencePlan").ScienceState;
@@ -298,6 +300,8 @@ export type World = {
   grantRetryStart?: number;
   /** First log index where the retention features (packages/engine/features) apply. */
   renewalStart?: number;
+  /** First log index where the topics from laterStart on (packages/content/future.ts) open. */
+  topicsStart?: number;
   /** Inheritance from an earlier career, applied before the first week. */
   legacy?: import("../engine/features/legacy").Legacy;
   /** Operations rules: project pause, proposal shelving, device wear, staff morale and contracts. */

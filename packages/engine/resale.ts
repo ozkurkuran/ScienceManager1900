@@ -16,8 +16,8 @@ export const RESALE_DEMAND_TOPICS = 8;
 export const RESALE_DISCONTINUED = 0.8;
 
 /** Open topics anywhere that a device model can run: the market's need for it. */
-export function resaleDemand(model: number, t: number, papers: Paper[]) {
-  return opportunities(t, papers, true).filter((q) =>
+export function resaleDemand(model: number, t: number, papers: Paper[], earlier = false) {
+  return opportunities(t, papers, true, true, earlier).filter((q) =>
     [0, 1].some((m) =>
       fits(model, pilot[q].mode, pilot[q].key.slice(0, 3), m, q),
     ),
@@ -45,7 +45,7 @@ export function resaleValue(l: Lab, d: number, t: number, papers: Paper[]) {
   const price =
     deviceCost(z.model, l, year) *
     conditionFactor(z) *
-    demandFactor(resaleDemand(z.model, t, papers)) *
+    demandFactor(resaleDemand(z.model, t, papers, l.earlierTopics)) *
     (current ? 1 : RESALE_DISCONTINUED);
   return Math.max(0, Math.round(price / 100) * 100);
 }

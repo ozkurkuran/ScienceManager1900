@@ -1,5 +1,5 @@
 import type { Command, Lab, Paper } from "../contracts";
-import { b, disciplines, fields, futureStart, pilot, registry } from "../content";
+import { b, disciplines, fields, futureStart, laterStart, pilot, registry } from "../content";
 import { annualCost } from "./management";
 import { IDLE_STAFF } from "./edition";
 import { realized } from "./sciencePlan";
@@ -567,7 +567,7 @@ export function expansionReview(
       : Math.max(...base.map((o) => affinity(o, code)));
     const preferred = prefer.includes(f);
     const topics = fieldTopics(code).filter((q) => {
-      if (started.has(q)) return false;
+      if (started.has(q) || (l.earlierTopics && q >= laterStart)) return false;
       const y = unlockYear(q, true);
       if (y > year + 10 || y < year - 20) return false;
       const a = topicAccess(l, q, year, owned);

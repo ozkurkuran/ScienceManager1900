@@ -28,7 +28,7 @@
 
 Kiralık bir odada tek bir araştırmacıyla başlarsın. Bir soru seçer, cihaz alır, hafta hafta ölçüm toplar ve rakiplerinden önce yayımlamaya çalışırsın. Haberler dönemin izin verdiği hızda gelir; Berlin’den gelen bir telgraf, başka birinin senden önce davrandığını bir hafta geç söyleyebilir. Arşivden gerçek bilim insanlarını işe al, binanı kat kat büyüt ve küçük laboratuvarını 2026’ya ulaşan bir enstitüye dönüştür.
 
-Tarih 2026’da biter, enstitün bitmek zorunda değil. Aynı ekip, aynı para ve aynı binayla 2100’e kadar devam edebilirsin; bu yılların 528 araştırma sorusunu ve 132 araştırmacısını oyun için kurguladık. Ayrı bir mod olan Gelecek laboratuvarı da aynı yıllardan 132 kısa senaryo sunar.
+Tarih 2026’da biter, enstitün bitmek zorunda değil. Aynı ekip, aynı para ve aynı binayla 2100’e kadar devam edebilirsin; bu yılların 1.056 araştırma sorusunu ve 132 araştırmacısını oyun için kurguladık. Ayrı bir mod olan Gelecek laboratuvarı da aynı yıllardan 132 kısa senaryo sunar.
 
 <table>
   <tr>
@@ -101,7 +101,7 @@ Fon çağrıları, maaşlar, bakım giderleri ve nakit ömrü ne kadar hızlı b
 </p>
 
 - **Tarayıcı, telefon ve tablet.** Uygulama gibi yükle, internetsiz de oynamaya devam et.
-- **Kaydın sende kalır.** Kariyerler kendi cihazında, on kayıt yuvasında ve JSON yedeklerinde saklanır. Hesap gerekmez.
+- **Kaydın sende kalır.** Kariyerler kendi cihazında, on kayıt yuvasında ve JSON yedeklerinde saklanır. Hesap gerekmez. Yayındaki site sayfa ziyaretlerini Cloudflare ile sayar; oyun kariyerinle ilgili hiçbir şey göndermez.
 - **İki arayüz, aynı oyun.** Grafik arayüzde laboratuvarını görerek, Metin arayüzünde tablolar ve raporlarla oyna. İstediğin an geçiş yap.
 - **Yedi dil.** Türkçe, English, Deutsch, Français, Español, Nederlands ve Italiano.
 

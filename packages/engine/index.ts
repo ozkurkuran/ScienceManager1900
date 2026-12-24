@@ -417,6 +417,7 @@ export function projectView(w: World, a: number, deciding = false, adminOnly = f
             w.t, papers, w.edition === 2,
             // Only labs with an expansion specialist use the expanded timeline.
             departments?.some(d => d >= fields.length) ?? false,
+            l.earlierTopics,
           ).concat((l.council?.bridges??[]).filter(q=>parentOf(q,true)>=0 && yearAt(w.t)<unlockYear(q,true)+2 && !papers.some(p=>p.q===parentOf(q,true)&&p.p>=b.pre))).filter(q => !departments || departments.includes(fieldOf(q, true))),
         )
       : topics(w.science)
@@ -1239,7 +1240,7 @@ export function investment(v: View, actions: Command[], focus: number, strategy:
     return;
   // Shared facilities let small labs work without accumulating idle equipment.
   const future = explore
-    ? opportunities(yearEnd(Math.min(endYear(v), year + 10)), v.papers, true).filter(
+    ? opportunities(yearEnd(Math.min(endYear(v), year + 10)), v.papers, true, true, l.earlierTopics).filter(
         (q) =>
           researchFacility(q) && unlockYear(q, true) > year && l.openFields!.includes(fieldOf(q, true)),
       )
@@ -1938,7 +1939,17 @@ function trackRunway(w: World, l: Lab) {
   if (l.cash < burn(l) * 4) info.lowSince ??= w.t;
   else delete info.lowSince;
 }
+/** Later topics stay hidden from every lab until the log reaches the marker. */
+function gateTopics(w: World) {
+  const earlier = w.log.length < (w.topicsStart ?? 0);
+  if (!!w.labs[0].earlierTopics === earlier) return;
+  for (const l of w.labs) {
+    if (earlier) l.earlierTopics = true;
+    else delete l.earlierTopics;
+  }
+}
 export function step(w: World, c: Command = { type: "week" }, a = 0) {
+  gateTopics(w);
   if (
     !Number.isInteger(a) ||
     a < 0 ||
@@ -2020,6 +2031,7 @@ export function serialize(w: World) {
       environmentStart: w.environmentStart ?? 0,
       grantRetryStart: w.grantRetryStart ?? 0,
       renewalStart: w.renewalStart ?? 0,
+      topicsStart: w.topicsStart ?? 0,
       commands: w.log,
     });
   const { timeline: ignored, ...snapshot } = w;
@@ -2028,7 +2040,7 @@ export function serialize(w: World) {
 }
 
 /** Log indexes from which newer rules apply, in the order serialize() writes them. */
-const MARKERS = ["environmentStart", "grantRetryStart", "renewalStart"] as const;
+const MARKERS = ["environmentStart", "grantRetryStart", "renewalStart", "topicsStart"] as const;
 type Marker = (typeof MARKERS)[number];
 
 /** Commands replayed between two progress reports. */
@@ -2069,7 +2081,7 @@ export function restore(input: string, onProgress?: (done: number) => void): Wor
     }
     // Add the markers an older save lacks, in the order serialize() writes them.
     if (MARKERS.some((key) => obj[key] === undefined)) {
-      const { commands, environmentStart, grantRetryStart, renewalStart, ...header } = obj;
+      const { commands, environmentStart, grantRetryStart, renewalStart, topicsStart, ...header } = obj;
       obj = { ...header, ...markers, commands };
     }
     if (serialize(w) !== JSON.stringify({ ...obj, commands: [] }))
@@ -2091,6 +2103,7 @@ export function restore(input: string, onProgress?: (done: number) => void): Wor
       for (const key of MARKERS) if (w.log.length < (w[key] ?? 0)) w[key]!--;
     }
   }
+  gateTopics(w);
   const replayed = skipped
     ? {
         ...obj,

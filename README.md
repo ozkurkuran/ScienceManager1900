@@ -28,7 +28,7 @@
 
 Start with one researcher in a rented room. Pick a question, buy instruments, take readings week by week and publish before your rivals do. News reaches you as slowly as the era allows, so a telegram from Berlin may tell you a week too late that someone else got there first. Hire real scientists from the archive, grow the building floor by floor, and turn a small laboratory into an institute that reaches 2026.
 
-History ends in 2026, but your institute need not. The same team, money and building can carry on to 2100 with 528 research questions and 132 researchers invented for the game. The Future lab, a separate mode, offers 132 short scenarios set in the same years.
+History ends in 2026, but your institute need not. The same team, money and building can carry on to 2100 with 1,056 research questions and 132 researchers invented for the game. The Future lab, a separate mode, offers 132 short scenarios set in the same years.
 
 <table>
   <tr>
@@ -101,7 +101,7 @@ Funding calls, salaries, upkeep and cash runway decide how fast you grow. Lay ou
 </p>
 
 - **Browser, phone and tablet.** Install it like an app and keep playing offline.
-- **Your save stays with you.** Careers are stored on your device, with ten save slots and JSON backups. No account needed.
+- **Your save stays with you.** Careers are stored on your device, with ten save slots and JSON backups. No account needed. The live site counts page visits with Cloudflare; the game itself sends nothing about your career.
 - **Two interfaces, one game.** Play the Graphic interface to see your laboratory, or the Text interface for tables and reports. Switch at any time.
 - **Seven languages.** Türkçe, English, Deutsch, Français, Español, Nederlands and Italiano.
 

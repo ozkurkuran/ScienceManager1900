@@ -6,6 +6,7 @@ import {
   originalCount,
   expansionStart,
   futureStart,
+  laterStart,
   eraInfo,
   fields,
   disciplines,
@@ -85,7 +86,8 @@ const chronological = pilot.map((_, q) => q).sort(
 const foundingChronology = chronological.filter((q) =>
   fields.includes(discipline(q)),
 );
-export function opportunities(t: number, papers: Paper[], dated = false, expanded = true) {
+/** `earlier` leaves out the topics added after v1.67, for commands logged before them. */
+export function opportunities(t: number, papers: Paper[], dated = false, expanded = true, earlier = false) {
   const order = expanded ? chronological : foundingChronology;
   const year = yearAt(t);
   const known = new Set(papers.filter((p) => p.p >= b.pre).map((p) => p.q));
@@ -93,6 +95,7 @@ export function opportunities(t: number, papers: Paper[], dated = false, expande
   for (let i = 0; i < order.length; i++) {
     const q = dated ? order[i] : i;
     if (!dated && q >= expansionStart) break;
+    if (earlier && q >= laterStart) continue;
     const yearGate = unlockYear(q, dated);
     if (yearGate > year) break;
     const parent = parentOf(q, dated);

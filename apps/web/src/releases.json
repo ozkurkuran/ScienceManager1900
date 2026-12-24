@@ -1,5 +1,31 @@
 [
   {
+    "version": "1.68.0",
+    "name": [
+      "Elli yıllık merak",
+      "Fifty more years of questions"
+    ],
+    "releasedAt": "2026-12-24T12:41:21+03:00",
+    "changes": [
+      [
+        "2050'den sonrası için 528 yeni araştırma konusu yazıldı; 2027–2100 arasında artık 1.056 kurgu konu var. 22 dalın her birine 24 soru eklendi: yörüngede birleştirilen aynalar, kunduzların döndüğü dereler, kâğıda basılan işlemciler ve daha fazlası.",
+        "528 new research topics were written for the years after 2050, so 2027–2100 now has 1,056 invented topics. Each of the 22 fields gains 24 questions, from mirrors assembled in orbit to streams where beavers return and processors printed on paper."
+      ],
+      [
+        "Uzun kariyerlerin son elli yılında yayınlar artık çoğunlukla bu yeni konulardan çıkıyor. Birçoğu önceki bir konunun üzerine kurulur ve yıllara yayılan bir araştırma dizisi oluşturur.",
+        "In the last fifty years of a long career most papers now come from these new topics. Many of them build on an earlier one and form lines of research that run for decades."
+      ],
+      [
+        "Süren kariyerler de yeni konuları kaydı açtıkları haftadan itibaren görür; o haftaya kadar oynanan yıllar değişmez. Her kariyer bu sürümden sonra bir kez baştan hesaplanır, bu yüzden uzun kariyerlerin ilk açılışı bir dakikaya yaklaşabilir.",
+        "Careers in progress get the new topics from the week the save is opened, and the years already played stay as they were. Each career is recomputed once after this release, so the first opening of a long one can take up to about a minute."
+      ],
+      [
+        "Yayındaki site artık sayfa ziyaretlerini Cloudflare ile sayar. Oyun, kariyerinizle ilgili hiçbir şey göndermez; kayıtlar cihazınızda kalır.",
+        "The live site now counts page visits with Cloudflare. The game sends nothing about your career, and saves stay on your device."
+      ]
+    ]
+  },
+  {
     "version": "1.67.0",
     "name": [
       "2100'e kadar",

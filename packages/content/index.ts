@@ -52,8 +52,8 @@ const variableOf = (mode: number) =>
       ? "Sinyal|Signal"
       : "Işık şiddeti|Light intensity";
 import expansion from "./fields.json";
-import { futureStart, futureTopics } from "./future";
-export { futureStart };
+import { futureStart, futureTopics, laterStart } from "./future";
+export { futureStart, laterStart };
 /** First topic index of the expansion fields (see tools/fields.py). */
 export const expansionStart = expansion.offset;
 // Second question of a pair can draw on the first. Some first questions

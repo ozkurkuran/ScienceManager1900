@@ -70,7 +70,7 @@ function idleAndSolvent(l: Lab, t: number, actions: Command[]) {
 /** Unlocked topics the lab has not started yet. */
 const freshTopics = (l: Lab, t: number, papers: Paper[]) => {
   const started = new Set(l.projects.map((p) => p.q));
-  return opportunities(t, papers, true).filter((q) => !started.has(q));
+  return opportunities(t, papers, true, true, l.earlierTopics).filter((q) => !started.has(q));
 };
 
 /**

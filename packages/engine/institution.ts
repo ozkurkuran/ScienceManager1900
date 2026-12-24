@@ -967,7 +967,7 @@ export function evaluateEquipmentProposal(
     if (pressed || freeSlots <= 1) {
       const working = l.devices.filter((z) => !z.broken).length;
       const queuedDevices = new Set((l.groups?.queue ?? []).map((r) => r.deviceIndex));
-      const openTopics = opportunities(v.t, v.papers, true).filter(
+      const openTopics = opportunities(v.t, v.papers, true, true, l.earlierTopics).filter(
         (q) =>
           l.openFields?.includes(fieldOf(q, true)) &&
           !l.projects.some((p) => p.q === q),

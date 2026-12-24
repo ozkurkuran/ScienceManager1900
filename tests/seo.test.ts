@@ -62,9 +62,10 @@ describe("public claims match the game", () => {
     expect([FIRST_YEAR, LAST_YEAR, CAREER_END]).toEqual([yearAt(0), yearAt(lastWeek), yearAt(futureWeek)]);
     const years = String(LAST_YEAR - FIRST_YEAR + 1);
     for (const text of [...COPY.heroB, readme.en, readme.tr, html]) expect(text).toContain(years);
+    expect(readme.en).toContain(futureTopics.length.toLocaleString("en-US"));
+    expect(readme.tr).toContain(futureTopics.length.toLocaleString("tr-TR"));
     for (const text of [readme.en, readme.tr]) {
       expect(text).toContain("1900 → 2100");
-      expect(text).toContain(String(futureTopics.length));
       expect(text).toContain(String(futurePeople.length));
     }
   });

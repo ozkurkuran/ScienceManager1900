@@ -25,7 +25,7 @@ Tek oyunculu oyunda ana ekranın ve proje ayrıntısının üstünde Oyun rehber
 3. Bir teklif açın, ölçüm gereksinimini ve ilk süre tahminini okuyun. Haftayı ilerletin. Yeni veri geldikçe farklı hata kaynaklarına dayanan sonuçları karşılaştırın. Yayınları ve kaynaklı bilim tarihi seçkisini literatürde okuyun.
 4. Bilim insanlarının uzmanlıklarını inceleyin. Eğitim, konferans ve yazışma kararlarını vermeden önce 12 haftalık tahmine bakın. Bina büyüdükçe bakım gideri de artar.
 5. Hızlı deneme için Kurum yönetiminde Dengeli stratejiyi seçin. Nakit uyarısında durma seçeneğiyle kısa devirler yapın. 2026 içinde karar vermek için önce 2025 sonuna gidip bir hafta ilerleyin. 2026 sonuna devir, mali gücü yeten kurumun kariyerini 28 Aralık'ta tamamlar.
-6. 2026'nın son haftasında iki seçenek çıkar: kariyeri bitirmek ya da aynı ekip, para ve binayla 2100'e doğru devam etmek. Bitirilen kariyer sonradan da sürdürülebilir. 2027 ve sonrasının 528 konusu, 45 cihazı ve 132 araştırmacısı kurgudur; oyunda “Kurgu” etiketiyle gösterilir.
+6. 2026'nın son haftasında iki seçenek çıkar: kariyeri bitirmek ya da aynı ekip, para ve binayla 2100'e doğru devam etmek. Bitirilen kariyer sonradan da sürdürülebilir. 2027 ve sonrasının 1.056 konusu, 45 cihazı ve 132 araştırmacısı kurgudur; oyunda “Kurgu” etiketiyle gösterilir.
 
 ## Akademik yaşam
 
