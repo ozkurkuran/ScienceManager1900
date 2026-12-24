@@ -54,6 +54,7 @@ import { counterText, projectTabParam, type ProjectTab } from "./projectModel";
 import { v4Bust } from "./v4/assets";
 const ece = v4Bust("ece");
 import "../../styles/project.css";
+import { FictionMark } from "../../features/chapters/FictionMark";
 
 type Tab = ProjectTab;
 const code = (q: number) => "R-" + String(q + 1).padStart(2, "0");
@@ -385,6 +386,7 @@ function Header({
           <ProjectStatus p={p} />
           {!mobile && <span className="pj-chip">{names.field(p.q)}</span>}
           <span className="pj-chip pj-chip-code mono">{code(p.q)}</span>
+          <FictionMark q={p.q} />
         </p>
         <h1 className="pj-title">{names.topic(p.q)}</h1>
         {(!mobile || more) && (

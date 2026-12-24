@@ -19,6 +19,8 @@ import { useView } from "../game/client";
 import { useI18n } from "../i18n";
 import { Link } from "../router";
 import { Card } from "./ui";
+import { FictionMark } from "../features/chapters/FictionMark";
+import { INVENTED_PEOPLE, isInventedPool } from "../features/chapters/future";
 
 /** How specialties open fields and shape speed; shown with recruitment. */
 export const SPECIALTY_RULES =
@@ -85,7 +87,9 @@ export function Recruitment() {
       )}
       <p className="hint">
         {pick(
-          "Tarihsel profiller kurgusal puanlarla en düşük maaşlı boş kadroya atanır. Dönem sonunda aynı maaşla görevi normal kadro devralır. Her bilim insanını bir kez işe alabilirsin.|Historical figures have fictional ratings and take the lowest-paid open post. A regular researcher takes over at the same pay after the period. Each scientist can be hired once.",
+          isInventedPool(pool)
+            ? INVENTED_PEOPLE.about
+            : "Tarihsel profiller kurgusal puanlarla en düşük maaşlı boş kadroya atanır. Dönem sonunda aynı maaşla görevi normal kadro devralır. Her bilim insanını bir kez işe alabilirsin.|Historical figures have fictional ratings and take the lowest-paid open post. A regular researcher takes over at the same pay after the period. Each scientist can be hired once.",
         )}
       </p>
       {selected ? (
@@ -104,7 +108,7 @@ export function Recruitment() {
             </select>
           </label>
           <p>
-            <strong>{selected.name}</strong> · {selected.start}–{selected.end} ·{" "}
+            <strong>{selected.name}</strong> <FictionMark person={selected.id} /> · {selected.start}–{selected.end} ·{" "}
             {pick(selected.subject)}
           </p>
           <p>
@@ -286,7 +290,7 @@ export function Alumni() {
     <Card title={pick("SCI · Eski çalışanlar|SCI · Former staff")}>
       {past.map((p) => (
         <p key={p.id}>
-          <strong>{profileFor(p.id)!.name}</strong> · {t("personal")} {p.fame} ·{" "}
+          <strong>{profileFor(p.id)!.name}</strong> <FictionMark person={p.id} /> · {t("personal")} {p.fame} ·{" "}
           {t("pub.published")} {p.papers} · {t("pub.citations")} {p.citations} ·{" "}
           {t("nav.honors")} {p.awards}
         </p>

@@ -19,6 +19,7 @@ import {
   candidates,
   idleSurcharge,
   member,
+  isFuturePerson,
   profileFor,
   researchScale,
   specialties,
@@ -32,6 +33,8 @@ import { StaffTasks } from "./StaffTasks";
 import { SkillMeter } from "./SkillMeter";
 import { StaffArchive } from "./StaffArchive";
 import { StaffApplicants } from "./StaffApplicants";
+import { FictionMark } from "../../features/chapters/FictionMark";
+import { INVENTED_PEOPLE, isInventedPool } from "../../features/chapters/future";
 
 export { initialsOf, Medallion } from "./ArchiveFace";
 
@@ -111,6 +114,7 @@ export function StaffDesk() {
   const [tab, setTab] = useState<Tab>(route === "/staff/hiring" ? "applicants" : "roster");
   const historic = !!(v.science && l.institute);
   const pool = historic ? candidates(l, yearAt(v.t)) : [];
+  const invented = isInventedPool(pool);
   const applicants = demo.names.map((_, i) => i).filter((i) => !l.staff.includes(i));
   const weeks = runway(l.cash, burn(l));
   const tabs: [Tab, string, string][] = [
@@ -119,8 +123,8 @@ export function StaffDesk() {
       ? [
           [
             "archive",
-            pick("Tarihsel profiller|Historical profiles") + " · " + pool.length,
-            pick("Tarihsel|Historical"),
+            pick(invented ? INVENTED_PEOPLE.title : "Tarihsel profiller|Historical profiles") + " · " + pool.length,
+            pick(invented ? INVENTED_PEOPLE.tab : "Tarihsel|Historical"),
           ] as [Tab, string, string],
         ]
       : []),
@@ -194,6 +198,7 @@ export function StaffDesk() {
           open={setTab}
           canArchive={historic && pool.length > 0}
           archive={pool.length}
+          invented={invented}
           applicants={applicants.length}
         />
       </section>
@@ -278,11 +283,13 @@ function Roster({
   open,
   canArchive,
   archive,
+  invented,
   applicants,
 }: {
   open: (tab: Tab) => void;
   canArchive: boolean;
   archive: number;
+  invented: boolean;
   applicants: number;
 }) {
   const { view: v } = useView();
@@ -347,7 +354,7 @@ function Roster({
                   <p>
                     {canArchive
                       ? pick(
-                          "Başvurulardan ya da tarihsel profillerden birini işe al.|Hire from the applications or the historical profiles.",
+                          invented ? INVENTED_PEOPLE.vacancy : "Başvurulardan ya da tarihsel profillerden birini işe al.|Hire from the applications or the historical profiles.",
                         )
                       : pick("Başvurulardan birini işe al.|Hire one of the applicants.")}
                   </p>
@@ -358,7 +365,7 @@ function Roster({
                   )}
                   {canArchive && (
                     <button type="button" className="g-link" onClick={() => open("archive")}>
-                      {pick("Tarihsel profiller|Historical profiles")} · {archive} →
+                      {pick(invented ? INVENTED_PEOPLE.title : "Tarihsel profiller|Historical profiles")} · {archive} →
                     </button>
                   )}
                 </div>
@@ -482,7 +489,7 @@ function StaffCard({ i, selected, onSelect }: { i: number; selected: boolean; on
         <strong>{name}</strong>
         <span className="g-staff-role">
           {i ? t("staff.researcher") : t("staff.founder")}
-          {historical && " · " + pick("tarihsel profil|historical profile")}
+          {historical && !isFuturePerson(historical.id) && " · " + pick("tarihsel profil|historical profile")} <FictionMark person={p?.id} />
         </span>
         {p && (
           <span className="g-chips">
@@ -546,7 +553,10 @@ function Dossier({ i }: { i: number }) {
         <div>
           <p className="g-sheet-kicker">{pick("Görev ver|Assign task")}</p>
           <p className="g-file-stamps">
-            {historical && <span className="g-stamp-line">{pick("Tarihsel profil|Historical profile")}</span>}
+            {historical && !isFuturePerson(historical.id) && (
+              <span className="g-stamp-line">{pick("Tarihsel profil|Historical profile")}</span>
+            )}
+            <FictionMark person={p?.id} />
             {idle && <span className="g-stamp-idle">{pick("Boşta|Idle")}</span>}
           </p>
           <h3>{name}</h3>

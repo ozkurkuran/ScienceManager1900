@@ -26,7 +26,7 @@ export const enManual: ManualContent = {
           heading: "Weekly simulation and calendar",
           body:
             "The game runs week by week. Each turn or clock tick advances week (t) by one. Research progress, device wear, staff fatigue, contract timers, salaries, and peer-review decisions all resolve at the end of the week.",
-          formula: "date(t) = 1900-01-01 + t × 7 days  |  final week = last week of 2026",
+          formula: "date(t) = 1900-01-01 + t × 7 days  |  final week = last week of 2026 (2100 if you choose to go on)",
           effects: [
             "While paused (Space), you can inspect proposals and save drafts with zero cost or risk.",
             "Weekly expenses are deducted automatically; saving a draft does not launch a project or spend cash.",

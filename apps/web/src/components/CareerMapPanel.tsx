@@ -33,8 +33,8 @@ export function CareerMapPanel() {
     [v.lab, v.t, v.papers, selectedCode],
   );
   const clusters = useMemo(
-    () => subspecialtyCounts(selectedCode),
-    [selectedCode],
+    () => subspecialtyCounts(selectedCode, v.future),
+    [selectedCode, v.future],
   );
   const recentWeeks = useMemo(
     () => realized(v.lab, v.t),

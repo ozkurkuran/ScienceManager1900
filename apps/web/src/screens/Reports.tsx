@@ -12,6 +12,7 @@ import type { Paper } from "../../../../packages/contracts";
 import type { View } from "../../../../packages/engine";
 import { Card } from "../components/ui";
 import { PaperHistoryBlock } from "../components/PaperHistory";
+import { FictionMark } from "../features/chapters/FictionMark";
 
 const aps = "https://www.aps.org/about/history";
 const webHistory = "https://home.cern/science/computing/the-birth-of-the-web/";
@@ -239,7 +240,7 @@ export function Report({ paper: r }: { paper: Paper }) {
         {authors.length ? " · " + authors.join(", ") : ""}
       </p>
       <p>
-        <b>{question}</b> {result}{" "}
+        <b>{question}</b> <FictionMark q={r.q} /> {result}{" "}
         {preferences.length === "full" && context}
       </p>
       {feature && <details className="profile"><summary>{x("Dönem haberi · Kurgu|Period news · Fiction")} · {feature.title}</summary>

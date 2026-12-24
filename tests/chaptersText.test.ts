@@ -39,7 +39,7 @@ test("each chapter, goal and rival group has its texts", () => {
   expect(CHAPTERS).toHaveLength(chapterYears.length);
   for (const goal of chapterGoals) expect(GOALS[goal]).toBeDefined();
   for (const a of [1, 2, 3]) {
-    expect(HEADS[a].names).toHaveLength(4);
+    expect(HEADS[a].names).toHaveLength(7);
     expect(WORDS[a].map((row) => row.length)).toEqual([3, 3, 3]);
   }
 });

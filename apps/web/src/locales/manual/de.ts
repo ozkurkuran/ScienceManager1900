@@ -24,7 +24,7 @@ export const deManual: ManualContent = {
         {
           heading: "Wöchentliche Simulation",
           body: "Das Spiel läuft wochenweise. Jede Aktion oder Uhr-Schritt erhöht die Woche (t) um eins. Fortschritt, Verschleiß, Müdigkeit, Verträge, Gehälter und Gutachten werden am Wochenede berechnet.",
-          formula: "Datum(t) = 1900-01-01 + t × 7 Tage  |  Endwoche = letzte Woche 2026",
+          formula: "Datum(t) = 1900-01-01 + t × 7 Tage  |  Endwoche = letzte Woche 2026 (2100, wenn du weitermachst)",
           effects: [
             "Bei pausierter Uhr (Leertaste) kannst du Anträge prüfen und Entwürfe kostenlos speichern.",
             "Mit Auto-Pause stoppt die Zeit bei Geräteausfall, Fristentscheidung, Rivalen-Veröffentlichung und Geldmangel.",

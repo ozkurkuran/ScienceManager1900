@@ -29,6 +29,7 @@ import { useView } from "../game/client";
 import { useI18n } from "../i18n";
 
 import { rating, type Part } from "../game/ratings";
+import { FictionMark } from "../features/chapters/FictionMark";
 function Breakdown({ parts }: { parts: Part[] }) {
   const { pick: x } = useI18n();
   return (
@@ -69,7 +70,7 @@ export function PersonProfile({ i }: { i: number }) {
             "/100 · "
           : null}
         {t("archive.values")} · {x("Araştırmacı puanı|Researcher score")} <b>{rating(research)}/100</b>{" "}
-        · {specialties(p).map(f => x(names[f])).join(" · ")}
+        · {specialties(p).map(f => x(names[f])).join(" · ")} <FictionMark person={p.id} />
       </summary>
       <p>
         {x(ranks[rank(p)])} · {x(traits[p.trait])} · {t("personal")} {p.fame}

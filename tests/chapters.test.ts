@@ -17,6 +17,7 @@ import {
   CHAPTER_DEFAULT,
   type ChapterNow,
 } from "../packages/engine";
+import { HISTORY_CHAPTERS } from "../packages/engine";
 import type { Command, World } from "../packages/contracts";
 import { nextStep } from "../apps/web/src/game/nextStep";
 
@@ -48,13 +49,14 @@ const kinds = (w: World) => w.labs[0].inbox.map((n) => n.kind);
 /** Keeps an idle test career solvent. */
 const fund = (w: World) => void (w.labs[0].cash = 1e9);
 
-test("the chapters cover every year once, in stretches of 7 to 16 years", () => {
+test("the chapters cover every year once, in stretches of 7 to 16 years until 2026", () => {
   expect(chapterYears[0][0]).toBe(1900);
-  expect(chapterYears.at(-1)![1]).toBe(2026);
+  expect(chapterYears[HISTORY_CHAPTERS - 1][1]).toBe(2026);
+  expect(chapterYears.at(-1)![1]).toBe(2100);
   chapterYears.forEach(([from, to], i) => {
     if (i) expect(from).toBe(chapterYears[i - 1][1] + 1);
     expect(to - from + 1).toBeGreaterThanOrEqual(7);
-    expect(to - from + 1).toBeLessThanOrEqual(16);
+    expect(to - from + 1).toBeLessThanOrEqual(i < HISTORY_CHAPTERS ? 16 : 30);
   });
 });
 
@@ -171,7 +173,7 @@ test("an older career joins the running chapter, or the next when it is nearly o
   const at = (year: number) => Math.round((year - 1900) * 52.18);
   expect(chapterAt(at(1934))).toBe(4);
   expect(chapterAt(at(1945))).toBe(5);
-  expect(chapterAt(at(2026))).toBe(chapterYears.length);
+  expect(chapterAt(at(2026))).toBe(HISTORY_CHAPTERS);
 });
 
 test("a career with chapter commands is replayed exactly", () => {

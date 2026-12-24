@@ -1,5 +1,5 @@
 import type { Command, Lab, Paper } from "../contracts";
-import { b, disciplines, fields, pilot, registry } from "../content";
+import { b, disciplines, fields, futureStart, pilot, registry } from "../content";
 import { annualCost } from "./management";
 import { IDLE_STAFF } from "./edition";
 import { realized } from "./sciencePlan";
@@ -26,6 +26,8 @@ export const CAREER_PERIODS = [
   [1991, 2010],
   [2011, 2026],
 ] as const;
+/** Last year a plan made in `year` may look at: a career in history never sees the fiction after 2026. */
+const horizonOf = (year: number) => (year > 2026 ? 2100 : 2026);
 export const periodIndex = (year: number) =>
   CAREER_PERIODS.findIndex(([from, to]) => year >= from && year <= to);
 
@@ -97,11 +99,12 @@ export const SUBSPECIALTIES: readonly SubspecialtyCluster[] = [
   },
 ];
 
-/** Returns topic counts per subspecialty cluster for a given discipline or whole catalogue. */
-export function subspecialtyCounts(fieldCode?: string) {
+/** Topic counts per subspecialty cluster; the fictional topics count only in a career that went on. */
+export function subspecialtyCounts(fieldCode?: string, future = false) {
   return SUBSPECIALTIES.filter((s) => !fieldCode || s.fields.includes(fieldCode)).map(
     (s) => {
-      const matching = pilot.filter((t) => {
+      const matching = pilot.filter((t, q) => {
+        if (q >= futureStart && !future) return false;
         const code = t.key.slice(0, 3);
         if (!s.fields.includes(code)) return false;
         const text = (t.property ?? "").toLowerCase();
@@ -161,7 +164,8 @@ export function topicAccess(
   owned: number[] = [],
 ): TopicAccess {
   const start = Math.max(from, unlockYear(q, true));
-  const key = l.technology ? q + "/" + start + "/" + owned.join(",") : "";
+  const horizon = horizonOf(from);
+  const key = l.technology ? [q, start, horizon, owned.join(",")].join("/") : "";
   const hit = key && accessCache.get(key);
   if (hit) return hit;
   const mode = pilot[q].mode;
@@ -171,13 +175,13 @@ export function topicAccess(
     (fits(model, mode, field, 0, q) || fits(model, mode, field, 1, q)) &&
     currentFor(l, q, { model });
   let out: TopicAccess = { kind: "never", access };
-  if (start > 2026) out = { kind: "never", access };
+  if (start > horizon) out = { kind: "never", access };
   else if (mode === 2 && canShare({ ...l, projects: [] }, q))
     out = { kind: "none", year: start, access };
   else if (owned.some(fitsModel))
     out = { kind: "device", year: start, model: owned.find(fitsModel), access };
   else
-    for (let year = start; year <= 2026; year++) {
+    for (let year = start; year <= horizon; year++) {
       const models = marketInventory(l, year, true).filter(fitsModel);
       if (!models.length) continue;
       const model = models.reduce((a, c) =>
@@ -219,9 +223,9 @@ export type FieldProfile = {
   founding: boolean;
 };
 
-/** Static profile of a field from content and the market catalogue (B0). */
+/** Static profile of a field up to 2026 from content and the market catalogue (B0). */
 export function fieldProfile(l: Lab, code: string): FieldProfile {
-  const list = fieldTopics(code);
+  const list = fieldTopics(code).filter((q) => q < futureStart);
   const years = list.map((q) => unlockYear(q, true));
   const byPeriod = CAREER_PERIODS.map(
     ([a, b]) => years.filter((y) => y >= a && y <= b).length,
@@ -363,7 +367,9 @@ function stepFor(l: Lab, t: number, code: string, owned: number[]): RouteStep {
         cost: slot === undefined ? 0 : signingCost(slot, pick.id),
       };
     } else {
-      specialistYear = fieldSpecialists(code).find((p) => p.start > year)?.start;
+      specialistYear = fieldSpecialists(code).find(
+        (p) => p.start > year && p.start <= horizonOf(year),
+      )?.start;
       blockers.push({ kind: "noSpecialist", next: specialistYear });
     }
   }
@@ -371,7 +377,7 @@ function stepFor(l: Lab, t: number, code: string, owned: number[]): RouteStep {
   const topicsNow = list.filter((q) => unlockYear(q, true) <= year).length;
   const topicsAhead = list.filter((q) => {
     const y = unlockYear(q, true);
-    return y > year && y <= year + 25;
+    return y > year && y <= Math.min(horizonOf(year), year + 25);
   }).length;
   let firstTopic: RouteStep["firstTopic"];
   for (const q of list) {

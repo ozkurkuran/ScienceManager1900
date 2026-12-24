@@ -1,4 +1,4 @@
-import { chapterGoals, chapterYears } from "../../../../../packages/engine";
+import { chapterCount, chapterGoals, chapterYears } from "../../../../../packages/engine";
 import { Card } from "../../components/ui";
 import { useView } from "../../game/client";
 import { format, useI18n } from "../../i18n";
@@ -126,7 +126,7 @@ export function ChapterHistory() {
   const { pick } = useI18n();
   const records = chapterRecords(v);
   const s = chapterStanding(v);
-  const ahead = s ? chapterYears.slice(s.index + 1) : [];
+  const ahead = s ? chapterYears.slice(s.index + 1, chapterCount(v)) : [];
   if (!records.length && !ahead.length) return null;
   return (
     <Card title={pick("Bölümler|Chapters")}>

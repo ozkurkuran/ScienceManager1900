@@ -1,0 +1,76 @@
+/* The fictional years after 2026: the label, the choice to go on and the last screen. */
+.fiction-mark {
+  display: inline-block;
+  margin-inline: 3px;
+  padding: 0 7px;
+  border: 1px dashed currentColor;
+  border-radius: 999px;
+  font: 600 11px/18px var(--font-sans);
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+.ch-goon-ways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.ch-goon-ways section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+}
+.ch-goon-ways h3,
+.ch-goon-ways p {
+  margin: 0;
+}
+.ch-goon-ways .btn {
+  align-self: flex-start;
+  margin-top: auto;
+  min-height: 44px;
+}
+.ch-goon-later {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.ch-goon-later p {
+  flex: 1 1 260px;
+  margin: 0;
+}
+.ch-century {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 12px 0 0;
+}
+.ch-century div {
+  padding: 4px 16px;
+}
+.ch-century div + div {
+  border-left: 1px dashed var(--border-strong);
+}
+.ch-century dt {
+  font-size: 13px;
+}
+.ch-century dd {
+  margin: 0;
+  font: 600 30px/1.2 var(--font-serif);
+}
+@media (max-width: 600px) {
+  .ch-goon-ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ch-goon-ways .btn {
+    align-self: stretch;
+  }
+  .ch-century div {
+    padding-inline: 10px;
+  }
+}

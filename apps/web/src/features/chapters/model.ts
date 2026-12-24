@@ -19,7 +19,7 @@ import { CHAPTERS, GOALS, HEADS, WORDS } from "./content";
 
 const WEEKS_IN_YEAR = 52;
 /** A rival group gets a new head after these years. */
-const HANDOVER = [1930, 1961, 1991];
+const HANDOVER = [1930, 1961, 1991, 2027, 2041, 2071];
 
 export type ChapterStanding = {
   now: ChapterNow;

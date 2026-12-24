@@ -29,6 +29,7 @@ import { Instrument } from "./Collection";
 import { Portrait } from "./ResearchBoard";
 import { StartedTopicGuide } from "../../components/StartedTopic";
 import { topicGroups } from "../../game/nextTopics";
+import { FictionMark } from "../../features/chapters/FictionMark";
 
 /** Grafik "Yeni araştırma": offer card, method and device cards, control panel. */
 export function NewResearchDesk({
@@ -76,7 +77,7 @@ function OfferCard({ model, q, plan }: Part) {
   return (
     <section className="g-newres-offer" aria-labelledby="g-newres-title">
       <p className="g-eyebrow">
-        {pick("Teklif|Proposal")} · {names.field(q)}
+        {pick("Teklif|Proposal")} · {names.field(q)} <FictionMark q={q} />
       </p>
       {v.lab.multidisciplinary && (
         <label className="g-newres-select">

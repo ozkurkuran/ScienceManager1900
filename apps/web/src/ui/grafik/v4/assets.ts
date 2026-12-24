@@ -5,8 +5,8 @@
 
 export type V4Era = 1900 | 1955 | 2020 | 2041;
 
+/** Building style of a career; the dark 2041 set belongs to the separate Future lab. */
 export function v4EraForYear(year: number): V4Era {
-  if (year >= 2030) return 2041;
   if (year >= 1990) return 2020;
   if (year >= 1940) return 1955;
   return 1900;

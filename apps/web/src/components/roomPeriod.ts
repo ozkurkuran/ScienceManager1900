@@ -101,6 +101,29 @@ function poster(b: Brush, look: RoomLook, u: number, v: number): void {
       b(u + 5, v + 7, 3, 2, "#fff0d0");
       for (const [x, y] of [[2, 13], [9, 12], [3, 3], [10, 3]]) b(u + x, v + y, 1, 1, "#fff0d0");
       break;
+    case "tools":
+      b(u, v, 13, 17, "#8a6a40");
+      b(u + 2, v + 6, 1, 8, "#c8ccd0");
+      b(u + 1, v + 12, 3, 2, "#c8ccd0");
+      b(u + 6, v + 9, 1, 6, "#c8ccd0");
+      b(u + 5, v + 4, 3, 5, "#d9622c");
+      b(u + 10, v + 5, 1, 9, "#3f6b3a");
+      b(u + 9, v + 12, 3, 3, IRON);
+      break;
+    case "tide":
+      b(u, v, 13, 17, "#8fd0d8");
+      b(u + 1, v + 1, 11, 15, "#12283c");
+      b(u + 6, v + 10, 4, 4, "#f4e6c0");
+      for (const [y, c] of [[2, "#3fa7b5"], [4, "#6fc7cf"], [6, "#3fa7b5"]] as const) b(u + 1, v + y, 11, 1, c);
+      break;
+    case "shelf":
+      b(u, v, 13, 1, WALNUT);
+      b(u, v + 9, 13, 1, WALNUT);
+      ["#7a2a26", "#2a4472", "#b8913e", "#2d5b33", "#5a3216", "#e8d8b0"].forEach((c, i) => {
+        b(u + i * 2, v + 1, 1, 6 - (i % 3), c);
+        b(u + 1 + i * 2, v + 10, 1, 4 + (i % 3), c);
+      });
+      break;
     case "none":
       break;
   }
@@ -120,6 +143,12 @@ function lamp(b: Brush, look: RoomLook, u: number, H: number): void {
     b(u + 2, top - 3, 1, 3, P.brassDark);
     b(u, top - 8, 5, 5, "#fffaf0");
     b(u - 1, top - 7, 7, 3, look.glow);
+  } else if (look.lamp === "ring") {
+    b(u + 2, top - 4, 1, 4, "#8a9096");
+    b(u - 3, top - 5, 11, 1, look.glow);
+    b(u - 3, top - 8, 11, 1, look.glow);
+    b(u - 4, top - 7, 1, 2, look.glow);
+    b(u + 8, top - 7, 1, 2, look.glow);
   } else b(u - 7, top - 2, look.lamp === "tube" ? 20 : 15, look.lamp === "tube" ? 1 : 2, "#ffffff");
 }
 
@@ -181,6 +210,30 @@ function furniture(b: Brush, look: RoomLook, u: number): void {
       b(u + 2, 0, 7, 14, "#eceae2");
       b(u + 3, 14, 5, 7, "#8fc4e6");
       b(u + 4, 9, 3, 2, "#8a9098");
+      break;
+    case "planter":
+      b(u, 0, 12, 24, "#7a5532");
+      for (const v of [2, 9, 16]) {
+        b(u + 1, v, 10, 2, "#c98a5a");
+        b(u + 1, v + 2, 10, 3, "#3d6a3a");
+        for (const x of [2, 5, 9]) b(u + x, v + 5, 1, 1, "#6d9a58");
+      }
+      break;
+    case "arm":
+      b(u + 1, 0, 9, 6, "#d5dbe0");
+      b(u + 4, 6, 3, 9, "#e8ecf0");
+      b(u + 3, 14, 5, 3, "#d9622c");
+      b(u + 6, 16, 3, 6, "#e8ecf0");
+      b(u + 8, 20, 4, 2, "#d9622c");
+      b(u + 11, 16, 1, 4, IRON);
+      break;
+    case "tree":
+      b(u + 2, 0, 8, 6, "#a5523c");
+      b(u + 5, 6, 2, 8, WALNUT);
+      b(u + 1, 13, 10, 7, "#4d7a42");
+      b(u + 3, 20, 6, 4, "#6d9a58");
+      b(u + 8, 16, 1, 1, "#ffb347");
+      b(u + 3, 14, 1, 1, "#ffb347");
       break;
     case "none":
       break;

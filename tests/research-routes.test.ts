@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { disciplines, pilot, researchQuestions } from "../packages/content";
+import { disciplines, futureStart, pilot, researchQuestions } from "../packages/content";
 import {
   facilities,
   routeStart,
@@ -32,16 +32,16 @@ import { fitReason } from "../apps/web/src/game/fitReason";
 test("every new project is reachable with an on-sale facility, including rival labs", () => {
   const w = createWorld("routes", 1, true, true, [0]);
   const all = new Set(opportunities(yearEnd(2025), [], true));
-  expect(pilot.length - routeStart).toBe(710);
+  expect(futureStart - routeStart).toBe(710);
   expect(routeStart).toBe(912);
   for (const language of [0, 1]) {
-    const prompts = pilot.slice(routeStart).map(t =>
+    const prompts = pilot.slice(routeStart, futureStart).map(t =>
       researchQuestions[t.key].split("|")[language].split(" — ")[1]);
     expect(prompts.every(Boolean)).toBe(true);
     expect(new Set(prompts).size).toBeGreaterThan(60);
   }
   const covered = new Set<number>();
-  for (let q = routeStart; q < pilot.length; q++) {
+  for (let q = routeStart; q < futureStart; q++) {
     const t = pilot[q],
       f = researchFacility(q)!;
     expect(all.has(q), t.key).toBe(true);
@@ -64,7 +64,7 @@ test("every new project is reachable with an on-sale facility, including rival l
       lab.cash = 1000000;
       lab.openFields = disciplines.map((_, i) => i);
       w.t = yearEnd(2025);
-      const model=modelsByBase.get(f.model)!.at(-1)!;
+      const model=modelsByBase.get(f.model)!.filter((i) => deviceYear(i) <= 2025).at(-1)!;
       lab.devices = [model,850].map((model,i)=>({ model, x: 1+i, y: 1, epoch: 0, broken: false }));
       const v = projectView(w, id);
       expect(marketModels(v)).toContain(model);

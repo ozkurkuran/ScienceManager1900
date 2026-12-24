@@ -59,6 +59,21 @@ export const CHAPTERS: readonly { name: string; intro: string; notice: string }[
     intro: "Veriler paylaşılıyor, sonuçlar yeniden sınanıyor. Kurumunun mirası bu yıllarda yazılacak.|Data are shared and results are tested again. Your institute’s legacy will be written in these years.",
     notice: "Kitaplık rafı. Evet, hâlâ kitap okuyan var.|Bookshelves. Yes, people still read.",
   },
+  {
+    name: "Onarılabilir yıllar|Repairable years",
+    intro: "Takvimin bundan sonrasını biz uydurduk. Cihazların vidası geri geldi, çatıda bahçe var, sorular yine seni bekliyor.|From here on we made the calendar up. Instruments have screws again, there is a garden on the roof, and the questions still wait for you.",
+    notice: "Tornavida takımı. Yapıştırıcı satmıyoruz, ilke meselesi.|Screwdriver sets. We do not sell glue, as a matter of principle.",
+  },
+  {
+    name: "Gece vardiyası|The night shift",
+    intro: "Geceleri robot kollar ölçüyor, ekip sabah çayını sıcak içiyor. Hangi soruyu soracağınıza hâlâ siz karar veriyorsunuz.|Robot arms measure through the night and the team drinks its morning tea hot. Which question to ask is still up to you.",
+    notice: "Robot kol ayarı. Bir daha çayınızı devirmez.|Robot arms adjusted. Yours will not knock the tea over again.",
+  },
+  {
+    name: "Rafta iki yüzyıl|Two centuries on the shelf",
+    intro: "Raftaki ilk defter neredeyse iki yüz yaşında. Son sayfaları da ilk günkü merakla doldur.|The first notebook on the shelf is almost two hundred years old. Fill the last pages as curiously as the first.",
+    notice: "Kâğıt defter. Şarj istemez.|Paper notebooks. No charging needed.",
+  },
 ];
 
 export type GoalText = {
@@ -168,15 +183,15 @@ export const GOALS: Record<ChapterGoal, GoalText> = {
 /** Fictional heads of the three rival groups; one takes over about every thirty years. */
 export const HEADS: Record<number, { names: readonly string[]; manner: string }> = {
   1: {
-    names: ["Ottoline Vask", "Casimir Oyen", "Imre Sollay", "Delphine Aroyo"],
+    names: ["Ottoline Vask", "Casimir Oyen", "Imre Sollay", "Delphine Aroyo", "Cosmo Fenwright", "Isaura Venn", "Barnaby Quillon"],
     manner: "Gösterişli. Kazandığını herkes duysun ister.|Showy. Likes everyone to hear about a win.",
   },
   2: {
-    names: ["Henrik Thorvane", "Marguerite Lisle", "Tomaso Berengar", "Keiko Marrane"],
+    names: ["Henrik Thorvane", "Marguerite Lisle", "Tomaso Berengar", "Keiko Marrane", "Edvard Linnamar", "Yuna Castellan", "Piet Oswin"],
     manner: "Titiz ve kibar. Övgüsü de eleştirisi de ölçülüdür.|Exact and polite. Measured in praise and in blame.",
   },
   3: {
-    names: ["Rufus Pellwyn", "Nadia Kestrel", "Anselm Okorin", "Linnea Corvane"],
+    names: ["Rufus Pellwyn", "Nadia Kestrel", "Anselm Okorin", "Linnea Corvane", "Tobias Ferrol", "Zofia Arkwell", "Mateo Brisker"],
     manner: "Sıcak ama hırslı. Geride kalmaya katlanamaz.|Warm but ambitious. Cannot bear to be behind.",
   },
 };
