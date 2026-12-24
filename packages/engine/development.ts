@@ -4,6 +4,7 @@ import { affinity } from "./affinity";
 import reports from "../content/scientists.json";
 import education from "../content/education.json";
 import expansion from "../content/fields.json";
+import { futurePeople } from "../content/future";
 
 // Report IDs, not array positions, are part of the replay format.
 // 0..34 remain reserved for the five ordinary staff generations.
@@ -35,7 +36,26 @@ const fieldProfiles = expansion.people.profiles.map((row) => ({
   collaboration: row.collaboration,
   report: row.report,
 }));
-export const historicalProfiles = [...reportProfiles, ...fieldProfiles].map(
+/** Profiles from here on are invented people of 2027-2100. */
+export const FUTURE_PEOPLE = 700000;
+export const isFuturePerson = (id: number): boolean => id >= FUTURE_PEOPLE;
+const nth = new Map<string, number>();
+const futureProfiles = futurePeople.map((row) => {
+  const n = (nth.get(row.field) ?? 0) + 1;
+  nth.set(row.field, n);
+  return {
+    id: FUTURE_PEOPLE + disciplines.indexOf(row.field) * 100 + n,
+    name: row.name,
+    start: row.start,
+    end: row.end,
+    source: row.field,
+    fields: [row.field],
+    subject: row.subject,
+    collaboration: row.collaboration,
+    report: `${row.field}-2027-2100-${n}`,
+  };
+});
+export const historicalProfiles = [...reportProfiles, ...fieldProfiles, ...futureProfiles].map(
   (row) => ({
     ...row,
     skill: 10 + Math.floor(row.collaboration / 20),

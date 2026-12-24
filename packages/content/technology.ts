@@ -133,6 +133,32 @@ const series = {
     "1990 probe Atomik kuvvet tarayıcısı|Atomic force scanner",
   ],
 };
+/**
+ * Invented instruments of 2027-2100, three per facility. They are kept apart:
+ * a longer list above would change the precision and price of its older models.
+ */
+const futureSeries: Record<keyof typeof series, readonly [string, string, string]> = {
+  850: ["2032 pc Kanıt denetleyen istatistik masası|Proof-checking statistics desk", "2052 pc Belirsizlik haritalama masası|Uncertainty mapping desk", "2080 pc Ortak akıl yürütme masası|Shared reasoning desk"],
+  851: ["2031 robot Dokunma duyulu ikiz kol|Tactile twin arm", "2050 robot Kendini onaran montaj hücresi|Self-repairing assembly cell", "2078 autolab Uyarlanan atölye kümesi|Adaptive workshop cluster"],
+  852: ["2033 scope Fotonik sinyal örnekleyici|Photonic signal sampler", "2054 rack Kuantum gürültü ölçeri|Quantum noise meter", "2082 rack Tek foton zaman çözücü|Single-photon time resolver"],
+  853: ["2030 rack Optik bağlantılı hesap kümesi|Optically linked compute cluster", "2045 rack Hata düzeltmeli kuantum düğümü|Error-corrected quantum node", "2072 rack Tersinir hesap dizisi|Reversible compute array"],
+  854: ["2034 telescope Dilimli aynalı tayf istasyonu|Segmented mirror spectral station", "2056 mirror Yörünge bağlantılı girişimölçer|Orbit-linked interferometer", "2083 ccd Foton sayan gökyüzü kamerası|Photon-counting sky camera"],
+  855: ["2031 dish Yazılım ağlı anten tarlası|Software-networked antenna field", "2053 dish Ay bağlantılı radyo alıcısı|Moon-linked radio receiver", "2081 dish Yörünge dizisi alıcısı|Orbital array receiver"],
+  856: ["2035 rack Katı hâl şebeke benzeticisi|Solid-state grid emulator", "2055 cycler Süperiletken yük düzeneği|Superconducting load bench", "2079 cycler Yoğun enerji çevrim hücresi|Dense energy cycling cell"],
+  857: ["2033 litho Atom katmanı yazıcısı|Atomic layer writer", "2051 litho Üç boyutlu devre dokuyucusu|Three-dimensional circuit weaver", "2077 litho Molekül hassasiyetli dizgi hattı|Molecule-precise placement line"],
+  858: ["2032 autolab Otonom numune hattı|Autonomous sample line", "2054 laser Atom çözünürlüklü tomograf|Atom-resolved tomograph", "2084 probe Canlı süreç görüntüleyici|Live process imager"],
+  859: ["2030 buoy Otonom saha ağı|Autonomous field network", "2050 gravimeter Kuantum gravimetre dizisi|Quantum gravimeter array", "2076 seismo Gezegen ölçekli duyarga ağı|Planet-scale sensor network"],
+  860: ["2034 clamp Çok eksenli dijital ikiz tezgâhı|Multiaxis digital twin bench", "2057 clamp Ömür hızlandırma düzeneği|Lifetime acceleration rig", "2085 eyeCam Tane ölçekli yükleme istasyonu|Grain-scale loading station"],
+  861: ["2036 cycler Uzay koşulu kabini|Space environment chamber", "2058 tube Plazma yüzü sınama fırını|Plasma-facing test furnace", "2086 cycler Yüzyıllık yaşlandırma kabini|Century ageing chamber"],
+  862: ["2033 tunnel Kriyojenik değişken kanal|Cryogenic adaptive tunnel", "2056 laser Hacimsel akış tomografı|Volumetric flow tomograph", "2083 tunnel Atmosfer giriş düzeneği|Atmospheric entry facility"],
+  863: ["2031 printer Çok malzemeli yazıcı hücresi|Multimaterial printing cell", "2052 printer Ağırlıksız ortam yazıcısı|Microgravity printer", "2078 printer Atom besleyici üretim hücresi|Atom-feed fabrication cell"],
+  864: ["2030 probe Düşük dozlu kriyo görüntüleyici|Low-dose cryo imager", "2049 probe Zaman çözünürlüklü elektron kamerası|Time-resolved electron camera", "2075 probe Atom izleme mikroskobu|Atom-tracking microscope"],
+};
+/** First catalogue number, within a facility's hundred, of an invented model. */
+const FUTURE_MODEL = 50;
+/** Precision and price against the newest documented model of the facility. */
+const FUTURE_SIGMA = [0.42, 0.36, 0.3] as const;
+const FUTURE_PRICE = [1.65, 1.8, 1.95] as const;
 export const generations = new Map<
   number,
   {
@@ -163,6 +189,22 @@ for (const f of facilities) {
       cost:
         Math.round((f.price * (0.75 + (0.75 * (i + 1)) / rows.length)) / 100) *
         100,
+      capacity: 1 + Math.floor((+date - 1900) / 20),
+    });
+  });
+}
+for (const f of facilities) {
+  futureSeries[f.model as keyof typeof series].forEach((line, i) => {
+    const [date, shape, ...words] = line.split(" ");
+    const model = 10000 + (f.model - 850) * 100 + FUTURE_MODEL + i;
+    modelsByBase.get(f.model)!.push(model);
+    generations.set(model, {
+      base: f.model,
+      since: +date,
+      shape,
+      name: words.join(" "),
+      sigma: +(f.sigma * FUTURE_SIGMA[i]).toFixed(3),
+      cost: Math.round((f.price * FUTURE_PRICE[i]) / 100) * 100,
       capacity: 1 + Math.floor((+date - 1900) / 20),
     });
   });

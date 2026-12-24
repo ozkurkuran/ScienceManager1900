@@ -52,6 +52,8 @@ const variableOf = (mode: number) =>
       ? "Sinyal|Signal"
       : "Işık şiddeti|Light intensity";
 import expansion from "./fields.json";
+import { futureStart, futureTopics } from "./future";
+export { futureStart };
 /** First topic index of the expansion fields (see tools/fields.py). */
 export const expansionStart = expansion.offset;
 // Second question of a pair can draw on the first. Some first questions
@@ -78,7 +80,8 @@ export const pilot = [
   }),
   // Expansion fields open only by hiring a specialist; their topics come last
   // so earlier indexes stay stable. Years and prerequisites are absolute.
-  ...expansion.entries.map((e) => ({
+  // Fictional topics of 2027-2100 follow them (see tools/future.py).
+  ...[...expansion.entries, ...futureTopics].map((e) => ({
     ...e,
     material: names[e.key.slice(0, 3)],
     property: e.topic,
@@ -89,13 +92,13 @@ export const pilot = [
     transfer: 0,
   })),
 ];
-if (pilot.length !== expansionStart + expansion.entries.length)
+if (futureStart !== expansionStart + expansion.entries.length)
   throw Error("Expansion offset does not match the topic list");
 import programQuestions from "./questions.json";
 /** Research question per topic key, TR|EN: program and era topics, then expansion. */
 export const researchQuestions: Record<string, string> = {
   ...programQuestions,
-  ...Object.fromEntries(expansion.entries.map((e) => [e.key, e.question])),
+  ...Object.fromEntries([...expansion.entries, ...futureTopics].map((e) => [e.key, e.question])),
 };
 export const inherited: Record<string, number> = eras.foundation;
 import edition from "./edition.json";

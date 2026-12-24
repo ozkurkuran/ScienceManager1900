@@ -1,12 +1,13 @@
 import routes from "./facilities.json";
 import expansion from "./fields.json";
+import { futureTopics } from "./future";
 
 type Facility = (typeof routes)[keyof typeof routes];
 const byTopic: (Facility | undefined)[] = [];
 const links: number[][] = [];
 const areas = new Map<number, string[]>();
 export const facilities = Object.values(routes);
-for (const [i, t] of expansion.entries.entries()) {
+for (const [i, t] of [...expansion.entries, ...futureTopics].entries()) {
   if (!t.route) continue;
   const q = expansion.offset + i;
   const profile = routes[t.route as keyof typeof routes];
