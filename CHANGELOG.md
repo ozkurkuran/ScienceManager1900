@@ -4,6 +4,21 @@
 
 <!-- apps/web/src/releases.json üzerinden npm run changelog ile üretilir. -->
 
+## v1.69.1 · Kariyerin ortasında davet yok
+
+2026-12-24 19:42:40+03:00
+
+- Süren bir kariyerin ana ekranında artık “Haftanın kariyeri” daveti çıkmıyor; yeni bir kariyer başlamış gibi görünüyordu. Haftanın kariyerine yeni kariyer ekranından ve açılış menüsünden ulaşılır.
+- Haftanın kariyerini oynarken kalan hafta ve puan, ana ekranda eskisi gibi görünür.
+
+<details>
+<summary>English · No invitation mid-career</summary>
+
+- The home screen of a running career no longer shows the “Career of the week” invitation, which looked as if a new career had started. You can still find it on the new career screen and in the opening menu.
+- While you play the career of the week, the weeks left and your score still appear on the home screen.
+
+</details>
+
 ## v1.69.0 · Tarihten makaleler
 
 2026-12-24 19:21:18+03:00

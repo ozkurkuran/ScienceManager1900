@@ -4,10 +4,9 @@ import { disciplines, names as fieldNames } from "../../../../../packages/conten
 import { useGame, useView } from "../../game/client";
 import { labName } from "../../game/identity";
 import { careerKey } from "../../game/stageRules";
-import { ownPapers } from "../../game/selectors";
 import { NAME_MAX, type NewCareerState } from "../../game/useNewCareer";
 import { format, useI18n } from "../../i18n";
-import { navigate, useRouteParam, useTutorial } from "../../router";
+import { useRouteParam, useTutorial } from "../../router";
 import { challengeCard, challengeText, weekName } from "./card";
 import {
   challengeEnds,
@@ -250,46 +249,28 @@ export function WeeklyPanel({ c }: { c: NewCareerState }) {
   );
 }
 
-/** Home card: progress of a running challenge, or one invitation per week. */
+/**
+ * Home card: progress of a running challenge. Other careers get no invitation
+ * here, because inside a running career it reads as if a new one had started.
+ */
 export function WeeklyHome() {
   const { view: v, room } = useView();
   const { pick, num } = useI18n();
-  const log = useChallengeLog();
   const open = useOpenChallenge();
   const tutorial = useTutorial();
-  const setup = useSetup();
-  if (room || tutorial) return null;
-  if (open)
-    return isFinished(v) ? null : (
-      <section className="ret-home" aria-label={pick(TITLE)}>
-        <p>
-          <b>{pick(TITLE)}</b>
-          <span>
-            {format(pick("{n} hafta kaldı|Weeks left: {n}"), { n: HORIZON - v.t })} · {pick("şimdiki puan|current score")}{" "}
-            <strong>{num(scoreOf(v).total)}</strong>
-          </span>
-        </p>
-        <span className="ret-bar" aria-hidden>
-          <i style={{ scale: `${v.t / HORIZON} 1` }} />
-        </span>
-      </section>
-    );
-  const challenge = currentChallenge();
-  if (!ownPapers(v).length || log.best[challenge.id] || log.hidden === challenge.id) return null;
+  if (room || tutorial || !open || isFinished(v)) return null;
   return (
     <section className="ret-home" aria-label={pick(TITLE)}>
       <p>
         <b>{pick(TITLE)}</b>
-        <span>{setup(challenge)}</span>
+        <span>
+          {format(pick("{n} hafta kaldı|Weeks left: {n}"), { n: HORIZON - v.t })} · {pick("şimdiki puan|current score")}{" "}
+          <strong>{num(scoreOf(v).total)}</strong>
+        </span>
       </p>
-      <div className="row">
-        <button type="button" className="btn" onClick={() => navigate(WEEKLY_ROUTE)}>
-          {pick("Göz at|Have a look")}
-        </button>
-        <button type="button" className="ret-link" onClick={() => updateLog((old) => ({ ...old, hidden: challenge.id }))}>
-          {pick("Bu hafta gösterme|Not this week")}
-        </button>
-      </div>
+      <span className="ret-bar" aria-hidden>
+        <i style={{ scale: `${v.t / HORIZON} 1` }} />
+      </span>
     </section>
   );
 }

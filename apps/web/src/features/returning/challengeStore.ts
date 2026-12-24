@@ -11,8 +11,6 @@ export type ChallengeLog = {
   best: Record<string, Result>;
   /** Career whose result was already shown, and that result. */
   shown?: { career: string; id: string; result: Result };
-  /** ISO week whose invitation the player put away. */
-  hidden?: string;
 };
 const EMPTY: ChallengeLog = { best: {} };
 
@@ -48,7 +46,6 @@ export function parseLog(x: unknown): ChallengeLog {
     ...(last && typeof o.shown?.career === "string" && typeof o.shown.id === "string"
       ? { shown: { career: o.shown.career, id: o.shown.id, result: last } }
       : {}),
-    ...(typeof o.hidden === "string" ? { hidden: o.hidden } : {}),
   };
 }
 

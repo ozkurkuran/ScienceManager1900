@@ -35,6 +35,25 @@ async function startWeek(page: Page) {
   await page.getByRole("button", { name: "Bu haftayı oyna" }).click();
   await page.getByRole("button", { name: "Sakla ve haftaya başla" }).click();
 }
+/** The same institute later on, with papers of its own. */
+const published = () =>
+  execFileSync(
+    process.execPath,
+    [
+      "--import",
+      "tsx",
+      "--input-type=module",
+      "-e",
+      `import { createWorld, serialize, setScenario, step } from './packages/engine/index.ts';
+      const w = createWorld('returning', 1, true, true, [0]);
+      w.identity = { lab: 'Eski Kurum', founder: 'Deneme' };
+      setScenario(w, 'standard');
+      step(w, { type: 'delegate', i: 1901, m: 0, x: 1 });
+      if (w.labs[0].dead || !w.papers.some((p) => p.a === 0)) throw Error('No own paper by week ' + w.t);
+      process.stdout.write(serialize(w));`,
+    ],
+    { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
+  );
 const recap = (page: Page) => page.getByRole("dialog", { name: "Kaldığın yer" });
 
 test("the weekly career keeps the open career in a slot", async ({ page }) => {
@@ -44,6 +63,24 @@ test("the weekly career keeps the open career in a slot", async ({ page }) => {
   await page.goto("/#/system");
   await expect(page.locator(".candidate").first()).toContainText("Eski Kurum");
 });
+
+for (const mode of ["text", "graphic"])
+  test(`a running career is not offered another career on its home screen · ${mode}`, async ({ page }) => {
+    await page.addInitScript((m) => localStorage.setItem("sm1900.interface", m), mode);
+    await page.goto("/#/system");
+    await page
+      .locator("input[type=file]")
+      .setInputFiles({ name: "career.json", mimeType: "application/json", buffer: Buffer.from(published()) });
+    await expect(page.locator("body")).toContainText(/30 Ara(lık)? 1901/);
+    await page.goto("/#/");
+    await expect(page.locator("body")).toContainText("Eski Kurum");
+    // Long enough for the home cards to appear.
+    await page.waitForTimeout(1500);
+    await expect(page.getByText("Haftanın kariyeri")).toHaveCount(0);
+    // The weekly career stays available where a new career is started.
+    await page.goto("/#/new");
+    await expect(page.getByRole("button", { name: "Bu haftayı oyna" })).toBeVisible();
+  });
 
 test("a slot that cannot be written stops the weekly start", async ({ page }) => {
   // The worker owns the saves, so the fault goes into its script.
