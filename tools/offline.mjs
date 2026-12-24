@@ -11,7 +11,8 @@ function walk(rel) {
   return out;
 }
 const assets = walk("assets");
-const list = ["/", "/index.html", ...assets];
+// Only link previews load the share image; players do not need it offline.
+const list = ["/", "/index.html", ...assets.filter((name) => name !== "/assets/share.png")];
 // The cache name changes with every build because hashed asset names change.
 const name = "sm-" + [...assets].sort().join(",").split("").reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261).toString(36);
 writeFileSync(
@@ -25,7 +26,8 @@ self.onfetch=e=>{
   if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return
   if(r.mode==='navigate'){
     // Page: network first so a new release is seen at once; the cached page keeps offline play working.
-    e.respondWith(fetch(r).then(res=>{const copy=res.clone();caches.open(cache).then(c=>c.put('/index.html',copy));return res}).catch(()=>caches.open(cache).then(c=>c.match('/index.html'))))
+    // robots.txt, the sitemap and error pages must not replace that cached page.
+    e.respondWith(fetch(r).then(res=>{if(!res.ok||!(res.headers.get('content-type')||'').includes('text/html'))return res;const copy=res.clone();caches.open(cache).then(c=>c.put('/index.html',copy));return res}).catch(()=>caches.open(cache).then(c=>c.match('/index.html'))))
     return
   }
   // Hashed assets never change: cache first.

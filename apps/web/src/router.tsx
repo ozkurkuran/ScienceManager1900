@@ -41,6 +41,19 @@ export function navigate(path: string) {
   window.scrollTo({ top: 0 });
 }
 
+/**
+ * Puts the selected item of a list in the address (`null` removes it). The
+ * entry is replaced, so Back leaves the page and the scroll position stays.
+ */
+export function setRouteParam(name: string, value: string | null) {
+  const { path, query } = splitRoute(read());
+  if (value === null) query.delete(name);
+  else query.set(name, value);
+  const text = [...query].map(([k, x]) => k + "=" + x).join("&");
+  history.replaceState(history.state, "", "#" + path + (text && "?" + text));
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
+}
+
 export function match(route: string, pattern: string): string[] | null {
   const a = splitRoute(route).path.split("/").filter(Boolean);
   const p = pattern.split("/").filter(Boolean);

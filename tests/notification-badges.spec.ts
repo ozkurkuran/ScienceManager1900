@@ -5,21 +5,22 @@ const releases: { version: string }[] = JSON.parse(
   readFileSync("apps/web/src/releases.json", "utf8"),
 );
 
-test("graphic sub-tabs count unread updates until the tab is opened", async ({ page }) => {
+test("graphic sub-tabs mark new topics with a dot until the tab is opened", async ({ page }) => {
   await page.setViewportSize({ width: 1360, height: 850 });
   await page.goto("/#/");
   await page.evaluate(() => localStorage.setItem("sm1900.interface", "graphic"));
   await page.goto("/#/research");
   await page.reload();
   const tab = page.locator('.g-tabs a[href="#/research/proposals"]');
-  const counter = tab.locator(".g-tab-count");
-  await expect(counter).toBeVisible();
-  expect(Number((await counter.innerText()).replace("+", ""))).toBeGreaterThan(0);
+  const dot = tab.locator(".nav-dot");
+  await expect(dot).toBeVisible();
+  // Available topics are options, not decisions: no number.
+  await expect(tab.locator(".nav-count")).toHaveCount(0);
   await tab.click();
-  await expect(counter).toHaveCount(0);
+  await expect(dot).toHaveCount(0);
   await page.locator('.g-tabs a[href="#/research"]').click();
   await page.reload();
-  await expect(page.locator('.g-tabs a[href="#/research/proposals"] .g-tab-count')).toHaveCount(0);
+  await expect(page.locator('.g-tabs a[href="#/research/proposals"] .nav-dot')).toHaveCount(0);
 });
 
 test("more than 20 updates offer one button that marks them all read", async ({ page }) => {
@@ -35,10 +36,10 @@ test("more than 20 updates offer one button that marks them all read", async ({ 
   const menu = page.locator(".sidenav");
   const markAll = menu.locator(".mark-all-read");
   await expect(markAll).toBeVisible();
-  await expect(menu.locator(".nav-count").first()).toBeVisible();
+  await expect(menu.locator(".nav-dot").first()).toBeVisible();
   await markAll.click();
-  await expect(menu.locator(".nav-count")).toHaveCount(0);
+  await expect(menu.locator(".nav-dot")).toHaveCount(0);
   await expect(markAll).toHaveCount(0);
   await page.reload();
-  await expect(page.locator(".sidenav .nav-count")).toHaveCount(0);
+  await expect(page.locator(".sidenav .nav-dot")).toHaveCount(0);
 });

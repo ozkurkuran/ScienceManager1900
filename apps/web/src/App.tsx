@@ -57,19 +57,20 @@ import { Inbox } from "./screens/Desk";
 import {
   NewResearch,
   Proposals,
-  ResearchCenter,
   ResearchDetail,
 } from "./screens/Research";
+import { ResearchCenter } from "./screens/ResearchCenter";
+import { Literature } from "./screens/Literature";
 import { Labs, Workshop } from "./screens/Labs";
 import { Market } from "./screens/Market";
 import { Finance, Funds, Staff } from "./screens/Institute";
+import { Knowledge } from "./screens/Knowledge";
+import { Career } from "./screens/Career";
 import {
-  Knowledge,
-  Literature,
   Publications,
   Rivals,
 } from "./screens/ScienceWorld";
-import { Career, EndOfGame, NewCareer, System } from "./screens/System";
+import { EndOfGame, NewCareer, System } from "./screens/System";
 import { AnnualReport } from "./screens/AnnualReport";
 import { Academy, academyRoutes } from "./screens/Academy";
 import { Changelog } from "./screens/Changelog";
@@ -327,7 +328,7 @@ function Layout({ settings, update }: { settings: Settings; update: Update }) {
           mobile={isMobile}
           landscape={landscape}
           lang={changeLang}
-          updates={count()}
+          waiting={count()}
           decisions={decisions.length}
           open={() => openQueue()}
           menu={() => setNavOpen(!navOpen)}

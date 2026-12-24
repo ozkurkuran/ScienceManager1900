@@ -10,11 +10,13 @@ import { esMessages } from "./locales/es";
 import { nlMessages } from "./locales/nl";
 import { itMessages } from "./locales/it";
 import { councilPhrases } from "./locales/phrases/council";
+import { pagesPhrases } from "./locales/phrases/pages";
 import { systemPhrases } from "./locales/phrases/system";
 import { developmentPhrases } from "./locales/phrases/development";
 import { grafikStaffPhrases } from "./locales/phrases/grafikStaff";
 import { screens2Phrases } from "./locales/phrases/screens2";
 import { literaturePhrases } from "./locales/phrases/literature";
+import { wideLayoutPhrases } from "./locales/phrases/wideLayouts";
 import { remaining1Phrases } from "./locales/phrases/remaining1";
 import { remaining2Phrases } from "./locales/phrases/remaining2";
 import { grafikMarketPhrases } from "./locales/phrases/grafikMarket";
@@ -103,11 +105,11 @@ const EXTRA_MESSAGES: Partial<
 };
 
 const EXTRA_PHRASES: Partial<Record<Lang, Record<string, string>>> = {
-  de: { ...featurePhrases("de"), ...stagePhrases.de, ...timeControlsPhrases.de, ...grafikCareerPhrases.de, ...grafikMarketPhrases.de, ...usedDevicesPhrases.de, ...grafikGapsPhrases.de, ...grafikProjectPhrases.de, ...grafikResearchPhrases.de, ...grafikWeekPhrases.de, ...councilPhrases.de, ...systemPhrases.de, ...developmentPhrases.de, ...screens2Phrases.de, ...remaining1Phrases.de, ...remaining2Phrases.de, ...grafikStaffPhrases.de, ...literaturePhrases.de },
-  fr: { ...featurePhrases("fr"), ...stagePhrases.fr, ...timeControlsPhrases.fr, ...grafikCareerPhrases.fr, ...grafikMarketPhrases.fr, ...usedDevicesPhrases.fr, ...grafikGapsPhrases.fr, ...grafikProjectPhrases.fr, ...grafikResearchPhrases.fr, ...grafikWeekPhrases.fr, ...councilPhrases.fr, ...systemPhrases.fr, ...developmentPhrases.fr, ...screens2Phrases.fr, ...remaining1Phrases.fr, ...remaining2Phrases.fr, ...grafikStaffPhrases.fr, ...literaturePhrases.fr },
-  es: { ...featurePhrases("es"), ...stagePhrases.es, ...timeControlsPhrases.es, ...grafikCareerPhrases.es, ...grafikMarketPhrases.es, ...usedDevicesPhrases.es, ...grafikGapsPhrases.es, ...grafikProjectPhrases.es, ...grafikResearchPhrases.es, ...grafikWeekPhrases.es, ...councilPhrases.es, ...systemPhrases.es, ...developmentPhrases.es, ...screens2Phrases.es, ...remaining1Phrases.es, ...remaining2Phrases.es, ...grafikStaffPhrases.es, ...literaturePhrases.es },
-  nl: { ...featurePhrases("nl"), ...stagePhrases.nl, ...timeControlsPhrases.nl, ...grafikCareerPhrases.nl, ...grafikMarketPhrases.nl, ...usedDevicesPhrases.nl, ...grafikGapsPhrases.nl, ...grafikProjectPhrases.nl, ...grafikResearchPhrases.nl, ...grafikWeekPhrases.nl, ...councilPhrases.nl, ...systemPhrases.nl, ...developmentPhrases.nl, ...screens2Phrases.nl, ...remaining1Phrases.nl, ...remaining2Phrases.nl, ...grafikStaffPhrases.nl, ...literaturePhrases.nl },
-  it: { ...featurePhrases("it"), ...stagePhrases.it, ...timeControlsPhrases.it, ...grafikCareerPhrases.it, ...grafikMarketPhrases.it, ...usedDevicesPhrases.it, ...grafikGapsPhrases.it, ...grafikProjectPhrases.it, ...grafikResearchPhrases.it, ...grafikWeekPhrases.it, ...councilPhrases.it, ...systemPhrases.it, ...developmentPhrases.it, ...screens2Phrases.it, ...remaining1Phrases.it, ...remaining2Phrases.it, ...grafikStaffPhrases.it, ...literaturePhrases.it },
+  de: { ...featurePhrases("de"), ...stagePhrases.de, ...timeControlsPhrases.de, ...grafikCareerPhrases.de, ...grafikMarketPhrases.de, ...usedDevicesPhrases.de, ...grafikGapsPhrases.de, ...grafikProjectPhrases.de, ...grafikResearchPhrases.de, ...grafikWeekPhrases.de, ...councilPhrases.de, ...systemPhrases.de, ...developmentPhrases.de, ...screens2Phrases.de, ...remaining1Phrases.de, ...remaining2Phrases.de, ...grafikStaffPhrases.de, ...literaturePhrases.de, ...wideLayoutPhrases.de, ...pagesPhrases.de },
+  fr: { ...featurePhrases("fr"), ...stagePhrases.fr, ...timeControlsPhrases.fr, ...grafikCareerPhrases.fr, ...grafikMarketPhrases.fr, ...usedDevicesPhrases.fr, ...grafikGapsPhrases.fr, ...grafikProjectPhrases.fr, ...grafikResearchPhrases.fr, ...grafikWeekPhrases.fr, ...councilPhrases.fr, ...systemPhrases.fr, ...developmentPhrases.fr, ...screens2Phrases.fr, ...remaining1Phrases.fr, ...remaining2Phrases.fr, ...grafikStaffPhrases.fr, ...literaturePhrases.fr, ...wideLayoutPhrases.fr, ...pagesPhrases.fr },
+  es: { ...featurePhrases("es"), ...stagePhrases.es, ...timeControlsPhrases.es, ...grafikCareerPhrases.es, ...grafikMarketPhrases.es, ...usedDevicesPhrases.es, ...grafikGapsPhrases.es, ...grafikProjectPhrases.es, ...grafikResearchPhrases.es, ...grafikWeekPhrases.es, ...councilPhrases.es, ...systemPhrases.es, ...developmentPhrases.es, ...screens2Phrases.es, ...remaining1Phrases.es, ...remaining2Phrases.es, ...grafikStaffPhrases.es, ...literaturePhrases.es, ...wideLayoutPhrases.es, ...pagesPhrases.es },
+  nl: { ...featurePhrases("nl"), ...stagePhrases.nl, ...timeControlsPhrases.nl, ...grafikCareerPhrases.nl, ...grafikMarketPhrases.nl, ...usedDevicesPhrases.nl, ...grafikGapsPhrases.nl, ...grafikProjectPhrases.nl, ...grafikResearchPhrases.nl, ...grafikWeekPhrases.nl, ...councilPhrases.nl, ...systemPhrases.nl, ...developmentPhrases.nl, ...screens2Phrases.nl, ...remaining1Phrases.nl, ...remaining2Phrases.nl, ...grafikStaffPhrases.nl, ...literaturePhrases.nl, ...wideLayoutPhrases.nl, ...pagesPhrases.nl },
+  it: { ...featurePhrases("it"), ...stagePhrases.it, ...timeControlsPhrases.it, ...grafikCareerPhrases.it, ...grafikMarketPhrases.it, ...usedDevicesPhrases.it, ...grafikGapsPhrases.it, ...grafikProjectPhrases.it, ...grafikResearchPhrases.it, ...grafikWeekPhrases.it, ...councilPhrases.it, ...systemPhrases.it, ...developmentPhrases.it, ...screens2Phrases.it, ...remaining1Phrases.it, ...remaining2Phrases.it, ...grafikStaffPhrases.it, ...literaturePhrases.it, ...wideLayoutPhrases.it, ...pagesPhrases.it },
 };
 
 /** Register a phrase lookup dictionary for `pick("TR|EN")` strings. */
@@ -128,6 +130,8 @@ export type I18n = {
   /** Content strings are stored as "Türkçe|English" (optionally "|Deutsch|..."). */
   pick: (s: string) => string;
   money: (minor: number) => string;
+  /** Whole units only, for the narrowest places. */
+  moneyShort: (minor: number) => string;
   num: (n: number, digits?: number) => string;
   percent: (ratio: number, digits?: number) => string;
   /** Long date: 14 Mart 1902 */
@@ -176,6 +180,10 @@ export function createI18n(
       (minor / 100).toLocaleString(meta.numberLocale, {
         maximumFractionDigits: 2,
       }) +
+      " " +
+      preferences.currency,
+    moneyShort: (minor) =>
+      Math.trunc(minor / 100).toLocaleString(meta.numberLocale) +
       " " +
       preferences.currency,
     percent: (ratio, digits = 2) =>

@@ -15,6 +15,7 @@ import {
   upcoming,
 } from "../game/design";
 import { useKindLabel, useNames } from "../screens/common";
+import { useSteps } from "./Listing";
 import { Card, Chip, EmptyState } from "./ui";
 
 const SOON = 26;
@@ -221,16 +222,19 @@ export function EndComparison() {
   );
 }
 
+const CONTRIBUTION_ROWS = 12;
 export function EndTimeline() {
   const { view: v } = useView();
   const { pick, day } = useI18n();
   const names = useNames();
   const own = contributions(v);
+  const { shown, more } = useSteps(own, CONTRIBUTION_ROWS);
   return (
     <Card title={pick("Katkıların|Your contributions")}>
       {own.length ? (
+        <>
         <ol className="timeline-list">
-          {own.map((p) => (
+          {shown.map((p) => (
             <li key={p.q}>
               <span className="mono">{day(p.t)}</span>
               <span>
@@ -245,6 +249,8 @@ export function EndTimeline() {
             </li>
           ))}
         </ol>
+        {more}
+        </>
       ) : (
         <EmptyState title={pick("Yayımlanmış bir çalışma yok|No published work")} />
       )}

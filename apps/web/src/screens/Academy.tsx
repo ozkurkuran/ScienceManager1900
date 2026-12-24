@@ -1,3 +1,4 @@
+import { useDecade, useSteps } from "../components/Listing";
 import { ResearchWings } from "../components/ResearchWings";
 import { labName, personName } from "../game/identity";
 import { Education, Alumni } from "../components/Development";
@@ -114,7 +115,6 @@ export function Academy({ route }: { route: keyof typeof academyRoutes }) {
   const history = s.events
     .filter((e) => e.kind === (route === "/congress" ? "meeting" : "letter"))
     .reverse();
-  const prizes = s.prizes.filter((a) => !filter || a.lab === l.id).reverse();
   const { mode } = useInterface();
   const levelIdx = Math.max(0, Math.min(MAX_INSTITUTE_LEVEL, s.level));
   const stage = campusStages[levelIdx];
@@ -515,22 +515,45 @@ export function Academy({ route }: { route: keyof typeof academyRoutes }) {
             />{" "}
             {x("Yalnız kurumum|Only my institute")}
           </label>
-          {!prizes.length && <p>{t("common.noneYet")}</p>}
-          <ol className="timeline">
-            {prizes.map((a, n) => (
-              <li key={n}>
-                <span className="mono">{a.year}</span>{" "}
-                <b>{x(prizeNames[a.kind])}</b> · {labName(v, a.lab)} ·{" "}
-                {labels.topic(a.q)} · {a.points} {x("puan|points")} ·{" "}
-                {money(a.money)}{" "}
-                {a.lab === l.id &&
-                  a.author !== undefined &&
-                  " · " + personName(v, a.author)}
-              </li>
-            ))}
-          </ol>
+          <PrizeList key={String(filter)} own={filter} />
         </Card>
       )}
+    </>
+  );
+}
+
+const PRIZE_ROWS = 20;
+/** Jury decisions, newest first, by decade and in steps. */
+function PrizeList({ own }: { own: boolean }) {
+  const { view: v } = useView();
+  const { t, pick: x, money } = useI18n();
+  const labels = useNames();
+  const all = (v.lab.institute?.prizes ?? []).filter((a) => !own || a.lab === v.lab.id).reverse();
+  const decade = useDecade("honors.decade", all, (a) => a.year);
+  const { shown, more } = useSteps(decade.rows, PRIZE_ROWS, decade.value);
+  if (!all.length) return <p>{t("common.noneYet")}</p>;
+  const wins = decade.rows.filter((a) => a.lab === v.lab.id).length;
+  return (
+    <>
+      <div className="list-filters">{decade.select}</div>
+      <p className="hint" role="status">
+        {x("{n} ödül · kurumun {k} kez kazandı|{n} prizes · your institute won {k}")
+          .replace("{n}", String(decade.rows.length))
+          .replace("{k}", String(wins))}
+      </p>
+      <ol className="timeline">
+        {shown.map((a) => (
+          <li key={[a.year, a.kind, a.lab, a.q].join("-")}>
+            <span className="mono">{a.year}</span>
+            <span>
+              <b>{x(prizeNames[a.kind])}</b> · {labName(v, a.lab)} · {labels.topic(a.q)} · {a.points}{" "}
+              {x("puan|points")} · {money(a.money)}
+              {a.lab === v.lab.id && a.author !== undefined && " · " + personName(v, a.author)}
+            </span>
+          </li>
+        ))}
+      </ol>
+      {more}
     </>
   );
 }

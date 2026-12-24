@@ -245,7 +245,7 @@ export function Collection({ board }: { board: Board }) {
             {r.notices.slice(-2).map((n) => (
               <p key={n.id}>
                 {names.topic(n.q)} · {n.arrival - n.t}{" "}
-                {pick("hafta gecikmeli|weeks delayed")}
+                {pick("hafta gecikmeli|weeks late")}
               </p>
             ))}
           </div>

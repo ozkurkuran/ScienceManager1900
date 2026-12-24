@@ -1012,6 +1012,7 @@
   color: var(--paper);
   margin-left: 2px;
 }
+.g-mcash,
 .g-mrunway,
 .g-l-short,
 .g-index-status {
@@ -1068,18 +1069,6 @@
 .g-desk .g-desk-link[data-current] svg {
   color: var(--brass);
 }
-.g-desk .g-desk-link > b {
-  right: auto;
-  left: calc(50% + 6px);
-  top: 6px;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 5px;
-  border-radius: 10px;
-  background: var(--brass);
-  color: var(--dark-top);
-  font: 700 11px/20px var(--font-mono);
-}
 .g-index-status {
   flex-wrap: wrap;
   align-items: center;
@@ -1125,15 +1114,31 @@
     margin-right: auto;
     gap: 0;
   }
+  .g-top .g-mcash {
+    display: block;
+    color: var(--paper);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
   .g-mrunway {
     display: inline;
-    font-size: 13px;
+    font-size: 11px;
+  }
+  /* Date, cash, then the runway beside the version. */
+  .g-calendar:has(.g-mcash) {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    column-gap: 7px;
+    align-items: baseline;
+    line-height: 1.15;
+  }
+  .g-calendar:has(.g-mcash) :is(.g-date, .g-mcash) {
+    grid-column: 1 / -1;
   }
   .g-top .g-version {
     font-size: 10px;
-  }
-  .g-calendar .g-mrunway + .g-version {
-    margin-top: -1px;
   }
   .g-top .g-clock button {
     min-height: 40px;

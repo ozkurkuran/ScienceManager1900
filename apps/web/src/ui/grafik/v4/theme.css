@@ -166,8 +166,8 @@
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
 }
 
-/* Unread counter on a sub-tab; stays until that tab is opened. */
-.graphic .g-tabs > a > .g-tab-count {
+/* Decisions waiting on a sub-tab. */
+.graphic .g-tabs > a > .nav-count {
   display: inline-grid;
   place-items: center;
   min-width: 19px;
@@ -182,7 +182,7 @@
   line-height: 1;
 }
 
-.graphic .g-tabs > a[aria-current] > .g-tab-count {
+.graphic .g-tabs > a[aria-current] > .nav-count {
   background: var(--v4-ink);
   color: var(--v4-gold);
 }

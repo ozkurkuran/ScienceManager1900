@@ -4,6 +4,29 @@
 
 <!-- apps/web/src/releases.json üzerinden npm run changelog ile üretilir. -->
 
+## v1.66.0 · Kısa sayfalar ve net rozetler
+
+2026-12-24 11:08:51+03:00
+
+- Menüdeki sayı artık yalnızca karar bekleyen işleri gösterir; yenilikler küçük bir noktayla belli olur. Ekibin üstlendiği işler sayılmaz.
+- Kariyer, Bilgi ve keşifler, Ödüller, Teklifler ve Fon çağrıları kısaldı: sekmeler, arama, filtreler ve “Daha fazla göster” adımlarıyla açılır. 1930'da 40 ekran tutan Kariyer sayfası masaüstünde 2 ekrana indi.
+- Geniş ekranda Araştırma ve Literatür sayfalarının sağ tarafı boş kalmaz: listeden seçtiğiniz proje veya yayın yanında açılır.
+- Telefonda nakit, grafik görünümün üst çubuğunda okunur; alt menüdeki rozet yazının üstüne binmez.
+- Kariyer başlangıcında 17 dal “Yakında” diye anılıyordu. Bu dallar oyunda var ve uzman aldıkça açılıyor; yazı düzeltildi.
+- Tanıtım metinleri oyunla uyumlu: kariyer 1900–2026 arasında sürer, 2027–2100 ayrı Gelecek laboratuvarındadır. Oyun arama motorlarında görünebilir ve paylaşılan bağlantı resimli bir kartla açılır.
+
+<details>
+<summary>English · Shorter pages and clear badges</summary>
+
+- A number in the menu now means only decisions that wait for you; new things show as a small dot. Work your team handles is not counted.
+- Career, Knowledge, Awards, Proposals and Funding calls are much shorter: they open with tabs, search, filters and “Show more” steps. The Career page, 40 screens long in 1930, now takes 2 on a desktop.
+- On wide screens the right side of Research and Literature is no longer empty: the project or paper you choose opens beside the list.
+- On phones the graphic view shows your cash in the top bar, and the badge in the bottom menu no longer covers the label.
+- The start of a career called 17 fields “coming soon”. They are in the game and open as you hire specialists; the text now says so.
+- The introduction now matches the game: a career runs from 1900 to 2026, and 2027–2100 is the separate Future laboratory. Search engines may list the game, and shared links show a picture card.
+
+</details>
+
 ## v1.65.0 · Hızlı açılış ve güvenli kayıt
 
 2026-12-24 05:02:57+03:00

@@ -6,7 +6,7 @@ import { useState, useEffect, useRef } from "react";
 import { StepForward, Menu, X, Globe, Landmark } from "lucide-react";
 import { type Lang, useI18n } from "../../i18n";
 import { useView } from "../../game/client";
-import { groups, MarkAllRead } from "../../components/Navigation";
+import { Badge, BadgeNote, badgeText, groups, MarkAllRead } from "../../components/Navigation";
 import { menuIcon } from "../../components/menuIcons";
 import { Link, useRoute } from "../../router";
 import type { MenuCount } from "../../game/notifications";
@@ -18,8 +18,6 @@ import { StageHint } from "../../components/StageNotice";
 import { runwayTone } from "../../game/runwayTone";
 import releases from "../../releases.json";
 import { WeekSummaryButton } from "./WeekSummary";
-/** Counters name only what needs action and stop at "9+" (design rule 6). */
-export const badge = (n: number) => (n > 9 ? "9+" : String(n));
 export function GraphicHeader({
   open,
   total,
@@ -29,7 +27,7 @@ export function GraphicHeader({
   total: number;
   lang: (value: Lang) => void;
 }) {
-  const { dayShort, year, t, pick, money } = useI18n();
+  const { dayShort, year, t, pick, money, moneyShort } = useI18n();
   const g = useView(),
     v = g.view;
   const disabled = g.isBusy || v.over,
@@ -52,6 +50,16 @@ export function GraphicHeader({
           {dayShort(v.t)} {year(v.t)}
           <small>{elapsed}</small>
         </span>
+        {play && (
+          <Link
+            to="/finance"
+            className="g-mcash mono"
+            title={money(v.lab.cash)}
+            aria-label={t("stat.cash") + " " + money(v.lab.cash)}
+          >
+            {moneyShort(v.lab.cash)}
+          </Link>
+        )}
         {play && (
           <span className="g-mrunway mono" data-tone={runwayTone(weeks)}>
             ≈ {weeks ?? "—"} {pick("hf|wk")}
@@ -116,7 +124,7 @@ export function GraphicHeader({
             aria-label={t("top.decisions", { n: total })}
           >
             <span>{pick("Kararlar|Decisions")} </span>
-            <b className="mono">{badge(total)}</b>
+            <b className="mono">{badgeText(total)}</b>
           </button>
           <WeekSummaryButton key={g.sessionRevision} />
         </>
@@ -149,6 +157,15 @@ const slotPaths = (s: Slot): string[] => {
   const board = boardFor(s.to);
   return board === "Panel" ? [s.to] : boards[board].filter((to) => to !== "/finance/budget" && !WORLD.includes(to));
 };
+/** Icon that carries the badge on its corner, so that no label or neighbour is covered. */
+function DockIcon({ icon: Icon, count, paths }: { icon: typeof Menu; count: MenuCount; paths: string[] }) {
+  return (
+    <span className="g-desk-icon">
+      <Icon size={20} aria-hidden />
+      <Badge count={count(paths)} fresh={count.fresh(paths)} floating silent />
+    </span>
+  );
+}
 /** Label with a shorter variant for the phone tab bar; only the visible one is announced. */
 function SlotLabel({ s }: { s: Slot }) {
   if (!s.short) return <span>{s.label}</span>;
@@ -173,7 +190,7 @@ function PhoneStatus({ decisions, openDecisions, lang }: ShellExtras) {
         <b className="mono">{v.lab.rep}</b>
       </span>
       <button type="button" disabled={!decisions} onClick={openDecisions} aria-label={t("top.decisions", { n: decisions })}>
-        {pick("Kararlar|Decisions")} <b className="mono">{badge(decisions)}</b>
+        {pick("Kararlar|Decisions")} <b className="mono">{badgeText(decisions)}</b>
       </button>
       <span className="g-index-lang">
         <LangSelect onChange={lang} />
@@ -223,13 +240,12 @@ export function DeskBar({ count, ...extras }: { count: MenuCount } & Partial<She
     return item ? t(item.key) : to;
   };
   function link(to: string, text: string, group: Slot["group"], current: boolean, className = "g-desk-link") {
-    const Icon = menuIcon(to),
-      n = count([to]);
+    const Icon = menuIcon(to);
     return (
       <Link key={to} to={to} className={className} data-group={group} current={current}>
-        <Icon size={20} aria-hidden />
+        <DockIcon icon={Icon} count={count} paths={[to]} />
         <span>{text}</span>
-        {n > 0 && <b>{badge(n)}</b>}
+        <BadgeNote count={count([to])} fresh={count.fresh([to])} />
       </Link>
     );
   }
@@ -244,8 +260,7 @@ export function DeskBar({ count, ...extras }: { count: MenuCount } & Partial<She
   function slot(s: Slot) {
     const inside = s.id === owner;
     if (!s.menu) {
-      const paths = s.id === "research" ? [...boards.Arastirma] : s.id === "money" ? [...boards.Finans] : [s.to];
-      const n = count(paths);
+      const paths = s.to === "/" ? ["/"] : slotPaths(s);
       const Icon = s.id === "lab" ? menuIcon("/labs") : menuIcon(s.to);
       return (
         <Link
@@ -255,13 +270,12 @@ export function DeskBar({ count, ...extras }: { count: MenuCount } & Partial<She
           data-group={s.group}
           current={inside}
         >
-          <Icon size={20} aria-hidden />
+          <DockIcon icon={Icon} count={count} paths={paths} />
           <SlotLabel s={s} />
-          {n > 0 && <b>{badge(n)}</b>}
+          <BadgeNote count={count(paths)} fresh={count.fresh(paths)} />
         </Link>
       );
     }
-    const n = count(s.menu);
     const Icon = s.id === "world" ? Globe : Landmark;
     const shown = open === s.id;
     return (
@@ -273,9 +287,9 @@ export function DeskBar({ count, ...extras }: { count: MenuCount } & Partial<She
           data-current={inside || undefined}
           onClick={() => setOpen(shown ? null : s.id)}
         >
-          <Icon size={20} aria-hidden />
+          <DockIcon icon={Icon} count={count} paths={s.menu} />
           <span>{s.label}</span>
-          {n > 0 && <b>{badge(n)}</b>}
+          <BadgeNote count={count(s.menu)} fresh={count.fresh(s.menu)} />
         </button>
         {shown && (
           <div className="g-drawer" id={"graphic-drawer-" + s.id} data-drawer={s.id}>

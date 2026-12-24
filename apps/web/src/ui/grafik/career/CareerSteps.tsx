@@ -106,7 +106,7 @@ export function StepStart({ c, mobile }: Props) {
             ))}
             {mobile && (
               <span className="gc-field gc-soon-tile" aria-hidden>
-                {pick("Yakında · 17 dal|Coming soon · 17 fields")}
+                {pick("Uzman aldıkça açılır · 17 dal|Opens as you hire · 17 fields")}
               </span>
             )}
           </div>
@@ -116,7 +116,7 @@ export function StepStart({ c, mobile }: Props) {
             </p>
           )}
           <details className="gc-soon">
-            <summary>{pick("Yakında · 17 dal|Coming soon · 17 fields")}</summary>
+            <summary>{pick("Uzman aldıkça açılır · 17 dal|Opens as you hire · 17 fields")}</summary>
             <p>{plain(pick(SOON))}</p>
           </details>
         </fieldset>

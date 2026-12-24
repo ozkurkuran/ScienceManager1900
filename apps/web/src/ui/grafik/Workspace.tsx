@@ -6,7 +6,7 @@ import { type ReactNode } from "react";
 import { useI18n } from "../../i18n";
 import { boardFor, boards, DEVICE_SECTIONS, isDeviceSection } from "./routes";
 import { Link } from "../../router";
-import { groups } from "../../components/Navigation";
+import { Badge, groups } from "../../components/Navigation";
 import { menuIcon } from "../../components/menuIcons";
 import { ResearchBoard } from "./ResearchBoard";
 import { useView } from "../../game/client";
@@ -15,7 +15,6 @@ import { useMedia, MOBILE_QUERY } from "../../settings";
 import { yearAt } from "../../../../../packages/engine";
 import { v4BackdropForBoard, v4IsLightBackdrop } from "./v4/assets";
 import type { MenuCount } from "../../game/notifications";
-import { badge } from "./index";
 const all = groups.flatMap(([, links]) => links);
 /** Dock group of each board, for the breadcrumb on the right of the tab row. */
 const GROUP: Partial<Record<string, "lab" | "desk" | "research" | "institute" | "money" | "world" | "career" | "menu">> = {
@@ -46,6 +45,8 @@ const DESKS: Record<string, string> = {
   "/research/new": "new-research",
   "/literature": "literature",
 };
+/** Long record pages; when stacked, their rail would fill the first screen. */
+const RAIL_LAST = ["/career", "/honors", "/knowledge", "/publications", "/finance/funds"];
 const deskFor = (route: string) =>
   DESKS[route] ?? (/^\/research\/new\/\d+$/.test(route) ? "new-research" : undefined);
 export function Workspace({
@@ -56,13 +57,14 @@ export function Workspace({
 }: {
   route: string;
   graphic: boolean;
-  /** Unread updates per page; each sub-tab shows its own counter. */
+  /** Decisions waiting per page; each sub-tab shows its own counter. */
   count?: MenuCount;
   children: ReactNode;
 }) {
   const { pick, t } = useI18n();
   const { view: v } = useView();
   const isMobile = useMedia(MOBILE_QUERY);
+  const stacked = useMedia("(max-width: 900px)");
   const { shows } = useStages();
   const board = boardFor(route);
   const panel = graphic && board === "Panel";
@@ -114,6 +116,13 @@ export function Workspace({
     graphic &&
     !desk &&
     !["Main", "Bina", "AnaMenu", "GelenKutusu", "Panel", "Proje", "CihazPazari"].includes(board);
+  // Where rail and page stack, these pages open with their own content; the shelf of shortcuts follows it.
+  const railLast = stacked && RAIL_LAST.includes(route);
+  const rail = spread && board !== "Panel" && (
+    <aside className="g-rail">
+      {research ? <ResearchBoard key={board} board={board} /> : <Collection key={board} board={board} />}
+    </aside>
+  );
   return (
     <div
       className={graphic ? (panel ? "g-fallback" : "g-work") : "shared-outlet"}
@@ -136,16 +145,11 @@ export function Workspace({
         <nav className="g-tabs" aria-label={groupLabel || here}>
           {paths.filter((path) => path === route || (path !== "/finance/budget" && shows(path))).map((path) => {
             const Icon = menuIcon(path);
-            const n = count?.([path]) ?? 0;
             return (
               <Link key={path} to={path} current={path === route || (path === "/research/new" && route.startsWith(path + "/"))}>
                 <Icon size={17} aria-hidden />
                 {tabLabel(path)}
-                {n > 0 && (
-                  <b className="g-tab-count mono" aria-label={t("nav.updates", { n })}>
-                    {badge(n)}
-                  </b>
-                )}
+                {count && <Badge count={count([path])} fresh={count.fresh([path])} />}
               </Link>
             );
           })}
@@ -160,21 +164,14 @@ export function Workspace({
         </nav>
       )}
       <div className={spread ? "g-spread" : "shared-outlet"}>
-        {spread && board !== "Panel" && (
-          <aside className="g-rail">
-            {research ? (
-              <ResearchBoard key={board} board={board} />
-            ) : (
-              <Collection key={board} board={board} />
-            )}
-          </aside>
-        )}
+        {!railLast && rail}
         <div
           className={graphic ? (desk ? "g-paper g-board" : "g-paper") : "shared-outlet"}
           data-desk={desk}
         >
           {children}
         </div>
+        {railLast && rail}
       </div>
     </div>
   );

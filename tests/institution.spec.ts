@@ -21,6 +21,7 @@ test("K1–K5 institutional governance: permissions, why-not rationale, rooms, g
   await startCareer(page, "1900");
 
   await page.goto("/#/career");
+  await page.getByRole("link", { name: "Kurum ve yön" }).click();
   await expect(
     page.getByText("Kurumsal yönetim ve karar gerekçeleri"),
   ).toBeVisible();
@@ -33,6 +34,7 @@ test("K1–K5 institutional governance: permissions, why-not rationale, rooms, g
   await expect(hireBox).not.toBeChecked();
 
   // Open delegation card, verify Balanced shows up to 3 expansions (Institute)
+  await page.getByRole("link", { name: "Genel bakış", exact: true }).click();
   await page.locator(".campaign-details summary").click();
   await expect(
     page.locator(".campaign-body .hint").filter({ hasText: "3" }).first(),
@@ -47,6 +49,7 @@ test("K1–K5 institutional governance: permissions, why-not rationale, rooms, g
   await page.goto("/#/system/settings");
   await page.getByRole("button", { name: "English", exact: true }).click();
   await page.goto("/#/career");
+  await page.getByRole("link", { name: "Institute and direction" }).click();
   await expect(
     page.getByText("Institutional governance and decision rationale"),
   ).toBeVisible();

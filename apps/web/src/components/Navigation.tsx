@@ -84,28 +84,50 @@ export const groupFor = (to: string) =>
   groups.find(([, items]) => items.some((item) => item.to === to))?.[0] ??
   "nav.system";
 
+/** Counts stop at "9+". */
+export const badgeText = (n: number) => (n > 9 ? "9+" : String(n));
+
+type Marks = { count: number; fresh?: boolean };
+
+/** What a badge means, for screen readers. */
+export function BadgeNote({ count, fresh }: Marks) {
+  const { t } = useI18n();
+  if (!count && !fresh) return null;
+  return <span className="sr-only"> · {count ? t("nav.waiting", { n: count }) : t("nav.fresh")}</span>;
+}
+
+/** Decisions waiting for the player; otherwise a quiet dot when something is new. */
 export function Badge({
   count,
+  fresh = false,
   floating = false,
-}: {
-  count: number;
+  silent = false,
+}: Marks & {
   floating?: boolean;
+  /** The meaning is told elsewhere, by {@link BadgeNote} or an aria-label. */
+  silent?: boolean;
 }) {
   const { t } = useI18n();
-  if (!count) return null;
-  const label = t("nav.updates", { n: count });
+  if (!count && !fresh) return null;
   return (
-    <span
-      className={floating ? "badge nav-pulse" : "nav-count nav-pulse"}
-      title={label}
-      aria-label={label}
-    >
-      {count > 99 ? "99+" : count}
-    </span>
+    <>
+      {count ? (
+        <span
+          className={(floating ? "badge" : "nav-count") + " nav-pulse"}
+          title={t("nav.waiting", { n: count })}
+          aria-hidden
+        >
+          {badgeText(count)}
+        </span>
+      ) : (
+        <span className={"nav-dot" + (floating ? " nav-dot-floating" : "")} aria-hidden />
+      )}
+      {!silent && <BadgeNote count={count} fresh={fresh} />}
+    </>
   );
 }
 
-/** Offered only when updates pile up (more than {@link MARK_ALL_THRESHOLD}). */
+/** Offered only when unseen news piles up (more than {@link MARK_ALL_THRESHOLD}). */
 export function MarkAllRead({
   count,
   className = "btn",
@@ -114,7 +136,7 @@ export function MarkAllRead({
   className?: string;
 }) {
   const { t } = useI18n();
-  const n = count();
+  const n = count.unseen();
   if (n <= MARK_ALL_THRESHOLD) return null;
   return (
     <button type="button" className={className + " mark-all-read"} onClick={count.markAll}>
@@ -144,7 +166,7 @@ function MenuLink({
         {t(key)}
         {to === "/changelog" && " · v" + releases[0].version}
       </span>
-      <Badge count={count([to])} />
+      <Badge count={count([to])} fresh={count.fresh([to])} />
       {mobile && <ChevronRight size={16} aria-hidden />}
     </Link>
   );
@@ -230,7 +252,7 @@ export function MoreHub({
               aria-pressed={section === index}
               onClick={() => select(index)}
             >
-              {t(name)} <Badge count={count(items.map((item) => item.to))} />
+              {t(name)} <Badge count={count(items.map((item) => item.to))} fresh={count.fresh(items.map((item) => item.to))} />
             </button>
           ))}
         </nav>

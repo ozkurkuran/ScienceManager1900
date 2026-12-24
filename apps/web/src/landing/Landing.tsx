@@ -17,7 +17,7 @@ import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-ext-400.css";
 import "./landing.css";
 import { hasCurrentSave } from "../game/saveDatabase";
-import { COPY, ERA_COLUMNS, ERAS, FIELDS, GITHUB, PEOPLE } from "./copy";
+import { COPY, ERA_COLUMNS, ERAS, FIELDS, FIRST_YEAR, GITHUB, LAST_YEAR, PEOPLE } from "./copy";
 import type { Lang } from "./copy";
 
 type CopyKey = Exclude<keyof typeof COPY, "stages" | "stageAlt" | "eraAlt">;
@@ -97,8 +97,8 @@ function useInView<T extends HTMLElement>(margin = "0px") {
   return [ref, inView] as const;
 }
 
-/** Page scroll drives the year from 1900 to 2100: one CSS variable on the
- * root and one text node, updated at most once per frame. */
+/** Page scroll drives the year through the career, 1900 to 2026: one CSS
+ * variable on the root and one text node, updated at most once per frame. */
 function useScrollYear(root: React.RefObject<HTMLElement | null>, year: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
     const el = root.current;
@@ -110,7 +110,7 @@ function useScrollYear(root: React.RefObject<HTMLElement | null>, year: React.Re
       const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
       const p = Math.min(1, Math.max(0, scrollY / max));
       el.style.setProperty("--lp-p", p.toFixed(4));
-      const y = Math.round(1900 + p * 200);
+      const y = Math.round(FIRST_YEAR + p * (LAST_YEAR - FIRST_YEAR));
       if (y !== last && year.current) {
         year.current.textContent = String(y);
         last = y;
@@ -204,6 +204,7 @@ function Eras({ lang, t }: { lang: Lang; t: Translate }) {
     return () => clearTimeout(id);
   }, [inView, held, era]);
   const i = lang === "tr" ? 0 : 1;
+  const eraLabel = (y: number) => (y > LAST_YEAR ? `${y} · ${t("futureLab")}` : String(y));
   return (
     <div className="lp-eras" ref={ref}>
       <div className="lp-tabs" role="group" aria-label={t("erasPick")}>
@@ -217,7 +218,7 @@ function Eras({ lang, t }: { lang: Lang; t: Translate }) {
               setEra(y);
             }}
           >
-            {y}
+            {eraLabel(y)}
           </button>
         ))}
       </div>
@@ -229,6 +230,7 @@ function Eras({ lang, t }: { lang: Lang; t: Translate }) {
         ))}
         <span className="lp-era-year" aria-live="polite">
           {era}
+          {era > LAST_YEAR ? <small> · {t("futureLab")}</small> : null}
         </span>
       </div>
     </div>
@@ -382,7 +384,7 @@ export function Landing() {
           <div className="lp-wrap">
             <div className="lp-ruler" aria-hidden="true">
               <span className="lp-ruler-fill" />
-              {[1900, 1950, 2000, 2050, 2100].map((y) => (
+              {[FIRST_YEAR, 1925, 1950, 1975, 2000, LAST_YEAR].map((y) => (
                 <span key={y}>{y}</span>
               ))}
             </div>
@@ -565,7 +567,7 @@ export function Landing() {
         <section className="lp-end" aria-labelledby="lp-end-h">
           <Picture file="sc_future.jpg" mobile="sc_future_m.jpg" alt="" className="lp-end-img" />
           <div className="lp-end-in" data-reveal>
-            <p className="lp-kicker">1900 → 2100</p>
+            <p className="lp-kicker">{t("endKicker")}</p>
             <h2 id="lp-end-h">{t("endTitle")}</h2>
             <p>{t("endText")}</p>
             <div className="lp-cta lp-cta-center">{primary}</div>

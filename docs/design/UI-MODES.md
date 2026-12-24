@@ -35,7 +35,7 @@ Oyuncunun açtığı ekranlar `apps/web/src/` içinden derlenir.
 
 | Tuvaldeki ekranlar | Grafik modunda karşılığı |
 | --- | --- |
-| Kabuk ve laboratuvar | `/`. Üst çubukta ×1, ×4, ×16 hız düğmeleri. Alt menüde sekiz yuva var: Laboratuvar, Gelen kutusu, Araştırma, Kurum, Para, Bilim dünyası, Kariyer ve Menü. Kurum ile Bilim dünyası kendi çekmecesini açar, rozetler grup toplamını gösterir. Mobilde Para, Bilim dünyası ve Kariyer Menü'ye kalır. |
+| Kabuk ve laboratuvar | `/`. Üst çubukta ×1, ×4, ×16 hız düğmeleri. Alt menüde sekiz yuva var: Laboratuvar, Gelen kutusu, Araştırma, Kurum, Para, Bilim dünyası, Kariyer ve Menü. Kurum ile Bilim dünyası kendi çekmecesini açar, rozetler yalnız grubun bekleyen kararlarını sayar, yenilikler sessiz bir noktadır. Mobilde Para, Bilim dünyası ve Kariyer Menü'ye kalır. |
 | Gelen kutusu, masaüstü ve mobil | `/inbox`. Posta gözleri (kategori başına mektup yığını), zarf kartları, kanal başlıklı ve damgalı mektup. Gecikmeli haberde "n hafta gecikmeli" notu çıkar. J ve K süzülen listede önceki ve sonraki habere geçer. Mobilde gözler yatay kayan çiplere dönüşür. |
 | Araştırma merkezi | `/research`. Deney masası (aktif projeler, son ölçümler ve kanıt damgası), hakem rafı (değerlendirme ve revizyondaki makaleler), teklif panosu (iğneli notlar) ve alana göre süzülen yayın arşivi aynı masada. |
 | Personel, masaüstü ve mobil | `/staff`. Dönem çubuğu (açık dallar, ekip sınırı, fon katsayısı, uzmanlık kuralları) ve üç sütun: kadro portreleri ve seçilen kişinin kartı (görev seçici dahil), sayfalanan tarihsel profil ve başvurular. |

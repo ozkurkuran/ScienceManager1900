@@ -504,6 +504,21 @@ select {
   background: var(--accent);
   color: var(--dark-top);
 }
+/* Something new that asks for nothing. */
+.nav-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--accent, var(--brass));
+  opacity: 0.75;
+}
+.nav-dot-floating {
+  position: absolute;
+  top: -2px;
+  right: -6px;
+}
 .nav-pulse { animation: menu-pulse 3.8s ease-in-out infinite; }
 @keyframes menu-pulse {
   0%, 100% { box-shadow: 0 0 0 0 transparent; }

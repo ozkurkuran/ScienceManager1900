@@ -1,0 +1,55 @@
+import type { Lang } from "../../i18n";
+
+/** Phrases of the wide research and literature layouts, keyed by the English side of `TR|EN`. */
+export const wideLayoutPhrases: Partial<Record<Lang, Record<string, string>>> = {
+  de: {
+    "Open all": "Alle öffnen",
+    "Next topic": "Nächstes Thema",
+    "The project is paused; no data arrives until you resume it.": "Das Projekt ruht; bis du es fortsetzt, kommen keine Daten.",
+    "Research awaiting your decision": "Forschung, die auf deine Entscheidung wartet",
+    "No research needs a decision right now.": "Derzeit wartet keine Forschung auf eine Entscheidung.",
+    "The data target is met. You can submit the paper to a journal.": "Das Datenziel ist erreicht. Du kannst die Arbeit bei einer Zeitschrift einreichen.",
+    "Selected research": "Ausgewählte Forschung",
+    "More research projects": "Weitere Forschungsprojekte",
+  },
+  fr: {
+    "Open all": "Tout ouvrir",
+    "Next topic": "Sujet suivant",
+    "The project is paused; no data arrives until you resume it.": "Le projet est en pause ; aucune donnée n'arrive tant que tu ne le reprends pas.",
+    "Research awaiting your decision": "Recherches en attente de ta décision",
+    "No research needs a decision right now.": "Aucune recherche n'attend de décision pour le moment.",
+    "The data target is met. You can submit the paper to a journal.": "L'objectif de données est atteint. Tu peux soumettre l'article à une revue.",
+    "Selected research": "Recherche sélectionnée",
+    "More research projects": "Plus de projets de recherche",
+  },
+  es: {
+    "Open all": "Abrir todas",
+    "Next topic": "Siguiente tema",
+    "The project is paused; no data arrives until you resume it.": "El proyecto está en pausa; no llegarán datos hasta que lo reanudes.",
+    "Research awaiting your decision": "Investigaciones que esperan tu decisión",
+    "No research needs a decision right now.": "Ninguna investigación necesita una decisión ahora mismo.",
+    "The data target is met. You can submit the paper to a journal.": "El objetivo de datos está cumplido. Puedes enviar el artículo a una revista.",
+    "Selected research": "Investigación seleccionada",
+    "More research projects": "Más proyectos de investigación",
+  },
+  nl: {
+    "Open all": "Alles openen",
+    "Next topic": "Volgend onderwerp",
+    "The project is paused; no data arrives until you resume it.": "Het project ligt stil; er komen geen gegevens binnen tot je het hervat.",
+    "Research awaiting your decision": "Onderzoek dat op je beslissing wacht",
+    "No research needs a decision right now.": "Er wacht nu geen onderzoek op een beslissing.",
+    "The data target is met. You can submit the paper to a journal.": "Het datadoel is gehaald. Je kunt het artikel bij een tijdschrift indienen.",
+    "Selected research": "Gekozen onderzoek",
+    "More research projects": "Meer onderzoeksprojecten",
+  },
+  it: {
+    "Open all": "Apri tutte",
+    "Next topic": "Prossimo tema",
+    "The project is paused; no data arrives until you resume it.": "Il progetto è in pausa; non arriveranno dati finché non lo riprendi.",
+    "Research awaiting your decision": "Ricerche in attesa di una tua decisione",
+    "No research needs a decision right now.": "Al momento nessuna ricerca richiede una decisione.",
+    "The data target is met. You can submit the paper to a journal.": "L'obiettivo di dati è raggiunto. Puoi inviare l'articolo a una rivista.",
+    "Selected research": "Ricerca selezionata",
+    "More research projects": "Altri progetti di ricerca",
+  },
+};

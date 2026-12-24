@@ -264,6 +264,30 @@ export function NewsMeta({ n }: { n: News }) {
   );
 }
 
+/** Accessible name of an inbox row: the same words however the interface draws it. */
+export function useNewsName() {
+  const { t, day, pick } = useI18n();
+  const channel = useChannel();
+  const kind = useKindLabel();
+  const names = useNames();
+  return (n: News, isUnread: boolean) => {
+    const weeks = n.arrival - n.t;
+    return [
+      names.lab(n.source),
+      kind.news(n.kind),
+      n.q >= 0 && names.topic(n.q),
+      channel(n),
+      t("news.event", { date: day(n.t) }),
+      t("news.arrived", { date: day(n.arrival) }),
+      weeks > 0 && weeks + " " + pick("hafta gecikmeli|weeks late"),
+      n.score >= URGENT_SCORE && t("news.urgent"),
+      isUnread && t("inbox.unread"),
+    ]
+      .filter(Boolean)
+      .join(" · ");
+  };
+}
+
 export function NewsItem({
   n,
   compact = false,

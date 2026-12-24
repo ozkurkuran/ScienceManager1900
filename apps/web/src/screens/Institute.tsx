@@ -27,6 +27,8 @@ import {
   yearAt,
   tightFunding,
 } from "../../../../packages/engine";
+import { useState } from "react";
+import { useSteps } from "../components/Listing";
 import { useArchiveYear } from "./Campaign";
 import { EraConditions } from "../components/EraConditions";
 import { PeriodReport } from "../components/DesignCards";
@@ -39,6 +41,7 @@ import {
   EmptyState,
   KeyValue,
   PageHeader,
+  Segmented,
   StatTile,
 } from "../components/ui";
 import { useKindLabel, useNames } from "./common";
@@ -557,13 +560,17 @@ export function Funds() {
   );
 }
 
+const APPLICATION_ROWS = 12;
 /** Past grant applications, newest first (campaign careers record them). */
 function FundHistory() {
   const { view: v } = useView();
   const { pick, day, money } = useI18n();
+  const [result, setResult] = useState<"" | "won" | "refused">("");
   const rows = [...(v.lab.applications ?? [])].reverse();
-  if (!v.campaign) return null;
   const won = rows.filter((r) => r[2] > 0);
+  const list = result ? rows.filter((r) => r[2] > 0 === (result === "won")) : rows;
+  const { shown, more } = useSteps(list, APPLICATION_ROWS, result);
+  if (!v.campaign) return null;
   return (
     <Card title={pick("Başvuru geçmişi|Application history")}>
       {rows.length ? (
@@ -574,6 +581,18 @@ function FundHistory() {
               .replace("{k}", String(won.length))
               .replace("{m}", money(won.reduce((s, r) => s + r[2], 0)))}
           </p>
+          {rows.length > APPLICATION_ROWS && (
+            <Segmented
+              label={pick("Sonuç|Result")}
+              value={result}
+              options={[
+                ["", pick("Tümü|All")],
+                ["won", pick("Kabul|Approved")],
+                ["refused", pick("Ret|Declined")],
+              ]}
+              onChange={setResult}
+            />
+          )}
           <div className="table-wrap">
             <table>
               <thead>
@@ -585,7 +604,7 @@ function FundHistory() {
                 </tr>
               </thead>
               <tbody>
-                {rows.map(([t, i, amount], k) => (
+                {shown.map(([t, i, amount], k) => (
                   <tr key={k}>
                     <td className="mono">{day(t)}</td>
                     <th scope="row">{pick(demo.funds[i])}</th>
@@ -600,6 +619,7 @@ function FundHistory() {
               </tbody>
             </table>
           </div>
+          {more}
         </>
       ) : (
         <EmptyState

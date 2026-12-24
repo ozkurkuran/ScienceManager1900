@@ -3,29 +3,10 @@ import type { View } from "../../../../packages/engine";
 import type { Command } from "../../../../packages/contracts";
 import releases from "../releases.json";
 import { markAllNewsSeen, menuKey, seenEvent, seenNews } from "./read";
+import { teamHandles } from "./delegation";
 import { marketModels } from "./selectors";
+import { waitingDecisions } from "./waiting";
 
-const destinations: Record<string, string> = {
-  trained: "/staff",
-  installed: "/labs",
-  broken: "/devices/workshop",
-  expanded: "/campus",
-  accepted: "/network",
-  declined: "/network",
-  attended: "/congress",
-  presented: "/congress",
-  succession: "/career",
-  prize: "/honors",
-  era: "/knowledge",
-  funded: "/finance/funds",
-  denied: "/finance/funds",
-  low: "/finance",
-  bankrupt: "/finance",
-  published: "/publications",
-  cited: "/publications",
-  joint: "/publications",
-  priority: "/publications",
-};
 const versionKey = "sm1900.seenRelease";
 function stored(key: string) {
   try {
@@ -58,16 +39,36 @@ function readState() {
   };
 }
 
-/** Above this many unread updates the menus offer "mark all read". */
+/** Above this many unseen items the menus offer "mark all read". */
 export const MARK_ALL_THRESHOLD = 20;
 
-export type MenuCount = ((
-  paths?: string[],
-  exclude?: readonly string[],
-) => number) & {
-  /** Acknowledges every current update: menu counters and inbox reports. */
+type Paths = readonly string[];
+/** Decisions waiting on the given menu pages (all pages by default). Only these get a number. */
+export type MenuCount = ((paths?: Paths, exclude?: Paths) => number) & {
+  /** Whether a page has something new that asks for nothing: a quiet dot. */
+  fresh: (paths: Paths) => boolean;
+  /** Unseen items on the given pages. */
+  unseen: (paths?: Paths) => number;
+  /** Acknowledges everything new: menu dots and inbox reports. Decisions stay. */
   markAll: () => void;
 };
+
+/** What the player has not looked at yet, by page. The inbox alone tells the news. */
+function novelties(view: View, acts: Command[]): [path: string, id: string][] {
+  const started = new Set(view.lab.projects.map((p) => p.q));
+  return [
+    ...view.available
+      .filter((q) => !started.has(q))
+      .map((q): [string, string] => ["/research/proposals", "topic:" + q]),
+    ...acts.flatMap((c): [string, string][] => {
+      if (c.type === "grant" && !teamHandles(view.lab, "grants", 0))
+        return [["/finance/funds", `grant:${c.i}:${view.lab.grants[c.i!]}`]];
+      if (c.type === "basicCall" || c.type === "facilityCall")
+        return [["/finance/funds", `${c.type}:${c.q}:${view.lab.nextCall ?? 0}`]];
+      return [];
+    }),
+  ];
+}
 
 export function useMenuCount(
   view: View | undefined | null,
@@ -82,6 +83,7 @@ export function useMenuCount(
     window.addEventListener(seenEvent, refresh);
     return () => window.removeEventListener(seenEvent, refresh);
   }, []);
+  const waiting = useMemo(() => (view ? waitingDecisions(view, acts) : []), [view, acts]);
   const { updates, seen } = useMemo(() => {
     const updates = new Map<string, string[]>();
     const seen = new Set(state.seen);
@@ -97,25 +99,8 @@ export function useMenuCount(
       updates.set(path, list);
     }
     if (view) {
-      for (const n of view.lab.inbox) {
-        if (state.read.has(n.id)) continue;
-        const id = "news:" + n.id;
-        add("/inbox", id);
-        const path =
-          n.source !== view.lab.id
-            ? "/literature"
-            : (destinations[n.kind] ?? (n.q >= 0 ? "/research" : null));
-        if (path) add(path, id);
-      }
-      const started = new Set(view.lab.projects.map((p) => p.q));
-      for (const q of view.available)
-        if (!started.has(q)) add("/research/proposals", "topic:" + q);
-      for (const c of acts) {
-        if (c.type === "grant")
-          add("/finance/funds", `grant:${c.i}:${view.lab.grants[c.i!]}`);
-        if (c.type === "basicCall" || c.type === "facilityCall")
-          add("/finance/funds", `${c.type}:${c.q}:${view.lab.nextCall ?? 0}`);
-      }
+      for (const n of view.lab.inbox) if (!state.read.has(n.id)) add("/inbox", "news:" + n.id);
+      for (const [path, id] of novelties(view, acts)) add(path, id);
       for (const model of marketModels(view)) {
         const id = "model:" + model;
         if (state.initial) seen.add(id);
@@ -145,16 +130,16 @@ export function useMenuCount(
     )
       setState({ ...state, seen, initial: false, version });
   }, [view, route, seen, state]);
-  // One report can appear in the inbox and in the section it concerns.
-  const count = (paths?: string[], exclude: readonly string[] = []) => {
-    if (paths?.length === 1) return updates.get(paths[0])?.length ?? 0;
-    const ids = new Set<string>();
-    for (const [path, list] of updates)
-      if (!paths || paths.includes(path)) for (const id of list) ids.add(id);
-    for (const path of exclude)
-      for (const id of updates.get(path) ?? []) ids.delete(id);
-    return ids.size;
-  };
+  // A decision on a page that is not in the menu yet still shows, on the home screen.
+  const pageOf = (path: string) => (shows(path) ? path : "/");
+  const count = (paths?: Paths, exclude: Paths = []) =>
+    waiting.filter(({ path }) => {
+      const page = pageOf(path);
+      return (!paths || paths.includes(page)) && !exclude.includes(page);
+    }).length;
+  const unseen = (paths: Paths = [...updates.keys()]) =>
+    paths.reduce((sum, path) => sum + (updates.get(path)?.length ?? 0), 0);
+  const fresh = (paths: Paths) => unseen(paths) > 0;
   const markAll = () => {
     if (!view) return;
     const all = new Set(seen);
@@ -164,5 +149,5 @@ export function useMenuCount(
     setState((s) => ({ ...s, seen: all, initial: false, version: releases[0].version }));
     markAllNewsSeen(view.lab.inbox.map((n) => n.id));
   };
-  return Object.assign(count, { markAll });
+  return Object.assign(count, { fresh, unseen, markAll });
 }

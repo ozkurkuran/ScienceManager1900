@@ -1,24 +1,18 @@
-import {PhysicsArchive, SourceUpdates} from "./Council";
 import { Fragment, useMemo, useState } from "react";
 import { citationIndex, paperKey, failedRepeat } from "../game/citationIndex";
 import { rivalHistory, type RivalPlayerRelation } from "../game/rivalHistory";
-import { Report, Chronicle } from "./Reports";
+import { Report } from "./Reports";
 import { useMedia } from "../settings";
 import { places, standings } from "../../../../packages/engine";
-import { b, demo } from "../../../../packages/content";
+import { b } from "../../../../packages/content";
 import { useI18n } from "../i18n";
-import { Link, useRouteParam } from "../router";
+import { Link } from "../router";
 import { NextResearchLink } from "../components/Guide";
-import type { MessageKey } from "../messages";
-import type { Tone } from "../components/ui";
-import { contradicts, knowledgeStatus, supports, type KnowledgeStatus } from "../game/knowledge";
 import { useView } from "../game/client";
 import {
   citations,
   ownPapers,
   paperLevel,
-  priorityChain,
-  projectLevel,
   rivals,
   reviewTime,
 } from "../game/selectors";
@@ -29,15 +23,12 @@ import {
   EvidenceChip,
   KeyValue,
   PageHeader,
-  PriorityChain,
   StatTile,
 } from "../components/ui";
 import { ProjectStatus, useNames } from "./common";
 import type { View } from "../../../../packages/engine";
 
-import { FollowButton, WatchList } from "./Programs";
-import { useInterface } from "../components/Interface";
-import { LiteratureDesk } from "../ui/grafik/literature/LiteratureDesk";
+import { FollowButton } from "./Programs";
 export function PaperActions({ paper }: { paper: View["papers"][number] }) {
   const { view: v } = useView();
   const { pick } = useI18n();
@@ -136,24 +127,40 @@ export function CitationTrail({
   );
 }
 
-function PaperTable({ papers }: { papers: View["papers"] }) {
-  const { view: v } = useView();
-  const { t, day, pick } = useI18n();
-  const names = useNames();
-  const [count, more] = useState(20);
-  const small = useMedia("(max-width: 850px)");
-  const index = useMemo(() => citationIndex(v.papers), [v.papers]);
+/** Order and filter of a paper list; Literature keeps it across its two layouts. */
+export function usePaperOrder() {
   const [failed, setFailed] = useState(false);
+  const [ranked, setRanked] = useState(false);
+  return { failed, setFailed, ranked, setRanked };
+}
+export type PaperOrder = ReturnType<typeof usePaperOrder>;
+
+/** The papers in the chosen order, with their citation counts. */
+export function orderPapers(
+  papers: View["papers"],
+  index: ReturnType<typeof citationIndex>,
+  { failed, ranked }: PaperOrder,
+) {
+  const total = (p: View["papers"][number]) =>
+    index.get(paperKey(p))!.citing.length;
   const filtered = failed
     ? papers.filter((p) => failedRepeat(p, index))
     : papers;
-  const [ranked, setRanked] = useState(false);
-  const total = (p: (typeof papers)[number]) =>
-    index.get(paperKey(p))!.citing.length;
-  const list = (
-    ranked ? [...filtered].sort((a, b) => total(b) - total(a)) : filtered
-  ).slice(0, count);
-  const order = (
+  const ordered = ranked
+    ? [...filtered].sort((a, b) => total(b) - total(a))
+    : filtered;
+  return { ordered, total };
+}
+
+export function PaperOrderButtons({
+  order: { failed, setFailed, ranked, setRanked },
+  found,
+}: {
+  order: PaperOrder;
+  found: number;
+}) {
+  const { pick } = useI18n();
+  return (
     <>
       <div className="actions-inline">
         <button
@@ -176,7 +183,7 @@ function PaperTable({ papers }: { papers: View["papers"] }) {
       </div>
       {failed && (
         <p role="status">
-          {filtered.length} ·{" "}
+          {found} ·{" "}
           {pick(
             "Başka bir kurumun daha önce bildirdiği olumlu bulguyu desteklemeyen tekrarlar. Tek bir tekrar ilk bulguyu çürütmez.|Repeats that did not support an earlier positive finding from another institute. One repeat does not disprove the finding.",
           )}
@@ -184,8 +191,33 @@ function PaperTable({ papers }: { papers: View["papers"] }) {
       )}
     </>
   );
+}
+
+/** `own` lists one institute's papers: the rows name the journal instead of the institute. */
+export function PaperTable({
+  papers,
+  own = false,
+  order: shared,
+  page = 20,
+}: {
+  papers: View["papers"];
+  own?: boolean;
+  order?: PaperOrder;
+  page?: number;
+}) {
+  const { view: v } = useView();
+  const { t, day, pick } = useI18n();
+  const names = useNames();
+  const [count, more] = useState(page);
+  const small = useMedia("(max-width: 850px)") || own;
+  const index = useMemo(() => citationIndex(v.papers), [v.papers]);
+  const local = usePaperOrder();
+  const state = shared ?? local;
+  const { ordered: filtered, total } = orderPapers(papers, index, state);
+  const list = filtered.slice(0, count);
+  const order = <PaperOrderButtons order={state} found={filtered.length} />;
   const next = count < filtered.length && (
-    <button type="button" className="btn" onClick={() => more(count + 20)}>
+    <button type="button" className="btn" onClick={() => more(count + page)}>
       {pick("Daha fazla yayın|More papers")} · {filtered.length - count}
     </button>
   );
@@ -196,7 +228,8 @@ function PaperTable({ papers }: { papers: View["papers"] }) {
         {list.map((r) => (
           <details key={r.a + "-" + r.q} className="paper-story">
             <summary>
-              <b>{names.topic(r.q)}</b> · {names.lab(r.a)} · {day(r.t)}{" "}
+              <b>{names.topic(r.q)}</b> · {own ? names.journal(r.j) : names.lab(r.a)} · {day(r.t)}
+              {own && <> · {t("pub.citations")} {total(r)}</>}{" "}
               <EvidenceChip level={paperLevel(r)} />
             </summary>
             <Report paper={r} />
@@ -344,209 +377,11 @@ export function Publications() {
       </Card>
       <Card title={t("pub.index")}>
         {own.length ? (
-          <PaperTable papers={[...own].reverse()} />
+          <PaperTable own papers={[...own].reverse()} />
         ) : (
           <EmptyState title={t("pub.none")} />
         )}
       </Card>
-    </>
-  );
-}
-
-export function Literature() {
-  const { mode } = useInterface();
-  return mode === "graphic" ? <LiteratureDesk /> : <LiteratureText />;
-}
-function LiteratureText() {
-  const { view: v } = useView();
-  const { t, pick } = useI18n();
-  const labels = useNames();
-  const requested = useRouteParam("paper");
-  const papers = [...v.papers].sort((a, z) => z.t - a.t);
-  const focused = requested
-    ? papers.find((p) => paperKey(p) === requested)
-    : undefined;
-  return (
-    <>
-      <PageHeader
-        label={t("nav.world")}
-        title={t("nav.literature")}
-        purpose={t("lit.purpose")}
-      />
-      {focused && (
-        <Card
-          title={
-            pick("Seçili yayın künyesi|Selected publication record") +
-            " · #" +
-            paperKey(focused)
-          }
-        >
-          <Report paper={focused} />
-          <PaperActions paper={focused} />
-        </Card>
-      )}
-      <WatchList />
-      {v.science && <><PhysicsArchive /><SourceUpdates /></>}
-      {!!v.lab.preprints?.length && (
-        <Card title={pick("Ön baskılarım|My preprints")}>
-          <p>
-            {pick(
-              "Ön baskılar hakemli yayın ve atıf toplamına girmez.|Preprints are excluded from peer-reviewed publication and citation totals.",
-            )}
-          </p>
-          {v.lab.preprints.map((q) => (
-            <p key={q}>
-              {labels.topic(q)} ·{" "}
-              {v.papers.some((p) => p.q === q && p.a === v.lab.id)
-                ? pick("Makaleye dönüştü|Published")
-                : pick("Hakemli yayın yok|No peer-reviewed paper")}
-            </p>
-          ))}
-        </Card>
-      )}
-      <Chronicle />
-      <Card
-        title={pick("Dergi rehberi · Simülasyon|Journal guide · Simulation")}
-      >
-        {demo.journals.map((name, j) => {
-          const list = papers.filter((p) => p.j === j);
-          return (
-            <details className="profile" key={name}>
-              <summary>
-                {name} · {t("common.weeks", { n: reviewTime(v, j) })} ·{" "}
-                {list.length} {pick("yayın|papers")}
-              </summary>
-              <p>
-                {pick(
-                  [
-                    "En kısa değerlendirme süresi. Konunun temel ölçüm hedefini kullanır.|Fastest review. Uses the base reading target for the topic.",
-                    "Temel hedefe bir ölçüm ekler. Kabul edilen makale kuruma iki itibar puanı getirir.|Requires one extra reading. An accepted paper earns two reputation points.",
-                    "İki ek ölçüm ve güçlü kanıt arar. Kabul edilen makale kuruma üç itibar puanı getirir.|Seeks two extra readings and strong evidence. An accepted paper earns three reputation points.",
-                  ][j],
-                )}
-              </p>
-              {list.length > 0 && (
-                <>
-                  <b>{pick("Son sayıdan|Latest paper")}</b>
-                  <p>
-                    {labels.topic(list[0].q)} · {labels.lab(list[0].a)}
-                  </p>
-                </>
-              )}
-            </details>
-          );
-        })}
-      </Card>
-      <Card>
-        {papers.length ? (
-          <PaperTable papers={papers} />
-        ) : (
-          <EmptyState title={t("lit.none")}>{t("lit.noneHint")}</EmptyState>
-        )}
-      </Card>
-    </>
-  );
-}
-
-/** Knowledge records: what this institute knows, with its status. */
-const KNOWLEDGE: Record<KnowledgeStatus, readonly [MessageKey, Tone]> = {
-  verified: ["know.verified", "success"],
-  public: ["know.public", "info"],
-  disputed: ["know.disputed", "warning"],
-  refuted: ["know.refuted", "danger"],
-  negative: ["know.negative", "neutral"],
-};
-const KNOWLEDGE_HINT: Record<"disputed" | "refuted" | "negative", string> = {
-  disputed: "Kurumlar farklı sonuçlar yayımladı; bağımsız bir tekrar soruyu çözebilir.|Institutes published conflicting results; an independent replication could settle it.",
-  refuted: "Sonradan çıkan bağımsız sonuçların çoğu ilk bulguyla çelişiyor.|Most later independent results contradict the first finding.",
-  negative: "Yayımlanan sonuçlar hipotezi desteklemiyor.|Published results do not support the hypothesis.",
-};
-
-export function Knowledge() {
-  const { view: v } = useView();
-  const { t, pick } = useI18n();
-  const names = useNames();
-  const topics = [
-    ...new Set([
-      ...v.lab.projects.map((p) => p.q),
-      ...v.papers.map((p) => p.q),
-      ...v.lab.inbox
-        .filter((n) => n.kind === "notice" && n.source !== v.lab.id)
-        .map((n) => n.q),
-    ]),
-  ];
-  return (
-    <>
-      <PageHeader
-        label={t("nav.world")}
-        title={t("nav.knowledge")}
-        purpose={t("know.purpose")}
-      />
-      {topics.length ? (
-        <div className="grid-cards">
-          {topics.map((q) => {
-            const own = v.lab.projects.find((p) => p.q === q);
-            const published = v.papers.filter((p) => p.q === q);
-            const record = knowledgeStatus(v, q);
-            const status = record
-              ? KNOWLEDGE[record]
-              : (own && own.status !== "active") ||
-                    v.lab.inbox.some(
-                      (n) =>
-                        n.q === q &&
-                        n.kind === "notice" &&
-                        n.source !== v.lab.id,
-                    )
-                  ? (["know.underReview", "warning"] as const)
-                  : (["know.instituteOnly", "neutral"] as const);
-            return (
-              <Card
-                key={q}
-                title={names.topic(q)}
-                action={<Chip tone={status[1]}>{t(status[0])}</Chip>}
-              >
-                <KeyValue
-                  rows={[
-                    [t("research.field"), names.field(q)],
-                    [
-                      t("know.ownWork"),
-                      own ? (
-                        <Link to={"/research/" + q}>
-                          <EvidenceChip level={projectLevel(v, own)} />
-                        </Link>
-                      ) : (
-                        "—"
-                      ),
-                    ],
-                    [
-                      t("know.papers"),
-                      <span className="mono">{published.length}</span>,
-                    ],
-                    ...(published.length
-                      ? [
-                          [
-                            pick("Destekleyen / karşı çıkan|Supporting / against"),
-                            <span className="mono">
-                              {published.filter(supports).length} / {published.filter(contradicts).length}
-                            </span>,
-                          ] as [string, React.ReactNode],
-                        ]
-                      : []),
-                  ]}
-                />
-                {record && record !== "public" && record !== "verified" && (
-                  <p className="hint">{pick(KNOWLEDGE_HINT[record])}</p>
-                )}
-                <PriorityChain chain={priorityChain(v, q)} self={v.lab.id} />
-              </Card>
-            );
-          })}
-        </div>
-      ) : (
-        <Card>
-          <EmptyState title={t("know.none")}>{t("know.noneHint")}</EmptyState>
-        </Card>
-      )}
     </>
   );
 }

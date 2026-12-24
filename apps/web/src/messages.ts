@@ -80,7 +80,8 @@ export const messages = {
   "room.waiting": ["Bekleniyor", "Waiting"],
 
   // Navigation
-  "nav.updates": ["{n} yeni bildirim veya özellik", "{n} new notifications or features"],
+  "nav.waiting": ["Seni bekleyen iş: {n}", "Waiting for you: {n}"],
+  "nav.fresh": ["Yeni", "New"],
   "nav.markAll": ["Tümünü okundu say ({n})", "Mark all read ({n})"],
   "nav.main": ["Ana menü", "Main navigation"],
   "nav.toggle": ["Menüyü aç/kapat", "Toggle menu"],
