@@ -1,0 +1,31 @@
+# INS 2027-2100
+T|2027|O|0|1|Çekirdek geçişli saatte uyarma verimi|Excitation yield in a nuclear-transition clock|Dar çizgili lazerle çekirdek geçişi kaç saniyede güvenilir biçimde uyarılabiliyor?|In how many seconds can a narrow-line laser excite the nuclear transition reliably?
+T|2029|O|0|2|Fotonik devrede faz ölçümü gürültüsü|Phase-measurement noise in a photonic circuit|Tümleşik devredeki faz gürültüsü ayrık optik düzenekle aynı düzeye iniyor mu?|Does phase noise in an integrated circuit fall to the level of a free-space setup?
+T|2031|F|0|0|Tek foton algılayıcı dizisinde verim|Efficiency in a single-photon detector array|Piksel sayısı artarken algılama verimi ve karanlık sayım nasıl değişiyor?|How do detection efficiency and dark counts change as the pixel count grows?
+T|2033|S|0|0|Ölçüm cihazlarında ortak zaman damgası|Common time stamps across instruments|Ayrı cihazların kayıtları ortak zaman damgasıyla hangi doğrulukta hizalanıyor?|To what accuracy do records from separate instruments align with a shared time stamp?
+T|2035|O|1|0|Saat geçişinde sıcaklık kayması|Temperature shift of a clock transition|Kristal sıcaklığı değiştiğinde geçiş frekansı öngörülen katsayıyla mı kayıyor?|Does the transition frequency shift with the predicted coefficient as crystal temperature changes?
+T|2037|K|0|0|Elektron görüntülemede örnek hasarı|Sample damage in electron imaging|Doz düşürüldüğünde çözünürlük hangi noktada gürültünün altında kalıyor?|At what point does resolution give way to noise as the dose is lowered?
+T|2039|F|3|0|Algılayıcı dizilerinde üretim sapması|Fabrication spread in detector arrays|Aynı dilimden çıkan algılayıcılar arasında verim farkı ne kadar?|How large is the efficiency spread between detectors from one wafer?
+T|2040|O|2|0|Fotonik ölçümde kalibrasyonun aktarımı|Transferring calibration in photonic metrology|Bir referans cihazdan aktarılan kalibrasyon başka bir laboratuvarda ne kadar süre geçerli kalıyor?|How long does calibration transferred from a reference instrument stay valid elsewhere?
+T|2043|S|0|3|Pikosaniye çözünürlüklü sayım dedektörü|A picosecond-resolution counting detector|Zaman çözünürlüğü artırılırken sayım kaybı hangi hızda başlıyor?|At what rate does count loss set in as time resolution is pushed higher?
+T|2046|M|0|4|Masaüstü kütle çözümleyicide duyarlık|Sensitivity of a benchtop mass analyser|Küçültülmüş çözümleyici büyük cihazla aynı kütle ayrımını koruyabiliyor mu?|Does a shrunken analyser keep the mass separation of a full-size instrument?
+T|2049|S|9|0|Hızlı dedektörde ölü zaman düzeltmesi|Dead-time correction in a fast detector|Düzeltme yüksek sayım hızlarında gerçek dağılımı geri veriyor mu?|Does the correction recover the true distribution at high count rates?
+T|2052|M|10|0|Saha ölçümünde matris etkisi|Matrix effects in field measurement|Saha örneklerindeki yabancı bileşenler laboratuvar kalibrasyonunu ne kadar kaydırıyor?|How far do foreign components in field samples shift the laboratory calibration?
+T|2055|K|6|0|Donmuş örnek görüntülemesinde hizalama hatası|Alignment error in frozen-sample imaging|Hizalama hatası yapı çözünürlüğünü hangi ölçekte sınırlıyor?|At what scale does alignment error limit the resolution of the structure?
+T|2058|O|5|0|Taşınabilir optik saatte kararlılık|Stability of a transportable optical clock|Saat taşındıktan sonra kaç saatte önceki kararlılığına dönüyor?|How many hours after transport does the clock return to its earlier stability?
+T|2062|F|7|0|Algılayıcı yaşlanmasının uzun ölçüme etkisi|Detector ageing in long measurements|On yıllık çalışmanın ardından verim kaybı kalibrasyonla düzeltilebiliyor mu?|Can the efficiency loss after ten years of operation be corrected by calibration?
+T|2067|M|12|0|Referans maddelerde laboratuvarlar arası uyum|Agreement on reference materials between laboratories|Aynı referans madde farklı laboratuvarlarda hangi aralıkta ölçülüyor?|Within what range is the same reference material measured in different laboratories?
+T|2072|S|0|5|Nanopor ölçümünde taban akımı gürültüsü|Baseline current noise in nanopore sensing|Gözenek çapı küçüldükçe sinyal gürültü oranı hangi noktada tersine dönüyor?|At what point does the signal-to-noise ratio turn around as the pore narrows?
+T|2076|O|14|6|Kıtalar arası saat bağlantısında kayıp|Loss on an intercontinental clock link|Fiber hattı boyunca biriken faz gürültüsü karşılaştırmayı hangi basamakta sınırlıyor?|At which digit does phase noise built up along the fibre limit the comparison?
+T|2080|S|17|0|Nanopor dizilerinde kanallar arası uyum|Channel agreement in nanopore arrays|Bin kanallı bir dizide kanallar arasındaki okuma farkı ne kadar?|How large is the reading difference between channels in a thousand-channel array?
+T|2084|O|18|0|Saat ağından ulusal zaman ölçeği|A national time scale from a clock network|Ağdaki tek bir saat devre dışı kaldığında ölçek ne kadar sapıyor?|How far does the scale drift when a single clock in the network drops out?
+T|2088|K|13|0|Görüntüleme cihazlarında çözünürlük beyanı|Resolution claims in imaging instruments|Üreticinin bildirdiği çözünürlük standart örnekte doğrulanabiliyor mu?|Can the resolution a maker reports be confirmed on a standard sample?
+T|2092|M|16|0|Eski ölçümlerin yeni ölçeğe aktarımı|Carrying old measurements onto a new scale|Ölçek yenilendiğinde arşivdeki değerler belirsizlik aralığı içinde korunuyor mu?|Do archived values stay within their uncertainty when the scale is redefined?
+T|2096|F|15|0|Uzun ömürlü algılayıcılarda yedeklilik|Redundancy in long-lived detectors|Yedekli tasarım kesintisiz ölçüm süresini ne kadar uzatıyor?|How much does a redundant design extend uninterrupted measurement time?
+T|2099|S|19|0|Açık tasarımdan cihaz yeniden üretimi|Rebuilding an instrument from an open design|Açık tasarımla kurulan cihaz özgün cihazla aynı belirsizliği veriyor mu?|Does an instrument built from an open design reach the same uncertainty as the original?
+P|Pelin Suzan Erbatur|2027|2050|Çekirdek saatleri|Nuclear clocks
+P|Ivan Petrosyan Markaryan|2034|2057|Fotonik ölçüm|Photonic metrology
+P|Chiamaka Ifeoma Nwachukwu|2043|2066|Hızlı dedektörler|Fast detectors
+P|Sven Rautiainen Koski|2057|2080|Elektron görüntüleme|Electron imaging
+P|Yasemin Burçak Özdoğan|2071|2094|Referans maddeler|Reference materials
+P|Diego Nakamura Salcedo|2085|2100|Nanopor algılama|Nanopore sensing

@@ -1,0 +1,31 @@
+# GEO 2027-2100
+T|2027|C|0|1|Kilometre ölçekli iklim modeli denemesi|A kilometre-scale climate model trial|Çözünürlük artırıldığında yağış dağılımı gözlemlere daha mı yaklaşıyor?|Does the rainfall distribution move closer to observations as resolution increases?
+T|2029|G|0|2|Deniz tabanında sürekli basınç ölçümü|Continuous pressure measurement on the seafloor|Taban basıncı kayıtları yavaş kayma olaylarını kıyı istasyonlarından önce gösteriyor mu?|Do seafloor pressure records show slow slip before coastal stations do?
+T|2031|G|0|0|Boş fiber hatlarıyla sarsıntı kaydı|Recording tremors on idle fibre|Kullanımda olmayan fiber hatları ayrı bir sismometre ağıyla aynı dalga varışlarını veriyor mu?|Do existing fibre lines give the same wave arrivals as a separate seismometer network?
+T|2033|D|0|0|Aşırı yağış sıklığında eğilim sınaması|Testing the trend in extreme rainfall frequency|Kayıt uzunluğu değiştikçe aşırı olay sıklığındaki eğilim yön değiştiriyor mu?|Does the trend in extreme event frequency change direction as the record length changes?
+T|2035|C|1|0|İklim modelinde bulut parametrelemesi|Cloud parameterisation in a climate model|Bulut şeması değiştirildiğinde bölgesel ısınma farkı ne kadar değişiyor?|How much does regional warming move when the cloud scheme is changed?
+T|2037|G|2|0|Deniz tabanı ağında uzun dönem bakım|Long-term upkeep of a seafloor network|Beş yılın sonunda istasyonların ne kadarı kalibrasyonunu koruyor?|What share of stations keep their calibration after five years?
+T|2039|W|0|0|Nehir havzasında akış dengesi|Flow balance in a river basin|Havzaya düşen yağış ile ölçülen akış arasındaki fark hangi mevsimde en büyük?|In which season is the gap largest between rainfall over a basin and measured runoff?
+T|2040|D|4|0|Aşırı olay atfında yöntem karşılaştırması|Comparing attribution methods for extreme events|Farklı atıf yöntemleri aynı olay için aynı olasılık artışını veriyor mu?|Do different attribution methods give the same change in likelihood for one event?
+T|2043|G|0|3|Derin sondajda kayaç sıcaklık profili|Rock temperature profile in a deep borehole|Ölçülen sıcaklık artışı ısı akısı modelinin öngördüğü eğimle uyuşuyor mu?|Does the measured temperature rise match the gradient the heat-flow model predicts?
+T|2046|G|0|4|Kutup buzunda taban erimesinin ölçümü|Measuring basal melt under polar ice|Taban erime hızı buz akış hızındaki değişimi açıklamaya yetiyor mu?|Is the basal melt rate enough to explain the change in ice flow speed?
+T|2049|M|9|0|Sondaj karotlarında mineral değişimi|Mineral change along drill cores|Derinlikle mineral bileşimi sıcaklık profiliyle tutarlı biçimde mi değişiyor?|Does mineral composition change with depth in a way consistent with the temperature profile?
+T|2052|C|5|0|Model topluluğunda ortak yanlılık|Shared bias across a model ensemble|Modeller birbirinden bağımsız mı yanılıyor, yoksa aynı yöne mi sapıyor?|Do the models err independently, or do they lean the same way?
+T|2055|G|10|0|Buz örtüsü altında tatlı su boşalımı|Freshwater discharge beneath an ice sheet|Mevsimlik boşalım kıyı tuzluluğunda ölçülebilir bir iz bırakıyor mu?|Does seasonal discharge leave a measurable mark in coastal salinity?
+T|2058|W|7|0|Yeraltı suyu çekiminin akışa etkisi|Groundwater pumping and river flow|Çekim azaltıldığında akış kaç mevsim sonra toparlanıyor?|After how many seasons does flow recover when pumping is reduced?
+T|2062|D|8|0|Erken uyarı eşiklerinin saha başarımı|Field performance of early-warning thresholds|Uyarı eşikleri gerçek olaylarda kaç dakika kazandırıyor?|How many minutes do the warning thresholds gain in real events?
+T|2067|M|11|0|Karot arşivlerinin uzun dönem saklanması|Long-term storage of core archives|Otuz yıl saklanan karotlar yeniden ölçümde aynı izotop değerlerini veriyor mu?|Do cores stored for thirty years give the same isotope values when measured again?
+T|2072|W|14|5|Havza ölçeğinde su bütçesinin kapanması|Closing the water budget at basin scale|Ölçülen girdi ve çıktılar yıllık dengede ne kadar açık bırakıyor?|How large a gap do measured inputs and outputs leave in the yearly balance?
+T|2076|G|0|6|Kıtalar arası konum ölçümünde tutarlılık|Consistency in intercontinental positioning|Bağımsız tekniklerle ölçülen levha hızları milimetre düzeyinde uyuşuyor mu?|Do plate velocities from independent techniques agree at the millimetre level?
+T|2080|C|12|0|Model çıktılarının karar için indirgenmesi|Reducing model output for decisions|Bölgesel kararlarda kullanılan özetler modelin belirsizliğini koruyor mu?|Do the summaries used for regional decisions preserve the model's uncertainty?
+T|2084|G|18|0|Yer kabuğunda yavaş deformasyonun izlenmesi|Tracking slow deformation of the crust|Yıllık milimetrik hareketler mevsimlik yüklerden ayrılabiliyor mu?|Can millimetre-per-year motion be separated from seasonal loading?
+T|2088|W|17|0|Kurak havzalarda su bütçesi belirsizliği|Water-budget uncertainty in dry basins|Buharlaşma ölçümündeki hata toplam dengeyi ne kadar bozuyor?|How much does error in evaporation measurement upset the overall balance?
+T|2092|D|15|0|Yanlış alarmın uyarı sistemine maliyeti|The cost of false alarms in a warning system|Yanlış alarm oranı arttığında toplulukların uyarıya uyma oranı düşüyor mu?|Does compliance with warnings fall as the false alarm rate rises?
+T|2096|G|20|0|Jeodezik ağda yüzyıllık süreklilik|A century of continuity in a geodetic network|Eski ölçümler bugünkü referans çerçevesine kayıpsız aktarılabiliyor mu?|Can old measurements be carried into today's reference frame without loss?
+T|2099|C|19|0|Uzun dönem iklim öngörülerinin denetimi|Audit of long-range climate projections|Elli yıl önce yapılan öngörüler ölçülen ısınmayla hangi aralıkta örtüşüyor?|Within what range do projections made fifty years ago match the measured warming?
+P|Gülce İrem Soydan|2027|2049|İklim modelleri|Climate models
+P|Kenji Morioka Tabata|2034|2058|Deniz tabanı ölçümü|Seafloor measurement
+P|Amara Chikondi Phiri|2043|2065|Su döngüsü|The water cycle
+P|Viktor Hallgrímsson Rún|2057|2079|Derin sondaj|Deep drilling
+P|Nadia Belkacem Hamiti|2070|2093|Kutup gözlemi|Polar observation
+P|Mert Yağız Dönmezer|2085|2100|Jeodezi ağları|Geodetic networks
