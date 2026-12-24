@@ -4,7 +4,8 @@ import type { Project } from "../../../../packages/contracts";
 import { ready } from "../game/advance";
 import { rankOffers } from "../game/advice";
 import { useView } from "../game/client";
-import { projectLevel, startedAt } from "../game/selectors";
+import { pendingCall } from "../game/delegation";
+import { pendingDecisions, projectLevel, startedAt } from "../game/selectors";
 import { useI18n } from "../i18n";
 import { Link, useTutorial } from "../router";
 import { ProjectStatus, ReadingsChart, useNames } from "../screens/common";
@@ -20,8 +21,12 @@ export const WIDE_QUERY = "(min-width: 1101px)";
 
 /** Research that stands still until the player acts, with the page that settles it. */
 function useWaiting() {
-  const { view: v } = useView();
+  const { view: v, acts } = useView();
   const { t, pick } = useI18n();
+  if (v.over) return [];
+  const call = pendingCall(v.lab)?.q;
+  // Repairs the team pays for itself are not on this list, as in the menu badge.
+  const broken = pendingDecisions(v, acts).flatMap((d) => (d.kind === "broken" ? [d.device] : []));
   const reason = (p: Project): [text: string, to: string] | null => {
     const page = "/research/" + p.q;
     if (p.status === "revision") return [t("decision.revision.body"), page];
@@ -32,7 +37,14 @@ function useWaiting() {
         ),
         page,
       ];
-    if (active(p) && v.lab.devices[p.d]?.broken)
+    if (p.q === call)
+      return [
+        pick(
+          "Fon çağrısının koşulları bekliyor.|The terms of the funding call are waiting.",
+        ),
+        page,
+      ];
+    if (active(p) && broken.includes(p.d))
       return [t("research.deviceBroken"), "/devices/workshop"];
     if (ready(v, p))
       return [
@@ -57,10 +69,10 @@ export function ResearchSummary({ proposals }: { proposals: ReactNode }) {
   const waiting = useWaiting();
   // The guided first paper asks for its own link here, not for a quick start.
   const lesson = useTutorial();
-  const next = lesson ? undefined : rankOffers(v, acts)[0]?.q;
+  const next = lesson || v.over ? undefined : rankOffers(v, acts)[0]?.q;
   return (
     <>
-      {v.lab.projects.length > 0 && <Card
+      {!v.over && v.lab.projects.length > 0 && <Card
         labelledBy="research-waiting"
         title={
           pick("Karar bekleyen araştırmalar|Research awaiting your decision") +
@@ -86,7 +98,7 @@ export function ResearchSummary({ proposals }: { proposals: ReactNode }) {
           </p>
         )}
       </Card>}
-      {(next !== undefined || !v.lab.projects.length) && (
+      {!v.over && (next !== undefined || !v.lab.projects.length) && (
         <Card labelledBy="research-next" title={pick("Sıradaki konu|Next topic")}>
           {next === undefined ? (
             <NextResearchLink className="btn lesson-topic" />

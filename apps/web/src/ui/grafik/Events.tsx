@@ -66,7 +66,7 @@ export function Events() {
             {event.kind === "OlayRakip" && (
               <p>
                 {event.news.arrival - event.news.t}{" "}
-                {pick("hafta gecikmeli|weeks delayed")}
+                {pick("hafta gecikmeli|weeks late")}
               </p>
             )}
           </>

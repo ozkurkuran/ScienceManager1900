@@ -33,6 +33,7 @@ function settled(): World {
   if (l.history) l.history.pending = [];
   if (l.council) l.council.students = [];
   if (l.features?.chapters?.now) l.features.chapters.now.pick = 0;
+  for (const r of l.science?.identity ?? []) if (r.status === "proposed") r.status = "accepted";
   if (l.features?.stories) delete l.features.stories.pending;
   for (const r of l.features?.bonds?.letters ?? []) if (r.due !== undefined) r.x ??= 0;
   delete l.life?.invitation;
@@ -123,4 +124,16 @@ test("jobs handed to the team do not wait, unless the team cannot pay for them",
   // The yearly budget is used up: the engine leaves the job, so it is the player's again.
   l.features!.pace!.now.spent = PACE_CAPS[3];
   expect(ids()).toEqual(["broken-0", "offer-" + slot]);
+});
+
+test("a proposed scientific title waits on the career page until it is answered", () => {
+  const w = settled();
+  const l = w.labs[0];
+  const v = { ...projectView(w, 0), lab: l } as View;
+  const propose = (status: string) =>
+    void (l.science = { ...l.science, identity: [{ status }] } as unknown as typeof l.science);
+  propose("proposed");
+  expect(waitingDecisions(v, []).map((x) => [x.id, x.path])).toEqual([["title", "/career"]]);
+  propose("accepted");
+  expect(waitingDecisions(v, [])).toEqual([]);
 });

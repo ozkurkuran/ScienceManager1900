@@ -7,6 +7,9 @@ const CODES = ["de", "fr", "es", "nl", "it"] as const;
  * One row per phrase: the English side of `pick("TR|EN")`, then de, fr, es, nl, it.
  */
 const ROWS: [string, string, string, string, string, string][] = [
+  // Funding call and late news
+  ["The terms of the funding call are waiting.", "Die Bedingungen der Ausschreibung sind noch offen.", "Les conditions de l'appel à projets restent à remplir.", "Faltan por cumplir las condiciones de la convocatoria.", "De voorwaarden van de subsidieronde staan nog open.", "Restano da soddisfare le condizioni del bando."],
+  ["weeks late", "Wochen verspätet", "semaines de retard", "semanas de retraso", "weken te laat", "settimane di ritardo"],
   // Lists
   ["Show more · {n} left", "Mehr anzeigen · noch {n}", "Afficher plus · {n} restants", "Mostrar más · quedan {n}", "Meer tonen · nog {n}", "Mostra altri · {n} rimasti"],
   ["Shorten the list", "Liste kürzen", "Réduire la liste", "Acortar la lista", "Lijst inkorten", "Accorcia l'elenco"],

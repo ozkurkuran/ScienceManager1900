@@ -1125,9 +1125,20 @@
     display: inline;
     font-size: 11px;
   }
-  /* Cash takes this line; the version stays in the menu, beside the changelog. */
-  .g-calendar .g-mrunway + .g-version {
-    display: none;
+  /* Date, cash, then the runway beside the version. */
+  .g-calendar:has(.g-mcash) {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    column-gap: 7px;
+    align-items: baseline;
+    line-height: 1.15;
+  }
+  .g-calendar:has(.g-mcash) :is(.g-date, .g-mcash) {
+    grid-column: 1 / -1;
+  }
+  .g-top .g-version {
+    font-size: 10px;
   }
   .g-top .g-clock button {
     min-height: 40px;

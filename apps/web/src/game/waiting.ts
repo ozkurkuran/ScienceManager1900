@@ -57,6 +57,8 @@ export function waitingDecisions(v: View, acts: Command[]): Waiting[] {
     ...projects(v, acts),
     ...correspondence(v, acts),
     ...(chapter && chapter.pick === undefined ? [{ id: "chapter", path: "/goals" }] : []),
+    // A proposed scientific title is accepted or declined on the career page.
+    ...(v.lab.science?.identity?.some((r) => r.status === "proposed") ? [{ id: "title", path: "/career" }] : []),
     ...scientificCorrespondences(v)
       .filter((item) => !item.expired && !item.record.decision)
       .map((item) => ({ id: "dispute-" + item.record.id, path: "/career" })),
