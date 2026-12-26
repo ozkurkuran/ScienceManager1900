@@ -1,5 +1,23 @@
 [
   {
+    "version": "1.70.1",
+    "name": [
+      "Kayıt ve yedek koruması",
+      "Save and backup protection"
+    ],
+    "releasedAt": "2026-12-26T07:55:33+03:00",
+    "changes": [
+      [
+        "Bir kayıt yuvasının veya otomatik yedeğin açıklaması bozulsa bile kariyer açılır. Oyun, sağlam kayıtların özetini yeniden oluşturur.",
+        "A damaged slot or backup description no longer blocks your career. The game rebuilds the summary from an intact save."
+      ],
+      [
+        "Ana kayıt yazılamazsa önceki otomatik yedek ve geri alma noktası korunur.",
+        "If the game cannot save your progress, it keeps the previous automatic backup and undo point."
+      ]
+    ]
+  },
+  {
     "version": "1.70.0",
     "name": [
       "Bekletmeyen açılış",

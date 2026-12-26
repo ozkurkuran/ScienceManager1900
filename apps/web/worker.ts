@@ -5,12 +5,14 @@ import {
   createWorld,
   projectView,
   researchFields,
+  restore,
   step,
   serialize,
   skippedOnRestore,
   identity,
   setDifficulty, setScenario, enableHistory, setLegacy,
 } from "../../packages/engine";
+import { disciplines } from "../../packages/content";
 import { dropCheckpoints, keepCheckpoint, openCareer } from "./checkpoints";
 import releases from "./src/releases.json";
 import { pausesTime, stopReason, crossed, type StopReason } from "./src/game/autosave";
@@ -25,12 +27,10 @@ async function init() {
   db = await openSaveDatabase();
   await Promise.all(
     slots.map(async (_, i) => {
-      const v = await read("slot:" + i);
-      slots[i] = v ? { ...JSON.parse(v), corrupt: !readable(await read("save:" + i)) } : null;
+      slots[i] = await readSlot(i);
     }),
   );
-  const auto = await read("slot:auto");
-  backupSlot = auto ? { ...JSON.parse(auto), corrupt: !readable(await read("auto")) } : null;
+  backupSlot = await readSlot("auto");
   const current = await read(CURRENT_SAVE);
   if (current) w = await single(current);
   unsaved = !current;
@@ -59,14 +59,28 @@ function read(key: string) {
   });
 }
 /** `previous` is the single undo step; a command that decides nothing leaves it alone. */
-function write(last: string, undoable = true) {
+function write(last: string, undoable: boolean, entry?: Slot) {
+  const save = serialize(w);
   return new Promise<void>((resolve, reject) => {
     const t = db.transaction(SAVE_STORE, "readwrite"),
       s = t.objectStore(SAVE_STORE);
-    if (undoable) s.put(last, "previous");
-    s.put(serialize(w), CURRENT_SAVE);
-    t.oncomplete = () => resolve();
+    t.oncomplete = () => {
+      if (entry) backupSlot = entry;
+      resolve();
+    };
     t.onabort = reject;
+    try {
+      if (undoable) s.put(last, "previous");
+      s.put(save, CURRENT_SAVE);
+      if (entry) {
+        s.put(save, "auto");
+        s.put(JSON.stringify(entry), "slot:auto");
+      }
+    } catch (error) {
+      // A synchronous put failure must also roll back requests already queued.
+      t.abort();
+      reject(error);
+    }
   });
 }
 import type { Slot } from "../../packages/contracts";
@@ -74,28 +88,40 @@ const slots: (Slot | null)[] = Array(10).fill(null);
 let backupSlot: Slot | null = null;
 /** Weeks between automatic backups (0 = off); set by the client's settings. */
 let backupEvery = 13;
-const slotEntry = (name: string): Slot => ({
+const slotEntry = (name: string, world = w): Slot => ({
   version,
   name: name.trim().slice(0, 40),
-  t: w.t,
-  science: !!w.science,
-  departments: researchFields(w.labs[0], w.departments),
-  papers: w.papers.filter((p) => !p.a).length,
-  cash: w.labs[0].cash,
+  t: world.t,
+  science: !!world.science,
+  departments: researchFields(world.labs[0], world.departments),
+  papers: world.papers.filter((p) => !p.a).length,
+  cash: world.labs[0].cash,
 });
-function backup() {
-  const entry = slotEntry("");
-  return new Promise<void>((resolve, reject) => {
-    const tx = db.transaction(SAVE_STORE, "readwrite"),
-      store = tx.objectStore(SAVE_STORE);
-    store.put(serialize(w), "auto");
-    store.put(JSON.stringify(entry), "slot:auto");
-    tx.oncomplete = () => {
-      backupSlot = entry;
-      resolve();
-    };
-    tx.onabort = reject;
-  });
+async function readSlot(i: number | "auto"): Promise<Slot | null> {
+  const [description, save] = await Promise.all([
+    read("slot:" + i), read(i === "auto" ? "auto" : "save:" + i),
+  ]);
+  if (description === undefined && save === undefined) return null;
+  try {
+    const s: Slot = JSON.parse(description);
+    if (typeof s?.name === "string" && typeof s.science === "boolean" &&
+        Number.isSafeInteger(s.t) && s.t >= 0 && Number.isFinite(s.cash) &&
+        Number.isSafeInteger(s.papers) && (s.version === undefined || typeof s.version === "string") &&
+        (s.departments === undefined || (Array.isArray(s.departments) &&
+          s.departments.every(d => Number.isInteger(d) && d >= 0 && d < disciplines.length)))) {
+      return { ...s, corrupt: !readable(save) };
+    }
+  } catch {
+    // A damaged description says nothing about the saved career.
+  }
+  try {
+    const world = restore(save);
+    // An empty version means unknown. An absent version denotes a pre-0.32 save.
+    if (world.human === 1) return { ...slotEntry("", world), version: "" };
+  } catch {
+    // Keep the slot occupied so replacing it still requires confirmation.
+  }
+  return { name: "", version: "", t: 0, science: false, papers: 0, cash: 0, corrupt: true };
 }
 async function slotAction(i: number, name: string, remove = false) {
   const entry = slotEntry(name);
@@ -136,6 +162,7 @@ self.onmessage = ({ data: c }) => {
     let stop = false,
       error = false;
     let halt:Halt|undefined;
+    let backup: Slot | undefined;
     const reasons = new Set<StopReason>();
     const last = serialize(w);
     try {
@@ -212,7 +239,7 @@ self.onmessage = ({ data: c }) => {
             if (reasons.size) stop = true;
           }
           if (backupEvery && w.human === 1 && crossed(from, w.t, backupEvery))
-            await backup();
+            backup = slotEntry("");
         }
         if (
           w.log.length > (w.campaign ? CAREER_LOG_LIMIT : 10000) ||
@@ -220,10 +247,10 @@ self.onmessage = ({ data: c }) => {
         )
           throw Error("Save limits");
         try {
-          await write(last, !isReading(c));
+          await write(last, !isReading(c), backup);
         } catch {
           await dropCheckpoints(db); // Perhaps the storage is full.
-          await write(last, !isReading(c));
+          await write(last, !isReading(c), backup);
         }
         unsaved = false;
         blocked = false;

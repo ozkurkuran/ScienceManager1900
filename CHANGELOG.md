@@ -4,6 +4,21 @@
 
 <!-- apps/web/src/releases.json üzerinden npm run changelog ile üretilir. -->
 
+## v1.70.1 · Kayıt ve yedek koruması
+
+2026-12-26 07:55:33+03:00
+
+- Bir kayıt yuvasının veya otomatik yedeğin açıklaması bozulsa bile kariyer açılır. Oyun, sağlam kayıtların özetini yeniden oluşturur.
+- Ana kayıt yazılamazsa önceki otomatik yedek ve geri alma noktası korunur.
+
+<details>
+<summary>English · Save and backup protection</summary>
+
+- A damaged slot or backup description no longer blocks your career. The game rebuilds the summary from an intact save.
+- If the game cannot save your progress, it keeps the previous automatic backup and undo point.
+
+</details>
+
 ## v1.70.0 · Bekletmeyen açılış
 
 2026-12-24 19:50:05+03:00

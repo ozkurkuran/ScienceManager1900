@@ -69,10 +69,10 @@ function Slots() {
             style={{ overflowWrap: "anywhere" }}
           >
             <h3>
-              {title} {i + 1} · {s ? s.name || day(s.t) : pick("Boş|Empty")}
+              {title} {i + 1} · {s ? s.name || (s.corrupt && s.version === "" ? "—" : day(s.t)) : pick("Boş|Empty")}
             </h3>
             {s && <SlotState s={s} />}
-            {s && (
+            {s && !(s.corrupt && s.version === "") && (
               <>
                 <p>
                   {day(s.t)} · {money(s.cash)} · {t("pub.published")} {s.papers}
@@ -118,7 +118,7 @@ function Slots() {
                   <button
                     type="button"
                     className="btn btn-primary"
-                    disabled={g.isBusy}
+                    disabled={g.isBusy || !!s.corrupt}
                     onClick={() => {
                       g.setSpeed(0);
                       g.send({ type: "loadSlot", i });
@@ -160,9 +160,9 @@ function SlotState({ s }: { s: Slot }) {
   const current = releases[0].version;
   return (
     <p className="chips">
-      <span className="mono hint">
+      {s.version !== "" && <span className="mono hint">
         {pick("Sürüm|Version")} {s.version ? "v" + s.version : pick("0.32 öncesi|before 0.32")}
-      </span>
+      </span>}
       {s.corrupt ? (
         <Chip tone="danger">{pick("Bozuk kayıt: yüklenemiyor|Corrupt save: cannot load")}</Chip>
       ) : (
@@ -186,9 +186,9 @@ function BackupSlot() {
       {s ? (
         <>
           <SlotState s={s} />
-          <p>
+          {!(s.corrupt && s.version === "") && <p>
             {day(s.t)} · {money(s.cash)}
-          </p>
+          </p>}
           <button
             type="button"
             className="btn btn-primary"

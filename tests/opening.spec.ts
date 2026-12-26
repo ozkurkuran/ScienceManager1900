@@ -93,3 +93,78 @@ test("a full storage drops the stored worlds and still saves the career", async 
   await page.reload();
   await expect(date).toHaveText(played!);
 });
+
+test("damaged slot descriptions do not block the career or hide intact saves", async ({ page }) => {
+  await start(page);
+  await page.goto("/#/");
+  const date = page.locator(".g-date").first();
+  const first = await date.textContent();
+  await page.keyboard.press("Enter");
+  await expect(date).not.toHaveText(first!);
+  const played = await date.textContent();
+  await page.evaluate(() => new Promise<void>((resolve, reject) => {
+    const open = indexedDB.open("ScienceManager1900");
+    open.onsuccess = () => {
+      const tx = open.result.transaction("game", "readwrite");
+      const store = tx.objectStore("game");
+      const current = store.get("current");
+      current.onsuccess = () => {
+        store.put(current.result, "save:0");
+        store.put("{", "slot:0");
+        store.put(current.result, "auto");
+        store.put('{"departments":"invalid"}', "slot:auto");
+        store.put("{", "slot:1");
+        store.put("{", "save:1");
+      };
+      tx.oncomplete = () => { open.result.close(); resolve(); };
+      tx.onabort = reject;
+    };
+    open.onerror = reject;
+  }));
+  await page.reload();
+  await expect(date).toHaveText(played!);
+  await page.goto("/#/system");
+  await expect(page.locator(".slot-backup button")).toBeEnabled();
+  const load = page.locator("article.candidate").getByRole("button", { name: "Yükle", exact: true });
+  await expect(load.nth(0)).toBeEnabled();
+  await expect(load.nth(1)).toBeDisabled();
+  await expect(page.getByText(/Bozuk kayıt/)).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Üzerine yaz" })).toHaveCount(2);
+});
+
+test("a failed save leaves the last successful automatic backup intact", async ({ page }) => {
+  await page.route("**/worker.ts*", async (route) => {
+    const response = await route.fetch();
+    const code = `
+      const put = IDBObjectStore.prototype.put;
+      let writes = 0;
+      IDBObjectStore.prototype.put = function (value, key) {
+        if (key === "current" && ++writes > 8) { this.transaction.abort(); return {}; }
+        return put.call(this, value, key);
+      };\n`;
+    await route.fulfill({ response, body: code + (await response.text()) });
+  });
+  await page.route("**/probe.html", route => route.fulfill({ contentType: "text/html", body: "<html></html>" }));
+  await page.goto("/probe.html");
+  const result = await page.evaluate(async () => {
+    let worker = new Worker("/worker.ts", { type: "module" });
+    type Reply = { error: boolean; view: { t: number }; backup: { t: number } };
+    const send = (command: object) => new Promise<Reply>((resolve, reject) => {
+      worker.onmessage = ({ data }) => { if (data.view) resolve(data); };
+      worker.onerror = reject;
+      worker.postMessage(command);
+    });
+    await send({ type: "init" });
+    await send({ type: "new", seed: "backup", science: true, departments: [0], scenario: "standard" });
+    await send({ type: "config", backup: 4 });
+    for (let i = 0; i < 7; i++) await send({ type: "week" });
+    const failed = await send({ type: "week" });
+    worker.terminate();
+    worker = new Worker("/worker.ts", { type: "module" });
+    const reopened = await send({ type: "init" });
+    const loaded = await send({ type: "loadAuto" });
+    worker.terminate();
+    return [failed.error, failed.view.t, failed.backup.t, reopened.view.t, reopened.backup.t, loaded.view.t];
+  });
+  expect(result).toEqual([true, 7, 4, 7, 4, 4]);
+});
