@@ -7,6 +7,7 @@ import { disciplines, names as fieldNames } from "../../../../packages/content";
 import type { DecisionReasonCode, InstitutionPermissions } from "../../../../packages/contracts";
 import { useView } from "../game/client";
 import { useI18n } from "../i18n";
+import { localizeDecisionDetail } from "../locales/phrases/institutionCareer";
 import { Card, Chip } from "./ui";
 
 const PERM_ITEMS: [keyof InstitutionPermissions, string][] = [
@@ -68,7 +69,7 @@ const CATEGORY_LABELS: Record<string, string> = {
  */
 export function InstitutionPanel() {
   const { view: v, send, isBusy } = useView();
-  const { pick, day, money } = useI18n();
+  const { lang, pick, day, money } = useI18n();
   const summary = useMemo(() => institutionSummary(v), [v]);
 
   if (!v.campaign || !summary) return null;
@@ -115,7 +116,7 @@ export function InstitutionPanel() {
                 </span>
                 <span className="mono">{day(summary.lastRejection.week)}</span>
               </div>
-              <p>{pick(summary.lastRejection.detail)}</p>
+              <p>{localizeDecisionDetail(lang, pick, summary.lastRejection.detail)}</p>
               <p className="hint">
                 {summary.lastRejection.upfrontCost > 0 && (
                   <>
@@ -291,7 +292,7 @@ export function InstitutionPanel() {
                   <Chip tone={d.accepted ? "success" : "warning"}>
                     {pick(REASON_LABELS[d.reason])}
                   </Chip>{" "}
-                  {pick(d.detail)}
+                  {localizeDecisionDetail(lang, pick, d.detail)}
                   {d.upfrontCost > 0 && (
                     <>
                       {" "}

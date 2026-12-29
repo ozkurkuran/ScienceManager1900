@@ -4,6 +4,21 @@
 
 <!-- apps/web/src/releases.json üzerinden npm run changelog ile üretilir. -->
 
+## v1.70.2 · Kurum ve kariyer çevirileri
+
+2026-12-30 01:28:00+03:00
+
+- Kurumsal yönetim, 22 dal kariyer haritası, çoklu dal pay planı, bilimsel kimlik, bakım ayarları ve yıllık bilim raporu metinleri Almanca, Fransızca, İspanyolca, Felemenkçe ve İtalyancaya çevrildi.
+- Dinamik bilimsel kimlik unvanları ve kurumsal karar gerekçeleri seçilen dilde gösterilir; kayıtlı kariyer verisi değişmez.
+
+<details>
+<summary>English · Institute and career translations</summary>
+
+- Translated institutional governance, the 22-discipline career map, multi-field share planning, scientific identity, maintenance controls, and the annual science report into German, French, Spanish, Dutch, and Italian.
+- Dynamic scientific identity titles and management decision rationales now display in the active language without altering saved career data.
+
+</details>
+
 ## v1.70.1 · Kayıt ve yedek koruması
 
 2026-12-26 07:55:33+03:00

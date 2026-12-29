@@ -12,6 +12,7 @@ import { paperKey } from "../game/citationIndex";
 import { longTermImpact } from "../game/paperHistory";
 import { useView } from "../game/client";
 import { useI18n } from "../i18n";
+import { formatIdentityTitle } from "../locales/phrases/institutionCareer";
 import { Link, useRouteParam } from "../router";
 import { Card, Chip, EmptyState, PageHeader, StatTile } from "../components/ui";
 import { CareerShareButton } from "../features/returning/Farewell";
@@ -211,7 +212,7 @@ function DecisionRow({ d }: { d: NextDecision }) {
  */
 export function AnnualReport() {
   const { view: v, acts } = useView();
-  const { pick, day, money, t } = useI18n();
+  const { lang, pick, day, money, t } = useI18n();
   const names = useNames();
   const kindLabel = useKindLabel();
   const queryYear = useRouteParam("year");
@@ -491,7 +492,23 @@ export function AnnualReport() {
             <ul className="annual-list">
               {yearIdentities.map((rec, idx) => (
                 <li key={idx}>
-                  <span className="mono">{rec.year}</span> · <strong>{pick(rec.title)}</strong> ({rec.status})
+                  <span className="mono">{rec.year}</span> ·{" "}
+                  <strong>
+                    {formatIdentityTitle(
+                      lang,
+                      pick,
+                      rec.title,
+                      rec.fields.map((f) => pick(fieldNames[disciplines[f]] ?? disciplines[f])),
+                      rec.kind,
+                    )}
+                  </strong>{" "}
+                  (
+                  {rec.status === "accepted"
+                    ? pick("Kabul|Accepted")
+                    : rec.status === "proposed"
+                      ? pick("Önerildi|Proposed")
+                      : pick("Reddedildi|Declined")}
+                  )
                 </li>
               ))}
             </ul>

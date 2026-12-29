@@ -11,6 +11,7 @@ import {
 import { disciplines, names as fieldNames } from "../../../../packages/content";
 import { useView } from "../game/client";
 import { useI18n } from "../i18n";
+import { formatIdentityTitle } from "../locales/phrases/institutionCareer";
 import { useNames } from "../screens/common";
 import { Card, Chip } from "./ui";
 
@@ -20,7 +21,7 @@ import { Card, Chip } from "./ui";
  */
 export function CareerMapPanel() {
   const { view: v, acts, send, isBusy } = useView();
-  const { pick, day, money } = useI18n();
+  const { lang, pick, day, money } = useI18n();
   const names = useNames();
   const [selectedCode, setSelectedCode] = useState<string>("NAN");
 
@@ -51,6 +52,15 @@ export function CareerMapPanel() {
   const science = v.lab.science;
   const pendingIdentity = science?.identity?.find((r) => r.status === "proposed");
   const identityHistory = science?.identity ?? [];
+  const acceptedIdentity = [...identityHistory].reverse().find((r) => r.status === "accepted");
+  const renderIdentityTitle = (title: string, flds?: number[], kind?: 0 | 1 | 2 | 3) =>
+    formatIdentityTitle(
+      lang,
+      pick,
+      title,
+      flds?.map((f) => pick(fieldNames[disciplines[f]] ?? disciplines[f])),
+      kind,
+    );
   const maintCfg = maintenanceConfig(v.lab);
   const maintMask = encodeMaintenanceConfig(maintCfg);
   const maintStats = science?.maintenanceStats;
@@ -73,7 +83,13 @@ export function CareerMapPanel() {
           <div className="row">
             <strong>{pick("Bilimsel kimlik|Scientific identity")}</strong>
             {science?.activeTitle ? (
-              <Chip tone="success">{pick(science.activeTitle)}</Chip>
+              <Chip tone="success">
+                {renderIdentityTitle(
+                  science.activeTitle,
+                  acceptedIdentity?.fields,
+                  acceptedIdentity?.kind,
+                )}
+              </Chip>
             ) : (
               <Chip tone="neutral">
                 {pick("Başlangıç kimliği|Founding identity")}
@@ -86,7 +102,13 @@ export function CareerMapPanel() {
                 {pick(
                   "Yeni bilimsel unvan önerisi ({y}):|New scientific title proposal ({y}):",
                 ).replace("{y}", String(pendingIdentity.year))}{" "}
-                <strong>{pick(pendingIdentity.title)}</strong>
+                <strong>
+                  {renderIdentityTitle(
+                    pendingIdentity.title,
+                    pendingIdentity.fields,
+                    pendingIdentity.kind,
+                  )}
+                </strong>
               </p>
               <p className="hint">
                 {pick(
@@ -122,7 +144,9 @@ export function CareerMapPanel() {
                 {identityHistory.map((rec, idx) => (
                   <li key={idx}>
                     <span className="mono">{rec.year}</span> ·{" "}
-                    <strong>{pick(rec.title)}</strong> ·{" "}
+                    <strong>
+                      {renderIdentityTitle(rec.title, rec.fields, rec.kind)}
+                    </strong> ·{" "}
                     <Chip
                       tone={
                         rec.status === "accepted"
